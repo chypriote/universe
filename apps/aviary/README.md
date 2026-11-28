@@ -16,7 +16,7 @@ Run from the repo root with `-w apps/aviary`, for example `npm run ci -w apps/av
 | `npm run db:migrate:local` | Apply migrations to the local D1                                      |
 | `npm run db:seed:local`    | Fake labels (each word equals its code name) into the local D1        |
 | `npm run db:migrate:remote`| Apply migrations to the production D1                                 |
-| `npm run labels:remote`    | Load every label from the private `.wrangler/import/labels-local.sql` into the production D1 |
+| `npm run labels:remote`    | Load every label from the private `.wrangler/import/labels.yaml` into the production D1 |
 
 ## Cloudflare setup (the Owner runs these)
 
