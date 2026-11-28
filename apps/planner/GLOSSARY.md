@@ -22,8 +22,16 @@ Anything a Visitor can rate and visit: a lake, a market, a road, a city. It has 
 _Avoid_: Sight, attraction, activity
 
 **City**:
-A Place the route can stop in. It can be rated. Without a Rating it adds nothing to the Score, and the route can still stop there. Same meaning as a Zhongguo City; the planner keeps its own data.
+A Place where the route can stop for the night. It can be rated. Without a Rating it adds nothing to the Score, and the route can still stop there. Same meaning as a Zhongguo City; the planner keeps its own data.
 _Avoid_: Town
+
+**Area**:
+An optional part of a Region, for example South or Ili Valley in Xinjiang. A Place can belong to one Area. The map and the Tree use it.
+_Avoid_: Sub-region, zone
+
+**Extra**:
+A free note on a Region, Area or Place, made of a label and a text, such as "Language spoken: Uyghur". The Visitor reads it; the planner never uses it to decide anything.
+_Avoid_: Fact, attribute, field
 
 **Duration**:
 How many hours a visit to a Place takes. The Visitor never sees it; it sets how long an Option is.
@@ -94,7 +102,7 @@ A visit to one or more Places reached from a City and back to it the same day. I
 _Avoid_: Excursion
 
 **Transfer**:
-Moving from one City to another by car, train or plane, with a travel time.
+Moving from one Place to another by car, train or plane, with a travel time. It goes one way: the way back can take a different time.
 _Avoid_: Leg, hop, journey
 
 **Removed Place**:
