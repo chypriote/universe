@@ -51,7 +51,7 @@ Native `<input type="search">` with a visually hidden label.
 
 ### Select
 
-Native `<select>`, styled as a field pill.
+Native `<select>`, styled as a field pill. Optional `icon` (a Lucide component) shows 16px before the text. The open list uses the field background.
 
 ### Field
 

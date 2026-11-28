@@ -4,6 +4,13 @@
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import EggIcon from '@lucide/svelte/icons/egg';
+	import EyeIcon from '@lucide/svelte/icons/eye';
+	import MapPinOffIcon from '@lucide/svelte/icons/map-pin-off';
+	import MoonIcon from '@lucide/svelte/icons/moon';
+	import MusicIcon from '@lucide/svelte/icons/music';
+	import PlaneTakeoffIcon from '@lucide/svelte/icons/plane-takeoff';
+	import TreePineIcon from '@lucide/svelte/icons/tree-pine';
 	import AdminLink from './AdminLink.svelte';
 	import Chip from '@universe/showcase/components/Chip.svelte';
 	import Button from '@universe/showcase/components/Button.svelte';
@@ -201,22 +208,49 @@
 	{/snippet}
 	{#snippet controls()}
 		<Select
+			icon={TreePineIcon}
 			bind:value={habitat}
 			label={label(labels, 'Habitat')}
 			options={[...all('AllHabitats'), ...options(habitats)]}
 		/>
 		<Select
+			icon={MusicIcon}
 			bind:value={song}
 			label={label(labels, 'Songs')}
 			options={[...all('AllSongs'), ...options(songs)]}
 		/>
 		{#if view === 'seen'}
-			<Select bind:value={nest} label={label(labels, 'Nest')} options={nestOptions} />
-			<Select bind:value={roosted} label={label(labels, 'Roosted')} options={roostedOptions} />
+			<Select
+				icon={EggIcon}
+				bind:value={nest}
+				label={label(labels, 'Nest')}
+				options={nestOptions}
+			/>
+			<Select
+				icon={MoonIcon}
+				bind:value={roosted}
+				label={label(labels, 'Roosted')}
+				options={roostedOptions}
+			/>
 		{:else}
-			<Select bind:value={seen} label={label(labels, 'Seen')} options={seenOptions} />
-			<Select bind:value={flown} label={label(labels, 'Flown')} options={flownOptions} />
-			<Select bind:value={lost} label={label(labels, 'Lost')} options={lostOptions} />
+			<Select
+				icon={EyeIcon}
+				bind:value={seen}
+				label={label(labels, 'Seen')}
+				options={seenOptions}
+			/>
+			<Select
+				icon={PlaneTakeoffIcon}
+				bind:value={flown}
+				label={label(labels, 'Flown')}
+				options={flownOptions}
+			/>
+			<Select
+				icon={MapPinOffIcon}
+				bind:value={lost}
+				label={label(labels, 'Lost')}
+				options={lostOptions}
+			/>
 		{/if}
 	{/snippet}
 </StickyBar>
