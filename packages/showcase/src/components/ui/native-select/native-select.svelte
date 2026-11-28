@@ -1,12 +1,14 @@
 <script lang="ts">
 	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { cn } from '../../../utils.js';
+	import type { Component } from 'svelte';
 	import type { HTMLSelectAttributes } from 'svelte/elements';
 
 	type NativeSelectProps = Omit<HTMLSelectAttributes, 'size'> & {
 		ref?: HTMLSelectElement | null;
 	} & {
 		size?: 'sm' | 'default';
+		icon?: Component<{ class?: string }>;
 	};
 
 	let {
@@ -14,6 +16,7 @@
 		value = $bindable(),
 		class: className,
 		size = 'default',
+		icon: Icon,
 		children,
 		...restProps
 	}: NativeSelectProps = $props();
@@ -24,12 +27,19 @@
 	data-slot="native-select-wrapper"
 	data-size={size}
 >
+	{#if Icon}
+		<Icon
+			class="text-muted-foreground top-1/2 start-4 size-4 -translate-y-1/2 pointer-events-none absolute"
+		/>
+	{/if}
 	<select
 		bind:value
 		bind:this={ref}
 		data-slot="native-select"
 		data-size={size}
-		class="min-h-11 w-full min-w-0 cursor-pointer appearance-none rounded-control border-2 border-field-border bg-field py-0 ps-4 pe-10 text-sm font-medium text-foreground shadow-(--shadow-raised) outline-ring focus-visible:outline-3 focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-50"
+		class="min-h-11 w-full min-w-0 cursor-pointer appearance-none rounded-control border-2 border-field-border bg-field py-0 pe-10 {Icon
+			? 'ps-10'
+			: 'ps-4'} text-sm font-medium text-foreground shadow-(--shadow-raised) outline-ring focus-visible:outline-3 focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-50"
 		{...restProps}
 	>
 		{@render children?.()}
