@@ -1,0 +1,128 @@
+# Planner glossary
+
+A public tool where a Visitor builds a trip through one Region: they rate Places, answer Decisions and end with an Itinerary. The planner has its own words. Other apps, such as Zhongguo, map their words to these when they feed the planner.
+
+## People
+
+**Visitor**:
+Anyone with the link. No account. Their Saved trip stays in their browser.
+_Avoid_: User, traveller
+
+**Owner**:
+Nico, who reviews and edits a Region's texts and Tree in the admin panel. Same word and same login as in the other apps.
+
+## Regions and Places
+
+**Region**:
+One area with its own Places, Transfers and Tree, for example Xinjiang. It does not follow administrative borders and is not a Zhongguo Province.
+_Avoid_: Province, destination
+
+**Place**:
+Anything a Visitor can rate and visit: a lake, a market, a road, a city. It has a Duration, one or more Interests and zero or more Themes. It is not a Zhongguo Activity, because it can cover several cities.
+_Avoid_: Sight, attraction, activity
+
+**City**:
+A Place the route can stop in. It can be rated. Without a Rating it adds nothing to the Score, and the route can still stop there. Same meaning as a Zhongguo City; the planner keeps its own data.
+_Avoid_: Town
+
+**Duration**:
+How many hours a visit to a Place takes. The Visitor never sees it; it sets how long an Option is.
+
+**Interest**:
+The group a Place belongs to: Nature, History, Modern city or Show. A Place has one or more. A Visitor says which Interests they like; this raises the value of those Places and never hides any.
+_Avoid_: Kind, category
+
+**Theme**:
+A finer tag that belongs to one Interest, for example lake and desert (Nature) or shopping and nightlife (Modern city). It marks Places as similar, so a Visitor can see "similar later" and "last chance".
+_Avoid_: Tag, type
+
+**Famous sight**:
+A Place the Owner marks as well known in its country, such as the Great Wall. The Configuration asks about each one.
+_Avoid_: Highlight, landmark
+
+## Choosing
+
+**Configuration**:
+The step before a Region: first time in the country, Interests, length, Famous sights and an optional start date.
+_Avoid_: Intake, onboarding, settings
+
+**Must-see**:
+A Famous sight the Visitor answered "yes" to. Every Itinerary includes it.
+
+**Open**:
+A Famous sight the Visitor did not decide on (the default). The Decisions settle it.
+
+**Excluded**:
+A Famous sight the Visitor does not want. It never appears in an Itinerary. It is not a Removed Place.
+
+**Rating**:
+The Visitor's own value of a Place, from 1 to 4. The levels match the Zhongguo Activity rating (Do not miss = 4, Avoid = 1); the display differs.
+
+**Suggested rating**:
+The Rating a Place has until the Visitor rates it. It comes from the Owner's research or from a feeding app. The Visitor's Rating always wins.
+
+**Decision**:
+One question in the route, for example the arrival city. Each Decision has Options.
+_Avoid_: Node, step
+
+**Option**:
+One answer to a Decision. It adds Half days and Places, and shows what it gains and misses.
+_Avoid_: Choice, branch
+
+**Tree**:
+All Decisions of a Region. Only the Owner sees it, as a graphic tree in the admin panel.
+
+**Saved trip**:
+Everything a Visitor keeps: Configuration, Ratings, chosen Options and Removed Places. It can be exported and imported as a file.
+_Avoid_: Picks, profile
+
+## The route
+
+**Itinerary**:
+The Days a Visitor ends with, built from their chosen Options. Zhongguo shows its own ready-made Trip plans as suggested itineraries; the idea is the same, but a Visitor builds this one.
+_Avoid_: Plan, route
+
+**Day**:
+One day of an Itinerary, with its Places. A Day is two Half days.
+
+**Half day**:
+The unit of length the Visitor sees. A short Transfer or one or two visits take a Half day; a long Transfer takes a Day. An Itinerary shows its length in Days, with ".5" for a Half day.
+_Avoid_: Block, slot
+
+**Day trip**:
+A visit to one or more Places reached from a City and back to it the same day. It takes a whole Day.
+_Avoid_: Excursion
+
+**Transfer**:
+Moving from one City to another by car, train or plane, with a travel time.
+_Avoid_: Leg, hop, journey
+
+**Removed Place**:
+A Place the Visitor took out of the current Itinerary, for example to make the route leaner. It is not refused: they can put it back, and another route can offer it again.
+_Avoid_: Skipped, excluded
+
+**Score**:
+One number that compares Itineraries: the Ratings of the Places visited, minus the Long travel cost. Timing never changes it.
+
+**Long travel cost**:
+Points lost for a long Transfer day with little to see on it.
+
+## Timing
+
+**Best time**:
+Dates or weekdays when a Place is at its best, such as Kashgar in May or the Sunday market. It is not a Zhongguo Season, which is the good months of a Province.
+
+**Degraded**:
+Dates when a visit is poor but possible, such as 45 degrees in Kashgar or bare flower fields in winter. All other dates are normal and show nothing.
+
+**Closed**:
+Dates when a visit is not possible, such as the Duku Highway before June. The Itinerary shows it as impossible.
+
+## Research
+
+**Source**:
+Where a Place or Route guide came from, with its credit.
+
+**Route guide**:
+A recommended trip from one Source, listing Places and Cities in order. The Owner's research uses it to build a Region's Tree. It is not a Zhongguo Guide.
+_Avoid_: Guide, recommendation
