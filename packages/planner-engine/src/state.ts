@@ -65,7 +65,7 @@ function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 		);
 	const worthIt = open.filter((key) => {
 		const way = index.ways.get(key)!;
-		if (way.places.length === 0 && state.emptyWay) return false;
+		if (way.places.length === 0) return !state.emptyWay;
 		return way.places.some((place) => !seen.has(place)) || hubHasNew(way.to);
 	});
 	return worthIt.length > 0 || state.hub === state.exit ? worthIt : open;

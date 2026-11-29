@@ -61,6 +61,21 @@ describe('the Xinjiang Region', () => {
 		expect(done.score).toBe(score);
 	});
 
+	it('offers the direct Way from Tashkurgan back to Kashgar after a Stay that saw its Places', () => {
+		const trip = [
+			gatesKey('kashgar', 'kashgar'),
+			'stay.kashgar.1',
+			'way.kashgar.tashkurgan.south8',
+			'stay.tashkurgan.5'
+		].reduce(
+			(t, key) => answer(region, t, key),
+			configure(region, newTrip('xinjiang'), { tripLength: { min: 0, max: 60 } })
+		);
+		const decision = view(region, trip).decision;
+		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
+		expect(keys).toContain('way.tashkurgan.kashgar.own22');
+	});
+
 	it('gives every photo a credit and a file', () => {
 		const photos = region.places.flatMap((place) => place.photos);
 		expect(photos.length).toBeGreaterThan(0);
