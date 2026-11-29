@@ -73,15 +73,16 @@ export function bestRoutes(region: Region, options: Options = {}): Candidate[] {
 			itinerary,
 			days: length,
 			score: scoreOf(region, trip, itinerary),
-			flags,
-			best: startDate ? undefined : bestPeriod(region, itinerary)
+			flags
 		});
 	}
 	const key = (c: Candidate) => c.itinerary.places.join();
 	const unique = found.filter(
 		(c, i) => found.findIndex((d) => key(d) === key(c) && d.days === c.days) === i
 	);
-	return unique.sort((a, b) => b.score - a.score || a.days - b.days).slice(0, count);
+	const top = unique.sort((a, b) => b.score - a.score || a.days - b.days).slice(0, count);
+	// The Best period checks every start date of a year, so only the kept Itineraries get one.
+	return startDate ? top : top.map((c) => ({ ...c, best: bestPeriod(region, c.itinerary) }));
 }
 
 /**
