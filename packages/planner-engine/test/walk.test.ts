@@ -143,6 +143,19 @@ describe('going back', () => {
 		expect(trip.answers).toEqual([gatesKey('harbor', 'harbor'), ...PATH.slice(1, 6)]);
 	});
 
+	it('replays a later answer that fits again after other answers that no longer fit', () => {
+		const back = goBack(region, walk(PATH), 2);
+		const direct = answer(region, back, 'way.harbor.peak-city.direct');
+		const { trip, stoppedAt } = replay(region, direct);
+		expect(stoppedAt).toBeUndefined();
+		expect(trip.answers).toEqual([
+			...PATH.slice(0, 2),
+			'way.harbor.peak-city.direct',
+			...PATH.slice(5)
+		]);
+		expect(trip.later).toEqual([]);
+	});
+
 	it('refuses a step that was never answered', () => {
 		expect(() => goBack(region, walk([PATH[0]]), 5)).toThrow(TripError);
 	});
