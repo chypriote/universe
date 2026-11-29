@@ -103,5 +103,40 @@
 		"site": "Owner",
 		"url": "https://github.com/chypriote/universe",
 		"date": "2026-11-29"
+	},
+	{
+		"id": "chinahighlights-10day",
+		"title": "10 Days in Xinjiang: 3 Top Itineraries for a First Visit",
+		"site": "China Highlights",
+		"url": "https://www.chinahighlights.com/xinjiang/10-day-itinerary.htm",
+		"date": "2026-11-29"
+	},
+	{
+		"id": "chinahighlights-south12",
+		"title": "12-Day South Xinjiang Adventure Tour",
+		"site": "China Highlights",
+		"url": "https://www.chinahighlights.com/xinjiang/tours/south-xinjiang-adventure.htm",
+		"date": "2026-11-29"
+	},
+	{
+		"id": "trip-duku",
+		"title": "Duku Highway travel guide (traveller posts)",
+		"site": "Trip.com",
+		"url": "https://uk.trip.com/travel-guide/nilka-county/duku-highway-22865725/",
+		"date": "2026-11-29"
+	},
+	{
+		"id": "museumofwander",
+		"title": "Visit Xinjiang With Our Perfect Travel Itinerary",
+		"site": "Museum of Wander",
+		"url": "https://museumofwander.com/visit-xinjiang-travel-itinerary/",
+		"date": "2026-11-29"
+	},
+	{
+		"id": "trip-altay6",
+		"title": "Northern Xinjiang 6-Day Loop: Kanas and Hemu",
+		"site": "Trip.com",
+		"url": "https://uk.trip.com/travel-guide/attraction/habahe/three-bays-of-kanas-scenic-area-22865695",
+		"date": "2026-11-29"
 	}
 ]
