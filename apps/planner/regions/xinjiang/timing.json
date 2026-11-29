@@ -2,7 +2,9 @@
 	"kashgar-market": [
 		{
 			"kind": "best",
-			"weekdays": [0],
+			"weekdays": [
+				0
+			],
 			"text": {
 				"en": "Sunday livestock market",
 				"local": ""
@@ -10,7 +12,14 @@
 		},
 		{
 			"kind": "degraded",
-			"weekdays": [1, 2, 3, 4, 5, 6],
+			"weekdays": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
 			"text": {
 				"en": "No livestock market: it is on Sundays only.",
 				"local": ""
@@ -20,7 +29,9 @@
 	"upal": [
 		{
 			"kind": "best",
-			"weekdays": [1],
+			"weekdays": [
+				1
+			],
 			"text": {
 				"en": "Monday market",
 				"local": ""
@@ -28,7 +39,14 @@
 		},
 		{
 			"kind": "degraded",
-			"weekdays": [0, 2, 3, 4, 5, 6],
+			"weekdays": [
+				0,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
 			"text": {
 				"en": "No Upal market: it is on Mondays only.",
 				"local": ""
@@ -38,7 +56,9 @@
 	"hotan": [
 		{
 			"kind": "best",
-			"weekdays": [0],
+			"weekdays": [
+				0
+			],
 			"text": {
 				"en": "Sunday bazaar",
 				"local": ""
@@ -46,7 +66,14 @@
 		},
 		{
 			"kind": "degraded",
-			"weekdays": [1, 2, 3, 4, 5, 6],
+			"weekdays": [
+				1,
+				2,
+				3,
+				4,
+				5,
+				6
+			],
 			"text": {
 				"en": "No Sunday bazaar; the town and workshops are open.",
 				"local": ""
@@ -55,23 +82,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "06-05"
+				"from": "04-01",
+				"to": "05-31"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-15",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "06-06",
-				"to": "12-31"
+				"from": "06-15",
+				"to": "08-31"
 			},
 			"text": {
-				"en": "Hot: 35 °C or more is possible (rough guide).",
-				"local": ""
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -127,23 +165,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "05-25"
+				"from": "04-01",
+				"to": "05-15"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-15",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "05-26",
-				"to": "12-31"
+				"from": "06-01",
+				"to": "08-31"
 			},
 			"text": {
 				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
-				"local": ""
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -151,23 +200,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "05-25"
+				"from": "04-01",
+				"to": "05-15"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-15",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "05-26",
-				"to": "12-31"
+				"from": "06-01",
+				"to": "08-31"
 			},
 			"text": {
 				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
-				"local": ""
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -175,23 +235,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "05-25"
+				"from": "04-01",
+				"to": "05-15"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-15",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "05-26",
-				"to": "12-31"
+				"from": "06-01",
+				"to": "08-31"
 			},
 			"text": {
 				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
-				"local": ""
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -199,23 +270,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "05-25"
+				"from": "04-01",
+				"to": "05-15"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-15",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "05-26",
-				"to": "12-31"
+				"from": "06-01",
+				"to": "08-31"
 			},
 			"text": {
 				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
-				"local": ""
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -223,23 +305,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "06-05"
+				"from": "04-01",
+				"to": "05-31"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-01",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "06-06",
-				"to": "12-31"
+				"from": "06-15",
+				"to": "08-31"
 			},
 			"text": {
-				"en": "Hot: 35 °C or more is possible (rough guide).",
-				"local": ""
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -247,23 +340,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "06-05"
+				"from": "04-01",
+				"to": "05-31"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-01",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "06-06",
-				"to": "12-31"
+				"from": "06-15",
+				"to": "08-31"
 			},
 			"text": {
-				"en": "Hot: 35 °C or more is possible (rough guide).",
-				"local": ""
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -271,23 +375,34 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "01-01",
-				"to": "06-05"
+				"from": "04-01",
+				"to": "05-31"
 			},
 			"text": {
-				"en": "Before the worst heat",
-				"local": ""
+				"en": "Spring: warm, not hot",
+				"local": "春季：温暖不炎热"
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "09-01",
+				"to": "10-31"
+			},
+			"text": {
+				"en": "Autumn: warm, not hot",
+				"local": "秋季：温暖不炎热"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "06-06",
-				"to": "12-31"
+				"from": "06-15",
+				"to": "08-31"
 			},
 			"text": {
-				"en": "Hot: 35 °C or more is possible (rough guide).",
-				"local": ""
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": "炎热：可能超过35°C，建议清晨前往。"
 			}
 		}
 	],
@@ -295,23 +410,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "06-01",
-				"to": "12-31"
+				"from": "09-10",
+				"to": "10-05"
 			},
 			"text": {
-				"en": "Season starts in June",
-				"local": ""
+				"en": "Autumn colours",
+				"local": "秋色最美"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "01-01",
+				"from": "11-01",
 				"to": "05-31"
 			},
 			"text": {
-				"en": "Early season: trees may be bare, nights cold.",
-				"local": ""
+				"en": "Snow and cold: some roads and areas may be closed.",
+				"local": "下雪寒冷：部分道路和景区可能关闭。"
 			}
 		}
 	],
@@ -319,23 +434,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "06-01",
-				"to": "12-31"
+				"from": "09-10",
+				"to": "10-05"
 			},
 			"text": {
-				"en": "Season starts in June",
-				"local": ""
+				"en": "Autumn colours",
+				"local": "秋色最美"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "01-01",
+				"from": "11-01",
 				"to": "05-31"
 			},
 			"text": {
-				"en": "Early season: trees may be bare, nights cold.",
-				"local": ""
+				"en": "Snow and cold: some roads and areas may be closed.",
+				"local": "下雪寒冷：部分道路和景区可能关闭。"
 			}
 		}
 	],
@@ -343,23 +458,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "06-01",
-				"to": "12-31"
+				"from": "09-10",
+				"to": "10-05"
 			},
 			"text": {
-				"en": "Season starts in June",
-				"local": ""
+				"en": "Autumn colours",
+				"local": "秋色最美"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "01-01",
+				"from": "11-01",
 				"to": "05-31"
 			},
 			"text": {
-				"en": "Early season: trees may be bare, nights cold.",
-				"local": ""
+				"en": "Snow and cold: some roads and areas may be closed.",
+				"local": "下雪寒冷：部分道路和景区可能关闭。"
 			}
 		}
 	],
@@ -367,19 +482,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "06-02",
-				"to": "12-31"
+				"from": "07-01",
+				"to": "09-15"
 			},
 			"text": {
-				"en": "Duku Highway open",
-				"local": ""
+				"en": "Duku Highway open, summer",
+				"local": "独库公路通车，夏季"
 			}
 		},
 		{
 			"kind": "closed",
 			"range": {
-				"from": "01-01",
-				"to": "06-01"
+				"from": "10-10",
+				"to": "05-31"
+			},
+			"text": {
+				"en": "The Duku Highway is closed for winter (dates change each year).",
+				"local": "独库公路冬季封闭（每年日期不同）。"
 			}
 		}
 	],
@@ -387,19 +506,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "06-02",
-				"to": "12-31"
+				"from": "07-01",
+				"to": "09-15"
 			},
 			"text": {
-				"en": "Duku Highway open",
-				"local": ""
+				"en": "Grassland at its greenest",
+				"local": "草原最绿"
 			}
 		},
 		{
 			"kind": "closed",
 			"range": {
-				"from": "01-01",
-				"to": "06-01"
+				"from": "10-15",
+				"to": "05-31"
+			},
+			"text": {
+				"en": "Cold, and the Duku Highway is closed (dates change each year).",
+				"local": "寒冷，独库公路封闭（每年日期不同）。"
 			}
 		}
 	],
@@ -407,23 +530,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "05-25",
-				"to": "12-31"
+				"from": "07-01",
+				"to": "07-31"
 			},
 			"text": {
-				"en": "Yi-Zhao road open",
-				"local": ""
+				"en": "Rapeseed and grassland in bloom",
+				"local": "油菜花和草原盛开"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "01-01",
+				"from": "10-15",
 				"to": "05-24"
 			},
 			"text": {
-				"en": "The Yi-Zhao road may still be closed.",
-				"local": ""
+				"en": "The Yi-Zhao road may be closed.",
+				"local": "伊昭公路可能封闭。"
 			}
 		}
 	],
@@ -431,23 +554,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "05-25",
-				"to": "12-31"
+				"from": "06-15",
+				"to": "09-15"
 			},
 			"text": {
-				"en": "Yi-Zhao road open",
-				"local": ""
+				"en": "Summer: the trail is open",
+				"local": "夏季：古道开放"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "01-01",
+				"from": "10-15",
 				"to": "05-24"
 			},
 			"text": {
-				"en": "The Yi-Zhao road may still be closed.",
-				"local": ""
+				"en": "The Yi-Zhao road may be closed.",
+				"local": "伊昭公路可能封闭。"
 			}
 		}
 	],
@@ -455,23 +578,23 @@
 		{
 			"kind": "best",
 			"range": {
-				"from": "06-01",
-				"to": "12-31"
+				"from": "07-01",
+				"to": "09-15"
 			},
 			"text": {
-				"en": "Glacier road open",
-				"local": ""
+				"en": "Summer: the glacier road is open",
+				"local": "夏季：冰川路通车"
 			}
 		},
 		{
 			"kind": "degraded",
 			"range": {
-				"from": "01-01",
+				"from": "10-01",
 				"to": "05-31"
 			},
 			"text": {
-				"en": "The glacier road may still be snowed in (not checked).",
-				"local": ""
+				"en": "The glacier road may be snowed in (not checked).",
+				"local": "冰川路可能被雪封（未核实）。"
 			}
 		}
 	]
