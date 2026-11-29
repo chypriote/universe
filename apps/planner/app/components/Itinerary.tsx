@@ -5,21 +5,13 @@ import {
 	putBack,
 	remove,
 	type Fix,
-	type Item,
 	type Region,
 	type Trip,
 	type View
 } from '@universe/planner-engine';
-import { nameOf, pick, type Lang } from '../lib/texts';
+import { itemLine, nameOf, pick, type Lang } from '../lib/texts';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-function lineOf(region: Region, item: Item, lang: Lang): string {
-	const name = (id: string) => nameOf(region, id, lang);
-	return item.kind === 'transfer'
-		? `${item.mode} ${name(item.from)} to ${name(item.to)} (${item.hours} h)`
-		: name(item.place);
-}
 
 function fixLabel(region: Region, fix: Fix, lang: Lang): string {
 	const place = fix.place ? nameOf(region, fix.place, lang) : '';
@@ -80,7 +72,7 @@ export function ItineraryView(props: {
 							Day {day.number}
 							{day.date && ` (${day.date})`}
 						</strong>
-						: {day.items.map((item) => lineOf(region, item, lang)).join(', ')}. Sleep in{' '}
+						: {day.items.map((item) => itemLine(region, item, lang)).join(', ')}. Sleep in{' '}
 						{name(day.sleeps)}.
 						{view.flags
 							.filter((flag) => flag.day === day.number)
