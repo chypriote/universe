@@ -11,35 +11,38 @@ export function Places(props: {
 }) {
 	const { region, trip, itinerary, lang, run } = props;
 	return (
-		<section>
+		<section className="card panel">
 			<h2>Places</h2>
 			{placesByArea(region, itinerary).map(({ area, places }) => (
 				<div key={area}>
-					<h3>{areaName(region, area, lang)}</h3>
+					<h3 className="label">{areaName(region, area, lang)}</h3>
 					{places.map((place) => {
 						const rated = ratingOf(region, trip, place.id);
 						const timing = timingText(region, place.id, lang);
 						return (
-							<details key={place.id}>
+							<details key={place.id} className="place">
 								<summary>
 									{pick(place.name, lang)}{' '}
 									{rated.value !== undefined && `${rated.value}${rated.suggested ? '?' : ''}`}
 								</summary>
 								{!place.city && (
-									<p>
+									<p className="row">
 										Rating{' '}
-										{[1, 2, 3, 4].map((value) => (
-											<button
-												key={value}
-												type="button"
-												aria-pressed={trip.ratings[place.id] === value}
-												onClick={() => run((t) => rate(region, t, place.id, value))}
-											>
-												{value}
-											</button>
-										))}{' '}
+										<span className="seg">
+											{[1, 2, 3, 4].map((value) => (
+												<button
+													key={value}
+													type="button"
+													aria-pressed={trip.ratings[place.id] === value}
+													onClick={() => run((t) => rate(region, t, place.id, value))}
+												>
+													{value}
+												</button>
+											))}
+										</span>
 										<button
 											type="button"
+											className="btn btn-small"
 											onClick={() => run((t) => rate(region, t, place.id, undefined))}
 										>
 											Suggested

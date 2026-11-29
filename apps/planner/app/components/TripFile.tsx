@@ -25,19 +25,21 @@ export function TripFile(props: {
 		else onImport(result.trip, result.message);
 	};
 	return (
-		<section>
+		<section className="card panel">
 			<h2>Saved trip</h2>
-			<button type="button" onClick={download}>
-				Export
-			</button>{' '}
-			<label>
-				Import (replaces this browser&apos;s Saved trip){' '}
-				<input
-					type="file"
-					accept="application/json,.json"
-					onChange={(e) => load(e.target.files?.[0])}
-				/>
-			</label>
+			<div className="row">
+				<button type="button" className="btn" onClick={download}>
+					Export
+				</button>
+				<label>
+					Import (replaces this browser&apos;s Saved trip){' '}
+					<input
+						type="file"
+						accept="application/json,.json"
+						onChange={(e) => load(e.target.files?.[0])}
+					/>
+				</label>
+			</div>
 		</section>
 	);
 }

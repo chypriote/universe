@@ -1,0 +1,295 @@
+import { useState } from 'react';
+import {
+	INTERESTS,
+	type Configuration,
+	type Famous,
+	type Interest,
+	type Region,
+	type Trip
+} from '@universe/planner-engine';
+import { nameOf, pick, type Lang } from '../lib/texts';
+import { Photo } from './Photo';
+
+export type Step = 'trip' | 'sights' | 'plan';
+
+const STEPS: [Step, string][] = [
+	['trip', 'Your trip'],
+	['sights', 'Famous sights'],
+	['plan', 'Arrival and exit']
+];
+const INTEREST: Record<Interest, string> = {
+	nature: 'Nature',
+	history: 'History',
+	modern: 'Modern city',
+	show: 'Show'
+};
+const FAMOUS: [Famous, string][] = [
+	['must', 'Must see'],
+	['open', 'Open'],
+	['excluded', 'Not for me']
+];
+
+export function Steps({ current }: { current: Step }) {
+	return (
+		<ol className="steps">
+			{STEPS.map(([step, label], index) => (
+				<li key={step} aria-current={step === current ? 'step' : undefined}>
+					<i>{index + 1}</i>
+					{label}
+				</li>
+			))}
+		</ol>
+	);
+}
+
+type Props = {
+	region: Region;
+	trip: Trip;
+	lang: Lang;
+	onChange: (change: Partial<Configuration>) => void;
+	go: (step: Step) => void;
+};
+
+/** Step 1: the questions about the Visitor. */
+export function TripQuestions({ trip, onChange, go }: Props) {
+	const config = trip.configuration;
+	const length = config.tripLength;
+	const setLength = (key: 'min' | 'max', value: string) => {
+		const next = { min: length?.min ?? 0, max: length?.max ?? 0, [key]: Number(value) };
+		onChange({ tripLength: next.min === 0 && next.max === 0 ? undefined : next });
+	};
+	return (
+		<>
+			<Steps current="trip" />
+			<div>
+				<h1>Your trip</h1>
+				<p className="muted">You can change the answers at any time.</p>
+			</div>
+			<div>
+				<fieldset className="question">
+					<legend>Is this your first time here?</legend>
+					<div className="seg">
+						{(
+							[
+								['Yes', true],
+								['No', false]
+							] as const
+						).map(([label, value]) => (
+							<button
+								key={label}
+								type="button"
+								aria-pressed={config.firstTime === value}
+								onClick={() =>
+									onChange({ firstTime: config.firstTime === value ? undefined : value })
+								}
+							>
+								{label}
+							</button>
+						))}
+					</div>
+				</fieldset>
+				<fieldset className="question">
+					<legend>What do you like?</legend>
+					<div className="seg">
+						{INTERESTS.map((interest) => {
+							const on = config.interests.includes(interest);
+							return (
+								<button
+									key={interest}
+									type="button"
+									aria-pressed={on}
+									onClick={() =>
+										onChange({
+											interests: on
+												? config.interests.filter((i) => i !== interest)
+												: [...config.interests, interest]
+										})
+									}
+								>
+									{INTEREST[interest]}
+								</button>
+							);
+						})}
+					</div>
+				</fieldset>
+				<fieldset className="question">
+					<legend>Trip length in Days</legend>
+					<label>
+						From{' '}
+						<input
+							className="field"
+							type="number"
+							min={0}
+							value={length?.min || ''}
+							onChange={(e) => setLength('min', e.target.value)}
+						/>
+					</label>
+					<label>
+						to{' '}
+						<input
+							className="field"
+							type="number"
+							min={0}
+							value={length?.max || ''}
+							onChange={(e) => setLength('max', e.target.value)}
+						/>
+					</label>
+				</fieldset>
+				<div className="question">
+					<label className="name" htmlFor="start-date">
+						Start date
+					</label>
+					<input
+						id="start-date"
+						className="field"
+						type="date"
+						value={config.startDate ?? ''}
+						onChange={(e) => onChange({ startDate: e.target.value || undefined })}
+					/>
+				</div>
+			</div>
+			<div className="row">
+				<span className="grow" />
+				<button type="button" className="btn" onClick={() => go('sights')}>
+					Skip these questions
+				</button>
+				<button type="button" className="btn btn-primary" onClick={() => go('sights')}>
+					Next: Famous sights
+				</button>
+			</div>
+		</>
+	);
+}
+
+/** Step 2: the Famous sights of the Region, with photos. */
+export function FamousSights({ region, trip, lang, onChange, go }: Props) {
+	const famous = trip.configuration.famous;
+	const other = lang === 'en' ? 'local' : 'en';
+	return (
+		<>
+			<Steps current="sights" />
+			<div className="row">
+				<div className="grow">
+					<h1>Famous sights of {pick(region.name, lang)}</h1>
+					<p className="muted">
+						Must see: every Itinerary includes it. Not for me: the planner does not add it by
+						choice. Open: the Decisions settle it.
+					</p>
+				</div>
+				<button type="button" className="btn" onClick={() => go('trip')}>
+					Back
+				</button>
+				<button type="button" className="btn" onClick={() => go('plan')}>
+					Skip
+				</button>
+				<button type="button" className="btn btn-primary" onClick={() => go('plan')}>
+					Next: arrival and exit
+				</button>
+			</div>
+			<div className="sights">
+				{region.places
+					.filter((place) => place.famous)
+					.map((place) => (
+						<article key={place.id} className="card sight">
+							<Photo region={region} places={[place.id]} />
+							<div className="body">
+								<h3>
+									{pick(place.name, lang)}{' '}
+									{place.name.en !== place.name.local && (
+										<span className="muted">{pick(place.name, other)}</span>
+									)}
+								</h3>
+								<p className="muted">{pick(place.summary, lang)}</p>
+								<div className="seg" role="group" aria-label={pick(place.name, lang)}>
+									{FAMOUS.map(([value, label]) => (
+										<button
+											key={value}
+											type="button"
+											aria-pressed={(famous[place.id] ?? 'open') === value}
+											onClick={() => onChange({ famous: { ...famous, [place.id]: value } })}
+										>
+											{label}
+										</button>
+									))}
+								</div>
+							</div>
+						</article>
+					))}
+			</div>
+		</>
+	);
+}
+
+/** Step 3: the first Decision, where the trip starts and ends. */
+export function Gates(props: {
+	region: Region;
+	lang: Lang;
+	arrivals: string[];
+	exits: Record<string, string[]>;
+	previous?: string;
+	onBack: () => void;
+	onPick: (arrival: string, exit: string) => void;
+}) {
+	const { region, lang, arrivals, exits, previous, onBack, onPick } = props;
+	const [saved] = (previous ?? '').split('>');
+	const [arrival, setArrival] = useState(saved || arrivals[0]);
+	const options = exits[arrival] ?? [];
+	const [exit, setExit] = useState(previous?.split('>')[1] ?? '');
+	const chosen = options.includes(exit) ? exit : options[0];
+	return (
+		<>
+			<Steps current="plan" />
+			<h1>Arrival and exit</h1>
+			<div>
+				<div className="question">
+					<label className="name" htmlFor="arrival">
+						Arrive in
+					</label>
+					<select
+						id="arrival"
+						className="field"
+						value={arrival}
+						onChange={(e) => setArrival(e.target.value)}
+					>
+						{arrivals.map((id) => (
+							<option key={id} value={id}>
+								{nameOf(region, id, lang)}
+							</option>
+						))}
+					</select>
+				</div>
+				<div className="question">
+					<label className="name" htmlFor="exit">
+						Leave from
+					</label>
+					<select
+						id="exit"
+						className="field"
+						value={chosen}
+						onChange={(e) => setExit(e.target.value)}
+					>
+						{options.map((id) => (
+							<option key={id} value={id}>
+								{nameOf(region, id, lang)}
+							</option>
+						))}
+					</select>
+				</div>
+			</div>
+			<div className="row">
+				<span className="grow" />
+				<button type="button" className="btn" onClick={onBack}>
+					Back
+				</button>
+				<button
+					type="button"
+					className="btn btn-primary"
+					disabled={!chosen}
+					onClick={() => onPick(arrival, chosen)}
+				>
+					Start
+				</button>
+			</div>
+		</>
+	);
+}

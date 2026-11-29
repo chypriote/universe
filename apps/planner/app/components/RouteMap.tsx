@@ -1,11 +1,8 @@
 import { useEffect, useRef } from 'react';
 import type { Itinerary, Region, Trip } from '@universe/planner-engine';
-import { LEG_STYLE, bearing, daysText, routeOf } from '../lib/route';
+import { LEG_STYLE, bearing, routeOf } from '../lib/route';
 import { nameOf, type Lang } from '../lib/texts';
-
-/** Free OpenStreetMap tiles. */
-const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+import { MAP_COLORS, badge, useLeaflet } from './leaflet';
 
 export function RouteMap(props: {
 	region: Region;
@@ -13,34 +10,28 @@ export function RouteMap(props: {
 	itinerary: Itinerary;
 	/** A route to draw faintly under this one, such as the route before a Fix. */
 	compare?: Itinerary;
+	/** Places to ring, such as the Places of the selected Day. */
+	focus?: string[];
 	lang: Lang;
 	onRemove: (placeId: string) => void;
 }) {
-	const { region, trip, itinerary, compare, lang, onRemove } = props;
-	const element = useRef<HTMLDivElement>(null);
+	const { region, trip, itinerary, compare, focus, lang, onRemove } = props;
 	const removeRef = useRef(onRemove);
 	removeRef.current = onRemove;
 
-	useEffect(() => {
-		let map: import('leaflet').Map | undefined;
-		let cancelled = false;
-		void (async () => {
-			const L = await import('leaflet');
-			await import('leaflet/dist/leaflet.css');
-			if (cancelled || !element.current) return;
-			map = L.map(element.current);
-			L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(map);
+	const { element, map, leaflet, drawn } = useLeaflet(
+		(L, map) => {
 			const name = (id: string) => nameOf(region, id, lang);
 			const bounds = L.latLngBounds([]);
 
 			if (compare) {
 				for (const leg of routeOf(region, compare, trip).legs)
-					L.polyline(leg.line, { color: '#999', weight: 2, opacity: 0.6 }).addTo(map);
+					L.polyline(leg.line, { color: MAP_COLORS.before, weight: 2, opacity: 0.7 }).addTo(map);
 			}
 			const route = routeOf(region, itinerary, trip);
 			for (const leg of route.legs) {
 				const style = LEG_STYLE[leg.mode];
-				L.polyline(leg.line, { color: '#c0392b', ...style }).addTo(map);
+				L.polyline(leg.line, { color: MAP_COLORS.route, ...style }).addTo(map);
 				const middle: [number, number] = [
 					(leg.line[0][0] + leg.line[1][0]) / 2,
 					(leg.line[0][1] + leg.line[1][1]) / 2
@@ -50,7 +41,7 @@ export function RouteMap(props: {
 					icon: L.divIcon({
 						className: '',
 						iconSize: [14, 14],
-						html: `<div style="transform:rotate(${bearing(leg.line)}deg);color:#c0392b;font-size:14px;line-height:14px">&#9650;</div>`
+						html: `<div style="transform:rotate(${bearing(leg.line)}deg);color:${MAP_COLORS.route};font-size:14px;line-height:14px">&#9650;</div>`
 					})
 				}).addTo(map);
 				bounds.extend(leg.line);
@@ -59,7 +50,7 @@ export function RouteMap(props: {
 				const marker = L.circleMarker(place.point, {
 					radius: place.kind === 'seen' ? 7 : 5,
 					color: place.color,
-					fillColor: place.kind === 'seen' ? place.color : '#fff',
+					fillColor: place.kind === 'seen' ? place.color : MAP_COLORS.surface,
 					fillOpacity: 1,
 					weight: place.kind === 'seen' ? 2 : 3,
 					dashArray: place.kind === 'missed' ? '3 3' : undefined
@@ -80,31 +71,38 @@ export function RouteMap(props: {
 				bounds.extend(place.point);
 			}
 			for (const stop of route.nights) {
-				L.marker(stop.point, {
-					icon: L.divIcon({
-						className: '',
-						iconSize: [0, 0],
-						html: `<div style="transform:translate(8px,-22px);background:#fff;border:1px solid #333;padding:0 4px;font:12px sans-serif;white-space:nowrap">${daysText(stop.days)}</div>`
+				L.marker(stop.point, { interactive: false, icon: badge(L, String(stop.days.length)) })
+					.bindTooltip(name(stop.place), {
+						permanent: true,
+						direction: 'right',
+						offset: [14, 0],
+						className: 'map-label'
 					})
-				}).addTo(map);
+					.addTo(map);
 			}
-			if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30] });
+			if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40] });
 			else map.setView([0, 0], 2);
-		})();
-		return () => {
-			cancelled = true;
-			map?.remove();
-		};
-	}, [region, trip, itinerary, compare, lang]);
-
-	return (
-		<section>
-			<h2>Map</h2>
-			<div ref={element} style={{ height: 420 }} />
-			<p>
-				Solid line: car. Dashed: train. Dotted: plane. Numbers: Days spent the night. Hollow dots:
-				rated Places the route misses.
-			</p>
-		</section>
+		},
+		[region, trip, itinerary, compare, lang]
 	);
+
+	useEffect(() => {
+		const L = leaflet.current;
+		if (!L || !map.current || !focus) return;
+		const rings = L.layerGroup().addTo(map.current);
+		for (const id of focus) {
+			const place = region.places.find((p) => p.id === id);
+			if (place)
+				L.circleMarker([place.lat, place.lng], {
+					radius: 13,
+					color: MAP_COLORS.ink,
+					weight: 3,
+					fill: false,
+					interactive: false
+				}).addTo(rings);
+		}
+		return () => void rings.remove();
+	}, [drawn, focus, region, map, leaflet]);
+
+	return <div ref={element} className="map" role="img" aria-label="Map of the route" />;
 }

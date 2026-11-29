@@ -53,6 +53,21 @@ describe('pdfModel', () => {
 		);
 		expect(flagged.days[0].lines.join(' ')).toContain('closed');
 	});
+
+	it('gives each Place and each Transfer of a Day its own line, with both names', () => {
+		const model = pdfModel(region, trip, current, 'en');
+		current.itinerary.days.forEach((day, at) => {
+			const lines = model.days[at].lines;
+			for (const id of day.places) {
+				const place = region.places.find((p) => p.id === id)!;
+				expect(lines.some((l) => l.includes(place.name.en) && l.includes(place.name.local))).toBe(
+					true
+				);
+			}
+			const transfers = day.items.filter((item) => item.kind === 'transfer');
+			expect(lines.length).toBeGreaterThanOrEqual(day.places.length + transfers.length);
+		});
+	});
 });
 
 describe('project', () => {

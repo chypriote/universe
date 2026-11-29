@@ -2,6 +2,7 @@ import {
 	ratingOf,
 	type Itinerary,
 	type Mode,
+	type OptionView,
 	type Region,
 	type Trip
 } from '@universe/planner-engine';
@@ -66,6 +67,23 @@ export function routeOf(region: Region, itinerary: Itinerary, trip: Trip) {
 			places.push({ id: place.id, point, color, kind: 'missed' });
 	}
 	return { legs, nights: [...nights.values()], places };
+}
+
+/** What the map draws for an Option: the line of a Way, and the Places a Way or a Stay visits. */
+export function optionShape(
+	region: Region,
+	option: OptionView
+): { line: LatLng[]; places: string[] } {
+	if (option.kind === 'stay') {
+		const stay = region.tree.stays.find((s) => s.key === option.key);
+		return { line: [], places: [option.hub, ...(stay?.places ?? [])] };
+	}
+	if (option.kind !== 'way') return { line: [], places: [] };
+	const way = region.tree.ways.find((w) => w.key === option.key);
+	const stops = [option.from, ...(way?.places ?? []), option.to].filter(
+		(id, at, all) => id !== all[at - 1]
+	);
+	return { line: stops.map((id) => pointOf(region, id)), places: stops };
 }
 
 /** The direction of a leg in degrees clockwise from north, to turn its arrow. */
