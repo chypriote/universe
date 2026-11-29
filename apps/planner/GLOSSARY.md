@@ -102,7 +102,7 @@ A Hub where a Visitor can arrive or leave: the start or end of a Route guide, or
 _Avoid_: Airport, entry
 
 **Saved trip**:
-Everything a Visitor keeps: Configuration, Ratings, chosen Options and Removed Places. It can be exported and imported as a file, which carries a format version so that an older file still loads.
+Everything a Visitor keeps: Configuration, Ratings, chosen Options and Removed Places. It can be exported and imported as a file (export only once the trip is finished, as it is then), which carries a format version so that an older file still loads.
 _Avoid_: Picks, profile
 
 ## The route

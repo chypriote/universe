@@ -88,9 +88,9 @@ export const tripFileSchema = z.object({
 	skipped: z.record(id, z.enum(['add', 'avoid', 'shorter', 'longer', 'remove'])).default({})
 });
 
-/** The Saved trip as a versioned file. Answers waiting to be replayed are kept after the others. */
+/** The Saved trip as a versioned file, as it is now: answers waiting to be replayed are left out. */
 export function serialize(trip: Trip): string {
-	const [gates, ...choices] = [...trip.answers, ...trip.later];
+	const [gates, ...choices] = trip.answers;
 	const [arrival, exit] = gates?.split(GATES_SEPARATOR) ?? [];
 	return JSON.stringify({
 		format: TRIP_FORMAT,

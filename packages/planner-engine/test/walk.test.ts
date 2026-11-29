@@ -211,6 +211,14 @@ describe('the Saved trip file', () => {
 		expect(loaded.trip).toEqual(trip);
 	});
 
+	it('holds the trip as it is now: answers waiting after going back are left out', () => {
+		const back = goBack(region, walk(PATH), 3);
+		const loaded = parseTrip(region, serialize(back));
+		expect(JSON.parse(serialize(back)).choices).toEqual(PATH.slice(1, 3));
+		expect(loaded.stoppedAt).toBeUndefined();
+		expect(loaded.trip).toEqual({ ...back, later: [] });
+	});
+
 	it('stops at the first answer that no longer fits and says which', () => {
 		const file = JSON.stringify({
 			format: 1,
