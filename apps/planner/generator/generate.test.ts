@@ -101,3 +101,49 @@ describe('a Hub with many Ways out', () => {
 		}
 	});
 });
+
+describe('a Way that passes a Place twice', () => {
+	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
+	const place = (id: string, city: boolean, lng: number) => ({
+		id,
+		name: { en: id, local: id },
+		lat: 0,
+		lng,
+		city,
+		durationHours: 1,
+		interests: ['history']
+	});
+	const car = (from: string, to: string) => ({ from, to, mode: 'car', hours: 1, source: 'src' });
+	// One night in Mid with a Day trip to X, then Y on the way to Z: the Way is Mid, X, Mid, Y.
+	const research = {
+		id: 'twice',
+		name: { en: 'Twice', local: 'Twice' },
+		localLanguage: 'zh',
+		places: [
+			place('aa', true, 0),
+			place('mid', true, 0.5),
+			place('xx', false, 0.6),
+			place('yy', false, 0.8),
+			place('zz', true, 1)
+		],
+		transfers: [car('aa', 'mid'), car('mid', 'xx'), car('mid', 'yy'), car('yy', 'zz')],
+		guides: [
+			{
+				id: 'g1',
+				source: 'src',
+				days: [
+					{ places: ['aa'] },
+					{ places: ['mid', 'xx'] },
+					{ places: ['yy'] },
+					{ places: ['zz'] }
+				]
+			}
+		],
+		sources: [source]
+	};
+
+	it('gives each shortened Way its own Key', () => {
+		const keys = generate(research).tree.ways.map((way) => way.key);
+		expect(new Set(keys).size).toBe(keys.length);
+	});
+});

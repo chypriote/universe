@@ -168,11 +168,17 @@ export function parseTrip(region: Region, file: string | unknown): Replay {
 	if (data.region !== region.id)
 		throw new TripError(`This Saved trip is for Region "${data.region}"`);
 	const gates = data.arrival && data.exit ? [gatesKey(data.arrival, data.exit)] : [];
+	// A Famous sight the Region no longer has is dropped, so that the Configuration stays valid.
+	const famous = Object.fromEntries(
+		Object.entries(data.configuration.famous).filter(([id]) =>
+			region.places.some((place) => place.id === id && place.famous)
+		)
+	);
 	return replayFrom(
 		region,
 		{
 			regionId: data.region,
-			configuration: data.configuration,
+			configuration: { ...data.configuration, famous },
 			ratings: data.ratings,
 			answers: [],
 			later: [...gates, ...data.choices],

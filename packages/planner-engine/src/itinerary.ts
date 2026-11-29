@@ -150,6 +150,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	const ends: { slot: number; at: string }[] = [];
 	let at = start;
 	items.forEach((item, i) => {
+		if (days.length === 0) return;
 		// An item with no length belongs to the Day it follows.
 		const slot = lengths[i] === 0 ? starts[i] - EPSILON : starts[i] + EPSILON;
 		const day = days[Math.max(0, Math.min(Math.floor(slot / DAY_HOURS), days.length - 1))];

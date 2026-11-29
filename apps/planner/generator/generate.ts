@@ -190,9 +190,13 @@ export function buildTree(research: Research): Tree {
 			);
 			if (last === way.to || taken) continue;
 			if (!transferOrEstimate(research.transfers, research.places, last, way.to)) continue;
+			// A Way that passes a Place twice stops early there twice.
+			let key = `way.${way.from}.${way.to}.${guide.join()}.${last}`;
+			for (let n = 2; ways.some((w) => w.way.key === key); n++)
+				key = `way.${way.from}.${way.to}.${guide.join()}.${last}-${n}`;
 			ways.push({
 				way: {
-					key: `way.${way.from}.${way.to}.${guide.join()}.${last}`,
+					key,
 					from: way.from,
 					to: way.to,
 					places

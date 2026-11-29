@@ -122,6 +122,16 @@ describe('walking the Tree', () => {
 	});
 });
 
+describe('an Itinerary with no length', () => {
+	it('gives no Days', () => {
+		const file = structuredClone(regionFile);
+		file.places.find((place) => place.id === 'harbor')!.durationHours = 0;
+		const toy = parseRegion(file);
+		const trip = walk([PATH[0], PATH[1]], { ...newTrip('toy'), removed: ['lighthouse'] }, toy);
+		expect(view(toy, trip).itinerary.days).toEqual([]);
+	});
+});
+
 describe('going back', () => {
 	it('keeps the earlier answer marked and replays until one no longer fits', () => {
 		const back = goBack(region, walk(PATH), 2);
@@ -182,6 +192,23 @@ describe('the Saved trip file', () => {
 		const { trip, stoppedAt } = parseTrip(region, file);
 		expect(stoppedAt).toEqual({ step: 2, answer: 'way.gone.gone.g9' });
 		expect(trip.answers).toEqual([gatesKey('harbor', 'peak-city'), 'stay.harbor.1']);
+	});
+
+	it('rejects a file with a date that does not exist or a Trip length that runs backwards', () => {
+		const file = (configuration: object) =>
+			JSON.stringify({ format: 1, region: 'toy', configuration });
+		expect(() => parseTrip(region, file({ startDate: '2027-13-45' }))).toThrow(TripError);
+		expect(() => parseTrip(region, file({ tripLength: { min: 9, max: 3 } }))).toThrow(TripError);
+	});
+
+	it('drops a Famous sight the Region no longer has', () => {
+		const file = JSON.stringify({
+			format: 1,
+			region: 'toy',
+			configuration: { famous: { gone: 'must', lighthouse: 'excluded' } }
+		});
+		const { trip } = parseTrip(region, file);
+		expect(trip.configuration.famous).toEqual({ lighthouse: 'excluded' });
 	});
 
 	it('rejects a file that is not a Saved trip, from another Region or from a newer planner', () => {
