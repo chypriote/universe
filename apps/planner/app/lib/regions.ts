@@ -7,13 +7,16 @@ const idOf = (path: string) => path.split('/').at(-2)!;
 const byRegion = <T>(files: Record<string, { default: T }>) =>
 	Object.fromEntries(Object.entries(files).map(([path, file]) => [idOf(path), file.default]));
 
-/** The Regions in the repo, and the engine's toy Region for tests and local work. */
+/** The Regions in the repo. */
 const source: Source = {
 	regions: byRegion<Region>({
 		...import.meta.glob('../../regions/*/region.json', { eager: true }),
-		...import.meta.glob('../../../../packages/planner-engine/test/toy/region.json', {
-			eager: true
-		})
+		// The engine's toy Region is for tests and local work, never for the live site.
+		...(import.meta.env.DEV
+			? import.meta.glob('../../../../packages/planner-engine/test/toy/region.json', {
+					eager: true
+				})
+			: {})
 	}),
 	texts: byRegion<Record<string, Text>>(
 		import.meta.glob('../../regions/*/texts.json', { eager: true })

@@ -16,6 +16,19 @@ A Region is a folder `regions/<id>/` with five research files: `places.json` (Re
 
 Secrets the Owner sets (the same values as the other apps, so one login covers them all): `OWNER_PASSWORD` and `JWT_SECRET`. For local work, put them in `apps/planner/.dev.vars` (git-ignored) and add `OWNER_COOKIE_DOMAIN=` so the cookie works on localhost.
 
+## Cloudflare setup (the Owner runs these)
+
+The Worker is `planner` and serves `planner.nicolastemeni.workers.dev`. It has no database. Free tiers only.
+
+1. Create the R2 bucket `planner-files` (it holds the Owner's edits and uploaded photos; no public URL): `npx wrangler r2 bucket create planner-files`.
+2. Set the secrets, with the SAME values as the other Universe apps (one login covers them all), from `apps/planner`:
+   - `npx wrangler secret put OWNER_PASSWORD`
+   - `npx wrangler secret put JWT_SECRET`
+3. Workers Builds (Workers & Pages, the Worker, Settings, Build): repository `chypriote/universe`, branch `master`, root directory `apps/planner`, build command `npm run build`, deploy command `npx wrangler deploy`, build watch paths `apps/planner/*`, `packages/planner-engine/*`, `packages/owner/*`, `package-lock.json`.
+4. Open `https://planner.nicolastemeni.workers.dev/regions/xinjiang`: it returns the merged Region JSON. Log in on another Universe app first and `/admin` already has the session.
+
+`OWNER_COOKIE_DOMAIN` is a var in `wrangler.jsonc`, not a secret.
+
 ## Commands
 
 From the repo root:
