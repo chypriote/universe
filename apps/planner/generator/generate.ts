@@ -20,13 +20,16 @@ const MAX_OPTIONS = 4;
 export type Run = { city: string; nights: number; enRoute: string[]; trips: string[] };
 
 /**
- * A guide sleeps in the last City of a Day; a Day with no City is a Day trip from the City of the
- * night before. Places before that City, on the day of arrival, are on the way; the others are
- * Day trips from it.
+ * A guide sleeps in the last City of a Day. Places before that City, on the day of arrival, are on
+ * the way; the others are Day trips from it. A Day with no City is a Day trip from the City of the
+ * night before when the next Day with a City comes back to it; otherwise the guide sleeps at its
+ * last Place, and its Places are on the way to that next City.
  */
 export function runsOf(research: Research, guide: Guide): Run[] {
 	const cities = new Set(research.places.filter((place) => place.city).map((place) => place.id));
+	const hasCity = (places: string[]) => places.some((id) => cities.has(id));
 	const runs: Run[] = [];
+	let stops: string[] = [];
 	guide.days.forEach((day, index) => {
 		const inDay = day.places.filter((id) => cities.has(id));
 		const previous = runs.at(-1);
@@ -35,9 +38,17 @@ export function runsOf(research: Research, guide: Guide): Run[] {
 			throw new Error(
 				`Route guide "${guide.id}": day ${index + 1} has no City and no earlier night`
 			);
+		if (inDay.length === 0) {
+			const next = guide.days.slice(index + 1).find((later) => hasCity(later.places));
+			if (next && !next.places.includes(sleeps)) {
+				stops.push(...day.places);
+				return;
+			}
+		}
 		const at = inDay.length > 0 ? day.places.lastIndexOf(sleeps) : -1;
-		const before = day.places.slice(0, Math.max(at, 0));
+		const before = [...stops, ...day.places.slice(0, Math.max(at, 0))];
 		const after = day.places.slice(at + 1);
+		stops = [];
 		if (previous && previous.city === sleeps) {
 			previous.nights += 1;
 			previous.trips.push(...before, ...after);
