@@ -39,16 +39,22 @@ export type Itinerary = {
 
 export const daysOf = (halfDays: number) => halfDays / 2;
 
-function stayItems(region: Region, hub: string, places: string[], seen: Set<string>): Item[] {
+function stayItems(
+	region: Region,
+	hub: string,
+	places: string[],
+	seen: Set<string>,
+	removed: Set<string>
+): Item[] {
 	const index = indexOf(region);
 	const items: Item[] = [];
 	const visit = (place: string) => {
 		seen.add(place);
 		items.push({ kind: 'visit', place, halfDays: visitHalfDays(index.place(place).durationHours) });
 	};
-	if (!seen.has(hub)) visit(hub);
+	if (!seen.has(hub) && !removed.has(hub)) visit(hub);
 	for (const place of places) {
-		if (seen.has(place)) continue;
+		if (seen.has(place) || removed.has(place)) continue;
 		items.push({ kind: 'transfer', ...leg(region, hub, place) });
 		visit(place);
 		items.push({ kind: 'transfer', ...leg(region, place, hub) });
@@ -56,13 +62,18 @@ function stayItems(region: Region, hub: string, places: string[], seen: Set<stri
 	return items;
 }
 
-function wayItems(region: Region, chain: string[], seen: Set<string>): Item[] {
+function wayItems(
+	region: Region,
+	chain: string[],
+	seen: Set<string>,
+	removed: Set<string>
+): Item[] {
 	const index = indexOf(region);
 	const items: Item[] = [];
 	chain.forEach((place, at) => {
 		if (at === 0) return;
 		items.push({ kind: 'transfer', ...leg(region, chain[at - 1], place) });
-		if (at < chain.length - 1 && !seen.has(place)) {
+		if (at < chain.length - 1 && !seen.has(place) && !removed.has(place)) {
 			seen.add(place);
 			items.push({
 				kind: 'visit',
@@ -84,6 +95,7 @@ function leg(region: Region, from: string, to: string): Leg {
 export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	const index = indexOf(region);
 	const seen = new Set<string>();
+	const removed = new Set(trip.removed);
 	const segments: Segment[] = [];
 	let hub: string | undefined;
 	for (const answer of trip.answers) {
@@ -96,7 +108,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 				key: stay.key,
 				textKey: stay.textKey,
 				hub: stay.hub,
-				items: stayItems(region, stay.hub, stay.places, seen)
+				items: stayItems(region, stay.hub, stay.places, seen, removed)
 			});
 		} else if (way) {
 			segments.push({
@@ -104,7 +116,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 				key: way.key,
 				textKey: way.key,
 				hub: way.from,
-				items: wayItems(region, [way.from, ...way.places, way.to], seen)
+				items: wayItems(region, [way.from, ...way.places, way.to], seen, removed)
 			});
 			hub = way.to;
 		}

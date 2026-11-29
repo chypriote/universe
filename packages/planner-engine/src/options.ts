@@ -39,7 +39,7 @@ export type OptionView =
 
 const CAP = 20000;
 
-function push(trip: Trip, key: string): Trip {
+export function push(trip: Trip, key: string): Trip {
 	return { ...trip, answers: [...trip.answers, key], later: [] };
 }
 
@@ -67,30 +67,51 @@ function laterPlaces(region: Region, trip: Trip): Set<string> {
 			queue.push([way.to, true]);
 		}
 	}
+	for (const place of trip.removed) found.delete(place);
 	return found;
 }
 
-/** Half days of the shortest way to finish from this trip, or undefined. */
-function shortestHalfDays(region: Region, from: Trip): number | undefined {
-	let best = Infinity;
+/** What it costs to visit an Excluded Famous sight: the planner never picks one when it can avoid it. */
+const EXCLUDED_COST = 1000;
+
+/**
+ * The shortest way to finish a trip: the Stays and Ways the planner would pick, the quickest first.
+ * It avoids Excluded Famous sights when it can. Undefined when no route reaches the exit Gate.
+ */
+export function completeTrip(region: Region, from: Trip): Trip | undefined {
+	const excluded = new Set(
+		Object.entries(from.configuration.famous)
+			.filter(([, kind]) => kind === 'excluded')
+			.map(([place]) => place)
+	);
+	const cost = (itinerary: Itinerary) =>
+		itinerary.halfDays + EXCLUDED_COST * itinerary.places.filter((p) => excluded.has(p)).length;
+	let best: { trip: Trip; cost: number } | undefined;
 	let nodes = 0;
 	const go = (trip: Trip) => {
 		if (++nodes > CAP) return;
 		const itinerary = itineraryOf(region, trip);
-		if (itinerary.halfDays >= best) return;
+		const spent = cost(itinerary);
+		if (best && spent >= best.cost) return;
 		const stage = stageOf(region, stateOf(region, trip));
 		if (stage === 'done') {
-			best = itinerary.halfDays;
+			best = { trip, cost: spent };
 			return;
 		}
 		const next = offered(region, trip)
 			.map((key) => ({ trip: push(trip, key), key }))
-			.map((n) => ({ ...n, length: itineraryOf(region, n.trip).halfDays }))
-			.sort((a, b) => Number(b.key === FINISH) - Number(a.key === FINISH) || a.length - b.length);
+			.map((n) => ({ ...n, cost: cost(itineraryOf(region, n.trip)) }))
+			.sort((a, b) => Number(b.key === FINISH) - Number(a.key === FINISH) || a.cost - b.cost);
 		for (const option of stage === 'stay' ? next.slice(0, 1) : next) go(option.trip);
 	};
 	go(from);
-	return best === Infinity ? undefined : best;
+	return best?.trip;
+}
+
+/** Half days of the shortest way to finish from this trip, or undefined. */
+function shortestHalfDays(region: Region, from: Trip): number | undefined {
+	const done = completeTrip(region, from);
+	return done && itineraryOf(region, done).halfDays;
 }
 
 const similar = (region: Region, a: string, b: string) => {
