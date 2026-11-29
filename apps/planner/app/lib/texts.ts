@@ -1,5 +1,7 @@
+import { formatDayMonth } from '@universe/universe/format';
 import {
 	FINISH,
+	type DayPlan,
 	type Item,
 	type Itinerary,
 	type OptionView,
@@ -80,4 +82,27 @@ export function itemLine(region: Region, item: Item, lang: Lang): string {
 	return item.kind === 'transfer'
 		? `${item.mode} ${name(item.from)} to ${name(item.to)} (${item.hours} h)`
 		: name(item.place);
+}
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** "2027-05-20" -> "Thu 20 May" */
+export function dayDate(date: string): string {
+	return `${WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()]} ${formatDayMonth(date)}`;
+}
+
+/** A Day in a few words: its first Place, or its Transfer, or where the Visitor sleeps. */
+export function dayLabel(region: Region, day: DayPlan, lang: Lang): string {
+	if (day.places[0]) return nameOf(region, day.places[0], lang);
+	const transfer = day.items.find((item) => item.kind === 'transfer');
+	if (!transfer) return nameOf(region, day.sleeps, lang);
+	const mode = transfer.mode[0].toUpperCase() + transfer.mode.slice(1);
+	return `${mode} to ${nameOf(region, transfer.to, lang)}`;
+}
+
+/** A Place name in the chosen language, then in the other one when it differs. */
+export function bothNames(region: Region, placeId: string, lang: Lang): string {
+	const first = nameOf(region, placeId, lang);
+	const second = nameOf(region, placeId, lang === 'en' ? 'local' : 'en');
+	return first === second ? first : `${first} ${second}`;
 }

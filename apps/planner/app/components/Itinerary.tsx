@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
 	applyFix,
 	fixes,
@@ -9,7 +9,18 @@ import {
 	type Trip,
 	type View
 } from '@universe/planner-engine';
-import { itemLine, nameOf, pick, type Lang } from '../lib/texts';
+import {
+	areaName,
+	dayDate,
+	dayLabel,
+	daysByArea,
+	itemLine,
+	nameOf,
+	pick,
+	type Lang
+} from '../lib/texts';
+import { Photo } from './Photo';
+import { RouteMap } from './RouteMap';
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -30,61 +41,46 @@ export function ItineraryView(props: {
 	view: View;
 	lang: Lang;
 	run: (change: (trip: Trip) => Trip) => void;
-	/** Show a Fix's route on the map before the Visitor uses it. */
-	onPreview?: (fix: Fix | null) => void;
 }) {
-	const { region, trip, view, lang, run, onPreview } = props;
+	const { region, trip, view, lang, run } = props;
 	const { itinerary } = view;
+	const [selected, setSelected] = useState(1);
+	const [preview, setPreview] = useState<Fix | null>(null);
 	const name = (id: string) => nameOf(region, id, lang);
-	const length = trip.configuration.tripLength;
-	const days = itinerary.halfDays / 2;
 	const available = useMemo(
 		() => (view.complete ? fixes(region, trip) : []),
 		[region, trip, view.complete]
 	);
-	// A Stay or Way text goes above the first Day that holds one of its items.
-	const textAbove = new Map<number, string[]>();
-	for (const segment of itinerary.segments) {
-		const first = itinerary.days.find((day) => day.items.includes(segment.items[0]));
-		const text = pick(region.texts[segment.textKey], lang);
-		if (first && text) textAbove.set(first.number, [...(textAbove.get(first.number) ?? []), text]);
-	}
+	const day = itinerary.days.find((d) => d.number === selected) ?? itinerary.days[0];
+	const focus = useMemo(() => (day ? [...day.places, day.sleeps] : []), [day]);
+	// A Stay or Way text goes with the first Day that holds one of its items.
+	const texts = day
+		? itinerary.segments
+				.filter(
+					(segment) =>
+						itinerary.days.find((d) => d.items.includes(segment.items[0]))?.number === day.number
+				)
+				.map((segment) => pick(region.texts[segment.textKey], lang))
+				.filter(Boolean)
+		: [];
+	const transfers = day ? day.items.filter((item) => item.kind === 'transfer') : [];
 
 	return (
-		<section>
-			<h2>Itinerary</h2>
-			<p>
-				{plural(days, 'Day')}
-				{length && ` (Trip length ${length.min} to ${length.max})`}. Score {view.score}.
-			</p>
+		<>
+			<div className="row">
+				<h1 className="grow">Itinerary</h1>
+				<span className="muted">
+					{plural(itinerary.halfDays / 2, 'Day')} · Score {view.score}
+					{daysByArea(region, itinerary).map(
+						({ area, days }) => ` · ${areaName(region, area, lang)} ${days}`
+					)}
+				</span>
+			</div>
 			{view.warnings.map((warning) => (
-				<p key={warning.place} role="alert">
+				<p key={warning.place} role="alert" className="notice">
 					You excluded {name(warning.place)}, but this trip keeps it.
 				</p>
 			))}
-			<ol>
-				{itinerary.days.map((day) => (
-					<li key={day.number}>
-						{textAbove.get(day.number)?.map((text) => (
-							<p key={text}>{text}</p>
-						))}
-						<strong>
-							Day {day.number}
-							{day.date && ` (${day.date})`}
-						</strong>
-						: {day.items.map((item) => itemLine(region, item, lang)).join(', ')}. Sleep in{' '}
-						{name(day.sleeps)}.
-						{view.flags
-							.filter((flag) => flag.day === day.number)
-							.map((flag) => (
-								<p key={flag.place + flag.level} role="alert">
-									{name(flag.place)} is {flag.level} on this Day.
-									{flag.text && ` ${pick(flag.text, lang)}`}
-								</p>
-							))}
-					</li>
-				))}
-			</ol>
 			{view.bestPeriod && (
 				<p>
 					Best period to start: {view.bestPeriod.from} to {view.bestPeriod.to}.
@@ -92,62 +88,142 @@ export function ItineraryView(props: {
 						` Closed on the best dates: ${view.bestPeriod.closed.map(name).join(', ')}.`}
 				</p>
 			)}
-			<h3>Places on the route</h3>
-			<ul>
-				{itinerary.places.map((id) => (
-					<li key={id}>
-						{name(id)}{' '}
-						<button type="button" onClick={() => run((t) => remove(region, t, id))}>
-							Remove
-						</button>
-					</li>
-				))}
-			</ul>
-			{trip.removed.length > 0 && (
-				<>
-					<h3>Removed</h3>
-					<ul>
-						{trip.removed.map((id) => (
-							<li key={id}>
-								{name(id)}{' '}
-								<button type="button" onClick={() => run((t) => putBack(region, t, id))}>
-									Put back
-								</button>
-							</li>
-						))}
-					</ul>
-				</>
-			)}
-			{available.length > 0 && (
-				<>
-					<h3>Fixes</h3>
-					<ul>
-						{available.map((fix, at) => (
-							<li key={`${fix.kind}${fix.place ?? ''}${at}`}>
-								{fixLabel(region, fix, lang)}: {fix.days >= 0 ? '+' : ''}
-								{fix.days} Days
-								{fix.gained.length > 0 && `, gains ${fix.gained.map(name).join(', ')}`}
-								{fix.lost.length > 0 && `, loses ${fix.lost.map(name).join(', ')}`}
-								{fix.changed > 0 && `, ${plural(fix.changed, 'Decision')} changed`}{' '}
-								{onPreview && (
-									<button type="button" onClick={() => onPreview(fix)}>
-										Show on map
-									</button>
-								)}{' '}
+			<div className="itinerary">
+				<div className="map-wrap">
+					<RouteMap
+						region={region}
+						trip={trip}
+						itinerary={preview ? preview.after : itinerary}
+						compare={preview ? preview.before : undefined}
+						focus={preview ? undefined : focus}
+						lang={lang}
+						onRemove={(id) => run((t) => remove(region, t, id))}
+					/>
+					{day && (
+						<article className="card day-card">
+							<Photo region={region} places={focus} />
+							<div className="body">
+								<span className="muted">
+									<b>Day {day.number}</b>
+									{day.date && ` · ${dayDate(day.date)}`}
+								</span>
+								<h3>
+									{day.places.length > 0
+										? day.places.map(name).join(', ')
+										: dayLabel(region, day, lang)}
+								</h3>
+								{transfers.map((item) => (
+									<p key={itemLine(region, item, lang)} className="muted">
+										{itemLine(region, item, lang)}
+									</p>
+								))}
+								{texts.map((text) => (
+									<p key={text}>{text}</p>
+								))}
+								{view.flags
+									.filter((flag) => flag.day === day.number)
+									.map((flag) => (
+										<p key={flag.place + flag.level} role="alert">
+											<span className="tag">{flag.level}</span> {name(flag.place)}
+											{flag.text && `: ${pick(flag.text, lang)}`}
+										</p>
+									))}
+								<p className="muted">Sleep in {name(day.sleeps)}.</p>
+								<div className="row">
+									{day.places.map((id) => (
+										<button
+											key={id}
+											type="button"
+											className="btn btn-small"
+											onClick={() => run((t) => remove(region, t, id))}
+										>
+											Remove {name(id)}
+										</button>
+									))}
+								</div>
+							</div>
+						</article>
+					)}
+				</div>
+				<aside className="fixes">
+					{available.length > 0 && <h2>Fixes</h2>}
+					{available.map((fix, at) => (
+						<div key={`${fix.kind}${fix.place ?? ''}${at}`} className="card fix">
+							<b>{fixLabel(region, fix, lang)}</b>
+							<span className="muted">
+								{fix.days >= 0 ? '+' : '−'}
+								{plural(Math.abs(fix.days), 'Day')}.
+								{fix.gained.length > 0 && ` Gains ${fix.gained.map(name).join(', ')}.`}
+								{fix.lost.length > 0 && ` Loses ${fix.lost.map(name).join(', ')}.`}
+								{fix.changed > 0 && ` ${plural(fix.changed, 'Decision')} changed.`}
+							</span>
+							<div className="row">
 								<button
 									type="button"
+									className="btn btn-small"
+									aria-pressed={preview === fix}
+									onClick={() => setPreview(preview === fix ? null : fix)}
+								>
+									Show on map
+								</button>
+								<button
+									type="button"
+									className="btn btn-small btn-primary"
 									onClick={() => {
-										onPreview?.(null);
+										setPreview(null);
 										run((t) => applyFix(region, t, fix));
 									}}
 								>
 									Use
 								</button>
-							</li>
-						))}
-					</ul>
-				</>
-			)}
-		</section>
+							</div>
+						</div>
+					))}
+					{trip.removed.length > 0 && (
+						<>
+							<span className="label">Removed Places</span>
+							<ul className="plain-list">
+								{trip.removed.map((id) => (
+									<li key={id} className="row">
+										<span className="grow">{name(id)}</span>
+										<button
+											type="button"
+											className="btn btn-small"
+											onClick={() => run((t) => putBack(region, t, id))}
+										>
+											Put back
+										</button>
+									</li>
+								))}
+							</ul>
+						</>
+					)}
+				</aside>
+			</div>
+			<p className="muted">
+				Solid line: car. Dashed: train. Dotted: plane. Numbers: nights. Hollow dots: rated Places
+				the route misses.
+			</p>
+			<div className="strip" role="group" aria-label="Days">
+				{itinerary.days.map((d) => (
+					<button
+						key={d.number}
+						type="button"
+						className="card day"
+						aria-pressed={d.number === day?.number}
+						onClick={() => {
+							setPreview(null);
+							setSelected(d.number);
+						}}
+					>
+						<Photo region={region} places={[...d.places, d.sleeps]} />
+						<span>
+							<b>Day {d.number}</b>
+							{dayLabel(region, d, lang)}
+						</span>
+					</button>
+				))}
+			</div>
+		</>
 	);
 }

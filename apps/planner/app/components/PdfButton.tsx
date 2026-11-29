@@ -7,9 +7,10 @@ export function PdfButton(props: { region: Region; trip: Trip; view: View; lang:
 	return (
 		<button
 			type="button"
+			className="btn btn-amber"
 			onClick={() => downloadPdf(pdfModel(region, trip, view, lang), `itinerary-${region.id}.pdf`)}
 		>
-			Download PDF
+			Download the PDF
 		</button>
 	);
 }

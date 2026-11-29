@@ -1,0 +1,148 @@
+import type { DecisionView, Itinerary, OptionView, Region, Trip } from '@universe/planner-engine';
+import { optionShape } from '../lib/route';
+import { nameOf, textFor, type Lang } from '../lib/texts';
+import { optionColor } from './leaflet';
+import { OptionsMap, optionLetter } from './OptionsMap';
+import { Photo } from './Photo';
+
+const NOTE = {
+	later: '',
+	'similar-later': 'similar later',
+	seen: 'seen',
+	'last-chance': 'last chance'
+};
+const FLAG = { degraded: 'Degraded', closed: 'Closed' };
+
+export function Decision(props: {
+	region: Region;
+	trip: Trip;
+	itinerary: Itinerary;
+	decision: Extract<DecisionView, { kind: 'stay' | 'way' }>;
+	lang: Lang;
+	onPick: (key: string) => void;
+}) {
+	const { region, trip, itinerary, decision, lang, onPick } = props;
+	return (
+		<>
+			<h1>
+				{decision.kind === 'stay' ? 'Where to stay in ' : 'Where to go from '}
+				{nameOf(region, decision.hub, lang)}
+			</h1>
+			<OptionsMap
+				region={region}
+				trip={trip}
+				itinerary={itinerary}
+				hub={decision.hub}
+				options={decision.options}
+				lang={lang}
+			/>
+			<div className="options">
+				{decision.options.map((option, index) => (
+					<Option
+						key={option.key}
+						region={region}
+						option={option}
+						index={index}
+						lang={lang}
+						marked={decision.previous === option.key}
+						onPick={() => onPick(option.key)}
+					/>
+				))}
+			</div>
+		</>
+	);
+}
+
+function Option(props: {
+	region: Region;
+	option: OptionView;
+	index: number;
+	lang: Lang;
+	marked: boolean;
+	onPick: () => void;
+}) {
+	const { region, option, index, lang, marked, onPick } = props;
+	const { title, body } = textFor(region, option, lang);
+	const letter = optionLetter(index);
+	if (option.kind === 'finish')
+		return (
+			<article className="card option">
+				<div className="body">
+					<h3>{title}</h3>
+					<div className="foot">
+						<span className="muted" />
+						<button type="button" className="btn btn-primary" onClick={onPick}>
+							Finish
+						</button>
+					</div>
+				</div>
+			</article>
+		);
+	const place = (id: string) => nameOf(region, id, lang);
+	const shown = optionShape(region, option).places;
+	return (
+		<article className="card option">
+			{marked && <span className="earlier">Your earlier answer</span>}
+			<Photo
+				region={region}
+				places={[...option.gains.map((gain) => gain.place), ...shown.reverse()]}
+			/>
+			<div className="body">
+				<h3>
+					<span className="badge" style={{ background: optionColor(index) }}>
+						{letter}
+					</span>
+					{title}
+				</h3>
+				<p>
+					{body} <b>{option.days} Days.</b>
+				</p>
+				{option.losesMustSee.length > 0 && (
+					<p role="alert" className="notice">
+						Misses a must see: {option.losesMustSee.map(place).join(', ')}
+					</p>
+				)}
+				<div className="gains-misses">
+					<div>
+						<span className="label gains">Gains</span>
+						<ul aria-label="Gains">
+							{option.gains.length === 0 && <li className="muted">Nothing</li>}
+							{option.gains.map((gain) => (
+								<li key={gain.place}>
+									{place(gain.place)}
+									{gain.rating !== undefined && <span className="muted"> {gain.rating}</span>}{' '}
+									{NOTE[gain.note] && <span className="tag">{NOTE[gain.note]}</span>}{' '}
+									{gain.flag && <span className="tag">{FLAG[gain.flag]}</span>}
+								</li>
+							))}
+						</ul>
+					</div>
+					<div>
+						<span className="label misses">Misses</span>
+						<ul aria-label="Misses">
+							{option.misses.length === 0 && <li className="muted">Nothing</li>}
+							{option.misses.map((miss) => (
+								<li key={miss.place}>
+									{place(miss.place)}
+									{miss.rating !== undefined && <span className="muted"> {miss.rating}</span>}{' '}
+									{miss.mustSee && <span className="tag tag-bad">Must see</span>}{' '}
+									{NOTE[miss.note] && <span className="tag">{NOTE[miss.note]}</span>}
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+				<div className="foot">
+					<span className="muted">
+						{option.shortestTrip === undefined
+							? 'No full trip after this.'
+							: `Shortest full trip after this: ${option.shortestTrip} Days.`}
+					</span>
+					<button type="button" className="btn btn-primary" onClick={onPick}>
+						Choose {letter}
+					</button>
+				</div>
+			</div>
+		</article>
+	);
+}

@@ -11,8 +11,18 @@ import {
 } from '@universe/planner-engine';
 import toy from '../../../packages/planner-engine/test/toy/region.json';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../app/lib/storage';
-import { placesByArea, timingText } from '../app/lib/places';
-import { areaName, daysByArea, pick, textFor } from '../app/lib/texts';
+import { coverOf, placesByArea, timingText } from '../app/lib/places';
+import { optionShape } from '../app/lib/route';
+import {
+	areaName,
+	bothNames,
+	dayDate,
+	dayLabel,
+	daysByArea,
+	pick,
+	textFor
+} from '../app/lib/texts';
+import { complete } from './walk';
 
 const region = parseRegion(toy);
 
@@ -122,5 +132,56 @@ describe('places', () => {
 		const rated = rate(region, newTrip(region.id), place.id, 4);
 		expect(ratingOf(region, rated, place.id)).toEqual({ value: 4, suggested: false });
 		expect(ratingOf(region, newTrip(region.id), place.id).suggested).toBe(true);
+	});
+});
+
+describe('Atlas page helpers', () => {
+	const gates = region.tree.gates;
+	const started = answer(region, newTrip(region.id), gatesKey(gates[0], gates.at(-1)!));
+	const options = (() => {
+		const decision = view(region, started).decision;
+		return decision && decision.kind !== 'gates' ? decision.options : [];
+	})();
+
+	it('writes a Day date with its weekday', () => {
+		expect(dayDate('2027-05-20')).toBe('Thu 20 May');
+	});
+
+	it('gives every Day a short label', () => {
+		const itinerary = itineraryOf(region, complete(region, newTrip(region.id)));
+		expect(itinerary.days.length).toBeGreaterThan(0);
+		for (const day of itinerary.days) expect(dayLabel(region, day, 'en')).not.toBe('');
+	});
+
+	it('writes both names of a Place, the chosen language first', () => {
+		const place = region.places.find((p) => p.name.en !== p.name.local)!;
+		expect(bothNames(region, place.id, 'en')).toBe(`${place.name.en} ${place.name.local}`);
+		expect(bothNames(region, place.id, 'local')).toBe(`${place.name.local} ${place.name.en}`);
+	});
+
+	it('takes the cover photo from the first Place that has one', () => {
+		const [first, second] = region.places;
+		const withPhoto = {
+			...region,
+			places: region.places.map((p) =>
+				p.id === second.id
+					? { ...p, photos: [{ url: '/b.jpg', credit: 'Bo' }] }
+					: { ...p, photos: [] }
+			)
+		};
+		expect(coverOf(withPhoto, [first.id, second.id])?.url).toBe('/b.jpg');
+		expect(coverOf(withPhoto, [first.id])).toBeUndefined();
+	});
+
+	it('draws a Way Option from its start to its end', () => {
+		const way = options.find((o) => o.kind === 'way');
+		if (!way || way.kind !== 'way') return;
+		const shape = optionShape(region, way);
+		const point = (id: string) => {
+			const place = region.places.find((p) => p.id === id)!;
+			return [place.lat, place.lng];
+		};
+		expect(shape.line[0]).toEqual(point(way.from));
+		expect(shape.line.at(-1)).toEqual(point(way.to));
 	});
 });

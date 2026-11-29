@@ -1,3 +1,4 @@
+import { Frame } from '../components/Frame';
 import { regionIds } from '../lib/regions';
 
 export function meta() {
@@ -10,15 +11,17 @@ export function loader() {
 
 export default function Home({ loaderData }: { loaderData: { regions: string[] } }) {
 	return (
-		<main>
-			<h1>Planner</h1>
-			<ul>
+		<Frame narrow>
+			<h1>Where do you go?</h1>
+			<ul className="plain-list">
 				{loaderData.regions.map((id) => (
 					<li key={id}>
-						<a href={`/plan/${id}`}>{id}</a>
+						<a href={`/plan/${id}`} className="card panel">
+							{id}
+						</a>
 					</li>
 				))}
 			</ul>
-		</main>
+		</Frame>
 	);
 }

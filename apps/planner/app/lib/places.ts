@@ -30,3 +30,12 @@ export function timingText(region: Region, placeId: string, lang: Lang): string[
 		return `${KIND[rule.kind]} ${when}.${note}`;
 	});
 }
+
+/** The first photo of the first of these Places that has one. */
+export function coverOf(region: Region, placeIds: string[]) {
+	for (const id of placeIds) {
+		const photo = region.places.find((place) => place.id === id)?.photos[0];
+		if (photo) return photo;
+	}
+	return undefined;
+}

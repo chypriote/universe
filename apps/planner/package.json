@@ -23,6 +23,7 @@
 	"dependencies": {
 		"@universe/owner": "*",
 		"@universe/planner-engine": "*",
+		"@universe/universe": "*",
 		"isbot": "^5.2.4",
 		"jspdf": "^4.2.1",
 		"leaflet": "^1.9.4",
