@@ -61,6 +61,51 @@ export function Steps({ current, go }: { current: Step; go: (step: Step) => void
 	);
 }
 
+/**
+ * The top of each Configuration page: the steps, the title, and Back, Skip and Next. Each button
+ * has its own fixed place, so none moves from one step to the next.
+ */
+function Head(props: {
+	current: Step;
+	title: string;
+	go: (step: Step) => void;
+	back?: Step;
+	skip?: Step;
+	next?: Step;
+	nextLabel?: string;
+	onNext?: () => void;
+}) {
+	const { current, title, go, back, skip, next, nextLabel = 'Next', onNext } = props;
+	return (
+		<>
+			<Steps current={current} go={go} />
+			<div className="row">
+				<h1 className="grow">{title}</h1>
+				<div className="step-nav">
+					{back && (
+						<button type="button" className="btn back" onClick={() => go(back)}>
+							Back
+						</button>
+					)}
+					{skip && (
+						<button type="button" className="btn skip" onClick={() => go(skip)}>
+							Skip
+						</button>
+					)}
+					<button
+						type="button"
+						className="btn btn-primary next"
+						disabled={!next && !onNext}
+						onClick={onNext ?? (() => go(next!))}
+					>
+						{nextLabel}
+					</button>
+				</div>
+			</div>
+		</>
+	);
+}
+
 /** Lucide icons (ISC): a plane that lands, a plane that takes off. */
 const PLANE = {
 	arrival:
@@ -88,11 +133,7 @@ export function TripQuestions({ trip, onChange, go }: Props) {
 	};
 	return (
 		<>
-			<Steps current="trip" go={go} />
-			<div>
-				<h1>Your trip</h1>
-				<p className="muted">You can change the answers at any time.</p>
-			</div>
+			<Head current="trip" title="Your trip" go={go} skip="sights" next="sights" />
 			<div>
 				<fieldset className="question">
 					<legend>Is this your first time here?</legend>
@@ -201,15 +242,7 @@ export function TripQuestions({ trip, onChange, go }: Props) {
 					/>
 				</div>
 			</div>
-			<div className="row">
-				<span className="grow" />
-				<button type="button" className="btn" onClick={() => go('sights')}>
-					Skip these questions
-				</button>
-				<button type="button" className="btn btn-primary" onClick={() => go('sights')}>
-					Next: Famous sights
-				</button>
-			</div>
+			<p className="muted small">You can change the answers at any time.</p>
 		</>
 	);
 }
@@ -220,21 +253,14 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 	const other = lang === 'en' ? 'local' : 'en';
 	return (
 		<>
-			<Steps current="sights" go={go} />
-			<div className="row">
-				<div className="grow">
-					<h1>Famous sights of {pick(region.name, lang)}</h1>
-				</div>
-				<button type="button" className="btn" onClick={() => go('trip')}>
-					Back
-				</button>
-				<button type="button" className="btn" onClick={() => go('rate')}>
-					Skip
-				</button>
-				<button type="button" className="btn btn-primary" onClick={() => go('rate')}>
-					Next: rate the Places
-				</button>
-			</div>
+			<Head
+				current="sights"
+				title={`Famous sights of ${pick(region.name, lang)}`}
+				go={go}
+				back="trip"
+				skip="rate"
+				next="rate"
+			/>
 			<div className="sights">
 				{region.places
 					.filter((place) => place.famous)
@@ -309,15 +335,7 @@ export function RatePlaces(props: {
 	const rated = ratingOf(region, trip, place.id);
 	return (
 		<>
-			<Steps current="rate" go={go} />
-			<div className="row">
-				<div className="grow">
-					<h1>Rate the Places</h1>
-				</div>
-				<button type="button" className="btn" onClick={() => go('plan')}>
-					Use the suggested Ratings
-				</button>
-			</div>
+			<Head current="rate" title="Choose where you want to go" go={go} back="sights" next="plan" />
 			<article className="card rate">
 				<Photo region={region} places={[place.id]} />
 				<div className="body">
@@ -349,17 +367,13 @@ export function RatePlaces(props: {
 						))}
 					</div>
 					<div className="row">
-						<button
-							type="button"
-							className="btn"
-							onClick={() => (at > 0 ? setAt(at - 1) : go('sights'))}
-						>
-							Back
+						<button type="button" className="btn" disabled={at === 0} onClick={() => setAt(at - 1)}>
+							Previous
 						</button>
 						<span className="grow" />
 						<span className="muted">Keys 1 to 4 also rate.</span>
 						<button type="button" className="btn" onClick={next}>
-							Skip the Rating
+							Skip
 						</button>
 					</div>
 				</div>
@@ -435,8 +449,14 @@ export function Gates(props: {
 	const chosen = options.includes(exit) ? exit : options[0];
 	return (
 		<>
-			<Steps current="plan" go={go} />
-			<h1>Arrival and exit</h1>
+			<Head
+				current="plan"
+				title="Arrival and exit"
+				go={go}
+				back="rate"
+				nextLabel="Start"
+				onNext={chosen ? () => onPick(arrival, chosen) : undefined}
+			/>
 			<GateCards
 				title="Arrive in"
 				name="arrival"
@@ -455,20 +475,6 @@ export function Gates(props: {
 				value={chosen}
 				onChange={setExit}
 			/>
-			<div className="row">
-				<span className="grow" />
-				<button type="button" className="btn" onClick={() => go('rate')}>
-					Back
-				</button>
-				<button
-					type="button"
-					className="btn btn-primary"
-					disabled={!chosen}
-					onClick={() => onPick(arrival, chosen)}
-				>
-					Start
-				</button>
-			</div>
 		</>
 	);
 }

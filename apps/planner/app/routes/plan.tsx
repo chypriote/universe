@@ -97,7 +97,7 @@ function Planner({ region }: { region: Region }) {
 
 	return (
 		<Frame
-			narrow={step === 'trip' || step === 'rate' || (step === 'plan' && decision?.kind === 'gates')}
+			narrow={step !== 'plan' || decision?.kind === 'gates'}
 			bar={
 				<>
 					<span className="muted">/</span>

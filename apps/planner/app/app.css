@@ -972,3 +972,26 @@ select {
 	font-size: 14px;
 	margin: 0;
 }
+
+.step-nav {
+	display: grid;
+	grid-template-columns: repeat(3, 84px);
+	gap: 8px;
+}
+
+.step-nav .btn {
+	justify-content: center;
+	padding-inline: 0;
+}
+
+.step-nav .back {
+	grid-column: 1;
+}
+
+.step-nav .skip {
+	grid-column: 2;
+}
+
+.step-nav .next {
+	grid-column: 3;
+}
