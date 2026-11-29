@@ -34,21 +34,30 @@ export type Options = {
 };
 
 /**
- * Every complete trip of the Tree, a path per Itinerary, the shortest in answers first. A Tree with
- * loops and dead ends has too many deep paths to walk one after the other. Stops after `cap` paths,
- * or after `cap` * 1000 Tree nodes.
+ * The complete trips of the Tree, depth first, one path per Itinerary. A trip over `maxHalfDays` is
+ * cut, because a trip only gets longer. Stops after `cap` complete trips, or after `cap` * 1000 Tree
+ * nodes, so a big Region ends in finite time.
  */
-function* paths(region: Region, root: Trip, cap: number): Generator<Trip> {
-	const queue = [root];
+function* paths(region: Region, root: Trip, cap: number, maxHalfDays: number): Generator<Trip> {
+	const stack = [root];
 	let seen = 0;
-	for (let at = 0; at < queue.length && seen < cap && at < cap * 1000; at++) {
-		const trip = queue[at];
+	for (let nodes = 0; stack.length > 0 && seen < cap && nodes < cap * 1000; nodes++) {
+		const trip = stack.pop()!;
 		if (trip.answers.at(-1) === FINISH) {
 			seen++;
 			yield trip;
-		} else {
-			for (const key of offered(region, trip)) queue.push(answer(region, trip, key));
+			continue;
 		}
+		// The child with the best Score is tried first, so the cap is spent on good trips.
+		const children = offered(region, trip).flatMap((key) => {
+			const next = answer(region, trip, key);
+			const itinerary = itineraryOf(region, next);
+			return itinerary.halfDays > maxHalfDays
+				? []
+				: [{ next, score: scoreOf(region, next, itinerary) }];
+		});
+		children.sort((a, b) => a.score - b.score);
+		for (const child of children) stack.push(child.next);
 	}
 }
 
@@ -66,7 +75,7 @@ export function bestRoutes(region: Region, options: Options = {}): Candidate[] {
 	};
 	const startDate = root.configuration.startDate;
 	const found: Candidate[] = [];
-	for (const trip of paths(region, root, cap)) {
+	for (const trip of paths(region, root, cap, days ? days.max * 2 : Infinity)) {
 		const itinerary = itineraryOf(region, trip);
 		const length = itinerary.halfDays / 2;
 		if (days && (length < days.min || length > days.max)) continue;

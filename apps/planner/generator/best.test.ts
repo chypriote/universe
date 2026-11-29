@@ -40,6 +40,15 @@ describe('bestRoutes', () => {
 		expect(bestRoutes(region, { cap: 300, days: { min: 100, max: 101 } })).toEqual([]);
 	});
 
+	it('finds Itineraries in a long Days range, where a shortest-first search finds none', () => {
+		const results = bestRoutes(region, { cap: 300, days: { min: 21, max: 28 } });
+		expect(results.length).toBeGreaterThan(0);
+		for (const result of results) {
+			expect(result.days).toBeGreaterThanOrEqual(21);
+			expect(result.days).toBeLessThanOrEqual(28);
+		}
+	});
+
 	it('shows the Best period without a start date, and drops a Closed Place with one', () => {
 		for (const result of bestRoutes(region, { cap: 300 })) expect(result.best).toBeDefined();
 		const dated = (startDate: string): Trip => ({
