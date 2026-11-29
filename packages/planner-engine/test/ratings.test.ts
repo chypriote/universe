@@ -89,6 +89,14 @@ describe('Configuration', () => {
 		});
 	});
 
+	it('refuses a start date that is not a real date', () => {
+		expect(() => configure(region, newTrip('toy'), { startDate: 'soon' })).toThrow(TripError);
+		expect(() => configure(region, newTrip('toy'), { startDate: '2027-02-30' })).toThrow(TripError);
+		expect(
+			configure(region, newTrip('toy'), { startDate: '2028-02-29' }).configuration
+		).toMatchObject({ startDate: '2028-02-29' });
+	});
+
 	it('knows only Famous sights and a sound Trip length', () => {
 		expect(() => configure(region, newTrip('toy'), { famous: { canyon: 'must' } })).toThrow(
 			TripError

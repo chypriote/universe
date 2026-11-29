@@ -1,9 +1,11 @@
 import type { Region } from './schema';
-import { TripError, type Configuration, type Trip } from './trip';
+import { TripError, isDate, type Configuration, type Trip } from './trip';
 
 /** Change the Configuration. Ratings, answers and Removed Places stay. */
 export function configure(region: Region, trip: Trip, change: Partial<Configuration>): Trip {
 	const next: Configuration = { ...trip.configuration, ...change };
+	if (next.startDate !== undefined && !isDate(next.startDate))
+		throw new TripError('A start date is a real date, YYYY-MM-DD');
 	if (next.tripLength && next.tripLength.min > next.tripLength.max)
 		throw new TripError('The fewest Days cannot be more than the most Days');
 	for (const id of Object.keys(next.famous)) {

@@ -58,6 +58,13 @@ export class TripError extends Error {
 
 const id = z.string().min(1);
 
+/** Whether a YYYY-MM-DD text is a date of the calendar. */
+export function isDate(text: string): boolean {
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+	const time = Date.parse(`${text}T00:00:00Z`);
+	return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === text;
+}
+
 export const tripFileSchema = z.object({
 	format: z.number().int(),
 	region: id,
@@ -65,11 +72,11 @@ export const tripFileSchema = z.object({
 		.object({
 			firstTime: z.boolean().optional(),
 			interests: z.array(z.enum(INTERESTS)).default([]),
-			tripLength: z.object({ min: z.number().min(0), max: z.number().min(0) }).optional(),
-			startDate: z
-				.string()
-				.regex(/^\d{4}-\d{2}-\d{2}$/)
+			tripLength: z
+				.object({ min: z.number().min(0), max: z.number().min(0) })
+				.refine((length) => length.min <= length.max)
 				.optional(),
+			startDate: z.string().refine(isDate).optional(),
 			famous: z.record(id, z.enum(['must', 'open', 'excluded'])).default({})
 		})
 		.default({ interests: [], famous: {} }),
