@@ -75,6 +75,12 @@ export type Acquisition =
 	| { kind: 'purchase'; date: string; store: Store; priceCents: number }
 	| { kind: 'gift'; date: string; giver: string | null };
 
+/** What a Viewer sees of an Acquisition: the date only. */
+export interface HiddenAcquisition {
+	kind: 'hidden';
+	date: string;
+}
+
 export interface RecordView {
 	id: number;
 	album: AlbumSummary;

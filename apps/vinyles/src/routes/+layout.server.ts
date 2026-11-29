@@ -1,11 +1,10 @@
 import { catalogFromPlatform } from '#lib/server/catalog';
-import { ownerToken } from '@universe/owner/cookie';
+import { isOwnerRequest } from '#lib/server/viewer';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ platform, cookies }) => {
 	const catalog = catalogFromPlatform(platform);
-	const token = ownerToken(cookies);
-	const isOwner = token !== '' && (await catalog.verifyToken(token));
+	const isOwner = await isOwnerRequest(catalog, cookies);
 	// Only the Owner's forms need the Artists (suggestions) and the Stores.
 	const [artists, stores] = isOwner
 		? await Promise.all([catalog.listArtists(), catalog.listStores()])
