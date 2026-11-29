@@ -218,7 +218,7 @@
 			"lat": 11.4,
 			"lng": 21.9,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 2.5,
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": true,

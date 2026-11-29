@@ -68,13 +68,13 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['south8', 7, 20],
-		['east8', 6.5, 17],
-		['ili8', 7, 19],
-		['north8', 6, 20],
-		['draft28', 22.5, 67],
-		['draft22', 21.5, 49],
-		['own22', 18.5, 47]
+		['south8', 8, 18],
+		['east8', 8, 14],
+		['ili8', 8.5, 19],
+		['north8', 6.5, 16],
+		['draft28', 27.5, 58],
+		['draft22', 27, 45],
+		['own22', 23, 38]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);
@@ -100,7 +100,7 @@ describe('the Xinjiang Region', () => {
 	it('does not ask for a Stay again at a Hub already stayed in with nothing new to see', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.2',
+			'stay.kashgar.3',
 			'way.kashgar.tashkurgan.south8',
 			'stay.tashkurgan.4',
 			'way.tashkurgan.kashgar.south8.aoyitake'
@@ -115,7 +115,7 @@ describe('the Xinjiang Region', () => {
 	it('does not list a Place as missed when the Option still reaches it later', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.2',
+			'stay.kashgar.3',
 			'way.kashgar.tashkurgan.south8',
 			'stay.tashkurgan.4',
 			'way.tashkurgan.kashgar.south8.aoyitake'
@@ -166,7 +166,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
 		const trip = walkKeys([
 			gatesKey('urumqi', 'yining'),
-			'stay.urumqi.6',
+			'stay.urumqi.8',
 			'way.urumqi.turpan.east8',
 			'stay.turpan.1',
 			'way.turpan.urumqi.draft28'
@@ -204,7 +204,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
 			gatesKey('yining', 'kashgar'),
-			'stay.yining.2',
+			'stay.yining.3',
 			'way.yining.kuqa.own22',
 			'stay.kuqa.1'
 		]);
@@ -223,7 +223,7 @@ describe('walking the Xinjiang Tree', () => {
 			'way.kashgar.kuqa.draft28',
 			'stay.kuqa.1',
 			'way.kuqa.kashgar.own22',
-			'stay.kashgar.2'
+			'stay.kashgar.3'
 		]);
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
