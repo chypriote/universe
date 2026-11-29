@@ -17,7 +17,8 @@
 		"build": "react-router build",
 		"types": "wrangler types && react-router typegen",
 		"start": "wrangler dev",
-		"deploy": "npm run build && wrangler deploy"
+		"deploy": "npm run build && wrangler deploy",
+		"best-routes": "tsx generator/best-routes.ts"
 	},
 	"dependencies": {
 		"@universe/owner": "*",

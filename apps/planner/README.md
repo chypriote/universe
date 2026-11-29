@@ -21,6 +21,7 @@ Secrets the Owner sets (the same values as the other apps, so one login covers t
 From the repo root:
 
 - `npm run generate -w apps/planner -- <region id>` builds `regions/<id>/region.json`. `--dir <folder>` reads another folder.
+- `npm run best-routes -w apps/planner -- --region <id>` prints the 5 best Itineraries of a Region by the engine's Score (the fewest Days on a tie), writes each Saved trip file to `.best-routes/<id>/` (git-ignored) and prints the best as a Route guide entry. Options: `--days 10-14`, `--start 2027-05-01` (drops a Closed Place), `--config <Saved trip file>` (its Configuration and Ratings).
 - `npm run generate:toy -w apps/planner` rebuilds the toy Region file (a test fails when it is stale).
 - `npm run dev -w apps/planner` serves the app and the Region route.
 - `npm run types -w apps/planner` regenerates the Worker and route types after a change to `wrangler.jsonc` or the routes.
