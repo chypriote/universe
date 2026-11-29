@@ -1,0 +1,42 @@
+[
+	{ "from": "harbor", "to": "lighthouse", "mode": "car", "hours": 0.5, "source": "toy-atlas" },
+	{ "from": "harbor", "to": "cliff-path", "mode": "car", "hours": 1, "source": "toy-atlas" },
+	{
+		"from": "cliff-path",
+		"to": "fishing-village",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "toy-atlas"
+	},
+	{
+		"from": "fishing-village",
+		"to": "inland-town",
+		"mode": "car",
+		"hours": 3,
+		"source": "toy-atlas"
+	},
+	{ "from": "harbor", "to": "inland-town", "mode": "car", "hours": 5, "source": "toy-diary" },
+	{ "from": "harbor", "to": "inland-town", "mode": "train", "hours": 3, "source": "toy-diary" },
+	{ "from": "inland-town", "to": "salt-lake", "mode": "car", "hours": 1.5, "source": "toy-atlas" },
+	{ "from": "inland-town", "to": "canyon", "mode": "car", "hours": 3.5, "source": "toy-diary" },
+	{ "from": "canyon", "to": "salt-lake", "mode": "car", "hours": 2, "source": "not checked" },
+	{
+		"from": "inland-town",
+		"to": "mountain-pass",
+		"mode": "car",
+		"hours": 2,
+		"source": "toy-atlas"
+	},
+	{ "from": "mountain-pass", "to": "peak-city", "mode": "car", "hours": 3, "source": "toy-atlas" },
+	{ "from": "inland-town", "to": "peak-city", "mode": "car", "hours": 5, "source": "toy-diary" },
+	{ "from": "peak-city", "to": "harbor", "mode": "car", "hours": 11, "source": "not checked" },
+	{ "from": "harbor", "to": "peak-city", "mode": "plane", "hours": 2, "source": "toy-atlas" },
+	{
+		"from": "peak-city",
+		"to": "night-bazaar",
+		"mode": "car",
+		"hours": 0.25,
+		"source": "toy-atlas"
+	},
+	{ "from": "peak-city", "to": "glass-temple", "mode": "car", "hours": 0.5, "source": "toy-atlas" }
+]

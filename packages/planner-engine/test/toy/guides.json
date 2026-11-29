@@ -1,0 +1,25 @@
+[
+	{
+		"id": "g1",
+		"source": "toy-atlas",
+		"days": [
+			{ "places": ["harbor", "lighthouse"] },
+			{ "places": ["cliff-path", "fishing-village"] },
+			{ "places": ["inland-town"] },
+			{ "places": ["salt-lake"] },
+			{ "places": ["mountain-pass", "peak-city"] },
+			{ "places": ["night-bazaar"] },
+			{ "places": ["glass-temple"] }
+		]
+	},
+	{
+		"id": "g2",
+		"source": "toy-diary",
+		"days": [
+			{ "places": ["harbor"] },
+			{ "places": ["inland-town"] },
+			{ "places": ["canyon"] },
+			{ "places": ["mountain-pass", "peak-city"] }
+		]
+	}
+]
