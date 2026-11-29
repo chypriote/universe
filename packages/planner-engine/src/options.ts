@@ -110,6 +110,7 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 	// A* search: Half days only grow along a route, and `toExit` never overestimates what is left,
 	// so the first finished trip out of the queue is the shortest.
 	const toExit = halfDaysToExit(region, stateOf(region, from).exit);
+	const index = indexOf(region);
 	const queue: { trip: Trip; cost: number }[] = [];
 	const enqueue = (trip: Trip, spent: number) => {
 		const rank = spent + (toExit.get(stateOf(region, trip).hub) ?? 0);
@@ -149,7 +150,7 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 		done.add(at);
 		const next = offered(region, trip).map((key) => {
 			const after = push(trip, key);
-			return { trip: after, cost: cost(itineraryOf(region, after)) };
+			return { key, trip: after, cost: cost(itineraryOf(region, after)) };
 		});
 		// At "How long?", only the shortest Stay, and the shortest that visits the target.
 		next.sort((a, b) => a.cost - b.cost);
@@ -157,10 +158,10 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 			!!target &&
 			!itinerary.places.includes(target) &&
 			itineraryOf(region, option.trip).places.includes(target);
-		const picked =
-			stage === 'stay'
-				? next.filter((option, at) => at === 0 || option === next.find(visits))
-				: next;
+		const stays = next.filter((option) => stage === 'stay' && index.stays.has(option.key));
+		const picked = next.filter(
+			(option) => !stays.includes(option) || option === stays[0] || option === stays.find(visits)
+		);
 		for (const option of picked) enqueue(option.trip, option.cost);
 	}
 	return undefined;

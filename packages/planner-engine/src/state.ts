@@ -260,7 +260,14 @@ function choices(region: Region, trip: Trip): string[] {
 				.map((exit) => gatesKey(arrival, exit))
 		);
 	}
-	if (stage === 'stay') return stayKeys(region, state);
+	if (stage === 'stay') {
+		// A round trip may leave its Gate at once and do the Gate's Stay on the way back at the end.
+		const later =
+			state.hub === state.exit && state.usedWays.size === 0 && !state.stayedHubs.has(state.hub);
+		return later
+			? [...stayKeys(region, state), ...wayKeys(region, state, new Set(), new Set())]
+			: stayKeys(region, state);
+	}
 	if (stage === 'way') {
 		const seen = new Set(itineraryOf(region, trip).places);
 		const wanted = new Set(mustSeesLeft(trip, [...seen]));
