@@ -1,0 +1,267 @@
+import {
+	baseRating,
+	bestTransfer,
+	pack,
+	parseRegion,
+	parseResearch,
+	visitHalfDays,
+	type Guide,
+	type Region,
+	type Research,
+	type Stay,
+	type Tree,
+	type Way
+} from '@universe/planner-engine';
+
+const MAX_OPTIONS = 4;
+
+/** The nights a guide spends in one City in a row, with the Places it adds around them. */
+export type Run = { city: string; nights: number; enRoute: string[]; trips: string[] };
+
+/**
+ * A guide sleeps in the last City of a Day; a Day with no City is a Day trip from the City of the
+ * night before. Places before that City, on the day of arrival, are on the way; the others are
+ * Day trips from it.
+ */
+export function runsOf(research: Research, guide: Guide): Run[] {
+	const cities = new Set(research.places.filter((place) => place.city).map((place) => place.id));
+	const runs: Run[] = [];
+	guide.days.forEach((day, index) => {
+		const inDay = day.places.filter((id) => cities.has(id));
+		const previous = runs.at(-1);
+		const sleeps = inDay.at(-1) ?? previous?.city;
+		if (!sleeps)
+			throw new Error(
+				`Route guide "${guide.id}": day ${index + 1} has no City and no earlier night`
+			);
+		const at = inDay.length > 0 ? day.places.lastIndexOf(sleeps) : -1;
+		const before = day.places.slice(0, Math.max(at, 0));
+		const after = day.places.slice(at + 1);
+		if (previous && previous.city === sleeps) {
+			previous.nights += 1;
+			previous.trips.push(...before, ...after);
+		} else {
+			runs.push({ city: sleeps, nights: 1, enRoute: before, trips: after });
+		}
+	});
+	for (const run of runs) run.trips = [...new Set(run.trips)].filter((id) => id !== run.city);
+	return runs;
+}
+
+function findHubs(research: Research, allRuns: Run[][]): string[] {
+	const hubs = new Set<string>();
+	const before = new Map<string, Set<string>>();
+	const after = new Map<string, Set<string>>();
+	const add = (map: Map<string, Set<string>>, city: string, other: string) =>
+		map.set(city, (map.get(city) ?? new Set()).add(other));
+	for (const runs of allRuns) {
+		hubs.add(runs[0].city);
+		hubs.add(runs[runs.length - 1].city);
+		runs.forEach((run, index) => {
+			if (run.nights >= 2) hubs.add(run.city);
+			add(before, run.city, runs[index - 1]?.city ?? '^');
+			add(after, run.city, runs[index + 1]?.city ?? '$');
+		});
+	}
+	for (const [city, others] of [...before, ...after]) if (others.size > 1) hubs.add(city);
+	for (const place of research.places) if (place.capital) hubs.add(place.id);
+	return research.places.filter((place) => hubs.has(place.id)).map((place) => place.id);
+}
+
+/** Places on a Way between two Hub runs: what is on the road, and each Day trip as a detour. */
+function wayPlaces(runs: Run[], from: number, to: number): string[] {
+	const places: string[] = [];
+	for (let k = from + 1; k <= to; k++) {
+		places.push(...runs[k].enRoute);
+		if (k < to) {
+			places.push(runs[k].city);
+			for (const trip of runs[k].trips) places.push(trip, runs[k].city);
+		}
+	}
+	return places.filter((id, index) => id !== (index === 0 ? runs[from].city : places[index - 1]));
+}
+
+function stayNights(research: Research, hub: string, places: string[]): number {
+	const duration = (id: string) => research.places.find((place) => place.id === id)!.durationHours;
+	const lengths = [visitHalfDays(duration(hub))];
+	for (const id of places) {
+		const out = bestTransfer(research.transfers, hub, id);
+		const back = bestTransfer(research.transfers, id, hub);
+		if (!out || !back) throw new Error(`No Transfer between "${hub}" and "${id}"`);
+		lengths.push(out.halfDays, visitHalfDays(duration(id)), back.halfDays);
+	}
+	return Math.max(1, Math.ceil(pack(lengths).end / 2));
+}
+
+function buildStays(research: Research, allRuns: Run[][], hub: string): Stay[] {
+	const runs = allRuns.flatMap((list) => list.filter((run) => run.city === hub));
+	const around = [...new Set(runs.flatMap((run) => run.trips))].sort(
+		(a, b) => (baseRating(research, b) ?? 0) - (baseRating(research, a) ?? 0) || a.localeCompare(b)
+	);
+	const byNights = new Map<number, Stay>();
+	for (let k = 0; k <= around.length; k++) {
+		const places = around.slice(0, k);
+		const nights = stayNights(research, hub, places);
+		byNights.set(nights, {
+			key: `stay.${hub}.${nights}`,
+			textKey: `stay.${hub}`,
+			hub,
+			nights,
+			places
+		});
+	}
+	const options = [...byNights.values()].sort((a, b) => a.nights - b.nights);
+	const used = new Map<string, number>();
+	for (const run of runs) {
+		const fit = options.find((stay) => run.trips.every((id) => stay.places.includes(id)));
+		if (fit) used.set(fit.key, (used.get(fit.key) ?? 0) + 1);
+	}
+	const shortest = options[0];
+	const longest = options[options.length - 1];
+	const rest = options
+		.filter((stay) => stay !== shortest && stay !== longest)
+		.sort((a, b) => (used.get(b.key) ?? 0) - (used.get(a.key) ?? 0) || a.nights - b.nights);
+	const chosen = new Set([shortest, longest, ...rest].slice(0, MAX_OPTIONS));
+	return options.filter((stay) => chosen.has(stay));
+}
+
+/** Build the Tree: Hubs, Gates, Stays, Ways and their Decisions. It writes Keys and no text. */
+export function buildTree(research: Research): Tree {
+	const allRuns = research.guides.map((guide) => runsOf(research, guide));
+	const hubs = findHubs(research, allRuns);
+	const hubSet = new Set(hubs);
+	const capitals = research.places.filter((place) => place.capital).map((place) => place.id);
+	const gates = new Set([
+		...capitals,
+		...allRuns.flatMap((runs) => [runs[0].city, runs[runs.length - 1].city])
+	]);
+
+	const ways: { way: Way; used: number }[] = [];
+	const addWay = (way: Way, guideId: string) => {
+		const same = ways.find(
+			(w) =>
+				w.way.from === way.from && w.way.to === way.to && w.way.places.join() === way.places.join()
+		);
+		if (same) same.used += 1;
+		else {
+			let key = `way.${way.from}.${way.to}.${guideId}`;
+			for (let n = 2; ways.some((w) => w.way.key === key); n++)
+				key = `way.${way.from}.${way.to}.${guideId}-${n}`;
+			ways.push({ way: { ...way, key }, used: 1 });
+		}
+	};
+	research.guides.forEach((guide, index) => {
+		const runs = allRuns[index];
+		const hubRuns = runs.flatMap((run, at) => (hubSet.has(run.city) ? [at] : []));
+		for (let h = 0; h + 1 < hubRuns.length; h++) {
+			const [a, b] = [hubRuns[h], hubRuns[h + 1]];
+			addWay(
+				{ key: '', from: runs[a].city, to: runs[b].city, places: wayPlaces(runs, a, b) },
+				guide.id
+			);
+		}
+	});
+	for (const from of capitals) {
+		for (const to of capitals) {
+			const open = ways.some(
+				(w) => w.way.from === from && w.way.to === to && w.way.places.length === 0
+			);
+			if (from !== to && !open && bestTransfer(research.transfers, from, to)) {
+				ways.push({ way: { key: `way.${from}.${to}.direct`, from, to, places: [] }, used: 0 });
+			}
+		}
+	}
+
+	// Keep at most 4 Ways out of a Hub, the most used first, and none that dead-ends.
+	let kept = ways;
+	for (;;) {
+		const reach = new Set(gates);
+		for (let grew = true; grew;) {
+			grew = false;
+			for (const { way } of kept) {
+				if (reach.has(way.to) && !reach.has(way.from)) {
+					reach.add(way.from);
+					grew = true;
+				}
+			}
+		}
+		const next = hubs.flatMap((hub) =>
+			kept
+				.filter(({ way }) => way.from === hub && reach.has(way.to))
+				.sort((a, b) => b.used - a.used || a.way.key.localeCompare(b.way.key))
+				.slice(0, MAX_OPTIONS)
+		);
+		if (next.length === kept.length) break;
+		kept = next;
+	}
+
+	const stays = hubs.flatMap((hub) => buildStays(research, allRuns, hub));
+	const decisions: Tree['decisions'] = hubs.flatMap((hub) => {
+		const out = kept.filter(({ way }) => way.from === hub).map(({ way }) => way.key);
+		return [
+			{
+				key: `decide.stay.${hub}`,
+				kind: 'stay' as const,
+				hub,
+				options: stays.filter((stay) => stay.hub === hub).map((stay) => stay.key)
+			},
+			...(out.length > 0
+				? [{ key: `decide.way.${hub}`, kind: 'way' as const, hub, options: out }]
+				: [])
+		];
+	});
+	return {
+		gates: hubs.filter((hub) => gates.has(hub)),
+		hubs,
+		stays,
+		ways: kept.map(({ way }) => way),
+		decisions
+	};
+}
+
+/** Validate the research files, build the Tree and return a Region that `parseRegion` accepts. */
+export function generate(research: unknown): Region {
+	const parsed = parseResearch(research);
+	return parseRegion({ ...parsed, tree: buildTree(parsed) });
+}
+
+/**
+ * The option Keys a Route guide takes through the Tree, in order: Stay, Way, Stay... A Stay is the
+ * shortest one that holds the Places the guide visits there. Throws when the guide leaves the Tree.
+ */
+export function pathOf(region: Region, guide: Guide): string[] {
+	const runs = runsOf(region, guide);
+	const hubs = new Set(region.tree.hubs);
+	const hubRuns = runs.flatMap((run, at) => (hubs.has(run.city) ? [at] : []));
+	const offered = new Set(region.tree.decisions.flatMap((decision) => decision.options));
+	const path: string[] = [];
+	hubRuns.forEach((at, index) => {
+		const run = runs[at];
+		const stay = region.tree.stays
+			.filter((s) => s.hub === run.city && offered.has(s.key))
+			.sort((a, b) => a.nights - b.nights)
+			.find((s) => run.trips.every((id) => s.places.includes(id)));
+		if (!stay)
+			throw new Error(`Route guide "${guide.id}": no Stay at "${run.city}" holds its Places`);
+		path.push(stay.key);
+		const next = hubRuns[index + 1];
+		if (next === undefined) return;
+		const places = wayPlaces(runs, at, next);
+		const way = region.tree.ways.find(
+			(w) =>
+				w.from === run.city &&
+				w.to === runs[next].city &&
+				w.places.join() === places.join() &&
+				offered.has(w.key)
+		);
+		if (!way)
+			throw new Error(
+				`Route guide "${guide.id}": no Way from "${run.city}" to "${runs[next].city}"`
+			);
+		path.push(way.key);
+	});
+	const { gates } = region.tree;
+	if (!gates.includes(runs[0].city) || !gates.includes(runs[runs.length - 1].city))
+		throw new Error(`Route guide "${guide.id}" does not start and end at a Gate`);
+	return path;
+}

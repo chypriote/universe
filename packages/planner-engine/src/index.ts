@@ -1,4 +1,7 @@
 export { parseRegion, parseResearch, RegionError } from './region';
+export { baseRating } from './rating';
+export { bestTransfer, type Leg } from './transfers';
+export { pack, transferHalfDays, visitHalfDays } from './time';
 export { INTERESTS, MODES } from './schema';
 export type {
 	Area,

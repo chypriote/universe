@@ -1,0 +1,101 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { toyResearch } from '../../../packages/planner-engine/test/toy';
+import { generate, pathOf } from './generate';
+
+const toy = generate(toyResearch);
+
+describe('generate', () => {
+	it('builds a Region that parseRegion accepts', () => {
+		expect(toy.tree.hubs).toEqual(['harbor', 'inland-town', 'peak-city']);
+		expect(toy.tree.gates).toEqual(['harbor', 'peak-city']);
+	});
+
+	it('writes Keys and no text', () => {
+		expect(toy.texts).toEqual({});
+		expect(toy.tree.stays.map((stay) => stay.key)).toEqual([
+			'stay.harbor.1',
+			'stay.inland-town.1',
+			'stay.inland-town.3',
+			'stay.peak-city.1',
+			'stay.peak-city.2'
+		]);
+		expect(toy.tree.ways.map((way) => way.key).sort()).toEqual([
+			'way.harbor.inland-town.g1',
+			'way.harbor.inland-town.g2',
+			'way.harbor.peak-city.direct',
+			'way.inland-town.peak-city.g1',
+			'way.peak-city.harbor.direct'
+		]);
+	});
+
+	it('makes every Route guide a full path in the Tree', () => {
+		expect(pathOf(toy, toyResearch.guides[0])).toEqual([
+			'stay.harbor.1',
+			'way.harbor.inland-town.g1',
+			'stay.inland-town.3',
+			'way.inland-town.peak-city.g1',
+			'stay.peak-city.2'
+		]);
+		for (const guide of toy.guides) expect(() => pathOf(toy, guide)).not.toThrow();
+	});
+
+	it('gives the same Keys on a second run', () => {
+		expect(generate(toyResearch).tree).toEqual(toy.tree);
+	});
+
+	it('makes a direct Transfer between two Capitals a Way even when no guide takes it', () => {
+		const direct = toy.tree.ways.find((way) => way.key === 'way.harbor.peak-city.direct');
+		expect(direct).toMatchObject({ from: 'harbor', to: 'peak-city', places: [] });
+	});
+
+	it('keeps the generated toy Region file up to date', () => {
+		const file = new URL('../../../packages/planner-engine/test/toy/region.json', import.meta.url);
+		expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(JSON.parse(JSON.stringify(toy)));
+	});
+});
+
+describe('a Hub with many Ways out', () => {
+	const spokes = ['a', 'b', 'c', 'd', 'e', 'f'];
+	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
+	const city = (id: string, extra = {}) => ({
+		id,
+		name: { en: id, local: id },
+		lat: 0,
+		lng: 0,
+		city: true,
+		durationHours: 1,
+		interests: ['history'],
+		...extra
+	});
+	const research = {
+		id: 'star',
+		name: { en: 'Star', local: 'Star' },
+		localLanguage: 'zh',
+		places: [city('centre', { capital: 'Star' }), ...spokes.map((id) => city(id))],
+		transfers: spokes.map((id) => ({
+			from: 'centre',
+			to: id,
+			mode: 'car',
+			hours: 2,
+			source: 'src'
+		})),
+		guides: spokes.map((id, index) => ({
+			id: `g${index}`,
+			source: 'src',
+			days: [{ places: ['centre'] }, { places: [id] }]
+		})),
+		sources: [source]
+	};
+	const star = generate(research);
+
+	it('offers at most 4 Ways and no Option that dead-ends', () => {
+		const out = star.tree.decisions.find((decision) => decision.key === 'decide.way.centre')!;
+		expect(out.options).toHaveLength(4);
+		const gates = new Set(star.tree.gates);
+		for (const key of out.options) {
+			const way = star.tree.ways.find((w) => w.key === key)!;
+			expect(gates.has(way.to)).toBe(true);
+		}
+	});
+});
