@@ -19,7 +19,10 @@
 			"city": true,
 			"capital": "China",
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -32,7 +35,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -45,7 +50,9 @@
 			"lng": 116.4,
 			"city": false,
 			"durationHours": 4.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": true,
 			"evening": false,
@@ -58,7 +65,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -71,7 +80,9 @@
 			"lng": 116.4,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -84,7 +95,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -97,8 +110,13 @@
 			"lng": 116.4,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature", "history"],
-			"themes": ["viewpoint"],
+			"interests": [
+				"nature",
+				"history"
+			],
+			"themes": [
+				"viewpoint"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -110,7 +128,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -123,8 +143,13 @@
 			"lng": 116.28,
 			"city": false,
 			"durationHours": 4.5,
-			"interests": ["history", "nature"],
-			"themes": ["garden"],
+			"interests": [
+				"history",
+				"nature"
+			],
+			"themes": [
+				"garden"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -136,7 +161,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -149,8 +176,13 @@
 			"lng": 116.57,
 			"city": false,
 			"durationHours": 5.5,
-			"interests": ["history", "nature"],
-			"themes": ["great-wall"],
+			"interests": [
+				"history",
+				"nature"
+			],
+			"themes": [
+				"great-wall"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -162,7 +194,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -175,8 +209,12 @@
 			"lng": 112.18,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["history"],
-			"themes": ["old-town"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"old-town"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -188,7 +226,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -202,7 +242,10 @@
 			"city": true,
 			"capital": "Shaanxi",
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -215,7 +258,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -228,7 +273,9 @@
 			"lng": 109.28,
 			"city": false,
 			"durationHours": 4.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": true,
 			"evening": false,
@@ -241,7 +288,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -254,7 +303,9 @@
 			"lng": 109.25,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -267,7 +318,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -280,8 +333,12 @@
 			"lng": 109.21,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["show"],
-			"themes": ["evening-show"],
+			"interests": [
+				"show"
+			],
+			"themes": [
+				"evening-show"
+			],
 			"famous": false,
 			"evening": true,
 			"summary": {
@@ -293,7 +350,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -306,7 +365,9 @@
 			"lng": 108.94,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -319,7 +380,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -332,8 +395,12 @@
 			"lng": 108.93,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["history"],
-			"themes": ["temple"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"temple"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -345,7 +412,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -358,8 +427,12 @@
 			"lng": 108.95,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["city-wall"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"city-wall"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -371,7 +444,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -384,8 +459,12 @@
 			"lng": 108.96,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["modern"],
-			"themes": ["night-lights"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"night-lights"
+			],
 			"famous": false,
 			"evening": true,
 			"summary": {
@@ -397,7 +476,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -410,8 +491,12 @@
 			"lng": 108.94,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
-			"themes": ["street-food"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"street-food"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -423,7 +508,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -436,8 +523,12 @@
 			"lng": 108.96,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["pagoda"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"pagoda"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -449,7 +540,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -463,7 +556,10 @@
 			"city": true,
 			"capital": "Sichuan",
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -476,7 +572,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -489,7 +587,9 @@
 			"lng": 104.05,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -502,7 +602,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -515,8 +617,12 @@
 			"lng": 104.09,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
-			"themes": ["riverside"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"riverside"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -528,7 +634,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -541,8 +649,12 @@
 			"lng": 104.08,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["temple"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"temple"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -554,7 +666,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -567,8 +681,12 @@
 			"lng": 104.08,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["modern"],
-			"themes": ["shopping"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"shopping"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -580,7 +698,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -593,7 +713,9 @@
 			"lng": 104.09,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -606,7 +728,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -619,8 +743,12 @@
 			"lng": 104.1,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
-			"themes": ["viewpoint"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"viewpoint"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -632,7 +760,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -645,8 +775,12 @@
 			"lng": 104.15,
 			"city": false,
 			"durationHours": 4.5,
-			"interests": ["nature"],
-			"themes": ["animals"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"animals"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -658,7 +792,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -671,7 +807,10 @@
 			"lng": 104.06,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -684,7 +823,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -697,8 +838,13 @@
 			"lng": 104.06,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
-			"themes": ["park", "teahouse"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"park",
+				"teahouse"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -710,7 +856,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -723,8 +871,12 @@
 			"lng": 104.08,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
-			"themes": ["shopping"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"shopping"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -736,7 +888,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -749,8 +903,12 @@
 			"lng": 104.07,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["temple"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"temple"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -762,7 +920,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -775,7 +935,9 @@
 			"lng": 104.03,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -788,7 +950,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -801,8 +965,12 @@
 			"lng": 104.02,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
-			"themes": ["park"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"park"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -814,7 +982,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -827,8 +997,12 @@
 			"lng": 104.04,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["temple"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"temple"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -840,7 +1014,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -853,7 +1029,9 @@
 			"lng": 104.07,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -866,7 +1044,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -879,8 +1059,12 @@
 			"lng": 103.82,
 			"city": false,
 			"durationHours": 5.5,
-			"interests": ["nature"],
-			"themes": ["travertine"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"travertine"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -892,7 +1076,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -905,8 +1091,12 @@
 			"lng": 103.92,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -918,7 +1108,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -931,7 +1123,9 @@
 			"lng": 103.77,
 			"city": false,
 			"durationHours": 4.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": true,
 			"evening": false,
@@ -944,7 +1138,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -957,7 +1153,10 @@
 			"lng": 106.55,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -970,7 +1169,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -983,8 +1184,12 @@
 			"lng": 106.58,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
-			"themes": ["riverside"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"riverside"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -996,7 +1201,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1009,7 +1216,9 @@
 			"lng": 106.58,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1022,7 +1231,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1035,7 +1246,9 @@
 			"lng": 106.57,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1048,7 +1261,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1061,7 +1276,9 @@
 			"lng": 106.57,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1074,7 +1291,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1087,7 +1306,9 @@
 			"lng": 106.58,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1100,7 +1321,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1113,8 +1336,12 @@
 			"lng": 106.53,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
-			"themes": ["monorail"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"monorail"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1126,7 +1353,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1139,7 +1368,9 @@
 			"lng": 106.59,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1152,7 +1383,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1165,8 +1398,13 @@
 			"lng": 106.45,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["old-town", "street-food"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"old-town",
+				"street-food"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1178,7 +1416,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1191,8 +1431,12 @@
 			"lng": 106.53,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
-			"themes": ["viewpoint"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"viewpoint"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1204,7 +1448,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1217,7 +1463,9 @@
 			"lng": 106.57,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1230,7 +1478,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1243,8 +1493,12 @@
 			"lng": 106.57,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
-			"themes": ["night-lights"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"night-lights"
+			],
 			"famous": true,
 			"evening": true,
 			"summary": {
@@ -1256,7 +1510,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1269,8 +1525,12 @@
 			"lng": 107.8,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
-			"themes": ["karst"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"karst"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -1282,7 +1542,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1295,8 +1557,12 @@
 			"lng": 107.7,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
-			"themes": ["gorge"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"gorge"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1308,7 +1574,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1321,7 +1589,9 @@
 			"lng": 110.48,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1334,7 +1604,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1347,8 +1619,12 @@
 			"lng": 110.48,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["show"],
-			"themes": ["evening-show"],
+			"interests": [
+				"show"
+			],
+			"themes": [
+				"evening-show"
+			],
 			"famous": false,
 			"evening": true,
 			"summary": {
@@ -1360,7 +1636,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1373,8 +1651,12 @@
 			"lng": 110.48,
 			"city": false,
 			"durationHours": 6.5,
-			"interests": ["nature"],
-			"themes": ["cable-car"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"cable-car"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -1386,7 +1668,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1399,8 +1683,12 @@
 			"lng": 110.43,
 			"city": false,
 			"durationHours": 9,
-			"interests": ["nature"],
-			"themes": ["pillars"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"pillars"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -1412,7 +1700,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1425,7 +1715,9 @@
 			"lng": 110.45,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["nature"],
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1438,7 +1730,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1451,8 +1745,12 @@
 			"lng": 110.44,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
-			"themes": ["pillars"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"pillars"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1464,7 +1762,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1477,8 +1777,12 @@
 			"lng": 110.4,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
-			"themes": ["pillars"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"pillars"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1490,7 +1794,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1503,7 +1809,9 @@
 			"lng": 110.46,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1516,7 +1824,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1529,8 +1839,12 @@
 			"lng": 110.3,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
-			"themes": ["canyon"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"canyon"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1542,7 +1856,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1555,8 +1871,12 @@
 			"lng": 110.45,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1568,7 +1888,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1581,8 +1903,12 @@
 			"lng": 110.43,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
-			"themes": ["viewpoint"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"viewpoint"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1594,7 +1920,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1607,7 +1935,9 @@
 			"lng": 110.43,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["nature"],
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1620,7 +1950,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1634,7 +1966,10 @@
 			"city": true,
 			"capital": "Hunan",
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1647,7 +1982,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1660,8 +1997,12 @@
 			"lng": 112.97,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["river-island"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"river-island"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1673,7 +2014,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1686,8 +2029,12 @@
 			"lng": 112.94,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["nature"],
-			"themes": ["viewpoint"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"viewpoint"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1699,7 +2046,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1712,7 +2061,9 @@
 			"lng": 112.94,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1725,7 +2076,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1738,8 +2091,12 @@
 			"lng": 112.97,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["history"],
-			"themes": ["riverside"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"riverside"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1751,7 +2108,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1764,8 +2123,12 @@
 			"lng": 112.97,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["modern"],
-			"themes": ["street-food"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"street-food"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1777,7 +2140,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1790,7 +2155,10 @@
 			"lng": 112.97,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1803,7 +2171,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1816,7 +2186,9 @@
 			"lng": 112.98,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1829,7 +2201,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1842,7 +2216,9 @@
 			"lng": 112.98,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1855,7 +2231,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1869,7 +2247,10 @@
 			"city": true,
 			"capital": "Jiangxi",
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1882,7 +2263,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1895,7 +2278,9 @@
 			"lng": 115.88,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1908,7 +2293,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1921,8 +2308,12 @@
 			"lng": 115.87,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["riverside"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"riverside"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -1934,7 +2325,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		},
 		{
@@ -1947,7 +2340,9 @@
 			"lng": 115.87,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["modern"],
+			"interests": [
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1960,7 +2355,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-middle-kingdom"],
+			"sources": [
+				"zhongguo-middle-kingdom"
+			],
 			"extra": []
 		}
 	],
@@ -2560,22 +2957,42 @@
 			"source": "zhongguo-middle-kingdom",
 			"days": [
 				{
-					"places": ["forbidden-city", "tiananmen-square", "jingshan-park", "beijing"]
+					"places": [
+						"forbidden-city",
+						"tiananmen-square",
+						"jingshan-park",
+						"beijing"
+					]
 				},
 				{
-					"places": ["summer-palace", "beijing"]
+					"places": [
+						"summer-palace",
+						"beijing"
+					]
 				},
 				{
-					"places": ["mutianyu", "beijing"]
+					"places": [
+						"mutianyu",
+						"beijing"
+					]
 				},
 				{
-					"places": ["pingyao"]
+					"places": [
+						"pingyao"
+					]
 				},
 				{
-					"places": ["xian"]
+					"places": [
+						"xian"
+					]
 				},
 				{
-					"places": ["terracotta-army", "qin-mausoleum", "song-of-everlasting-regret", "xian"]
+					"places": [
+						"terracotta-army",
+						"qin-mausoleum",
+						"song-of-everlasting-regret",
+						"xian"
+					]
 				},
 				{
 					"places": [
@@ -2588,7 +3005,10 @@
 					]
 				},
 				{
-					"places": ["giant-wild-goose-pagoda", "chengdu"]
+					"places": [
+						"giant-wild-goose-pagoda",
+						"chengdu"
+					]
 				},
 				{
 					"places": [
@@ -2602,7 +3022,13 @@
 					]
 				},
 				{
-					"places": ["panda-base", "kuanzhai-alley", "peoples-park", "skp", "chengdu"]
+					"places": [
+						"panda-base",
+						"kuanzhai-alley",
+						"peoples-park",
+						"skp",
+						"chengdu"
+					]
 				},
 				{
 					"places": [
@@ -2615,16 +3041,27 @@
 					]
 				},
 				{
-					"places": ["huanglong", "jiuzhaigou"]
+					"places": [
+						"huanglong",
+						"jiuzhaigou"
+					]
 				},
 				{
-					"places": ["jiuzhaigou"]
+					"places": [
+						"jiuzhaigou"
+					]
 				},
 				{
-					"places": ["chengdu"]
+					"places": [
+						"chengdu"
+					]
 				},
 				{
-					"places": ["leshan-grand-buddha", "chaotianmen-square", "chongqing"]
+					"places": [
+						"leshan-grand-buddha",
+						"chaotianmen-square",
+						"chongqing"
+					]
 				},
 				{
 					"places": [
@@ -2639,16 +3076,31 @@
 					]
 				},
 				{
-					"places": ["eling-park", "testbed-2", "hongyadong", "chongqing"]
+					"places": [
+						"eling-park",
+						"testbed-2",
+						"hongyadong",
+						"chongqing"
+					]
 				},
 				{
-					"places": ["three-natural-bridges", "longshui-gorge", "chongqing"]
+					"places": [
+						"three-natural-bridges",
+						"longshui-gorge",
+						"chongqing"
+					]
 				},
 				{
-					"places": ["tianmen-fox-fairy", "zhangjiajie"]
+					"places": [
+						"tianmen-fox-fairy",
+						"zhangjiajie"
+					]
 				},
 				{
-					"places": ["tianmen-mountain", "zhangjiajie"]
+					"places": [
+						"tianmen-mountain",
+						"zhangjiajie"
+					]
 				},
 				{
 					"places": [
@@ -2661,13 +3113,26 @@
 					]
 				},
 				{
-					"places": ["zhangjiajie-glass-bridge", "baofeng-lake", "zhangjiajie"]
+					"places": [
+						"zhangjiajie-glass-bridge",
+						"baofeng-lake",
+						"zhangjiajie"
+					]
 				},
 				{
-					"places": ["huangshizhai", "golden-whip-stream", "changsha"]
+					"places": [
+						"huangshizhai",
+						"golden-whip-stream",
+						"changsha"
+					]
 				},
 				{
-					"places": ["juzizhou", "yuelu-mountain", "yuelu-academy", "changsha"]
+					"places": [
+						"juzizhou",
+						"yuelu-mountain",
+						"yuelu-academy",
+						"changsha"
+					]
 				},
 				{
 					"places": [
@@ -2680,7 +3145,12 @@
 					]
 				},
 				{
-					"places": ["wanshou-palace", "tengwang-pavilion", "qiushui-square", "nanchang"]
+					"places": [
+						"wanshou-palace",
+						"tengwang-pavilion",
+						"qiushui-square",
+						"nanchang"
+					]
 				}
 			]
 		}
@@ -2696,7 +3166,13 @@
 		}
 	],
 	"tree": {
-		"gates": ["beijing", "xian", "chengdu", "changsha", "nanchang"],
+		"gates": [
+			"beijing",
+			"xian",
+			"chengdu",
+			"changsha",
+			"nanchang"
+		],
 		"hubs": [
 			"beijing",
 			"xian",
@@ -2713,21 +3189,30 @@
 				"textKey": "stay.beijing",
 				"hub": "beijing",
 				"nights": 1,
-				"places": ["summer-palace"]
+				"places": [
+					"summer-palace"
+				]
 			},
 			{
-				"key": "stay.beijing.2",
+				"key": "stay.beijing.3",
 				"textKey": "stay.beijing",
 				"hub": "beijing",
-				"nights": 2,
-				"places": ["summer-palace", "mutianyu"]
+				"nights": 3,
+				"places": [
+					"summer-palace",
+					"mutianyu"
+				]
 			},
 			{
 				"key": "stay.xian.1",
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 1,
-				"places": ["bell-drum-tower", "city-walls", "datang-everbright-city", "guang-ren-si"]
+				"places": [
+					"bell-drum-tower",
+					"city-walls",
+					"datang-everbright-city"
+				]
 			},
 			{
 				"key": "stay.xian.2",
@@ -2740,8 +3225,7 @@
 					"datang-everbright-city",
 					"guang-ren-si",
 					"yongxingfang",
-					"qin-mausoleum",
-					"song-of-everlasting-regret"
+					"qin-mausoleum"
 				]
 			},
 			{
@@ -2749,6 +3233,21 @@
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 3,
+				"places": [
+					"bell-drum-tower",
+					"city-walls",
+					"datang-everbright-city",
+					"guang-ren-si",
+					"yongxingfang",
+					"qin-mausoleum",
+					"song-of-everlasting-regret"
+				]
+			},
+			{
+				"key": "stay.xian.4",
+				"textKey": "stay.xian",
+				"hub": "xian",
+				"nights": 4,
 				"places": [
 					"bell-drum-tower",
 					"city-walls",
@@ -2765,7 +3264,11 @@
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 1,
-				"places": ["chengdu-339", "chunxi-road", "daci-temple", "du-fu-cottage"]
+				"places": [
+					"chengdu-339",
+					"chunxi-road",
+					"daci-temple"
+				]
 			},
 			{
 				"key": "stay.chengdu.2",
@@ -2779,10 +3282,7 @@
 					"du-fu-cottage",
 					"huanhuaxi-park",
 					"jiuyan-bridge",
-					"kuanzhai-alley",
-					"peoples-park",
-					"qingyang-palace",
-					"skp"
+					"kuanzhai-alley"
 				]
 			},
 			{
@@ -2802,16 +3302,14 @@
 					"qingyang-palace",
 					"skp",
 					"tianfu-square",
-					"wanping-jie",
-					"wenshu-monastery",
-					"wuhou"
+					"wanping-jie"
 				]
 			},
 			{
-				"key": "stay.chengdu.4",
+				"key": "stay.chengdu.5",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
-				"nights": 4,
+				"nights": 5,
 				"places": [
 					"chengdu-339",
 					"chunxi-road",
@@ -2846,8 +3344,7 @@
 					"baixiang-street",
 					"bayi-square-chongqing",
 					"eling-park",
-					"hongyadong",
-					"jiefangbei"
+					"hongyadong"
 				]
 			},
 			{
@@ -2882,15 +3379,14 @@
 					"shibati",
 					"testbed-2",
 					"xiahaoli",
-					"ciqikou",
-					"longshui-gorge"
+					"ciqikou"
 				]
 			},
 			{
-				"key": "stay.chongqing.4",
+				"key": "stay.chongqing.5",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
-				"nights": 4,
+				"nights": 5,
 				"places": [
 					"baixiang-street",
 					"bayi-square-chongqing",
@@ -2911,14 +3407,17 @@
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 1,
-				"places": ["tianmen-mountain"]
+				"places": []
 			},
 			{
 				"key": "stay.zhangjiajie.2",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 2,
-				"places": ["tianmen-mountain", "bailong-elevator"]
+				"places": [
+					"tianmen-mountain",
+					"bailong-elevator"
+				]
 			},
 			{
 				"key": "stay.zhangjiajie.3",
@@ -2928,15 +3427,14 @@
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
-					"zhangjiajie-forest-park",
-					"shili-gallery"
+					"zhangjiajie-forest-park"
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.6",
+				"key": "stay.zhangjiajie.7",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
-				"nights": 6,
+				"nights": 7,
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
@@ -2953,14 +3451,32 @@
 				"textKey": "stay.changsha",
 				"hub": "changsha",
 				"nights": 1,
-				"places": ["juzizhou", "yuelu-academy", "yuelu-mountain"]
+				"places": [
+					"juzizhou",
+					"yuelu-academy"
+				]
+			},
+			{
+				"key": "stay.changsha.2",
+				"textKey": "stay.changsha",
+				"hub": "changsha",
+				"nights": 2,
+				"places": [
+					"juzizhou",
+					"yuelu-academy",
+					"yuelu-mountain"
+				]
 			},
 			{
 				"key": "stay.nanchang.1",
 				"textKey": "stay.nanchang",
 				"hub": "nanchang",
 				"nights": 1,
-				"places": ["qiushui-square", "tengwang-pavilion", "wanshou-palace"]
+				"places": [
+					"qiushui-square",
+					"tengwang-pavilion",
+					"wanshou-palace"
+				]
 			}
 		],
 		"ways": [
@@ -2968,7 +3484,9 @@
 				"key": "way.beijing.xian.zhongguo-middle-kingdom-trip",
 				"from": "beijing",
 				"to": "xian",
-				"places": ["pingyao"]
+				"places": [
+					"pingyao"
+				]
 			},
 			{
 				"key": "way.beijing.xian.direct",
@@ -2980,7 +3498,9 @@
 				"key": "way.xian.chengdu.zhongguo-middle-kingdom-trip",
 				"from": "xian",
 				"to": "chengdu",
-				"places": ["giant-wild-goose-pagoda"]
+				"places": [
+					"giant-wild-goose-pagoda"
+				]
 			},
 			{
 				"key": "way.xian.beijing.direct",
@@ -2998,19 +3518,26 @@
 				"key": "way.chengdu.chongqing.zhongguo-middle-kingdom-trip",
 				"from": "chengdu",
 				"to": "chongqing",
-				"places": ["leshan-grand-buddha", "chaotianmen-square"]
+				"places": [
+					"leshan-grand-buddha",
+					"chaotianmen-square"
+				]
 			},
 			{
 				"key": "way.chengdu.jiuzhaigou.zhongguo-middle-kingdom-trip",
 				"from": "chengdu",
 				"to": "jiuzhaigou",
-				"places": ["huanglong"]
+				"places": [
+					"huanglong"
+				]
 			},
 			{
 				"key": "way.chengdu.chongqing.zhongguo-middle-kingdom-trip.leshan-grand-buddha",
 				"from": "chengdu",
 				"to": "chongqing",
-				"places": ["leshan-grand-buddha"]
+				"places": [
+					"leshan-grand-buddha"
+				]
 			},
 			{
 				"key": "way.chengdu.xian.direct",
@@ -3028,19 +3555,26 @@
 				"key": "way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip",
 				"from": "chongqing",
 				"to": "zhangjiajie",
-				"places": ["tianmen-fox-fairy"]
+				"places": [
+					"tianmen-fox-fairy"
+				]
 			},
 			{
 				"key": "way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip",
 				"from": "zhangjiajie",
 				"to": "changsha",
-				"places": ["huangshizhai", "golden-whip-stream"]
+				"places": [
+					"huangshizhai",
+					"golden-whip-stream"
+				]
 			},
 			{
 				"key": "way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip.huangshizhai",
 				"from": "zhangjiajie",
 				"to": "changsha",
-				"places": ["huangshizhai"]
+				"places": [
+					"huangshizhai"
+				]
 			},
 			{
 				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip",
@@ -3064,13 +3598,19 @@
 				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip.du-fu-jiangge",
 				"from": "changsha",
 				"to": "nanchang",
-				"places": ["du-fu-jiangge"]
+				"places": [
+					"du-fu-jiangge"
+				]
 			},
 			{
 				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip.taiping-old-street",
 				"from": "changsha",
 				"to": "nanchang",
-				"places": ["du-fu-jiangge", "wen-heyou", "taiping-old-street"]
+				"places": [
+					"du-fu-jiangge",
+					"wen-heyou",
+					"taiping-old-street"
+				]
 			},
 			{
 				"key": "way.nanchang.changsha.direct",
@@ -3084,19 +3624,30 @@
 				"key": "decide.stay.beijing",
 				"kind": "stay",
 				"hub": "beijing",
-				"options": ["stay.beijing.1", "stay.beijing.2"]
+				"options": [
+					"stay.beijing.1",
+					"stay.beijing.3"
+				]
 			},
 			{
 				"key": "decide.way.beijing",
 				"kind": "way",
 				"hub": "beijing",
-				"options": ["way.beijing.xian.zhongguo-middle-kingdom-trip", "way.beijing.xian.direct"]
+				"options": [
+					"way.beijing.xian.zhongguo-middle-kingdom-trip",
+					"way.beijing.xian.direct"
+				]
 			},
 			{
 				"key": "decide.stay.xian",
 				"kind": "stay",
 				"hub": "xian",
-				"options": ["stay.xian.1", "stay.xian.2", "stay.xian.3"]
+				"options": [
+					"stay.xian.1",
+					"stay.xian.2",
+					"stay.xian.3",
+					"stay.xian.4"
+				]
 			},
 			{
 				"key": "decide.way.xian",
@@ -3112,7 +3663,12 @@
 				"key": "decide.stay.chengdu",
 				"kind": "stay",
 				"hub": "chengdu",
-				"options": ["stay.chengdu.1", "stay.chengdu.2", "stay.chengdu.3", "stay.chengdu.4"]
+				"options": [
+					"stay.chengdu.1",
+					"stay.chengdu.2",
+					"stay.chengdu.3",
+					"stay.chengdu.5"
+				]
 			},
 			{
 				"key": "decide.way.chengdu",
@@ -3129,25 +3685,36 @@
 				"key": "decide.stay.jiuzhaigou",
 				"kind": "stay",
 				"hub": "jiuzhaigou",
-				"options": ["stay.jiuzhaigou.1"]
+				"options": [
+					"stay.jiuzhaigou.1"
+				]
 			},
 			{
 				"key": "decide.way.jiuzhaigou",
 				"kind": "way",
 				"hub": "jiuzhaigou",
-				"options": ["way.jiuzhaigou.chengdu.zhongguo-middle-kingdom-trip"]
+				"options": [
+					"way.jiuzhaigou.chengdu.zhongguo-middle-kingdom-trip"
+				]
 			},
 			{
 				"key": "decide.stay.chongqing",
 				"kind": "stay",
 				"hub": "chongqing",
-				"options": ["stay.chongqing.1", "stay.chongqing.2", "stay.chongqing.3", "stay.chongqing.4"]
+				"options": [
+					"stay.chongqing.1",
+					"stay.chongqing.2",
+					"stay.chongqing.3",
+					"stay.chongqing.5"
+				]
 			},
 			{
 				"key": "decide.way.chongqing",
 				"kind": "way",
 				"hub": "chongqing",
-				"options": ["way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip"]
+				"options": [
+					"way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip"
+				]
 			},
 			{
 				"key": "decide.stay.zhangjiajie",
@@ -3157,7 +3724,7 @@
 					"stay.zhangjiajie.1",
 					"stay.zhangjiajie.2",
 					"stay.zhangjiajie.3",
-					"stay.zhangjiajie.6"
+					"stay.zhangjiajie.7"
 				]
 			},
 			{
@@ -3173,7 +3740,10 @@
 				"key": "decide.stay.changsha",
 				"kind": "stay",
 				"hub": "changsha",
-				"options": ["stay.changsha.1"]
+				"options": [
+					"stay.changsha.1",
+					"stay.changsha.2"
+				]
 			},
 			{
 				"key": "decide.way.changsha",
@@ -3190,13 +3760,17 @@
 				"key": "decide.stay.nanchang",
 				"kind": "stay",
 				"hub": "nanchang",
-				"options": ["stay.nanchang.1"]
+				"options": [
+					"stay.nanchang.1"
+				]
 			},
 			{
 				"key": "decide.way.nanchang",
 				"kind": "way",
 				"hub": "nanchang",
-				"options": ["way.nanchang.changsha.direct"]
+				"options": [
+					"way.nanchang.changsha.direct"
+				]
 			}
 		]
 	},

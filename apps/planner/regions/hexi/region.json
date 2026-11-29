@@ -19,7 +19,10 @@
 			"city": true,
 			"capital": "Qinghai",
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -32,7 +35,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -45,8 +50,12 @@
 			"lng": 101.33,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["nature"],
-			"themes": ["pass"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"pass"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -58,7 +67,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -71,8 +82,12 @@
 			"lng": 100.4,
 			"city": false,
 			"durationHours": 2.5,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -84,7 +99,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -97,8 +114,13 @@
 			"lng": 99.08,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["nature"],
-			"themes": ["salt-lake", "sunset"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"salt-lake",
+				"sunset"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -110,7 +132,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -123,8 +147,12 @@
 			"lng": 95.4,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["nature"],
-			"themes": ["salt-lake"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"salt-lake"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -136,7 +164,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -149,7 +179,9 @@
 			"lng": 95.3,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["nature"],
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -162,7 +194,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -175,8 +209,12 @@
 			"lng": 91.8,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
-			"themes": ["yardang"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"yardang"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -188,7 +226,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -201,7 +241,9 @@
 			"lng": 92.5,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -214,7 +256,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -227,7 +271,10 @@
 			"lng": 94.66,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -240,7 +287,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -253,8 +302,12 @@
 			"lng": 94.81,
 			"city": false,
 			"durationHours": 3.5,
-			"interests": ["history"],
-			"themes": ["caves"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"caves"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -266,7 +319,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -279,8 +334,13 @@
 			"lng": 94.67,
 			"city": false,
 			"durationHours": 2.5,
-			"interests": ["nature"],
-			"themes": ["desert", "sunset"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"desert",
+				"sunset"
+			],
 			"famous": true,
 			"evening": true,
 			"summary": {
@@ -292,7 +352,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -305,8 +367,12 @@
 			"lng": 94.66,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["modern"],
-			"themes": ["night-market"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"night-market"
+			],
 			"famous": false,
 			"evening": true,
 			"summary": {
@@ -318,7 +384,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -331,7 +399,9 @@
 			"lng": 94.64,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
+			"interests": [
+				"history"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -344,7 +414,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -357,8 +429,12 @@
 			"lng": 93.92,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["pass"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"pass"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -370,7 +446,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -383,8 +461,12 @@
 			"lng": 93.85,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["pass"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"pass"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -396,7 +478,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -409,8 +493,13 @@
 			"lng": 93.2,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["nature"],
-			"themes": ["yardang", "sunset"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"yardang",
+				"sunset"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -422,7 +511,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -435,8 +526,12 @@
 			"lng": 95.9,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["nature"],
-			"themes": ["art"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"art"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -448,7 +543,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -461,8 +558,12 @@
 			"lng": 95.9,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["caves"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"caves"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -474,7 +575,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -487,8 +590,12 @@
 			"lng": 98.2,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["history"],
-			"themes": ["fortress"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"fortress"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -500,7 +607,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -513,8 +622,12 @@
 			"lng": 98.37,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["great-wall"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"great-wall"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -526,7 +639,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -539,7 +654,10 @@
 			"lng": 100.45,
 			"city": true,
 			"durationHours": 1,
-			"interests": ["history", "modern"],
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -552,7 +670,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -565,8 +685,13 @@
 			"lng": 100.1,
 			"city": false,
 			"durationHours": 2.5,
-			"interests": ["nature"],
-			"themes": ["danxia", "sunset"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"danxia",
+				"sunset"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -578,7 +703,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -591,8 +718,12 @@
 			"lng": 100,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["temple"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"temple"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -604,7 +735,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -617,8 +750,12 @@
 			"lng": 100.25,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -630,7 +767,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -643,8 +782,12 @@
 			"lng": 101.79,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["history"],
-			"themes": ["mosque"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"mosque"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -656,7 +799,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -669,8 +814,12 @@
 			"lng": 101.57,
 			"city": false,
 			"durationHours": 2.5,
-			"interests": ["history"],
-			"themes": ["monastery"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"monastery"
+			],
 			"famous": true,
 			"evening": false,
 			"summary": {
@@ -682,7 +831,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		},
 		{
@@ -695,8 +846,12 @@
 			"lng": 101.72,
 			"city": false,
 			"durationHours": 1.5,
-			"interests": ["nature"],
-			"themes": ["animals"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"animals"
+			],
 			"famous": false,
 			"evening": false,
 			"summary": {
@@ -708,7 +863,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["zhongguo-hexi"],
+			"sources": [
+				"zhongguo-hexi"
+			],
 			"extra": []
 		}
 	],
@@ -972,19 +1129,37 @@
 			"source": "zhongguo-hexi",
 			"days": [
 				{
-					"places": ["xining"]
+					"places": [
+						"xining"
+					]
 				},
 				{
-					"places": ["riyue-shan", "qinghai-lake", "chaka"]
+					"places": [
+						"riyue-shan",
+						"qinghai-lake",
+						"chaka"
+					]
 				},
 				{
-					"places": ["lonely-star", "charhan"]
+					"places": [
+						"lonely-star",
+						"charhan"
+					]
 				},
 				{
-					"places": ["yardang", "heidu-shan", "dunhuang"]
+					"places": [
+						"yardang",
+						"heidu-shan",
+						"dunhuang"
+					]
 				},
 				{
-					"places": ["dunhuang", "mogao", "mingsha", "shazhou-night-market"]
+					"places": [
+						"dunhuang",
+						"mogao",
+						"mingsha",
+						"shazhou-night-market"
+					]
 				},
 				{
 					"places": [
@@ -996,16 +1171,33 @@
 					]
 				},
 				{
-					"places": ["son-of-earth", "yulin-caves", "jiayuguan"]
+					"places": [
+						"son-of-earth",
+						"yulin-caves",
+						"jiayuguan"
+					]
 				},
 				{
-					"places": ["overhanging-wall", "zhangye-danxia", "zhangye"]
+					"places": [
+						"overhanging-wall",
+						"zhangye-danxia",
+						"zhangye"
+					]
 				},
 				{
-					"places": ["mati-temple", "qilian-steppe", "xining"]
+					"places": [
+						"mati-temple",
+						"qilian-steppe",
+						"xining"
+					]
 				},
 				{
-					"places": ["dongguan-mosque", "kumbum", "xining-wildlife-park", "xining"]
+					"places": [
+						"dongguan-mosque",
+						"kumbum",
+						"xining-wildlife-park",
+						"xining"
+					]
 				}
 			]
 		}
@@ -1021,22 +1213,44 @@
 		}
 	],
 	"tree": {
-		"gates": ["xining"],
-		"hubs": ["xining", "dunhuang"],
+		"gates": [
+			"xining"
+		],
+		"hubs": [
+			"xining",
+			"dunhuang"
+		],
 		"stays": [
 			{
 				"key": "stay.xining.1",
 				"textKey": "stay.xining",
 				"hub": "xining",
 				"nights": 1,
-				"places": ["dongguan-mosque", "xining-wildlife-park", "kumbum"]
+				"places": [
+					"dongguan-mosque",
+					"xining-wildlife-park"
+				]
+			},
+			{
+				"key": "stay.xining.2",
+				"textKey": "stay.xining",
+				"hub": "xining",
+				"nights": 2,
+				"places": [
+					"dongguan-mosque",
+					"xining-wildlife-park",
+					"kumbum"
+				]
 			},
 			{
 				"key": "stay.dunhuang.1",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 1,
-				"places": ["shazhou-night-market", "mingsha", "silk-road-heritage-city"]
+				"places": [
+					"shazhou-night-market",
+					"mingsha"
+				]
 			},
 			{
 				"key": "stay.dunhuang.2",
@@ -1047,8 +1261,7 @@
 					"shazhou-night-market",
 					"mingsha",
 					"silk-road-heritage-city",
-					"mogao",
-					"yangguan"
+					"mogao"
 				]
 			},
 			{
@@ -1056,6 +1269,20 @@
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 3,
+				"places": [
+					"shazhou-night-market",
+					"mingsha",
+					"silk-road-heritage-city",
+					"mogao",
+					"yangguan",
+					"yumenguan"
+				]
+			},
+			{
+				"key": "stay.dunhuang.4",
+				"textKey": "stay.dunhuang",
+				"hub": "dunhuang",
+				"nights": 4,
 				"places": [
 					"shazhou-night-market",
 					"mingsha",
@@ -1086,19 +1313,34 @@
 				"key": "way.xining.dunhuang.zhongguo-hexi-trip.chaka",
 				"from": "xining",
 				"to": "dunhuang",
-				"places": ["riyue-shan", "qinghai-lake", "chaka"]
+				"places": [
+					"riyue-shan",
+					"qinghai-lake",
+					"chaka"
+				]
 			},
 			{
 				"key": "way.xining.dunhuang.zhongguo-hexi-trip.charhan",
 				"from": "xining",
 				"to": "dunhuang",
-				"places": ["riyue-shan", "qinghai-lake", "chaka", "lonely-star", "charhan"]
+				"places": [
+					"riyue-shan",
+					"qinghai-lake",
+					"chaka",
+					"lonely-star",
+					"charhan"
+				]
 			},
 			{
 				"key": "way.xining.dunhuang.zhongguo-hexi-trip.lonely-star",
 				"from": "xining",
 				"to": "dunhuang",
-				"places": ["riyue-shan", "qinghai-lake", "chaka", "lonely-star"]
+				"places": [
+					"riyue-shan",
+					"qinghai-lake",
+					"chaka",
+					"lonely-star"
+				]
 			},
 			{
 				"key": "way.dunhuang.xining.zhongguo-hexi-trip",
@@ -1119,7 +1361,11 @@
 				"key": "way.dunhuang.xining.zhongguo-hexi-trip.jiayuguan",
 				"from": "dunhuang",
 				"to": "xining",
-				"places": ["son-of-earth", "yulin-caves", "jiayuguan"]
+				"places": [
+					"son-of-earth",
+					"yulin-caves",
+					"jiayuguan"
+				]
 			},
 			{
 				"key": "way.dunhuang.xining.zhongguo-hexi-trip.mati-temple",
@@ -1139,7 +1385,12 @@
 				"key": "way.dunhuang.xining.zhongguo-hexi-trip.overhanging-wall",
 				"from": "dunhuang",
 				"to": "xining",
-				"places": ["son-of-earth", "yulin-caves", "jiayuguan", "overhanging-wall"]
+				"places": [
+					"son-of-earth",
+					"yulin-caves",
+					"jiayuguan",
+					"overhanging-wall"
+				]
 			}
 		],
 		"decisions": [
@@ -1147,7 +1398,10 @@
 				"key": "decide.stay.xining",
 				"kind": "stay",
 				"hub": "xining",
-				"options": ["stay.xining.1"]
+				"options": [
+					"stay.xining.1",
+					"stay.xining.2"
+				]
 			},
 			{
 				"key": "decide.way.xining",
@@ -1164,7 +1418,12 @@
 				"key": "decide.stay.dunhuang",
 				"kind": "stay",
 				"hub": "dunhuang",
-				"options": ["stay.dunhuang.1", "stay.dunhuang.2", "stay.dunhuang.3"]
+				"options": [
+					"stay.dunhuang.1",
+					"stay.dunhuang.2",
+					"stay.dunhuang.3",
+					"stay.dunhuang.4"
+				]
 			},
 			{
 				"key": "decide.way.dunhuang",
