@@ -15,7 +15,7 @@ export default function Home({ loaderData }: { loaderData: { regions: string[] }
 			<ul>
 				{loaderData.regions.map((id) => (
 					<li key={id}>
-						<a href={`/regions/${id}`}>{id}</a>
+						<a href={`/plan/${id}`}>{id}</a>
 					</li>
 				))}
 			</ul>

@@ -1,0 +1,59 @@
+import type { Itinerary, OptionView, Region, Text } from '@universe/planner-engine';
+
+export type Lang = 'en' | 'local';
+
+/** A text in one language; an empty local text falls back to English. */
+export function pick(text: Text | undefined, lang: Lang): string {
+	if (!text) return '';
+	return (lang === 'local' ? text.local : text.en) || text.en;
+}
+
+export function nameOf(region: Region, placeId: string, lang: Lang): string {
+	const place = region.places.find((p) => p.id === placeId);
+	return place ? pick(place.name, lang) : placeId;
+}
+
+function list(names: string[]): string {
+	return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+}
+
+/** The written text of a Stay or a Way, or the engine's English default (ADR 0001). */
+export function textFor(
+	region: Region,
+	option: OptionView,
+	lang: Lang
+): { title: string; body: string } {
+	if (option.kind === 'finish') return { title: 'Finish the trip here', body: '' };
+	const name = (id: string) => nameOf(region, id, lang);
+	const written = pick(region.texts[option.textKey], lang);
+	if (option.kind === 'stay') {
+		const nights = `${option.nights} night${option.nights === 1 ? '' : 's'} in ${name(option.hub)}`;
+		const stay = region.tree.stays.find((s) => s.key === option.key);
+		const trips = (stay?.places ?? []).map(name);
+		return {
+			title: nights,
+			body: written || (trips.length > 0 ? `Day trips to ${list(trips)}.` : '')
+		};
+	}
+	const way = region.tree.ways.find((w) => w.key === option.key);
+	const via = (way?.places ?? []).filter((id) => id !== option.from && id !== option.to).map(name);
+	return {
+		title: `${name(option.from)} to ${name(option.to)}`,
+		body: written || (via.length > 0 ? `Via ${list([...new Set(via)])}.` : 'Direct.')
+	};
+}
+
+/** Days of an Itinerary by the Area of the Place where the Visitor sleeps. */
+export function daysByArea(region: Region, itinerary: Itinerary): { area: string; days: number }[] {
+	const counts = new Map<string, number>();
+	for (const day of itinerary.days) {
+		const area = region.places.find((p) => p.id === day.sleeps)?.area ?? '';
+		counts.set(area, (counts.get(area) ?? 0) + 1);
+	}
+	return [...counts].map(([area, days]) => ({ area, days }));
+}
+
+export const areaName = (region: Region, areaId: string, lang: Lang) => {
+	const area = region.areas.find((a) => a.id === areaId);
+	return area ? pick(area.name, lang) : 'Elsewhere';
+};
