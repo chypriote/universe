@@ -53,7 +53,7 @@ function* paths(region: Region, root: Trip, cap: number): Generator<Trip> {
  * start date, an Itinerary with a Closed Place is dropped.
  */
 export function bestRoutes(region: Region, options: Options = {}): Candidate[] {
-	const { from, days, count = 5, cap = 200_000 } = options;
+	const { from, days, count = 5, cap = 2000 } = options;
 	const root: Trip = {
 		...(from ?? newTrip(region.id)),
 		regionId: region.id,

@@ -113,6 +113,13 @@
 	},
 	{
 		"from": "burqin",
+		"to": "dushanzi",
+		"mode": "car",
+		"hours": 9.0,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
 		"to": "hemu",
 		"mode": "car",
 		"hours": 2.5,
@@ -127,9 +134,23 @@
 	},
 	{
 		"from": "burqin",
+		"to": "urho",
+		"mode": "car",
+		"hours": 4.0,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
 		"to": "urumqi",
 		"mode": "car",
 		"hours": 9.5,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "wucaitan",
+		"mode": "car",
+		"hours": 0.5,
 		"source": "not checked"
 	},
 	{
@@ -172,6 +193,13 @@
 		"to": "tangbula",
 		"mode": "car",
 		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "dushanzi",
+		"to": "urho",
+		"mode": "car",
+		"hours": 4.5,
 		"source": "not checked"
 	},
 	{
@@ -274,6 +302,20 @@
 	},
 	{
 		"from": "kashgar",
+		"to": "kuqa",
+		"mode": "car",
+		"hours": 14.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "kuqa",
+		"mode": "train",
+		"hours": 9.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
 		"to": "simuhana",
 		"mode": "car",
 		"hours": 4.0,
@@ -305,6 +347,27 @@
 		"to": "turpan",
 		"mode": "car",
 		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kuqa",
+		"to": "kuqa-canyon",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kuqa",
+		"to": "turpan",
+		"mode": "car",
+		"hours": 11.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kuqa",
+		"to": "turpan",
+		"mode": "train",
+		"hours": 7.5,
 		"source": "not checked"
 	},
 	{
@@ -351,6 +414,13 @@
 	},
 	{
 		"from": "sayram",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 11.5,
+		"source": "not checked"
+	},
+	{
+		"from": "sayram",
 		"to": "yining",
 		"mode": "car",
 		"hours": 1.5,
@@ -368,6 +438,13 @@
 		"to": "zhaosu",
 		"mode": "car",
 		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "tianchi",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 1.0,
 		"source": "not checked"
 	},
 	{
@@ -389,6 +466,13 @@
 		"to": "urumqi",
 		"mode": "car",
 		"hours": 8.0,
+		"source": "not checked"
+	},
+	{
+		"from": "urumqi",
+		"to": "yining",
+		"mode": "car",
+		"hours": 11.0,
 		"source": "not checked"
 	},
 	{
@@ -416,6 +500,13 @@
 		"from": "yining",
 		"to": "zhaosu",
 		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "urumqi",
+		"to": "yining",
+		"mode": "plane",
 		"hours": 2.0,
 		"source": "not checked"
 	},
