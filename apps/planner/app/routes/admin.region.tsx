@@ -5,6 +5,7 @@ import { applyChange, changeFromForm, draftsOf, writeEdits } from '../lib/edits'
 import { isOwner } from '../lib/owner';
 import { savePhotoChange } from '../lib/photoAction';
 import { loadRegion, readEdits } from '../lib/regions';
+import { TreeGraph } from '../components/TreeGraph';
 import { nameOf } from '../lib/texts';
 import type { Route } from './+types/admin.region';
 
@@ -68,6 +69,7 @@ export default function AdminRegion({ loaderData }: Route.ComponentProps) {
 				<Link to="/admin">Admin</Link>
 			</p>
 			<h1>{region.name.en}</h1>
+			<TreeGraph region={region} />
 			<section>
 				<h2>Texts still to write ({drafts.length})</h2>
 				<ul>
