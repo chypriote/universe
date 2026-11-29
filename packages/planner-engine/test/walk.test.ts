@@ -163,3 +163,23 @@ describe('the Saved trip file', () => {
 		expect(() => parseTrip(region, JSON.stringify({ format: 99, region: 'toy' }))).toThrow(/newer/);
 	});
 });
+
+describe('dead ends', () => {
+	it('offers no Way that needs a Way already used to reach the exit Gate', () => {
+		const answers = [
+			gatesKey('harbor', 'harbor'),
+			'stay.harbor.1',
+			'way.harbor.peak-city.direct',
+			'stay.peak-city.1',
+			'way.peak-city.harbor.direct'
+		];
+		let trip = newTrip('toy');
+		for (const key of answers) {
+			for (const option of options(trip)) {
+				if (option.kind !== 'finish') expect(option.shortestTrip, option.key).toBeDefined();
+			}
+			trip = answer(region, trip, key);
+		}
+		expect(options(trip).map((option) => option.key)).toEqual([FINISH]);
+	});
+});
