@@ -1,0 +1,38 @@
+[
+	{
+		"id": "zhongguo-hexi-trip",
+		"source": "zhongguo-hexi",
+		"days": [
+			{
+				"places": ["xining"]
+			},
+			{
+				"places": ["riyue-shan", "qinghai-lake", "chaka"]
+			},
+			{
+				"places": ["lonely-star", "charhan"]
+			},
+			{
+				"places": ["yardang", "heidu-shan", "dunhuang"]
+			},
+			{
+				"places": ["dunhuang", "mogao", "mingsha", "shazhou-night-market"]
+			},
+			{
+				"places": ["silk-road-heritage-city", "yangguan", "yumenguan", "dunhuang-yadan", "dunhuang"]
+			},
+			{
+				"places": ["son-of-earth", "yulin-caves", "jiayuguan"]
+			},
+			{
+				"places": ["overhanging-wall", "zhangye-danxia", "zhangye"]
+			},
+			{
+				"places": ["mati-temple", "qilian-steppe", "xining"]
+			},
+			{
+				"places": ["dongguan-mosque", "kumbum", "xining-wildlife-park", "xining"]
+			}
+		]
+	}
+]

@@ -1,0 +1,420 @@
+{
+	"id": "hexi",
+	"name": {
+		"en": "Hexi Corridor",
+		"local": "青甘大环线"
+	},
+	"localLanguage": "zh",
+	"extra": [],
+	"areas": [],
+	"places": [
+		{
+			"id": "xining",
+			"name": {
+				"en": "Xining",
+				"local": "西宁"
+			},
+			"lat": 36.62,
+			"lng": 101.78,
+			"city": true,
+			"capital": "Qinghai",
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "riyue-shan",
+			"name": {
+				"en": "Riyue Shan",
+				"local": "日月山"
+			},
+			"lat": 36.33,
+			"lng": 101.33,
+			"city": false,
+			"durationHours": 1.0,
+			"interests": ["nature"],
+			"themes": ["pass"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "qinghai-lake",
+			"name": {
+				"en": "Qinghai Lake",
+				"local": "青海湖"
+			},
+			"lat": 36.75,
+			"lng": 100.4,
+			"city": false,
+			"durationHours": 2.5,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "chaka",
+			"name": {
+				"en": "Chaka Salt Lake",
+				"local": "茶卡盐湖"
+			},
+			"lat": 36.7,
+			"lng": 99.08,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["nature"],
+			"themes": ["salt-lake", "sunset"],
+			"famous": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "charhan",
+			"name": {
+				"en": "Charhan Salt Lake",
+				"local": "察尔汗盐湖"
+			},
+			"lat": 36.8,
+			"lng": 95.4,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["nature"],
+			"themes": ["salt-lake"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "lonely-star",
+			"name": {
+				"en": "Lonely Star",
+				"local": "孤独之星"
+			},
+			"lat": 36.9,
+			"lng": 95.3,
+			"city": false,
+			"durationHours": 1.0,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "yardang",
+			"name": {
+				"en": "Yardang landform",
+				"local": "雅丹地貌"
+			},
+			"lat": 38.2,
+			"lng": 91.8,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": ["yardang"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "heidu-shan",
+			"name": {
+				"en": "Heidu Mountain",
+				"local": "黑独山"
+			},
+			"lat": 38.7,
+			"lng": 92.5,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "dunhuang",
+			"name": {
+				"en": "Dunhuang",
+				"local": "敦煌"
+			},
+			"lat": 40.14,
+			"lng": 94.66,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "mogao",
+			"name": {
+				"en": "Mogao Caves",
+				"local": "莫高窟"
+			},
+			"lat": 40.04,
+			"lng": 94.81,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["history"],
+			"themes": ["caves"],
+			"famous": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "mingsha",
+			"name": {
+				"en": "Mingsha Mountain",
+				"local": "鸣沙山"
+			},
+			"lat": 40.09,
+			"lng": 94.67,
+			"city": false,
+			"durationHours": 2.5,
+			"interests": ["nature"],
+			"themes": ["desert", "sunset"],
+			"famous": true,
+			"evening": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "shazhou-night-market",
+			"name": {
+				"en": "Shazhou Night Market",
+				"local": "沙州夜市"
+			},
+			"lat": 40.14,
+			"lng": 94.66,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": ["night-market"],
+			"famous": false,
+			"evening": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "silk-road-heritage-city",
+			"name": {
+				"en": "Silk Road Heritage City",
+				"local": "敦煌古城"
+			},
+			"lat": 40.12,
+			"lng": 94.64,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "yangguan",
+			"name": {
+				"en": "Yangguan",
+				"local": "阳关"
+			},
+			"lat": 39.9,
+			"lng": 93.92,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["pass"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "yumenguan",
+			"name": {
+				"en": "Yumenguan",
+				"local": "玉门关"
+			},
+			"lat": 40.35,
+			"lng": 93.85,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["pass"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "dunhuang-yadan",
+			"name": {
+				"en": "Dunhuang Yadan",
+				"local": "敦煌雅丹"
+			},
+			"lat": 40.3,
+			"lng": 93.2,
+			"city": false,
+			"durationHours": 2.0,
+			"interests": ["nature"],
+			"themes": ["yardang", "sunset"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "son-of-earth",
+			"name": {
+				"en": "Son of Earth",
+				"local": "大地之子"
+			},
+			"lat": 40.5,
+			"lng": 95.9,
+			"city": false,
+			"durationHours": 1.0,
+			"interests": ["nature"],
+			"themes": ["art"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "yulin-caves",
+			"name": {
+				"en": "Yulin Caves",
+				"local": "榆林窟"
+			},
+			"lat": 39.06,
+			"lng": 95.9,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["caves"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "jiayuguan",
+			"name": {
+				"en": "Jiayuguan",
+				"local": "嘉峪关"
+			},
+			"lat": 39.8,
+			"lng": 98.2,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["history"],
+			"themes": ["fortress"],
+			"famous": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "overhanging-wall",
+			"name": {
+				"en": "Overhanging Great Wall",
+				"local": "悬壁长城"
+			},
+			"lat": 39.85,
+			"lng": 98.37,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["great-wall"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "zhangye",
+			"name": {
+				"en": "Zhangye",
+				"local": "张掖"
+			},
+			"lat": 38.93,
+			"lng": 100.45,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "zhangye-danxia",
+			"name": {
+				"en": "Zhangye Danxia",
+				"local": "张掖丹霞"
+			},
+			"lat": 38.96,
+			"lng": 100.1,
+			"city": false,
+			"durationHours": 2.5,
+			"interests": ["nature"],
+			"themes": ["danxia", "sunset"],
+			"famous": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "mati-temple",
+			"name": {
+				"en": "Mati Temple",
+				"local": "马蹄寺"
+			},
+			"lat": 38.45,
+			"lng": 100.0,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "qilian-steppe",
+			"name": {
+				"en": "Qilian Great Steppe",
+				"local": "祁连大草原"
+			},
+			"lat": 38.2,
+			"lng": 100.25,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "dongguan-mosque",
+			"name": {
+				"en": "Dongguan Great Mosque",
+				"local": "东关清真大寺"
+			},
+			"lat": 36.62,
+			"lng": 101.79,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["mosque"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "kumbum",
+			"name": {
+				"en": "Kumbum Monastery",
+				"local": "塔尔寺"
+			},
+			"lat": 36.46,
+			"lng": 101.57,
+			"city": false,
+			"durationHours": 2.5,
+			"interests": ["history"],
+			"themes": ["monastery"],
+			"famous": true,
+			"sources": ["zhongguo-hexi"]
+		},
+		{
+			"id": "xining-wildlife-park",
+			"name": {
+				"en": "Xining Wildlife Park",
+				"local": "西宁野生动物园"
+			},
+			"lat": 36.6,
+			"lng": 101.72,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": ["animals"],
+			"famous": false,
+			"sources": ["zhongguo-hexi"]
+		}
+	]
+}
