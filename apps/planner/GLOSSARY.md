@@ -138,7 +138,7 @@ _Avoid_: Suggestion, tip
 One number that compares Itineraries: the Ratings of the Places visited, minus the Long travel cost. An Excluded Famous sight counts 0. Timing never changes it.
 
 **Long travel cost**:
-Points lost for a Day with more than a Half day of Transfers and little to see on it.
+Points lost for a Day with more than a Half day of Transfers and little to see on it: 3 by road or 2 by plane, minus 1 for each Place visited that Day, Cities too. A Place the Day only arrives at does not count. Nothing is lost when one Place visited that Day is rated 4, or two are rated 3.
 
 ## Timing
 
