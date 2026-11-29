@@ -67,10 +67,23 @@ export function stayKeys(region: Region, state: State): string[] {
 	return open.filter((key) => stays.get(key)!.places.some((place) => !state.seen.has(place)));
 }
 
+/** Whether the route can still go from `hub` to `exit` with the Ways not used yet. */
+export function canReach(region: Region, hub: string, exit: string, used: Set<string>): boolean {
+	const found = new Set([hub]);
+	for (const next of found) {
+		if (next === exit) return true;
+		for (const way of region.tree.ways)
+			if (way.from === next && !used.has(way.key)) found.add(way.to);
+	}
+	return false;
+}
+
 function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 	const index = indexOf(region);
 	const open = (index.decision('way', state.hub)?.options ?? []).filter(
-		(key) => !state.usedWays.has(key) && index.reach(index.ways.get(key)!.to).has(state.exit)
+		(key) =>
+			!state.usedWays.has(key) &&
+			canReach(region, index.ways.get(key)!.to, state.exit, new Set([...state.usedWays, key]))
 	);
 	const hubHasNew = (hub: string) =>
 		!seen.has(hub) ||

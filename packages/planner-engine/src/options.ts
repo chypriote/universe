@@ -2,8 +2,9 @@ import { daysOf, itineraryOf, type Itinerary } from './itinerary';
 import { ratingOf } from './rating';
 import { scoreOf } from './score';
 import { flagsOf } from './timing';
-import type { Region } from './schema';
-import { FINISH, offered, stageOf, stateOf } from './state';
+import { transferOrEstimate } from './transfers';
+import type { Region, Way } from './schema';
+import { FINISH, canReach, offered, stageOf, stateOf } from './state';
 import { indexOf } from './tree';
 import type { Trip } from './trip';
 
@@ -61,13 +62,52 @@ function laterPlaces(region: Region, trip: Trip): Set<string> {
 		}
 		for (const key of index.decision('way', hub)?.options ?? []) {
 			const way = index.ways.get(key)!;
-			if (state.usedWays.has(key) || stayed.has(way.to) || !index.reach(way.to).has(state.exit))
+			if (
+				state.usedWays.has(key) ||
+				stayed.has(way.to) ||
+				!canReach(region, way.to, state.exit, new Set([...state.usedWays, key]))
+			)
 				continue;
 			way.places.forEach((p) => found.add(p));
 			queue.push([way.to, true]);
 		}
 	}
 	for (const place of trip.removed) found.delete(place);
+	return found;
+}
+
+const exitCache = new WeakMap<Region, Map<string, Map<string, number>>>();
+
+/** For each Hub, the fewest Half days of Transfers on any chain of Ways to the exit Gate. */
+function halfDaysToExit(region: Region, exit: string): Map<string, number> {
+	const byExit = exitCache.get(region) ?? new Map<string, Map<string, number>>();
+	exitCache.set(region, byExit);
+	const known = byExit.get(exit);
+	if (known) return known;
+	const weight = (way: Way) =>
+		[way.from, ...way.places, way.to].reduce(
+			(sum, place, at, chain) =>
+				at === 0
+					? sum
+					: sum +
+						(transferOrEstimate(region.transfers, region.places, chain[at - 1], place)?.halfDays ??
+							0),
+			0
+		);
+	const found = new Map([[exit, 0]]);
+	for (let grew = true; grew;) {
+		grew = false;
+		for (const way of region.tree.ways) {
+			const after = found.get(way.to);
+			if (after === undefined) continue;
+			const total = after + weight(way);
+			if (total < (found.get(way.from) ?? Infinity)) {
+				found.set(way.from, total);
+				grew = true;
+			}
+		}
+	}
+	byExit.set(exit, found);
 	return found;
 }
 
@@ -86,26 +126,52 @@ export function completeTrip(region: Region, from: Trip): Trip | undefined {
 	);
 	const cost = (itinerary: Itinerary) =>
 		itinerary.halfDays + EXCLUDED_COST * itinerary.places.filter((p) => excluded.has(p)).length;
-	let best: { trip: Trip; cost: number } | undefined;
-	let nodes = 0;
-	const go = (trip: Trip) => {
-		if (++nodes > CAP) return;
-		const itinerary = itineraryOf(region, trip);
-		const spent = cost(itinerary);
-		if (best && spent >= best.cost) return;
-		const stage = stageOf(region, stateOf(region, trip));
-		if (stage === 'done') {
-			best = { trip, cost: spent };
-			return;
+	// A* search: Half days only grow along a route, and `toExit` never overestimates what is left,
+	// so the first finished trip out of the queue is the shortest.
+	const toExit = halfDaysToExit(region, stateOf(region, from).exit);
+	const queue: { trip: Trip; cost: number }[] = [];
+	const enqueue = (trip: Trip, spent: number) => {
+		const rank = spent + (toExit.get(stateOf(region, trip).hub) ?? 0);
+		let low = 0;
+		let high = queue.length;
+		while (low < high) {
+			const mid = (low + high) >> 1;
+			if (queue[mid].cost <= rank) low = mid + 1;
+			else high = mid;
 		}
-		const next = offered(region, trip)
-			.map((key) => ({ trip: push(trip, key), key }))
-			.map((n) => ({ ...n, cost: cost(itineraryOf(region, n.trip)) }))
-			.sort((a, b) => Number(b.key === FINISH) - Number(a.key === FINISH) || a.cost - b.cost);
-		for (const option of stage === 'stay' ? next.slice(0, 1) : next) go(option.trip);
+		queue.splice(low, 0, { trip, cost: rank });
 	};
-	go(from);
-	return best?.trip;
+	// Two trips at the same point of the Tree, with the same Places seen and the same Half day, have
+	// the same ways to finish: only the cheaper one goes on.
+	const done = new Set<string>();
+	enqueue(from, cost(itineraryOf(region, from)));
+	for (let nodes = 0; queue.length > 0 && nodes < CAP; nodes++) {
+		const { trip } = queue.shift()!;
+		const itinerary = itineraryOf(region, trip);
+		const state = stateOf(region, trip);
+		const stage = stageOf(region, state);
+		if (stage === 'done') return trip;
+		const at = [
+			stage,
+			state.hub,
+			itinerary.halfDays % 2,
+			[...state.usedWays].sort(),
+			[...state.usedStays].sort(),
+			[...state.stayedHubs].sort(),
+			[...state.seen].sort(),
+			[...itinerary.places].sort()
+		].join('|');
+		if (done.has(at)) continue;
+		done.add(at);
+		const next = offered(region, trip).map((key) => {
+			const after = push(trip, key);
+			return { trip: after, cost: cost(itineraryOf(region, after)) };
+		});
+		// At "How long?", only the shortest Stay.
+		const picked = stage === 'stay' ? next.sort((a, b) => a.cost - b.cost).slice(0, 1) : next;
+		for (const option of picked) enqueue(option.trip, option.cost);
+	}
+	return undefined;
 }
 
 /** Half days of the shortest way to finish from this trip, or undefined. */
