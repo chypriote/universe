@@ -170,7 +170,7 @@
 			"lat": 12.55,
 			"lng": 22.7,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 4,
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,

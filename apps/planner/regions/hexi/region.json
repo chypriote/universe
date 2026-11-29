@@ -399,7 +399,7 @@
 			"lat": 40.12,
 			"lng": 94.64,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"history"
 			],
@@ -429,7 +429,7 @@
 			"lat": 39.9,
 			"lng": 93.92,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"history"
 			],
@@ -461,7 +461,7 @@
 			"lat": 40.35,
 			"lng": 93.85,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"history"
 			],
@@ -493,7 +493,7 @@
 			"lat": 40.3,
 			"lng": 93.2,
 			"city": false,
-			"durationHours": 2.5,
+			"durationHours": 2,
 			"interests": [
 				"nature"
 			],
@@ -502,7 +502,7 @@
 				"sunset"
 			],
 			"famous": false,
-			"evening": false,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1122,6 +1122,20 @@
 			"mode": "car",
 			"hours": 0.5,
 			"source": "not checked"
+		},
+		{
+			"from": "chaka",
+			"to": "lonely-star",
+			"mode": "car",
+			"hours": 5.5,
+			"source": "not checked"
+		},
+		{
+			"from": "charhan",
+			"to": "yardang",
+			"mode": "car",
+			"hours": 5,
+			"source": "not checked"
 		}
 	],
 	"guides": [
@@ -1223,20 +1237,10 @@
 		],
 		"stays": [
 			{
-				"key": "stay.xining.xining-wildlife-park",
-				"textKey": "stay.xining",
-				"hub": "xining",
-				"nights": 1,
-				"places": [
-					"dongguan-mosque",
-					"xining-wildlife-park"
-				]
-			},
-			{
 				"key": "stay.xining.kumbum",
 				"textKey": "stay.xining",
 				"hub": "xining",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"dongguan-mosque",
 					"xining-wildlife-park",
@@ -1244,17 +1248,18 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.mingsha",
+				"key": "stay.dunhuang.silk-road-heritage-city",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 1,
 				"places": [
 					"shazhou-night-market",
-					"mingsha"
+					"mingsha",
+					"silk-road-heritage-city"
 				]
 			},
 			{
-				"key": "stay.dunhuang.mogao",
+				"key": "stay.dunhuang.yangguan",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 2,
@@ -1262,28 +1267,15 @@
 					"shazhou-night-market",
 					"mingsha",
 					"silk-road-heritage-city",
-					"mogao"
-				]
-			},
-			{
-				"key": "stay.dunhuang.yumenguan",
-				"textKey": "stay.dunhuang",
-				"hub": "dunhuang",
-				"nights": 3,
-				"places": [
-					"shazhou-night-market",
-					"mingsha",
-					"silk-road-heritage-city",
 					"mogao",
-					"yangguan",
-					"yumenguan"
+					"yangguan"
 				]
 			},
 			{
 				"key": "stay.dunhuang.dunhuang-yadan",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
-				"nights": 4,
+				"nights": 3,
 				"places": [
 					"shazhou-night-market",
 					"mingsha",
@@ -1386,7 +1378,6 @@
 				"kind": "stay",
 				"hub": "xining",
 				"options": [
-					"stay.xining.xining-wildlife-park",
 					"stay.xining.kumbum"
 				]
 			},
@@ -1406,9 +1397,8 @@
 				"kind": "stay",
 				"hub": "dunhuang",
 				"options": [
-					"stay.dunhuang.mingsha",
-					"stay.dunhuang.mogao",
-					"stay.dunhuang.yumenguan",
+					"stay.dunhuang.silk-road-heritage-city",
+					"stay.dunhuang.yangguan",
 					"stay.dunhuang.dunhuang-yadan"
 				]
 			},

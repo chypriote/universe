@@ -1,9 +1,9 @@
 import {
-	DAY_HOURS,
 	baseRating,
 	bestTransfer,
 	parseRegion,
 	parseResearch,
+	stayNights,
 	transferOrEstimate,
 	type Guide,
 	type Region,
@@ -101,18 +101,6 @@ function wayPlaces(runs: Run[], from: number, to: number): string[] {
 	return places.filter((id, index) => id !== (index === 0 ? runs[from].city : places[index - 1]));
 }
 
-function stayNights(research: Research, hub: string, places: string[]): number {
-	const duration = (id: string) => research.places.find((place) => place.id === id)!.durationHours;
-	let hours = duration(hub);
-	for (const id of places) {
-		const out = transferOrEstimate(research.transfers, research.places, hub, id);
-		const back = transferOrEstimate(research.transfers, research.places, id, hub);
-		if (!out || !back) throw new Error(`No Transfer between "${hub}" and "${id}"`);
-		hours += out.hours + duration(id) + back.hours;
-	}
-	return Math.max(1, Math.ceil(hours / DAY_HOURS - 1e-9));
-}
-
 function buildStays(research: Research, allRuns: Run[][], hub: string): Stay[] {
 	const runs = allRuns.flatMap((list) => list.filter((run) => run.city === hub));
 	const tripHours = (id: string) =>
@@ -127,7 +115,7 @@ function buildStays(research: Research, allRuns: Run[][], hub: string): Stay[] {
 	const byNights = new Map<number, Stay>();
 	for (let k = 0; k <= around.length; k++) {
 		const places = around.slice(0, k);
-		const nights = stayNights(research, hub, places);
+		const nights = stayNights(research.places, research.transfers, hub, places);
 		byNights.set(nights, {
 			// A Stay adds the nearest Day trips first: the last one names it.
 			key: `stay.${hub}.${places.at(-1) ?? 'hub'}`,

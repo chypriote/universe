@@ -1,7 +1,7 @@
-import { transferOrEstimate, type Leg } from './transfers';
-import { DAY_HOURS, EVENING_HOURS, halfDaysOf } from './time';
+import { bestTransfer, transferOrEstimate, type Leg } from './transfers';
+import { DAY_HOURS, EVENING_HOURS, halfDaysOf, HUB_VISIT_MAX_HOURS } from './time';
 import { addDays } from './timing';
-import type { Region } from './schema';
+import type { Place, Region, Transfer } from './schema';
 import { GATES_SEPARATOR, type Trip } from './trip';
 import { indexOf } from './tree';
 
@@ -42,6 +42,64 @@ export const daysOf = (halfDays: number) => halfDays / 2;
 
 const EPSILON = 1e-9;
 
+type Spot = Pick<Place, 'id' | 'lat' | 'lng' | 'durationHours'>;
+
+/**
+ * The Hub visit, then Day trips one after another: the car goes back to the Hub only when that is
+ * quicker. A Place chains from the one before when a Transfer row links them, or when both are car
+ * trips. `withHub` is false when the Hub was seen already.
+ */
+export function stayRoute(
+	spots: Spot[],
+	transfers: Transfer[],
+	hub: string,
+	ids: string[],
+	withHub: boolean
+): Item[] {
+	const spot = (id: string) => spots.find((p) => p.id === id)!;
+	const go = (from: string, to: string): Leg => {
+		const found = transferOrEstimate(transfers, spots, from, to);
+		if (!found) throw new Error(`No Transfer between "${from}" and "${to}"`);
+		return found;
+	};
+	const items: Item[] = [];
+	if (withHub)
+		items.push({
+			kind: 'visit',
+			place: hub,
+			hours: Math.min(spot(hub).durationHours, HUB_VISIT_MAX_HOURS)
+		});
+	let at = hub;
+	for (const place of ids) {
+		const out = go(hub, place);
+		const back = at === hub ? undefined : go(at, hub);
+		const direct = back && go(at, place);
+		const known = back && bestTransfer(transfers, at, place);
+		const cars = [out, back].every((l) => l?.mode === 'car');
+		const chained = back && direct && (known || cars) && direct.hours <= back.hours + out.hours;
+		if (!back || chained) items.push({ kind: 'transfer', ...(chained ? direct : out) });
+		else items.push({ kind: 'transfer', ...back }, { kind: 'transfer', ...out });
+		items.push({ kind: 'visit', place, hours: spot(place).durationHours });
+		at = place;
+	}
+	if (at !== hub) items.push({ kind: 'transfer', ...go(at, hub) });
+	return items;
+}
+
+/** Nights of a Stay: its Days, at least one. */
+export function stayNights(
+	spots: Spot[],
+	transfers: Transfer[],
+	hub: string,
+	ids: string[]
+): number {
+	const hours = stayRoute(spots, transfers, hub, ids, true).reduce(
+		(sum, item) => sum + item.hours,
+		0
+	);
+	return Math.max(1, Math.ceil(halfDaysOf(hours) / 2));
+}
+
 function stayItems(
 	region: Region,
 	hub: string,
@@ -49,20 +107,10 @@ function stayItems(
 	seen: Set<string>,
 	removed: Set<string>
 ): Item[] {
-	const index = indexOf(region);
-	const items: Item[] = [];
-	const visit = (place: string) => {
-		seen.add(place);
-		items.push({ kind: 'visit', place, hours: index.place(place).durationHours });
-	};
-	if (!seen.has(hub) && !removed.has(hub)) visit(hub);
-	for (const place of places) {
-		if (seen.has(place) || removed.has(place)) continue;
-		items.push({ kind: 'transfer', ...leg(region, hub, place) });
-		visit(place);
-		items.push({ kind: 'transfer', ...leg(region, place, hub) });
-	}
-	return items;
+	const ids = places.filter((place) => !seen.has(place) && !removed.has(place));
+	const withHub = !seen.has(hub) && !removed.has(hub);
+	for (const place of withHub ? [hub, ...ids] : ids) seen.add(place);
+	return stayRoute(region.places, region.transfers, hub, ids, withHub);
 }
 
 function wayItems(

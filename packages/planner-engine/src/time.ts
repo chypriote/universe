@@ -10,7 +10,12 @@ export const HALF_DAY_HOURS = DAY_HOURS / 2;
 /** After the daytime, 19:00 to 22:00 holds one evening Place. */
 export const EVENING_HOURS = 3;
 
+/** A Hub's own visit counts at most this long: the rest happens while arriving and going to Places. */
+export const HUB_VISIT_MAX_HOURS = 1;
+/** Hours past a Half day that do not yet make another one. */
+export const ROUNDING_TOLERANCE_HOURS = 0.5;
+
 /** Half days that a number of daytime hours takes, rounded up once at the end. */
 export function halfDaysOf(hours: number): number {
-	return Math.max(0, Math.ceil(hours / HALF_DAY_HOURS - EPSILON));
+	return Math.max(0, Math.ceil((hours - ROUNDING_TOLERANCE_HOURS) / HALF_DAY_HOURS - EPSILON));
 }

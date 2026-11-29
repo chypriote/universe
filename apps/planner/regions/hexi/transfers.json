@@ -250,5 +250,19 @@
 		"mode": "car",
 		"hours": 0.5,
 		"source": "not checked"
+	},
+	{
+		"from": "chaka",
+		"to": "lonely-star",
+		"mode": "car",
+		"hours": 5.5,
+		"source": "not checked"
+	},
+	{
+		"from": "charhan",
+		"to": "yardang",
+		"mode": "car",
+		"hours": 5.0,
+		"source": "not checked"
 	}
 ]

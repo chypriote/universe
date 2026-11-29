@@ -91,11 +91,11 @@ describe('walking the Tree', () => {
 		const days = Object.fromEntries(options(atHarbor).map((option) => [option.key, option.days]));
 		expect(days).toEqual({
 			'way.harbor.inland-town.cliff-path.fishing-village': 1.5,
-			'way.harbor.inland-town.cliff-path': 1,
+			'way.harbor.inland-town.cliff-path': 1.5,
 			'way.harbor.inland-town.direct': 0.5,
-			'way.harbor.peak-city.direct': 0
+			'way.harbor.peak-city.direct': 0.5
 		});
-		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(5);
+		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(4.5);
 	});
 
 	it('puts an evening Place in the evening, outside the hours of the Day', () => {
@@ -125,8 +125,8 @@ describe('walking the Tree', () => {
 			region,
 			walk(['way.inland-town.peak-city.mountain-pass'], atInland)
 		).itinerary;
-		// 2 h of road to the pass, a visit of 1 h, 3 h to the city
-		expect(after.hours).toBe(before.hours + 6);
+		// 2 h of road to the pass, a visit of 1 h, 4.5 h to the city
+		expect(after.hours).toBe(before.hours + 7.5);
 		expect(after.halfDays).toBe(Math.ceil(after.hours / HALF_DAY_HOURS));
 	});
 });

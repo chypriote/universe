@@ -24,14 +24,14 @@
 		"from": "beijing",
 		"to": "summer-palace",
 		"mode": "car",
-		"hours": 0.9,
+		"hours": 1,
 		"source": "not checked"
 	},
 	{
 		"from": "beijing",
 		"to": "mutianyu",
 		"mode": "car",
-		"hours": 1.5,
+		"hours": 2,
 		"source": "not checked"
 	},
 	{
@@ -262,8 +262,8 @@
 		"from": "jiuzhaigou",
 		"to": "chengdu",
 		"mode": "train",
-		"hours": 2.27,
-		"source": "zhongguo-middle-kingdom"
+		"hours": 7,
+		"source": "not checked"
 	},
 	{
 		"from": "chengdu",
@@ -276,22 +276,22 @@
 		"from": "chengdu",
 		"to": "leshan-grand-buddha",
 		"mode": "train",
-		"hours": 0.77,
-		"source": "zhongguo-middle-kingdom"
+		"hours": 2,
+		"source": "not checked"
 	},
 	{
 		"from": "leshan-grand-buddha",
 		"to": "chaotianmen-square",
 		"mode": "train",
-		"hours": 2.47,
-		"source": "zhongguo-middle-kingdom"
+		"hours": 2,
+		"source": "not checked"
 	},
 	{
 		"from": "leshan-grand-buddha",
 		"to": "chongqing",
 		"mode": "train",
-		"hours": 2.47,
-		"source": "zhongguo-middle-kingdom"
+		"hours": 2,
+		"source": "not checked"
 	},
 	{
 		"from": "chengdu",
@@ -578,6 +578,55 @@
 		"to": "qiushui-square",
 		"mode": "car",
 		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "giant-wild-goose-pagoda",
+		"to": "chengdu",
+		"mode": "train",
+		"hours": 3.87,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "tianmen-fox-fairy",
+		"mode": "train",
+		"hours": 4.8,
+		"source": "not checked"
+	},
+	{
+		"from": "golden-whip-stream",
+		"to": "changsha",
+		"mode": "train",
+		"hours": 3.27,
+		"source": "not checked"
+	},
+	{
+		"from": "huangshizhai",
+		"to": "changsha",
+		"mode": "train",
+		"hours": 3.37,
+		"source": "not checked"
+	},
+	{
+		"from": "bayi-square-changsha",
+		"to": "nanchang",
+		"mode": "train",
+		"hours": 1.53,
+		"source": "not checked"
+	},
+	{
+		"from": "du-fu-jiangge",
+		"to": "nanchang",
+		"mode": "train",
+		"hours": 1.53,
+		"source": "not checked"
+	},
+	{
+		"from": "wen-heyou",
+		"to": "nanchang",
+		"mode": "train",
+		"hours": 1.53,
 		"source": "not checked"
 	}
 ]
