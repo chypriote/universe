@@ -278,6 +278,32 @@ describe('dead ends', () => {
 	});
 });
 
+describe('the Way to the exit Gate', () => {
+	it('is offered even when all its Places are seen and another Way has something new', () => {
+		const shortcut = 'way.inland-town.harbor.shortcut';
+		const toy = JSON.parse(JSON.stringify(region)) as typeof region;
+		toy.tree.ways.push({
+			key: shortcut,
+			from: 'inland-town',
+			to: 'harbor',
+			places: ['cliff-path']
+		} as (typeof toy.tree.ways)[number]);
+		const decision = toy.tree.decisions.find((d) => d.kind === 'way' && d.hub === 'inland-town')!;
+		decision.options.push(shortcut);
+		const trip = walk(
+			[
+				gatesKey('harbor', 'harbor'),
+				'stay.harbor.lighthouse',
+				'way.harbor.inland-town.cliff-path.fishing-village',
+				'stay.inland-town.salt-lake'
+			],
+			newTrip('toy'),
+			toy
+		);
+		expect(options(trip, toy).map((option) => option.key)).toContain(shortcut);
+	});
+});
+
 describe('back at a Hub already stayed in', () => {
 	it('offers the Stays with a new Place and one Stay with nothing new', () => {
 		const back = walk([
