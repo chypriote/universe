@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest';
 import {
 	FINISH,
 	answer,
+	applyFix,
 	configure,
+	fixes,
 	gatesKey,
 	newTrip,
 	parseRegion,
+	rate,
 	transferOrEstimate,
 	view
 } from '@universe/planner-engine';
@@ -133,5 +136,51 @@ describe('the Xinjiang Region', () => {
 		const src = new URL('../../../packages/planner-engine/src/', import.meta.url);
 		for (const name of readdirSync(src))
 			expect(readFileSync(new URL(name, src), 'utf8')).not.toMatch(/xinjiang/i);
+	});
+});
+
+describe('walking the Xinjiang Tree', () => {
+	const walkKeys = (keys: string[], tripLength = { min: 0, max: 60 }) =>
+		keys.reduce(
+			(t, key) => answer(region, t, key),
+			configure(region, newTrip('xinjiang'), { tripLength })
+		);
+
+	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
+		const trip = walkKeys([
+			gatesKey('urumqi', 'yining'),
+			'stay.urumqi.8',
+			'way.urumqi.turpan.east8',
+			'stay.turpan.1',
+			'way.turpan.urumqi.draft28'
+		]);
+		const decision = view(region, trip).decision;
+		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
+		const direct = region.tree.ways.filter(
+			(way) => way.from === 'urumqi' && way.places.length === 0
+		);
+		for (const to of ['yining', 'burqin', 'hami'])
+			expect(keys).toContain(direct.find((way) => way.to === to)?.key);
+	});
+
+	it('gives Fixes that apply on a guide path with Stays the page does not ask', () => {
+		const guide = region.guides.find((g) => g.id === 'own22')!;
+		const keys = pathOf(region, guide);
+		const hub = (key: string) => region.tree.stays.find((s) => s.key === key)!.hub;
+		const done = rate(
+			region,
+			walkKeys([gatesKey(hub(keys[0]), hub(keys[keys.length - 1])), ...keys, FINISH], {
+				min: 21,
+				max: 28
+			}),
+			'wucaitan',
+			4
+		);
+		const before = view(region, done).itinerary.places;
+		const found = fixes(region, done);
+		expect(found.some((fix) => fix.kind === 'remove')).toBe(true);
+		for (const fix of found) expect(() => applyFix(region, done, fix)).not.toThrow();
+		const add = found.find((fix) => fix.kind === 'add' && fix.place === 'wucaitan');
+		if (add) expect(add.lost.length).toBeLessThan(before.length / 4);
 	});
 });
