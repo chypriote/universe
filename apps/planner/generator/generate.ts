@@ -15,6 +15,10 @@ import {
 
 const MAX_OPTIONS = 4;
 
+/** A Way Key names its Places in order, or `direct`, so it stays the same when the guides change. */
+const wayKey = (from: string, to: string, places: string[]) =>
+	`way.${from}.${to}.${places.length > 0 ? places.join('.') : 'direct'}`;
+
 /** The nights a guide spends in one City in a row, with the Places it adds around them. */
 export type Run = { city: string; nights: number; enRoute: string[]; trips: string[] };
 
@@ -120,7 +124,8 @@ function buildStays(research: Research, allRuns: Run[][], hub: string): Stay[] {
 		const places = around.slice(0, k);
 		const nights = stayNights(research, hub, places);
 		byNights.set(nights, {
-			key: `stay.${hub}.${nights}`,
+			// A Stay adds the nearest Day trips first: the last one names it.
+			key: `stay.${hub}.${places.at(-1) ?? 'hub'}`,
 			textKey: `stay.${hub}`,
 			hub,
 			nights,
@@ -154,64 +159,37 @@ export function buildTree(research: Research): Tree {
 	]);
 
 	const ways: { way: Way; used: number }[] = [];
-	const addWay = (way: Way, guideId: string) => {
-		const same = ways.find(
-			(w) =>
-				w.way.from === way.from && w.way.to === way.to && w.way.places.join() === way.places.join()
-		);
+	const addWay = (way: Way) => {
+		const key = wayKey(way.from, way.to, way.places);
+		const same = ways.find((w) => w.way.key === key);
 		if (same) same.used += 1;
-		else {
-			let key = `way.${way.from}.${way.to}.${guideId}`;
-			for (let n = 2; ways.some((w) => w.way.key === key); n++)
-				key = `way.${way.from}.${way.to}.${guideId}-${n}`;
-			ways.push({ way: { ...way, key }, used: 1 });
-		}
+		else ways.push({ way: { ...way, key }, used: 1 });
 	};
 	research.guides.forEach((guide, index) => {
 		const runs = allRuns[index];
 		const hubRuns = runs.flatMap((run, at) => (hubSet.has(run.city) ? [at] : []));
 		for (let h = 0; h + 1 < hubRuns.length; h++) {
 			const [a, b] = [hubRuns[h], hubRuns[h + 1]];
-			addWay(
-				{ key: '', from: runs[a].city, to: runs[b].city, places: wayPlaces(runs, a, b) },
-				guide.id
-			);
+			addWay({ key: '', from: runs[a].city, to: runs[b].city, places: wayPlaces(runs, a, b) });
 		}
 	});
 	// A Way that stops early: the Places of a Route guide Way up to one, then straight to the end Hub.
 	for (const { way } of [...ways]) {
-		const [, ...guide] = way.key.split(`way.${way.from}.${way.to}.`);
 		for (let k = 1; k < way.places.length; k++) {
 			const places = way.places.slice(0, k);
 			const last = places[k - 1];
-			const taken = ways.some(
-				(w) =>
-					w.way.from === way.from && w.way.to === way.to && w.way.places.join() === places.join()
-			);
-			if (last === way.to || taken) continue;
+			const key = wayKey(way.from, way.to, places);
+			if (last === way.to || ways.some((w) => w.way.key === key)) continue;
 			if (!transferOrEstimate(research.transfers, research.places, last, way.to)) continue;
-			// A Way that passes a Place twice stops early there twice.
-			let key = `way.${way.from}.${way.to}.${guide.join()}.${last}`;
-			for (let n = 2; ways.some((w) => w.way.key === key); n++)
-				key = `way.${way.from}.${way.to}.${guide.join()}.${last}-${n}`;
-			ways.push({
-				way: {
-					key,
-					from: way.from,
-					to: way.to,
-					places
-				},
-				used: 0
-			});
+			ways.push({ way: { key, from: way.from, to: way.to, places }, used: 0 });
 		}
 	}
 	for (const from of capitals) {
 		for (const to of capitals) {
-			const open = ways.some(
-				(w) => w.way.from === from && w.way.to === to && w.way.places.length === 0
-			);
+			const key = wayKey(from, to, []);
+			const open = ways.some((w) => w.way.key === key);
 			if (from !== to && !open && bestTransfer(research.transfers, from, to)) {
-				ways.push({ way: { key: `way.${from}.${to}.direct`, from, to, places: [] }, used: 0 });
+				ways.push({ way: { key, from, to, places: [] }, used: 0 });
 			}
 		}
 	}

@@ -166,7 +166,7 @@ _Avoid_: Guide, recommendation
 ## Texts
 
 **Key**:
-The machine name of what a text is about, for example a Hub's Stay or a Way. The generator makes Keys and no text. A Key is built from Place ids, so it stays the same when the generator runs again.
+The machine name of what a text is about, for example a Hub's Stay or a Way. The generator makes Keys and no text. A Key is built from Place ids, so it stays the same when the generator runs again or the Route guides change order: a Way Key lists its Places (`way.urumqi.yining.sayram`, or `direct`), a Stay Key names its last Day trip (`stay.urumqi.tianchi`, or `hub` for the Hub alone).
 
 **Local language**:
 The one language a Region adds to English, for example Chinese for Xinjiang. Every text has an English field and a local field.

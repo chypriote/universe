@@ -14,31 +14,44 @@ describe('generate', () => {
 	it('writes Keys and no text', () => {
 		expect(toy.texts).toEqual({});
 		expect(toy.tree.stays.map((stay) => stay.key)).toEqual([
-			'stay.harbor.1',
-			'stay.inland-town.1',
-			'stay.inland-town.3',
-			'stay.peak-city.1',
-			'stay.peak-city.2'
+			'stay.harbor.lighthouse',
+			'stay.inland-town.salt-lake',
+			'stay.inland-town.canyon',
+			'stay.peak-city.night-bazaar',
+			'stay.peak-city.glass-temple'
 		]);
 		expect(toy.tree.ways.map((way) => way.key).sort()).toEqual([
-			'way.harbor.inland-town.g1',
-			'way.harbor.inland-town.g1.cliff-path',
-			'way.harbor.inland-town.g2',
+			'way.harbor.inland-town.cliff-path',
+			'way.harbor.inland-town.cliff-path.fishing-village',
+			'way.harbor.inland-town.direct',
 			'way.harbor.peak-city.direct',
-			'way.inland-town.peak-city.g1',
+			'way.inland-town.peak-city.mountain-pass',
 			'way.peak-city.harbor.direct'
 		]);
 	});
 
 	it('makes every Route guide a full path in the Tree', () => {
 		expect(pathOf(toy, toyResearch.guides[0])).toEqual([
-			'stay.harbor.1',
-			'way.harbor.inland-town.g1',
-			'stay.inland-town.1',
-			'way.inland-town.peak-city.g1',
-			'stay.peak-city.2'
+			'stay.harbor.lighthouse',
+			'way.harbor.inland-town.cliff-path.fishing-village',
+			'stay.inland-town.salt-lake',
+			'way.inland-town.peak-city.mountain-pass',
+			'stay.peak-city.glass-temple'
 		]);
 		for (const guide of toy.guides) expect(() => pathOf(toy, guide)).not.toThrow();
+	});
+
+	it('builds Keys from Places, so the order of the Route guides does not change them', () => {
+		const reversed = generate({ ...toyResearch, guides: [...toyResearch.guides].reverse() });
+		const keys = (region: typeof toy) =>
+			[...region.tree.stays, ...region.tree.ways].map((option) => option.key).sort();
+		expect(keys(reversed)).toEqual(keys(toy));
+		expect(
+			toy.tree.ways.find((way) => way.places.join() === 'cliff-path,fishing-village')?.key
+		).toBe('way.harbor.inland-town.cliff-path.fishing-village');
+		expect(toy.tree.stays.find((stay) => stay.places.join() === 'salt-lake,canyon')?.key).toBe(
+			'stay.inland-town.canyon'
+		);
 	});
 
 	it('gives the same Keys on a second run', () => {

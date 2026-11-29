@@ -56,9 +56,9 @@ describe('texts', () => {
 	it('titles a Stay back at a Hub by its new Places', () => {
 		const back = [
 			gatesKey('peak-city', 'peak-city'),
-			'stay.peak-city.1',
+			'stay.peak-city.night-bazaar',
 			'way.peak-city.harbor.direct',
-			'stay.harbor.1',
+			'stay.harbor.lighthouse',
 			'way.harbor.peak-city.direct'
 		].reduce((trip, key) => answer(region, trip, key), newTrip(region.id));
 		const current = view(region, back);

@@ -85,25 +85,25 @@ describe('the Xinjiang Region', () => {
 	it('offers the direct Way from Tashkurgan back to Kashgar after a Stay that saw its Places', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.1',
-			'way.kashgar.tashkurgan.south8',
-			'stay.tashkurgan.3'
+			'stay.kashgar.hub',
+			'way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman',
+			'stay.tashkurgan.khunjerab'
 		].reduce(
 			(t, key) => answer(region, t, key),
 			configure(region, newTrip('xinjiang'), { tripLength: { min: 0, max: 60 } })
 		);
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
-		expect(keys).toContain('way.tashkurgan.kashgar.own22');
+		expect(keys).toContain('way.tashkurgan.kashgar.direct');
 	});
 
 	it('does not ask for a Stay again at a Hub already stayed in with nothing new to see', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.3',
-			'way.kashgar.tashkurgan.south8',
-			'stay.tashkurgan.3',
-			'way.tashkurgan.kashgar.south8.aoyitake'
+			'stay.kashgar.simuhana',
+			'way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman',
+			'stay.tashkurgan.khunjerab',
+			'way.tashkurgan.kashgar.aoyitake'
 		].reduce(
 			(t, key) => answer(region, t, key),
 			configure(region, newTrip('xinjiang'), { tripLength: { min: 21, max: 28 } })
@@ -115,10 +115,10 @@ describe('the Xinjiang Region', () => {
 	it('does not list a Place as missed when the Option still reaches it later', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.3',
-			'way.kashgar.tashkurgan.south8',
-			'stay.tashkurgan.3',
-			'way.tashkurgan.kashgar.south8.aoyitake'
+			'stay.kashgar.simuhana',
+			'way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman',
+			'stay.tashkurgan.khunjerab',
+			'way.tashkurgan.kashgar.aoyitake'
 		].reduce(
 			(t, key) => answer(region, t, key),
 			configure(region, newTrip('xinjiang'), { tripLength: { min: 21, max: 28 } })
@@ -126,13 +126,13 @@ describe('the Xinjiang Region', () => {
 		const decision = view(region, trip).decision;
 		const kuqa =
 			decision?.kind === 'way'
-				? decision.options.find((o) => o.key === 'way.kashgar.kuqa.draft28')
+				? decision.options.find((o) => o.key === 'way.kashgar.kuqa.direct')
 				: undefined;
 		expect(kuqa).toMatchObject({ kind: 'way', misses: [] });
 	});
 
 	it('offers a Way that stops at Aoyitake and drives straight to Kashgar, with an estimated time', () => {
-		const way = region.tree.ways.find((w) => w.key === 'way.tashkurgan.kashgar.south8.aoyitake');
+		const way = region.tree.ways.find((w) => w.key === 'way.tashkurgan.kashgar.aoyitake');
 		expect(way).toMatchObject({ from: 'tashkurgan', to: 'kashgar', places: ['aoyitake'] });
 		const leg = transferOrEstimate(region.transfers, region.places, 'aoyitake', 'kashgar');
 		expect(leg?.hours).toBeGreaterThan(1.2);
@@ -166,10 +166,10 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
 		const trip = walkKeys([
 			gatesKey('urumqi', 'yining'),
-			'stay.urumqi.7',
-			'way.urumqi.turpan.east8',
-			'stay.turpan.1',
-			'way.turpan.urumqi.draft28'
+			'stay.urumqi.sayram',
+			'way.urumqi.turpan.direct',
+			'stay.turpan.hub',
+			'way.turpan.urumqi.kumtag'
 		]);
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
@@ -204,9 +204,9 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
 			gatesKey('yining', 'kashgar'),
-			'stay.yining.3',
-			'way.yining.kuqa.own22',
-			'stay.kuqa.1'
+			'stay.yining.xiata',
+			'way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon',
+			'stay.kuqa.kuqa-canyon'
 		]);
 		const started = Date.now();
 		const decision = view(region, trip).decision;
@@ -219,16 +219,16 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers no Way back out of the exit Gate that needs a Way already used', () => {
 		const trip = walkKeys([
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.1',
-			'way.kashgar.kuqa.draft28',
-			'stay.kuqa.1',
-			'way.kuqa.kashgar.own22',
-			'stay.kashgar.3'
+			'stay.kashgar.hub',
+			'way.kashgar.kuqa.direct',
+			'stay.kuqa.kuqa-canyon',
+			'way.kuqa.kashgar.direct',
+			'stay.kashgar.simuhana'
 		]);
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
 		expect(keys).toContain(FINISH);
-		expect(keys).not.toContain('way.kashgar.turpan.own22');
+		expect(keys).not.toContain('way.kashgar.turpan.urumqi');
 	});
 
 	it('lets the Visitor click every Route guide to its end with the Options the page offers', () => {

@@ -1222,7 +1222,7 @@
 		],
 		"stays": [
 			{
-				"key": "stay.xining.1",
+				"key": "stay.xining.xining-wildlife-park",
 				"textKey": "stay.xining",
 				"hub": "xining",
 				"nights": 1,
@@ -1232,7 +1232,7 @@
 				]
 			},
 			{
-				"key": "stay.xining.2",
+				"key": "stay.xining.kumbum",
 				"textKey": "stay.xining",
 				"hub": "xining",
 				"nights": 2,
@@ -1243,7 +1243,7 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.1",
+				"key": "stay.dunhuang.mingsha",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 1,
@@ -1253,7 +1253,7 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.2",
+				"key": "stay.dunhuang.mogao",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 2,
@@ -1265,7 +1265,7 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.3",
+				"key": "stay.dunhuang.yumenguan",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 3,
@@ -1279,7 +1279,7 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.4",
+				"key": "stay.dunhuang.dunhuang-yadan",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 4,
@@ -1296,7 +1296,7 @@
 		],
 		"ways": [
 			{
-				"key": "way.xining.dunhuang.zhongguo-hexi-trip",
+				"key": "way.xining.dunhuang.riyue-shan.qinghai-lake.chaka.lonely-star.charhan.yardang.heidu-shan",
 				"from": "xining",
 				"to": "dunhuang",
 				"places": [
@@ -1310,7 +1310,24 @@
 				]
 			},
 			{
-				"key": "way.xining.dunhuang.zhongguo-hexi-trip.chaka",
+				"key": "way.xining.dunhuang.riyue-shan",
+				"from": "xining",
+				"to": "dunhuang",
+				"places": [
+					"riyue-shan"
+				]
+			},
+			{
+				"key": "way.xining.dunhuang.riyue-shan.qinghai-lake",
+				"from": "xining",
+				"to": "dunhuang",
+				"places": [
+					"riyue-shan",
+					"qinghai-lake"
+				]
+			},
+			{
+				"key": "way.xining.dunhuang.riyue-shan.qinghai-lake.chaka",
 				"from": "xining",
 				"to": "dunhuang",
 				"places": [
@@ -1320,30 +1337,7 @@
 				]
 			},
 			{
-				"key": "way.xining.dunhuang.zhongguo-hexi-trip.charhan",
-				"from": "xining",
-				"to": "dunhuang",
-				"places": [
-					"riyue-shan",
-					"qinghai-lake",
-					"chaka",
-					"lonely-star",
-					"charhan"
-				]
-			},
-			{
-				"key": "way.xining.dunhuang.zhongguo-hexi-trip.lonely-star",
-				"from": "xining",
-				"to": "dunhuang",
-				"places": [
-					"riyue-shan",
-					"qinghai-lake",
-					"chaka",
-					"lonely-star"
-				]
-			},
-			{
-				"key": "way.dunhuang.xining.zhongguo-hexi-trip",
+				"key": "way.dunhuang.xining.son-of-earth.yulin-caves.jiayuguan.overhanging-wall.zhangye-danxia.zhangye.mati-temple.qilian-steppe",
 				"from": "dunhuang",
 				"to": "xining",
 				"places": [
@@ -1358,38 +1352,30 @@
 				]
 			},
 			{
-				"key": "way.dunhuang.xining.zhongguo-hexi-trip.jiayuguan",
+				"key": "way.dunhuang.xining.son-of-earth",
+				"from": "dunhuang",
+				"to": "xining",
+				"places": [
+					"son-of-earth"
+				]
+			},
+			{
+				"key": "way.dunhuang.xining.son-of-earth.yulin-caves",
+				"from": "dunhuang",
+				"to": "xining",
+				"places": [
+					"son-of-earth",
+					"yulin-caves"
+				]
+			},
+			{
+				"key": "way.dunhuang.xining.son-of-earth.yulin-caves.jiayuguan",
 				"from": "dunhuang",
 				"to": "xining",
 				"places": [
 					"son-of-earth",
 					"yulin-caves",
 					"jiayuguan"
-				]
-			},
-			{
-				"key": "way.dunhuang.xining.zhongguo-hexi-trip.mati-temple",
-				"from": "dunhuang",
-				"to": "xining",
-				"places": [
-					"son-of-earth",
-					"yulin-caves",
-					"jiayuguan",
-					"overhanging-wall",
-					"zhangye-danxia",
-					"zhangye",
-					"mati-temple"
-				]
-			},
-			{
-				"key": "way.dunhuang.xining.zhongguo-hexi-trip.overhanging-wall",
-				"from": "dunhuang",
-				"to": "xining",
-				"places": [
-					"son-of-earth",
-					"yulin-caves",
-					"jiayuguan",
-					"overhanging-wall"
 				]
 			}
 		],
@@ -1399,8 +1385,8 @@
 				"kind": "stay",
 				"hub": "xining",
 				"options": [
-					"stay.xining.1",
-					"stay.xining.2"
+					"stay.xining.xining-wildlife-park",
+					"stay.xining.kumbum"
 				]
 			},
 			{
@@ -1408,10 +1394,10 @@
 				"kind": "way",
 				"hub": "xining",
 				"options": [
-					"way.xining.dunhuang.zhongguo-hexi-trip",
-					"way.xining.dunhuang.zhongguo-hexi-trip.chaka",
-					"way.xining.dunhuang.zhongguo-hexi-trip.charhan",
-					"way.xining.dunhuang.zhongguo-hexi-trip.lonely-star"
+					"way.xining.dunhuang.riyue-shan.qinghai-lake.chaka.lonely-star.charhan.yardang.heidu-shan",
+					"way.xining.dunhuang.riyue-shan",
+					"way.xining.dunhuang.riyue-shan.qinghai-lake",
+					"way.xining.dunhuang.riyue-shan.qinghai-lake.chaka"
 				]
 			},
 			{
@@ -1419,10 +1405,10 @@
 				"kind": "stay",
 				"hub": "dunhuang",
 				"options": [
-					"stay.dunhuang.1",
-					"stay.dunhuang.2",
-					"stay.dunhuang.3",
-					"stay.dunhuang.4"
+					"stay.dunhuang.mingsha",
+					"stay.dunhuang.mogao",
+					"stay.dunhuang.yumenguan",
+					"stay.dunhuang.dunhuang-yadan"
 				]
 			},
 			{
@@ -1430,10 +1416,10 @@
 				"kind": "way",
 				"hub": "dunhuang",
 				"options": [
-					"way.dunhuang.xining.zhongguo-hexi-trip",
-					"way.dunhuang.xining.zhongguo-hexi-trip.jiayuguan",
-					"way.dunhuang.xining.zhongguo-hexi-trip.mati-temple",
-					"way.dunhuang.xining.zhongguo-hexi-trip.overhanging-wall"
+					"way.dunhuang.xining.son-of-earth.yulin-caves.jiayuguan.overhanging-wall.zhangye-danxia.zhangye.mati-temple.qilian-steppe",
+					"way.dunhuang.xining.son-of-earth",
+					"way.dunhuang.xining.son-of-earth.yulin-caves",
+					"way.dunhuang.xining.son-of-earth.yulin-caves.jiayuguan"
 				]
 			}
 		]

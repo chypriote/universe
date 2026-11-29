@@ -608,35 +608,35 @@
 		"hubs": ["harbor", "inland-town", "peak-city"],
 		"stays": [
 			{
-				"key": "stay.harbor.1",
+				"key": "stay.harbor.lighthouse",
 				"textKey": "stay.harbor",
 				"hub": "harbor",
 				"nights": 1,
 				"places": ["lighthouse"]
 			},
 			{
-				"key": "stay.inland-town.1",
+				"key": "stay.inland-town.salt-lake",
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
 				"nights": 1,
 				"places": ["salt-lake"]
 			},
 			{
-				"key": "stay.inland-town.3",
+				"key": "stay.inland-town.canyon",
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
 				"nights": 3,
 				"places": ["salt-lake", "canyon"]
 			},
 			{
-				"key": "stay.peak-city.1",
+				"key": "stay.peak-city.night-bazaar",
 				"textKey": "stay.peak-city",
 				"hub": "peak-city",
 				"nights": 1,
 				"places": ["night-bazaar"]
 			},
 			{
-				"key": "stay.peak-city.2",
+				"key": "stay.peak-city.glass-temple",
 				"textKey": "stay.peak-city",
 				"hub": "peak-city",
 				"nights": 2,
@@ -645,25 +645,25 @@
 		],
 		"ways": [
 			{
-				"key": "way.harbor.inland-town.g1",
+				"key": "way.harbor.inland-town.cliff-path.fishing-village",
 				"from": "harbor",
 				"to": "inland-town",
 				"places": ["cliff-path", "fishing-village"]
 			},
 			{
-				"key": "way.inland-town.peak-city.g1",
+				"key": "way.inland-town.peak-city.mountain-pass",
 				"from": "inland-town",
 				"to": "peak-city",
 				"places": ["mountain-pass"]
 			},
 			{
-				"key": "way.harbor.inland-town.g2",
+				"key": "way.harbor.inland-town.direct",
 				"from": "harbor",
 				"to": "inland-town",
 				"places": []
 			},
 			{
-				"key": "way.harbor.inland-town.g1.cliff-path",
+				"key": "way.harbor.inland-town.cliff-path",
 				"from": "harbor",
 				"to": "inland-town",
 				"places": ["cliff-path"]
@@ -686,16 +686,16 @@
 				"key": "decide.stay.harbor",
 				"kind": "stay",
 				"hub": "harbor",
-				"options": ["stay.harbor.1"]
+				"options": ["stay.harbor.lighthouse"]
 			},
 			{
 				"key": "decide.way.harbor",
 				"kind": "way",
 				"hub": "harbor",
 				"options": [
-					"way.harbor.inland-town.g1",
-					"way.harbor.inland-town.g2",
-					"way.harbor.inland-town.g1.cliff-path",
+					"way.harbor.inland-town.cliff-path.fishing-village",
+					"way.harbor.inland-town.direct",
+					"way.harbor.inland-town.cliff-path",
 					"way.harbor.peak-city.direct"
 				]
 			},
@@ -703,19 +703,19 @@
 				"key": "decide.stay.inland-town",
 				"kind": "stay",
 				"hub": "inland-town",
-				"options": ["stay.inland-town.1", "stay.inland-town.3"]
+				"options": ["stay.inland-town.salt-lake", "stay.inland-town.canyon"]
 			},
 			{
 				"key": "decide.way.inland-town",
 				"kind": "way",
 				"hub": "inland-town",
-				"options": ["way.inland-town.peak-city.g1"]
+				"options": ["way.inland-town.peak-city.mountain-pass"]
 			},
 			{
 				"key": "decide.stay.peak-city",
 				"kind": "stay",
 				"hub": "peak-city",
-				"options": ["stay.peak-city.1", "stay.peak-city.2"]
+				"options": ["stay.peak-city.night-bazaar", "stay.peak-city.glass-temple"]
 			},
 			{
 				"key": "decide.way.peak-city",
