@@ -1,4 +1,5 @@
 import type { ZodType } from 'zod';
+import { transferOrEstimate } from './transfers';
 import { regionSchema, researchSchema, type Region, type Research } from './schema';
 
 export class RegionError extends Error {
@@ -127,7 +128,7 @@ function checkRegion(data: Region): Issue[] {
 	const { tree } = data;
 	const hubs = new Set(tree.hubs);
 	const hasTransfer = (a: string, b: string) =>
-		data.transfers.some((t) => (t.from === a && t.to === b) || (t.from === b && t.to === a));
+		transferOrEstimate(data.transfers, data.places, a, b) !== undefined;
 
 	for (const list of ['gates', 'hubs'] as const) {
 		tree[list].forEach((placeId, index) => {

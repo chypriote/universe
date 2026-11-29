@@ -4,6 +4,7 @@ import {
 	pack,
 	parseRegion,
 	parseResearch,
+	transferOrEstimate,
 	visitHalfDays,
 	type Guide,
 	type Region,
@@ -85,8 +86,8 @@ function stayNights(research: Research, hub: string, places: string[]): number {
 	const duration = (id: string) => research.places.find((place) => place.id === id)!.durationHours;
 	const lengths = [visitHalfDays(duration(hub))];
 	for (const id of places) {
-		const out = bestTransfer(research.transfers, hub, id);
-		const back = bestTransfer(research.transfers, id, hub);
+		const out = transferOrEstimate(research.transfers, research.places, hub, id);
+		const back = transferOrEstimate(research.transfers, research.places, id, hub);
 		if (!out || !back) throw new Error(`No Transfer between "${hub}" and "${id}"`);
 		lengths.push(out.halfDays, visitHalfDays(duration(id)), back.halfDays);
 	}
@@ -161,6 +162,29 @@ export function buildTree(research: Research): Tree {
 			);
 		}
 	});
+	// A Way that stops early: the Places of a Route guide Way up to one, then straight to the end Hub.
+	for (const { way } of [...ways]) {
+		const [, ...guide] = way.key.split(`way.${way.from}.${way.to}.`);
+		for (let k = 1; k < way.places.length; k++) {
+			const places = way.places.slice(0, k);
+			const last = places[k - 1];
+			const taken = ways.some(
+				(w) =>
+					w.way.from === way.from && w.way.to === way.to && w.way.places.join() === places.join()
+			);
+			if (last === way.to || taken) continue;
+			if (!transferOrEstimate(research.transfers, research.places, last, way.to)) continue;
+			ways.push({
+				way: {
+					key: `way.${way.from}.${way.to}.${guide.join()}.${last}`,
+					from: way.from,
+					to: way.to,
+					places
+				},
+				used: 0
+			});
+		}
+	}
 	for (const from of capitals) {
 		for (const to of capitals) {
 			const open = ways.some(

@@ -99,9 +99,16 @@ describe('parseRegion', () => {
 		).toContain('does not start at Hub "harbor"');
 	});
 
-	it('rejects a Way leg with no Transfer', () => {
+	it('accepts a Way leg with no Transfer row when a car time can be estimated', () => {
+		const region = toy();
+		region.tree.ways[0].places = ['night-bazaar'];
+		expect(() => parseRegion(region)).not.toThrow();
+	});
+
+	it('rejects a Way leg with no Transfer row and no car Transfers to estimate from', () => {
 		expect(
 			problems((r) => {
+				r.transfers = r.transfers.filter((t) => t.mode !== 'car');
 				r.tree.ways[0].places = ['night-bazaar'];
 			})
 		).toContain('no Transfer between');

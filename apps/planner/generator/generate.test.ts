@@ -22,6 +22,7 @@ describe('generate', () => {
 		]);
 		expect(toy.tree.ways.map((way) => way.key).sort()).toEqual([
 			'way.harbor.inland-town.g1',
+			'way.harbor.inland-town.g1.cliff-path',
 			'way.harbor.inland-town.g2',
 			'way.harbor.peak-city.direct',
 			'way.inland-town.peak-city.g1',
