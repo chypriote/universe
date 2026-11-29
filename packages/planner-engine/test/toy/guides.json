@@ -6,7 +6,7 @@
 			{ "places": ["harbor", "lighthouse"] },
 			{ "places": ["cliff-path", "fishing-village"] },
 			{ "places": ["inland-town"] },
-			{ "places": ["salt-lake"] },
+			{ "places": ["inland-town", "salt-lake"] },
 			{ "places": ["mountain-pass", "peak-city"] },
 			{ "places": ["night-bazaar"] },
 			{ "places": ["glass-temple"] }
@@ -18,7 +18,7 @@
 		"days": [
 			{ "places": ["harbor"] },
 			{ "places": ["inland-town"] },
-			{ "places": ["canyon"] },
+			{ "places": ["inland-town", "canyon"] },
 			{ "places": ["mountain-pass", "peak-city"] }
 		]
 	}

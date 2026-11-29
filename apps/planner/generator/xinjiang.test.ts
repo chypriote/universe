@@ -13,7 +13,7 @@ import {
 	transferOrEstimate,
 	view
 } from '@universe/planner-engine';
-import { generate, pathOf } from './generate';
+import { generate, pathOf, runsOf } from './generate';
 
 const dir = new URL('../regions/xinjiang/', import.meta.url);
 const read = (name: string) => JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
@@ -50,14 +50,31 @@ describe('the Xinjiang Region', () => {
 		for (const guide of region.guides) expect(() => pathOf(region, guide), guide.id).not.toThrow();
 	});
 
+	it('puts the Places of a Day with no City on the way when the guide sleeps on in another City', () => {
+		const runs = runsOf(
+			region,
+			region.guides.find((g) => g.id === 'own22')!
+		);
+		const run = (city: string, after: string) =>
+			runs.find((r, at) => r.city === city && runs[at - 1]?.city === after);
+		expect(run('urumqi', 'burqin')?.enRoute).toEqual(['kanas', 'hemu', 'keketuohai']);
+		expect(run('yining', 'urumqi')?.enRoute).toEqual(['sayram']);
+		expect(run('kuqa', 'yining')?.enRoute).toEqual([
+			'kalajun',
+			'nalati',
+			'bayanbulak',
+			'kuqa-canyon'
+		]);
+	});
+
 	it.each([
 		['south8', 10, 21],
-		['east8', 11, 9],
+		['east8', 11, 11],
 		['ili8', 9.5, 18],
-		['north8', 10, 12],
-		['draft28', 42, 57],
-		['draft22', 39, 32],
-		['own22', 40.5, 27]
+		['north8', 8, 13],
+		['draft28', 37, 58],
+		['draft22', 33, 37],
+		['own22', 29.5, 31]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);

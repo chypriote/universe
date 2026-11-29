@@ -491,7 +491,7 @@
 					"places": ["inland-town"]
 				},
 				{
-					"places": ["salt-lake"]
+					"places": ["inland-town", "salt-lake"]
 				},
 				{
 					"places": ["mountain-pass", "peak-city"]
@@ -515,7 +515,7 @@
 					"places": ["inland-town"]
 				},
 				{
-					"places": ["canyon"]
+					"places": ["inland-town", "canyon"]
 				},
 				{
 					"places": ["mountain-pass", "peak-city"]
