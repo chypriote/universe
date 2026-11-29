@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { fixes, parseRegion, parseTrip, serialize, view, newTrip } from '@universe/planner-engine';
 import toy from '../../../packages/planner-engine/test/toy/region.json';
 import { ItineraryView } from '../app/components/Itinerary';
+import { warningText } from '../app/lib/texts';
 import { complete } from './walk';
 
 const region = parseRegion(toy);
@@ -61,5 +62,16 @@ describe('ItineraryView', () => {
 			})
 		);
 		expect(html).toContain('Put back');
+	});
+});
+
+describe('warningText', () => {
+	it('says where a skipped Must-see comes from', () => {
+		const trip = { ...newTrip(region.id), removed: ['salt-lake'] };
+		const text = (place: string, fix?: 'remove' | 'shorter') =>
+			warningText(region, trip, { kind: 'must-see', place, fix }, 'en');
+		expect(text('lighthouse', 'shorter')).toContain('the Fix "Make the trip shorter" skipped it');
+		expect(text('salt-lake')).toContain('you removed it');
+		expect(text('lighthouse')).toContain('no route reaches it');
 	});
 });

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { FixKind } from './fixes';
 import { INTERESTS } from './schema';
 
 export const TRIP_FORMAT = 1;
@@ -25,6 +26,8 @@ export type Trip = {
 	answers: string[];
 	later: string[];
 	removed: string[];
+	/** Must-sees a Fix left out, with the kind of that Fix. */
+	skipped: Record<string, FixKind>;
 };
 
 export const GATES_SEPARATOR = '>';
@@ -41,7 +44,8 @@ export function newTrip(regionId: string): Trip {
 		ratings: {},
 		answers: [],
 		later: [],
-		removed: []
+		removed: [],
+		skipped: {}
 	};
 }
 
@@ -73,7 +77,8 @@ export const tripFileSchema = z.object({
 	arrival: id.optional(),
 	exit: id.optional(),
 	choices: z.array(id).default([]),
-	removed: z.array(id).default([])
+	removed: z.array(id).default([]),
+	skipped: z.record(id, z.enum(['add', 'avoid', 'shorter', 'longer', 'remove'])).default({})
 });
 
 /** The Saved trip as a versioned file. Answers waiting to be replayed are kept after the others. */
@@ -88,6 +93,7 @@ export function serialize(trip: Trip): string {
 		arrival,
 		exit,
 		choices,
-		removed: trip.removed
+		removed: trip.removed,
+		skipped: trip.skipped
 	});
 }

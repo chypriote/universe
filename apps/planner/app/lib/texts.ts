@@ -2,11 +2,14 @@ import { formatDayMonth } from '@universe/universe/format';
 import {
 	FINISH,
 	type DayPlan,
+	type FixKind,
 	type Item,
 	type Itinerary,
 	type OptionView,
 	type Region,
-	type Text
+	type Text,
+	type Trip,
+	type View
 } from '@universe/planner-engine';
 
 export type Lang = 'en' | 'local';
@@ -105,4 +108,29 @@ export function bothNames(region: Region, placeId: string, lang: Lang): string {
 	const first = nameOf(region, placeId, lang);
 	const second = nameOf(region, placeId, lang === 'en' ? 'local' : 'en');
 	return first === second ? first : `${first} ${second}`;
+}
+
+const FIX_NAMES: Record<FixKind, string> = {
+	add: 'Add a Place',
+	avoid: 'Avoid a Place',
+	remove: 'Remove a Place',
+	shorter: 'Make the trip shorter',
+	longer: 'Make the trip longer'
+};
+
+/** A warning, with where a skipped Must-see comes from. */
+export function warningText(
+	region: Region,
+	trip: Trip,
+	warning: View['warnings'][number],
+	lang: Lang
+): string {
+	const name = nameOf(region, warning.place, lang);
+	if (warning.kind === 'excluded') return `You excluded ${name}, but this trip keeps it.`;
+	const from = warning.fix
+		? `the Fix "${FIX_NAMES[warning.fix]}" skipped it`
+		: trip.removed.includes(warning.place)
+			? 'you removed it'
+			: 'no route reaches it';
+	return `${name} is a must see, but this trip leaves it out: ${from}.`;
 }

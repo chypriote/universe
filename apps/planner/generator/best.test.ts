@@ -48,7 +48,8 @@ describe('bestRoutes', () => {
 			ratings: {},
 			answers: [],
 			later: [],
-			removed: []
+			removed: [],
+			skipped: {}
 		});
 		const every = [...Array(12).keys()].map((m) => `2028-${String(m + 1).padStart(2, '0')}-15`);
 		for (const date of every)

@@ -61,7 +61,7 @@ _Avoid_: Intake, onboarding, settings
 The fewest and most Days the Visitor wants. It is a target: no Option is hidden, and the Itinerary shows its Days against the range.
 
 **Must-see**:
-A Famous sight the Visitor answered "yes" to. Every Itinerary includes it.
+A Famous sight the Visitor answered "yes" to. Every Itinerary includes it: while planning, no Option gives it up while the route can still reach it, and "Finish" waits for it. Only a Fix at the end may leave it out, and the Saved trip records which kind of Fix did.
 
 **Open**:
 A Famous sight the Visitor did not decide on (the default). The Decisions settle it.

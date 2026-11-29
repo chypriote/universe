@@ -197,18 +197,12 @@ describe('Option values', () => {
 		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 5.5 });
 	});
 
-	it('puts a missed Must-see first, and says an Option loses it', () => {
-		const trip = configure(region, walk(AT_HARBOR), {
-			famous: { 'salt-lake': 'must', lighthouse: 'must' }
-		});
-		const choices = options(walk(['way.harbor.inland-town.g2'], trip));
-		const short = choices['stay.inland-town.1'];
-		if (short.kind === 'finish') throw new Error('unexpected');
-		expect(short.losesMustSee).toEqual(['salt-lake']);
-		expect(short.misses[0]).toMatchObject({ place: 'salt-lake', mustSee: true });
-		const long = choices['stay.inland-town.3'];
-		if (long.kind === 'finish') throw new Error('unexpected');
-		expect(long.losesMustSee).toEqual([]);
+	it('says an Option loses a Must-see when no Option can keep it', () => {
+		const stayed = walk([...AT_HARBOR, 'way.harbor.inland-town.g2', 'stay.inland-town.1']);
+		const trip = configure(region, stayed, { famous: { 'salt-lake': 'must' } });
+		const only = options(trip)['way.inland-town.peak-city.g1'];
+		if (only.kind === 'finish') throw new Error('unexpected');
+		expect(only.losesMustSee).toEqual(['salt-lake']);
 	});
 
 	it('warns when the Itinerary keeps an Excluded Famous sight', () => {
