@@ -147,7 +147,7 @@ export function TripQuestions({ trip, onChange, go }: Props) {
 						</button>
 					</div>
 					{exact && (
-						<p className="row">
+						<p className="row exact">
 							<label>
 								From{' '}
 								<input
