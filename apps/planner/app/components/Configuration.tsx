@@ -40,11 +40,14 @@ const LENGTHS = [1, 2, 3, 4].map((weeks) => ({
 }));
 
 /** The steps of the Configuration. A step before the current one is done; each one is a link. */
-export function Steps({ current, go }: { current: Step; go: (step: Step) => void }) {
-	const at = STEPS.findIndex(([step]) => step === current);
+export function Steps(props: { region: Region; current: Step; go: (step: Step) => void }) {
+	const { region, current, go } = props;
+	// A Region with one Gate has no Arrival and exit step to show.
+	const steps = STEPS.filter(([step]) => step !== 'plan' || region.tree.gates.length > 1);
+	const at = steps.findIndex(([step]) => step === current);
 	return (
 		<ol className="steps">
-			{STEPS.map(([step, label], index) => (
+			{steps.map(([step, label], index) => (
 				<li key={step}>
 					<button
 						type="button"
@@ -66,6 +69,7 @@ export function Steps({ current, go }: { current: Step; go: (step: Step) => void
  * has its own fixed place, so none moves from one step to the next.
  */
 function Head(props: {
+	region: Region;
 	current: Step;
 	title: string;
 	go: (step: Step) => void;
@@ -75,10 +79,10 @@ function Head(props: {
 	nextLabel?: string;
 	onNext?: () => void;
 }) {
-	const { current, title, go, back, skip, next, nextLabel = 'Next', onNext } = props;
+	const { region, current, title, go, back, skip, next, nextLabel = 'Next', onNext } = props;
 	return (
 		<>
-			<Steps current={current} go={go} />
+			<Steps region={region} current={current} go={go} />
 			<div className="row">
 				<h1 className="grow">{title}</h1>
 				<div className="step-nav">
@@ -122,7 +126,7 @@ type Props = {
 };
 
 /** Step 1: the questions about the Visitor. */
-export function TripQuestions({ trip, onChange, go }: Props) {
+export function TripQuestions({ region, trip, onChange, go }: Props) {
 	const config = trip.configuration;
 	const length = config.tripLength;
 	const preset = LENGTHS.find((l) => l.min === length?.min && l.max === length?.max);
@@ -133,7 +137,7 @@ export function TripQuestions({ trip, onChange, go }: Props) {
 	};
 	return (
 		<>
-			<Head current="trip" title="Your trip" go={go} skip="sights" next="sights" />
+			<Head region={region} current="trip" title="Your trip" go={go} skip="sights" next="sights" />
 			<div>
 				<fieldset className="question">
 					<legend>Is this your first time here?</legend>
@@ -254,6 +258,7 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 	return (
 		<>
 			<Head
+				region={region}
 				current="sights"
 				title={`Famous sights of ${pick(region.name, lang)}`}
 				go={go}
@@ -338,6 +343,7 @@ export function RatePlaces(props: {
 	return (
 		<>
 			<Head
+				region={region}
 				current="rate"
 				title="Choose where you want to go"
 				go={go}
@@ -477,6 +483,7 @@ export function Gates(props: {
 	return (
 		<>
 			<Head
+				region={region}
 				current="plan"
 				title="Arrival and exit"
 				go={go}
