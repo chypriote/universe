@@ -516,5 +516,110 @@
 		"mode": "plane",
 		"hours": 2.0,
 		"source": "not checked"
+	},
+	{
+		"from": "bayanbulak",
+		"to": "yining",
+		"mode": "car",
+		"hours": 5.5,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "karamay",
+		"mode": "car",
+		"hours": 6.0,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "keketuohai",
+		"mode": "car",
+		"hours": 5.0,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "urumqi",
+		"mode": "plane",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kalajun",
+		"to": "nalati",
+		"mode": "car",
+		"hours": 4.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kalajun",
+		"to": "yining",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "karamay",
+		"to": "urho",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "kuqa",
+		"mode": "plane",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 4.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 23.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kizil",
+		"to": "kuqa",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kuqa-canyon",
+		"to": "yining",
+		"mode": "car",
+		"hours": 5.5,
+		"source": "not checked"
+	},
+	{
+		"from": "nalati",
+		"to": "yining",
+		"mode": "car",
+		"hours": 5.0,
+		"source": "not checked"
+	},
+	{
+		"from": "urho",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 6.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "urumqi",
+		"mode": "plane",
+		"hours": 3.0,
+		"source": "not checked"
 	}
 ]

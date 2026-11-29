@@ -28,11 +28,14 @@ describe('bestRoutes', () => {
 	});
 
 	it('keeps to the Days range', () => {
-		const results = bestRoutes(region, { cap: 300, days: { min: 8, max: 9 } });
+		// The first paths of a big Region have no fixed length, so take the range from one of them.
+		const [any] = bestRoutes(region, { cap: 300 });
+		const [min, max] = [any.days - 1, any.days + 1];
+		const results = bestRoutes(region, { cap: 300, days: { min, max } });
 		expect(results.length).toBeGreaterThan(0);
 		for (const result of results) {
-			expect(result.days).toBeGreaterThanOrEqual(8);
-			expect(result.days).toBeLessThanOrEqual(9);
+			expect(result.days).toBeGreaterThanOrEqual(min);
+			expect(result.days).toBeLessThanOrEqual(max);
 		}
 		expect(bestRoutes(region, { cap: 300, days: { min: 100, max: 101 } })).toEqual([]);
 	});
