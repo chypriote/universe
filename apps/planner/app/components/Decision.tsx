@@ -36,7 +36,11 @@ export function Decision(props: {
 	return (
 		<>
 			<h1>
-				{decision.kind === 'stay' ? 'Where to stay in ' : 'Where to go from '}
+				{decision.kind === 'way'
+					? 'Where to go from '
+					: decision.options.some((option) => option.kind === 'way')
+						? 'Where to stay in or go from '
+						: 'Where to stay in '}
 				{nameOf(region, decision.hub, lang)}
 			</h1>
 			<OptionsMap

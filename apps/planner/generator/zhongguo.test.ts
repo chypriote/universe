@@ -6,6 +6,7 @@ import {
 	configure,
 	gatesKey,
 	newTrip,
+	offered,
 	parseRegion,
 	view
 } from '@universe/planner-engine';
@@ -69,5 +70,33 @@ describe.each([
 	it('has evening Places (Shows, sunsets, night markets)', () => {
 		const evening = region.places.filter((p) => p.evening);
 		expect(evening.length).toBeGreaterThan(0);
+	});
+});
+
+describe('the hexi Region round trip', () => {
+	const { region } = load('hexi');
+	const start = answer(
+		region,
+		configure(region, newTrip('hexi'), { tripLength: { min: 0, max: 60 } }),
+		gatesKey('xining', 'xining')
+	);
+	const out = 'way.xining.dunhuang.riyue-shan';
+	const back = 'way.dunhuang.xining.son-of-earth';
+
+	it('offers the Ways out beside the Stay at the arrival Gate', () => {
+		const keys = view(region, start).decision!.kind === 'stay' ? offered(region, start) : [];
+		expect(keys).toContain('stay.xining.kumbum');
+		expect(keys).toContain(out);
+	});
+
+	it('does the Xining Stay at the end, after leaving right away', () => {
+		let trip = answer(region, start, out);
+		trip = answer(region, trip, 'stay.dunhuang.silk-road-heritage-city');
+		trip = answer(region, trip, back);
+		expect(offered(region, trip)).toEqual(['stay.xining.kumbum']);
+		trip = answer(region, trip, 'stay.xining.kumbum');
+		// Back at the exit Gate with its Stay done, the Visitor may finish or take another Way out.
+		expect(offered(region, trip)).toContain(FINISH);
+		expect(view(region, answer(region, trip, FINISH)).complete).toBe(true);
 	});
 });
