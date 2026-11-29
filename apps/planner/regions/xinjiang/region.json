@@ -4173,28 +4173,28 @@
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 1,
-				"places": []
+				"places": ["tahman"]
 			},
 			{
 				"key": "stay.tashkurgan.2",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 2,
-				"places": ["baisha"]
+				"places": ["tahman", "muztagh"]
+			},
+			{
+				"key": "stay.tashkurgan.3",
+				"textKey": "stay.tashkurgan",
+				"hub": "tashkurgan",
+				"nights": 3,
+				"places": ["tahman", "muztagh", "panlong", "baisha"]
 			},
 			{
 				"key": "stay.tashkurgan.4",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 4,
-				"places": ["baisha", "khunjerab", "muztagh"]
-			},
-			{
-				"key": "stay.tashkurgan.5",
-				"textKey": "stay.tashkurgan",
-				"hub": "tashkurgan",
-				"nights": 5,
-				"places": ["baisha", "khunjerab", "muztagh", "panlong", "tahman"]
+				"places": ["tahman", "muztagh", "panlong", "baisha", "khunjerab"]
 			},
 			{
 				"key": "stay.kuqa.1",
@@ -4215,28 +4215,21 @@
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 1,
-				"places": []
+				"places": ["tianchi"]
 			},
 			{
 				"key": "stay.urumqi.4",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 4,
-				"places": ["sayram"]
+				"places": ["tianchi", "ulungur"]
 			},
 			{
-				"key": "stay.urumqi.5",
+				"key": "stay.urumqi.7",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 5,
-				"places": ["sayram", "tianchi"]
-			},
-			{
-				"key": "stay.urumqi.8",
-				"textKey": "stay.urumqi",
-				"hub": "urumqi",
-				"nights": 8,
-				"places": ["sayram", "tianchi", "ulungur"]
+				"nights": 7,
+				"places": ["tianchi", "ulungur", "sayram"]
 			},
 			{
 				"key": "stay.turpan.1",
@@ -4246,10 +4239,10 @@
 				"places": ["flaming"]
 			},
 			{
-				"key": "stay.turpan.3",
+				"key": "stay.turpan.2",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
-				"nights": 3,
+				"nights": 2,
 				"places": ["flaming", "kumtag"]
 			},
 			{
@@ -4257,28 +4250,21 @@
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 1,
-				"places": []
+				"places": ["hami-yardang"]
 			},
 			{
 				"key": "stay.hami.2",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 2,
-				"places": ["barkol"]
+				"places": ["hami-yardang", "yiwu"]
 			},
 			{
 				"key": "stay.hami.3",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 3,
-				"places": ["barkol", "hami-yardang"]
-			},
-			{
-				"key": "stay.hami.4",
-				"textKey": "stay.hami",
-				"hub": "hami",
-				"nights": 4,
-				"places": ["barkol", "hami-yardang", "yiwu"]
+				"places": ["hami-yardang", "yiwu", "barkol"]
 			},
 			{
 				"key": "stay.yining.1",
@@ -4299,21 +4285,14 @@
 				"textKey": "stay.tekes",
 				"hub": "tekes",
 				"nights": 1,
-				"places": []
-			},
-			{
-				"key": "stay.tekes.2",
-				"textKey": "stay.tekes",
-				"hub": "tekes",
-				"nights": 2,
-				"places": ["nalati"]
+				"places": ["qiongkushitai"]
 			},
 			{
 				"key": "stay.tekes.3",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
 				"nights": 3,
-				"places": ["nalati", "qiongkushitai"]
+				"places": ["qiongkushitai", "nalati"]
 			},
 			{
 				"key": "stay.dushanzi.1",
@@ -4327,21 +4306,14 @@
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 1,
-				"places": []
+				"places": ["wucaitan"]
 			},
 			{
 				"key": "stay.burqin.2",
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 2,
-				"places": ["baihaba"]
-			},
-			{
-				"key": "stay.burqin.3",
-				"textKey": "stay.burqin",
-				"hub": "burqin",
-				"nights": 3,
-				"places": ["baihaba", "wucaitan"]
+				"places": ["wucaitan", "baihaba"]
 			}
 		],
 		"ways": [
@@ -4587,8 +4559,8 @@
 				"options": [
 					"stay.tashkurgan.1",
 					"stay.tashkurgan.2",
-					"stay.tashkurgan.4",
-					"stay.tashkurgan.5"
+					"stay.tashkurgan.3",
+					"stay.tashkurgan.4"
 				]
 			},
 			{
@@ -4618,7 +4590,7 @@
 				"key": "decide.stay.urumqi",
 				"kind": "stay",
 				"hub": "urumqi",
-				"options": ["stay.urumqi.1", "stay.urumqi.4", "stay.urumqi.5", "stay.urumqi.8"]
+				"options": ["stay.urumqi.1", "stay.urumqi.4", "stay.urumqi.7"]
 			},
 			{
 				"key": "decide.way.urumqi",
@@ -4638,7 +4610,7 @@
 				"key": "decide.stay.turpan",
 				"kind": "stay",
 				"hub": "turpan",
-				"options": ["stay.turpan.1", "stay.turpan.3"]
+				"options": ["stay.turpan.1", "stay.turpan.2"]
 			},
 			{
 				"key": "decide.way.turpan",
@@ -4655,7 +4627,7 @@
 				"key": "decide.stay.hami",
 				"kind": "stay",
 				"hub": "hami",
-				"options": ["stay.hami.1", "stay.hami.2", "stay.hami.3", "stay.hami.4"]
+				"options": ["stay.hami.1", "stay.hami.2", "stay.hami.3"]
 			},
 			{
 				"key": "decide.way.hami",
@@ -4684,7 +4656,7 @@
 				"key": "decide.stay.tekes",
 				"kind": "stay",
 				"hub": "tekes",
-				"options": ["stay.tekes.1", "stay.tekes.2", "stay.tekes.3"]
+				"options": ["stay.tekes.1", "stay.tekes.3"]
 			},
 			{
 				"key": "decide.way.tekes",
@@ -4712,7 +4684,7 @@
 				"key": "decide.stay.burqin",
 				"kind": "stay",
 				"hub": "burqin",
-				"options": ["stay.burqin.1", "stay.burqin.2", "stay.burqin.3"]
+				"options": ["stay.burqin.1", "stay.burqin.2"]
 			},
 			{
 				"key": "decide.way.burqin",

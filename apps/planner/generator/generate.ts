@@ -1,11 +1,10 @@
 import {
+	DAY_HOURS,
 	baseRating,
 	bestTransfer,
-	pack,
 	parseRegion,
 	parseResearch,
 	transferOrEstimate,
-	visitHalfDays,
 	type Guide,
 	type Region,
 	type Research,
@@ -95,20 +94,26 @@ function wayPlaces(runs: Run[], from: number, to: number): string[] {
 
 function stayNights(research: Research, hub: string, places: string[]): number {
 	const duration = (id: string) => research.places.find((place) => place.id === id)!.durationHours;
-	const lengths = [visitHalfDays(duration(hub))];
+	let hours = duration(hub);
 	for (const id of places) {
 		const out = transferOrEstimate(research.transfers, research.places, hub, id);
 		const back = transferOrEstimate(research.transfers, research.places, id, hub);
 		if (!out || !back) throw new Error(`No Transfer between "${hub}" and "${id}"`);
-		lengths.push(out.halfDays, visitHalfDays(duration(id)), back.halfDays);
+		hours += out.hours + duration(id) + back.hours;
 	}
-	return Math.max(1, Math.ceil(pack(lengths).end / 2));
+	return Math.max(1, Math.ceil(hours / DAY_HOURS - 1e-9));
 }
 
 function buildStays(research: Research, allRuns: Run[][], hub: string): Stay[] {
 	const runs = allRuns.flatMap((list) => list.filter((run) => run.city === hub));
+	const tripHours = (id: string) =>
+		(transferOrEstimate(research.transfers, research.places, hub, id)?.hours ?? 0) +
+		(transferOrEstimate(research.transfers, research.places, id, hub)?.hours ?? 0);
 	const around = [...new Set(runs.flatMap((run) => run.trips))].sort(
-		(a, b) => (baseRating(research, b) ?? 0) - (baseRating(research, a) ?? 0) || a.localeCompare(b)
+		(a, b) =>
+			tripHours(a) - tripHours(b) ||
+			(baseRating(research, b) ?? 0) - (baseRating(research, a) ?? 0) ||
+			a.localeCompare(b)
 	);
 	const byNights = new Map<number, Stay>();
 	for (let k = 0; k <= around.length; k++) {

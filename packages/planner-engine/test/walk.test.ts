@@ -53,9 +53,10 @@ describe('walking the Tree', () => {
 			'cliff-path',
 			'fishing-village',
 			'inland-town',
+			'salt-lake',
 			'mountain-pass',
 			'peak-city',
-			'glass-temple'
+			'night-bazaar'
 		]);
 		expect(done.itinerary.days.at(-1)?.sleeps).toBe('peak-city');
 	});
@@ -82,27 +83,25 @@ describe('walking the Tree', () => {
 		const days = Object.fromEntries(options(atHarbor).map((option) => [option.key, option.days]));
 		expect(days).toEqual({
 			'way.harbor.inland-town.g1': 1.5,
-			'way.harbor.inland-town.g1.cliff-path': 2,
+			'way.harbor.inland-town.g1.cliff-path': 1,
 			'way.harbor.inland-town.g2': 0.5,
-			'way.harbor.peak-city.direct': 0.5
+			'way.harbor.peak-city.direct': 0
 		});
-		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(5.5);
+		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(5);
 	});
 
-	it('counts a car Transfer of 1 h 30 as nothing and a train Transfer of 3 h as a Half day', () => {
+	it('adds up the hours of visits and Transfers, and rounds up only at the end', () => {
 		const atInland = walk([
 			PATH[0],
 			'stay.harbor.1',
 			'way.harbor.inland-town.g2',
 			'stay.inland-town.1'
 		]);
-		const way = options(atInland).find((option) => option.key === 'way.inland-town.peak-city.g1');
-		// 2 h of road to the pass (a Half day), a visit of 1 h (a Half day), 3 h to the city (a Half day)
-		expect(way?.days).toBe(1.5);
-		const train = walk([PATH[0], 'stay.harbor.1']);
-		expect(options(train).find((option) => option.key === 'way.harbor.inland-town.g2')?.days).toBe(
-			0.5
-		);
+		const before = view(region, atInland).itinerary;
+		const after = view(region, walk(['way.inland-town.peak-city.g1'], atInland)).itinerary;
+		// 2 h of road to the pass, a visit of 1 h, 3 h to the city
+		expect(after.hours).toBe(before.hours + 6);
+		expect(after.halfDays).toBe(Math.ceil(after.hours / 4));
 	});
 });
 

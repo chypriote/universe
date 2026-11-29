@@ -65,7 +65,7 @@ describe('texts', () => {
 		const options =
 			current.decision && current.decision.kind !== 'gates' ? current.decision.options : [];
 		const titles = options.map((option) => textFor(region, option, 'en').title);
-		expect(titles).toEqual(['Back in Peak city: go on', 'Back in Peak city: + Night bazaar']);
+		expect(titles).toEqual(['Back in Peak city: go on', 'Back in Peak city: + Glass temple']);
 	});
 
 	it('counts Days by Area', () => {

@@ -91,7 +91,7 @@ A City where the Tree asks Decisions. The generator finds Hubs itself: the start
 _Avoid_: Node, base
 
 **Stay**:
-The nights spent at one Hub, with the Places done from it. "How long?" offers Stays from one night up to all the Places around the Hub. Back at a Hub already stayed in, it offers the Stays with a Place not seen yet, titled by those new Places, and one Stay with nothing new, to go on (0 Days). It skips the question when no Stay has a new Place.
+The nights spent at one Hub, with the Places done from it. "How long?" offers Stays from one night up to all the Places around the Hub, adding the nearest Day trip first. Back at a Hub already stayed in, it offers the Stays with a Place not seen yet, titled by those new Places, and one Stay with nothing new, to go on (0 Days). It skips the question when no Stay has a new Place.
 
 **Way**:
 The route from one Hub to the next Hub, or back to the same Hub (a loop), with the Places on the way. It comes from a Route guide, or from a direct Transfer between two Capitals. "Which way?" offers the Ways out of a Hub. It always offers every Way a Route guide takes, even when that makes more than 4 Options, so that each Route guide stays a full path. Direct Ways are added only while the Hub has fewer than 4 Options. "How long?" never offers more than 4 Stays.
@@ -115,11 +115,11 @@ _Avoid_: Plan, route
 One day of an Itinerary, with its Places. A Day is two Half days.
 
 **Half day**:
-The unit of length the Visitor sees. Four hours of visit, or a short Transfer, take a Half day; a long Transfer takes a Day. An Itinerary shows its length in Days, with ".5" for a Half day.
+The unit of length the Visitor sees: four hours. The hours of visits and Transfers fill the Days in route order, and the total is rounded up to a Half day only at the end. An Itinerary shows its length in Days, with ".5" for a Half day.
 _Avoid_: Block, slot
 
 **Day trip**:
-A visit to one or more Places reached from a City and back to it the same day. Its length is the way out, the visit and the way back, in Half days.
+A visit to one or more Places reached from a City and back to it the same day. Its length is the hours of the way out, the visit and the way back.
 _Avoid_: Excursion
 
 **Transfer**:
@@ -138,7 +138,7 @@ _Avoid_: Suggestion, tip
 One number that compares Itineraries: the Ratings of the Places visited, minus the Long travel cost. Timing never changes it.
 
 **Long travel cost**:
-Points lost for a Day that Transfers fill, with little to see on it.
+Points lost for a Day with more than a Half day of Transfers and little to see on it.
 
 ## Timing
 
