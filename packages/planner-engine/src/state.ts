@@ -109,7 +109,11 @@ function waysToExit(region: Region, hub: string, exit: string, used: Set<string>
 	return Infinity;
 }
 
-function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
+/**
+ * `wanted`: Must-sees not seen yet. At the exit Gate, a Way to a Hub already stayed in is worth it
+ * only for a Stay with one of them: going there and back again for a longer Stay is not.
+ */
+function wayKeys(region: Region, state: State, seen: Set<string>, wanted: Set<string>): string[] {
 	const index = indexOf(region);
 	const open = (index.decision('way', state.hub)?.options ?? []).filter(
 		(key) =>
@@ -119,7 +123,13 @@ function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 	const hubHasNew = (hub: string) =>
 		!seen.has(hub) ||
 		region.tree.stays.some(
-			(stay) => stay.hub === hub && stay.places.some((place) => !seen.has(place))
+			(stay) =>
+				stay.hub === hub &&
+				stay.places.some((place) =>
+					state.hub === state.exit && state.stayedHubs.has(hub)
+						? wanted.has(place)
+						: !seen.has(place)
+				)
 		);
 	const worthIt = open.filter((key) => {
 		const way = index.ways.get(key)!;
@@ -253,7 +263,8 @@ function choices(region: Region, trip: Trip): string[] {
 	if (stage === 'stay') return stayKeys(region, state);
 	if (stage === 'way') {
 		const seen = new Set(itineraryOf(region, trip).places);
-		return [...wayKeys(region, state, seen), ...(state.hub === state.exit ? [FINISH] : [])];
+		const wanted = new Set(mustSeesLeft(trip, [...seen]));
+		return [...wayKeys(region, state, seen, wanted), ...(state.hub === state.exit ? [FINISH] : [])];
 	}
 	return [];
 }

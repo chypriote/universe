@@ -324,3 +324,39 @@ describe('back at a Hub already stayed in', () => {
 		expect(options(after).map((option) => option.key)).toEqual([FINISH]);
 	});
 });
+
+describe('a Way back to a Hub already stayed in', () => {
+	const back = 'way.inland-town.harbor.back';
+	const toy = JSON.parse(JSON.stringify(region)) as typeof region;
+	toy.tree.ways.push({
+		key: back,
+		from: 'inland-town',
+		to: 'harbor',
+		places: ['cliff-path']
+	} as (typeof toy.tree.ways)[number]);
+	toy.tree.decisions.find((d) => d.kind === 'way' && d.hub === 'inland-town')!.options.push(back);
+	// Back at the exit Gate: the Hub inland-town was stayed in for one night, its longer Stay is unseen.
+	const answers = [
+		gatesKey('harbor', 'harbor'),
+		'stay.harbor.lighthouse',
+		'way.harbor.inland-town.cliff-path.fishing-village',
+		'stay.inland-town.salt-lake',
+		'way.inland-town.peak-city.mountain-pass',
+		'stay.peak-city.night-bazaar',
+		'way.peak-city.harbor.direct'
+	];
+	const again = 'way.harbor.inland-town.cliff-path';
+
+	it('is not offered only to take a longer Stay there', () => {
+		const keys = options(walk(answers, newTrip('toy'), toy), toy).map((option) => option.key);
+		expect(keys).toContain(FINISH);
+		expect(keys).not.toContain(again);
+	});
+
+	it('is offered when the longer Stay holds a Must-see', () => {
+		const trip = newTrip('toy');
+		trip.configuration.famous = { canyon: 'must' };
+		const keys = options(walk(answers, trip, toy), toy).map((option) => option.key);
+		expect(keys).toContain(again);
+	});
+});
