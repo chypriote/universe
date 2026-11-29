@@ -18,9 +18,6 @@
 		}
 	],
 	"secrets": {
-		"required": [
-			"OWNER_PASSWORD",
-			"JWT_SECRET"
-		]
+		"required": ["OWNER_PASSWORD", "JWT_SECRET"]
 	}
 }
