@@ -86,7 +86,7 @@ describe('a Hub with many Ways out', () => {
 		id: 'star',
 		name: { en: 'Star', local: 'Star' },
 		localLanguage: 'zh',
-		places: [city('centre', { capital: 'Star' }), ...spokes.map((id) => city(id))],
+		places: [city('centre', { capital: 'Star' }), ...spokes.map((id) => city(id, { gate: true }))],
 		transfers: spokes.map((id) => ({
 			from: 'centre',
 			to: id,
@@ -117,14 +117,15 @@ describe('a Hub with many Ways out', () => {
 
 describe('a Way that passes a Place twice', () => {
 	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
-	const place = (id: string, city: boolean, lng: number) => ({
+	const place = (id: string, city: boolean, lng: number, gate = false) => ({
 		id,
 		name: { en: id, local: id },
 		lat: 0,
 		lng,
 		city,
 		durationHours: 1,
-		interests: ['history']
+		interests: ['history'],
+		...(gate ? { gate } : {})
 	});
 	const car = (from: string, to: string) => ({ from, to, mode: 'car', hours: 1, source: 'src' });
 	// One night in Mid with a Day trip to X, then Y on the way to Z: the Way is Mid, X, Mid, Y.
@@ -133,11 +134,11 @@ describe('a Way that passes a Place twice', () => {
 		name: { en: 'Twice', local: 'Twice' },
 		localLanguage: 'zh',
 		places: [
-			place('aa', true, 0),
+			place('aa', true, 0, true),
 			place('mid', true, 0.5),
 			place('xx', false, 0.6),
 			place('yy', false, 0.8),
-			place('zz', true, 1)
+			place('zz', true, 1, true)
 		],
 		transfers: [car('aa', 'mid'), car('mid', 'xx'), car('mid', 'yy'), car('yy', 'zz')],
 		guides: [

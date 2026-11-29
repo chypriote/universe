@@ -18,6 +18,7 @@
 			"lng": 101.78,
 			"city": true,
 			"capital": "Qinghai",
+			"gate": true,
 			"durationHours": 2,
 			"interests": [
 				"history",

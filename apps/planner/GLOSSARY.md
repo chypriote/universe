@@ -26,7 +26,7 @@ A Place where the route can stop for the night. It can be rated. Without a Ratin
 _Avoid_: Town
 
 **Capital**:
-A City that is the capital of a province or a country, such as Lanzhou or Beijing. It is a fact on the Place, filled in with its name. Every Capital is a Hub and a Gate.
+A City that is the capital of a province or a country, such as Lanzhou or Beijing. It is a fact on the Place, filled in with its name. Every Capital is a Hub. A municipality such as Chongqing counts as a Capital.
 
 **Area**:
 An optional part of a Region, for example South or Ili Valley in Xinjiang. A Place can belong to one Area. The map and the Tree use it.
@@ -98,7 +98,7 @@ The route from one Hub to the next Hub, or back to the same Hub (a loop), with t
 _Avoid_: Leg, stretch
 
 **Gate**:
-A Hub where a Visitor can arrive or leave: the start or end of a Route guide, or a Capital. The Visitor picks an arrival Gate and an exit Gate; the exit Gate limits the Ways to those that can still reach it.
+A Hub where a Visitor can arrive or leave the Region, such as an international airport. A Gate is a fact on the Place, set by hand in the Region's research files, and every Gate is a Hub. The Visitor picks an arrival Gate and an exit Gate; the exit Gate limits the Ways to those that can still reach it. A Region with one Gate skips the choice and uses it for both.
 _Avoid_: Airport, entry
 
 **Saved trip**:
