@@ -1,6 +1,7 @@
 import { daysOf, itineraryOf, type Itinerary } from './itinerary';
 import { ratingOf } from './rating';
 import { scoreOf } from './score';
+import { flagsOf } from './timing';
 import type { Region } from './schema';
 import { FINISH, offered, stageOf, stateOf } from './state';
 import { indexOf } from './tree';
@@ -8,7 +9,13 @@ import type { Trip } from './trip';
 
 /** One word on a Place in a gains or misses list. */
 export type Note = 'later' | 'similar-later' | 'seen' | 'last-chance';
-export type Gain = { place: string; rating: number | undefined; note: Note };
+export type Gain = {
+	place: string;
+	rating: number | undefined;
+	note: Note;
+	/** With a start date: the Place is Degraded or Closed on the Day this Option visits it. */
+	flag?: 'degraded' | 'closed';
+};
 export type Miss = { place: string; rating: number | undefined; note: Note; mustSee: boolean };
 
 type Common = {
@@ -127,11 +134,13 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 		const byRating = <T extends { place: string }>(list: T[]) =>
 			list.sort((a, b) => (rated(b.place) ?? 0) - (rated(a.place) ?? 0));
 		const elsewhere = new Set(others.flatMap((o) => [...o.gained, ...o.later]));
+		const flags = flagsOf(region, me.after, trip.configuration.startDate);
 		const gains = byRating(
 			me.gained.map((place) => ({
 				place,
 				rating: rated(place),
-				note: (elsewhere.has(place) ? 'later' : 'last-chance') as Note
+				note: (elsewhere.has(place) ? 'later' : 'last-chance') as Note,
+				flag: flags.find((flag) => flag.place === place)?.level
 			}))
 		);
 		const missed = [...new Set(others.flatMap((o) => o.gained))].filter((p) => !mine.has(p));

@@ -1,6 +1,7 @@
 import { itineraryOf, type Itinerary } from './itinerary';
 import { optionViews, type OptionView } from './options';
 import { scoreOf } from './score';
+import { bestPeriod, flagsOf, type BestPeriod, type Flag } from './timing';
 import { offered, stageOf, stateOf } from './state';
 import type { Region } from './schema';
 import { indexOf } from './tree';
@@ -29,6 +30,10 @@ export type View = {
 	decision: DecisionView | null;
 	itinerary: Itinerary;
 	score: number;
+	/** Degraded and Closed Places on their Day, with a start date. */
+	flags: Flag[];
+	/** Without a start date, at the end of the Tree: the start dates that suit the Itinerary best. */
+	bestPeriod?: BestPeriod;
 	/** Famous sights the Visitor excluded that the Itinerary keeps. */
 	warnings: { kind: 'excluded'; place: string }[];
 	/** The answers so far, to go back to: `goBack(region, trip, step)`. */
@@ -44,12 +49,16 @@ export function view(region: Region, trip: Trip): View {
 	const common = {
 		itinerary,
 		score: scoreOf(region, trip, itinerary),
+		flags: flagsOf(region, itinerary, trip.configuration.startDate),
 		warnings: itinerary.places
 			.filter((place) => trip.configuration.famous[place] === 'excluded')
 			.map((place) => ({ kind: 'excluded' as const, place })),
 		history: trip.answers.map((answer, at) => ({ step: at, answer }))
 	};
-	if (stage === 'done') return { complete: true, decision: null, ...common };
+	if (stage === 'done') {
+		const period = trip.configuration.startDate ? undefined : bestPeriod(region, itinerary);
+		return { complete: true, decision: null, ...common, bestPeriod: period };
+	}
 	if (stage === 'gates') {
 		const { gates } = region.tree;
 		const exits = Object.fromEntries(

@@ -1,5 +1,6 @@
 import { bestTransfer, type Leg } from './transfers';
 import { pack, visitHalfDays } from './time';
+import { addDays } from './timing';
 import type { Region } from './schema';
 import { GATES_SEPARATOR, type Trip } from './trip';
 import { indexOf } from './tree';
@@ -21,6 +22,8 @@ export type DayPlan = {
 	places: string[];
 	/** Where the Visitor sleeps that night. */
 	sleeps: string;
+	/** YYYY-MM-DD, when the Visitor gave a start date. */
+	date?: string;
 };
 
 export type Itinerary = {
@@ -114,7 +117,8 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 		number: n + 1,
 		items: [],
 		places: [],
-		sleeps: start
+		sleeps: start,
+		date: trip.configuration.startDate ? addDays(trip.configuration.startDate, n) : undefined
 	}));
 	const ends: { slot: number; at: string }[] = [];
 	let at = start;
