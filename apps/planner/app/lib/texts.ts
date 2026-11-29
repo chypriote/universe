@@ -1,5 +1,6 @@
 import {
 	FINISH,
+	type Item,
 	type Itinerary,
 	type OptionView,
 	type Region,
@@ -72,4 +73,11 @@ export function answerLabel(region: Region, key: string, lang: Lang): string {
 	if (stay) return `${stay.nights} night(s) in ${nameOf(region, stay.hub, lang)}`;
 	const way = region.tree.ways.find((w) => w.key === key);
 	return way ? `${nameOf(region, way.from, lang)} to ${nameOf(region, way.to, lang)}` : key;
+}
+
+export function itemLine(region: Region, item: Item, lang: Lang): string {
+	const name = (id: string) => nameOf(region, id, lang);
+	return item.kind === 'transfer'
+		? `${item.mode} ${name(item.from)} to ${name(item.to)} (${item.hours} h)`
+		: name(item.place);
 }

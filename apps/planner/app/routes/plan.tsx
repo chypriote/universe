@@ -20,6 +20,7 @@ import { cloudflareContext } from '../context';
 import { loadRegion } from '../lib/regions';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../lib/storage';
 import { ItineraryView } from '../components/Itinerary';
+import { PdfButton } from '../components/PdfButton';
 import { RouteMap } from '../components/RouteMap';
 import { TripFile } from '../components/TripFile';
 import { Places } from '../components/Places';
@@ -108,6 +109,7 @@ function Planner({ region }: { region: Region }) {
 				lang={lang}
 				onRemove={(id) => run((t) => remove(region, t, id))}
 			/>
+			<PdfButton region={region} trip={trip} view={current} lang={lang} />
 			<TripFile
 				region={region}
 				trip={trip}
