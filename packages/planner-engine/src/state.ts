@@ -59,12 +59,18 @@ function openStays(region: Region, state: State): string[] {
 	return (decision?.options ?? []).filter((key) => !state.usedStays.has(key));
 }
 
-/** The Stays the Visitor is asked about. Back at a Hub already stayed in, a Stay with no new Place is not asked. */
+/**
+ * The Stays the Visitor is asked about. Back at a Hub already stayed in: the Stays with a new Place,
+ * and the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped.
+ */
 export function stayKeys(region: Region, state: State): string[] {
 	const open = openStays(region, state);
 	if (!state.stayedHubs.has(state.hub)) return open;
 	const stays = indexOf(region).stays;
-	return open.filter((key) => stays.get(key)!.places.some((place) => !state.seen.has(place)));
+	const hasNew = (key: string) => stays.get(key)!.places.some((place) => !state.seen.has(place));
+	if (!open.some(hasNew)) return [];
+	const goOn = open.find((key) => !hasNew(key));
+	return open.filter((key) => hasNew(key) || key === goOn);
 }
 
 /** Whether the route can still go from `hub` to `exit` with the Ways not used yet. */
