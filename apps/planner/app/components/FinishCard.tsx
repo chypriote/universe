@@ -3,9 +3,9 @@ import { coverOf } from '../lib/places';
 import { routeOf, type LatLng } from '../lib/route';
 import { areaName, daysByArea, nameOf, type Lang } from '../lib/texts';
 
-const WIDTH = 386;
+const WIDTH = 600;
 const HEIGHT = 130;
-const PAD = 28;
+const PAD = 14;
 
 /** Fits the points in the header box; longitude is shrunk by the latitude. */
 function project(points: LatLng[]): (point: LatLng) => [number, number] {
@@ -51,7 +51,11 @@ export function FinishCard(props: {
 				style={photo ? { backgroundImage: `url(${photo.url})` } : undefined}
 			>
 				{at && end && (
-					<svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+					<svg
+						viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+						preserveAspectRatio="xMidYMid meet"
+						aria-hidden="true"
+					>
 						{route.legs.map((leg, index) => (
 							<line
 								key={index}
@@ -79,7 +83,7 @@ export function FinishCard(props: {
 						/>
 						<path
 							className="finish-check"
-							d={`M${at([end.lat, end.lng])[0] - 4} ${at([end.lat, end.lng])[1]}l3 3 5-6`}
+							d={`M${at([end.lat, end.lng])[0] - 3} ${at([end.lat, end.lng])[1]}l2.5 2.5 4-5`}
 						/>
 					</svg>
 				)}

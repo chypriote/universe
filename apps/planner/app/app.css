@@ -1088,8 +1088,8 @@ select {
 
 .finish-line {
 	stroke: var(--surface);
-	stroke-width: 3;
-	stroke-dasharray: 1 8;
+	stroke-width: 2;
+	stroke-dasharray: 1 6;
 	stroke-linecap: round;
 }
 
@@ -1100,7 +1100,7 @@ select {
 .finish-end {
 	fill: var(--ink);
 	stroke: var(--surface);
-	stroke-width: 3;
+	stroke-width: 2;
 }
 
 .finish-check {
