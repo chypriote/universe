@@ -3,26 +3,28 @@ import { coverOf } from '../lib/places';
 import { routeOf, type LatLng } from '../lib/route';
 import { areaName, daysByArea, nameOf, type Lang } from '../lib/texts';
 
-const WIDTH = 600;
+const WIDTH = 386;
 const HEIGHT = 130;
-const PAD = 14;
 
-/** Fits the points in the header box; longitude is shrunk by the latitude. */
-function project(points: LatLng[]): (point: LatLng) => [number, number] {
-	const meanLat = points.reduce((sum, p) => sum + p[0], 0) / (points.length || 1);
-	const xs = points.map((p) => p[1] * Math.cos((meanLat * Math.PI) / 180));
-	const ys = points.map((p) => -p[0]);
-	const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
-	const scale = Math.min(
-		(WIDTH - 2 * PAD) / (Math.max(...xs) - x0 || 1),
-		(HEIGHT - 2 * PAD) / (Math.max(...ys) - y0 || 1)
+/**
+ * Zooms in on the route so it fills the header; what does not fit is cut off.
+ * Longitude is shrunk by the latitude. The `end` point is kept in the middle of the header.
+ */
+function project(points: LatLng[], end: LatLng): (point: LatLng) => [number, number] {
+	const meanLat = points.reduce((sum, p) => sum + p[0], 0) / points.length;
+	const flat = (p: LatLng): [number, number] => [p[1] * Math.cos((meanLat * Math.PI) / 180), -p[0]];
+	const flats = points.map(flat);
+	const xs = flats.map((p) => p[0]);
+	const ys = flats.map((p) => p[1]);
+	const scale = Math.max(
+		WIDTH / (Math.max(...xs) - Math.min(...xs) || 1),
+		HEIGHT / (Math.max(...ys) - Math.min(...ys) || 1)
 	);
-	const dx = (WIDTH - scale * (Math.max(...xs) - x0)) / 2;
-	const dy = (HEIGHT - scale * (Math.max(...ys) - y0)) / 2;
-	return (point) => [
-		dx + scale * (point[1] * Math.cos((meanLat * Math.PI) / 180) - x0),
-		dy + scale * (-point[0] - y0)
-	];
+	const [ex, ey] = flat(end);
+	return (point) => {
+		const [x, y] = flat(point);
+		return [WIDTH / 2 + scale * (x - ex), HEIGHT / 2 + scale * (y - ey)];
+	};
 }
 
 /** The last card of a Decision at the exit Hub: the route on the exit city, and the trip in numbers. */
@@ -42,7 +44,7 @@ export function FinishCard(props: {
 		...route.legs.flatMap((leg) => leg.line),
 		...(end ? [[end.lat, end.lng] as LatLng] : [])
 	];
-	const at = points.length > 0 ? project(points) : undefined;
+	const at = points.length > 0 && end ? project(points, [end.lat, end.lng]) : undefined;
 	const areas = daysByArea(region, itinerary);
 	return (
 		<article className="card option finish">
@@ -53,7 +55,7 @@ export function FinishCard(props: {
 				{at && end && (
 					<svg
 						viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-						preserveAspectRatio="xMidYMid meet"
+						preserveAspectRatio="xMidYMid slice"
 						aria-hidden="true"
 					>
 						{route.legs.map((leg, index) => (
@@ -83,7 +85,7 @@ export function FinishCard(props: {
 						/>
 						<path
 							className="finish-check"
-							d={`M${at([end.lat, end.lng])[0] - 3} ${at([end.lat, end.lng])[1]}l2.5 2.5 4-5`}
+							d={`M${at([end.lat, end.lng])[0] - 4} ${at([end.lat, end.lng])[1]}l3.5 3.5 5-7`}
 						/>
 					</svg>
 				)}
