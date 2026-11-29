@@ -4,6 +4,7 @@ import {
 	configure,
 	gatesKey,
 	goBack,
+	rate,
 	replay,
 	view,
 	type Region,
@@ -12,7 +13,13 @@ import {
 import { cloudflareContext } from '../context';
 import { loadRegion } from '../lib/regions';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../lib/storage';
-import { FamousSights, Gates, TripQuestions, type Step } from '../components/Configuration';
+import {
+	FamousSights,
+	Gates,
+	RatePlaces,
+	TripQuestions,
+	type Step
+} from '../components/Configuration';
 import { Decision } from '../components/Decision';
 import { Frame } from '../components/Frame';
 import { ItineraryView } from '../components/Itinerary';
@@ -75,7 +82,7 @@ function Planner({ region }: { region: Region }) {
 	};
 
 	const hasSights = region.places.some((place) => place.famous);
-	const go = (next: Step) => setStep(next === 'sights' && !hasSights ? 'plan' : next);
+	const go = (next: Step) => setStep(next === 'sights' && !hasSights ? 'rate' : next);
 	const configuration = {
 		region,
 		trip,
@@ -90,7 +97,7 @@ function Planner({ region }: { region: Region }) {
 
 	return (
 		<Frame
-			narrow={step === 'trip' || (step === 'plan' && decision?.kind === 'gates')}
+			narrow={step !== 'plan' || decision?.kind === 'gates'}
 			bar={
 				<>
 					<span className="muted">/</span>
@@ -135,8 +142,33 @@ function Planner({ region }: { region: Region }) {
 					{notice}
 				</p>
 			)}
-			{step === 'trip' && <TripQuestions {...configuration} />}
+			{step === 'trip' && (
+				<>
+					<TripQuestions {...configuration} />
+					<TripFile
+						region={region}
+						trip={trip}
+						lang={lang}
+						only="import"
+						onImport={(imported, message) => {
+							update(imported);
+							setStep('plan');
+							setNotice(message ?? '');
+						}}
+						onError={setNotice}
+					/>
+				</>
+			)}
 			{step === 'sights' && <FamousSights {...configuration} />}
+			{step === 'rate' && (
+				<RatePlaces
+					region={region}
+					trip={trip}
+					lang={lang}
+					go={go}
+					onRate={(place, value) => run((t) => rate(region, t, place, value))}
+				/>
+			)}
 			{step === 'plan' && (
 				<>
 					{trip.later.length > 0 && (
@@ -174,7 +206,7 @@ function Planner({ region }: { region: Region }) {
 							arrivals={decision.arrivals}
 							exits={decision.exits}
 							previous={decision.previous}
-							onBack={() => go('sights')}
+							go={go}
 							onPick={(arrival, exit) => run((t) => answer(region, t, gatesKey(arrival, exit)))}
 						/>
 					)}
@@ -191,18 +223,23 @@ function Planner({ region }: { region: Region }) {
 					{current.complete && (
 						<ItineraryView region={region} trip={trip} view={current} lang={lang} run={run} />
 					)}
-					<Places region={region} trip={trip} itinerary={itinerary} lang={lang} run={run} />
-					<TripFile
-						region={region}
-						trip={trip}
-						lang={lang}
-						onImport={(imported, message) => {
-							update(imported);
-							setStep('plan');
-							setNotice(message ?? '');
-						}}
-						onError={setNotice}
-					/>
+					{current.complete && (
+						<Places region={region} trip={trip} itinerary={itinerary} lang={lang} run={run} />
+					)}
+					{current.complete && (
+						<TripFile
+							region={region}
+							trip={trip}
+							lang={lang}
+							only="export"
+							onImport={(imported, message) => {
+								update(imported);
+								setStep('plan');
+								setNotice(message ?? '');
+							}}
+							onError={setNotice}
+						/>
+					)}
 				</>
 			)}
 		</Frame>

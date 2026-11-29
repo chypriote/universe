@@ -376,10 +376,30 @@ select {
 	padding: 0;
 }
 
-.steps li {
+.steps li,
+.steps button {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+}
+
+.steps button {
+	border: 0;
+	padding: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+.steps button:hover {
+	color: var(--ink);
+}
+
+.steps .done i {
+	background: var(--pine);
+	border-color: var(--pine);
+	color: var(--surface);
 }
 
 .steps li + li::before {
@@ -390,7 +410,7 @@ select {
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	border: 2px solid var(--rule-strong);
+	border: 1px solid var(--rule-strong);
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -790,4 +810,185 @@ select {
 	.question > .name {
 		width: 100%;
 	}
+}
+
+.rate {
+	overflow: hidden;
+}
+
+.rate img,
+.rate .no-photo {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+}
+
+.rate .body {
+	display: grid;
+	gap: 12px;
+	padding: 20px;
+}
+
+.rate-values {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.rate-values .btn {
+	justify-content: flex-start;
+	text-align: left;
+}
+
+.rate-values .btn[aria-pressed='true'] {
+	border-color: var(--pine);
+	background: var(--pine);
+	color: var(--surface);
+}
+
+.rate-values .suggested {
+	border-style: dashed;
+	border-color: var(--pine);
+}
+
+.rate-values .btn[aria-pressed='true'] .muted {
+	color: inherit;
+	opacity: 0.75;
+}
+
+.rate-progress {
+	width: 100%;
+	height: 8px;
+	appearance: none;
+	border: 0;
+	border-radius: 4px;
+	overflow: hidden;
+	background: var(--rule);
+}
+
+.rate-progress::-webkit-progress-bar {
+	background: var(--rule);
+}
+
+.rate-progress::-webkit-progress-value {
+	background: var(--pine);
+}
+
+.rate-progress::-moz-progress-bar {
+	background: var(--pine);
+}
+
+.legend {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.legend b {
+	color: var(--ink);
+}
+
+.gates {
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+
+.gates legend {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 0 10px;
+	font: 600 24px var(--font-title);
+}
+
+.gates legend svg {
+	width: 28px;
+	height: 28px;
+	fill: none;
+	stroke: var(--pine);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.gate-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 12px;
+}
+
+.gate {
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.gate img,
+.gate .no-photo {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.gate .body {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	padding: 10px 12px;
+}
+
+.gate input {
+	accent-color: var(--pine);
+}
+
+.gate:has(input:checked) {
+	border-color: var(--pine);
+	outline: 2px solid var(--pine);
+}
+
+.question .exact {
+	width: 100%;
+	margin: 0;
+	padding-left: 246px;
+}
+
+@media (max-width: 640px) {
+	.question .exact {
+		padding-left: 0;
+	}
+}
+
+.rate .body div p {
+	margin: 2px 0 0;
+}
+
+.small {
+	font-size: 14px;
+	margin: 0;
+}
+
+.step-nav {
+	display: grid;
+	grid-template-columns: repeat(3, 84px);
+	gap: 8px;
+}
+
+.step-nav .btn {
+	justify-content: center;
+	padding-inline: 0;
+}
+
+.step-nav .back {
+	grid-column: 1;
+}
+
+.step-nav .skip {
+	grid-column: 2;
+}
+
+.step-nav .next {
+	grid-column: 3;
 }
