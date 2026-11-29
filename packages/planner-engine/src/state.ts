@@ -92,6 +92,23 @@ export function canReach(region: Region, hub: string, exit: string, used: Set<st
 	return false;
 }
 
+/** The fewest unused Ways on a route from `hub` to `exit`, or Infinity with none. */
+function waysToExit(region: Region, hub: string, exit: string, used: Set<string>): number {
+	let level = new Set([hub]);
+	const found = new Set(level);
+	for (let length = 0; level.size > 0; length++) {
+		if (level.has(exit)) return length;
+		const next = new Set<string>();
+		for (const way of region.tree.ways)
+			if (level.has(way.from) && !used.has(way.key) && !found.has(way.to)) {
+				found.add(way.to);
+				next.add(way.to);
+			}
+		level = next;
+	}
+	return Infinity;
+}
+
 function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 	const index = indexOf(region);
 	const open = (index.decision('way', state.hub)?.options ?? []).filter(
@@ -110,7 +127,18 @@ function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 			way.places.length === 0 || way.places.some((place) => !seen.has(place)) || hubHasNew(way.to)
 		);
 	});
-	return worthIt.length > 0 || state.hub === state.exit ? worthIt : open;
+	if (state.hub === state.exit) return worthIt;
+	if (worthIt.length === 0) return open;
+	// The Way on the shortest chain to the exit Gate is always offered, even with nothing new on it.
+	const lengths = new Map(
+		open.map((key) => [
+			key,
+			waysToExit(region, index.ways.get(key)!.to, state.exit, new Set([...state.usedWays, key]))
+		])
+	);
+	const shortest = Math.min(...lengths.values());
+	if (worthIt.some((key) => lengths.get(key) === shortest)) return worthIt;
+	return open.filter((key) => worthIt.includes(key) || lengths.get(key) === shortest);
 }
 
 export function stageOf(region: Region, state: State): Stage {
