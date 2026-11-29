@@ -356,7 +356,7 @@
 			"lat": 12.55,
 			"lng": 22.7,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 4,
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,
@@ -450,7 +450,7 @@
 			"from": "mountain-pass",
 			"to": "peak-city",
 			"mode": "car",
-			"hours": 3,
+			"hours": 4.5,
 			"source": "toy-atlas"
 		},
 		{
@@ -627,7 +627,7 @@
 				"key": "stay.inland-town.canyon",
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
-				"nights": 3,
+				"nights": 2,
 				"places": ["salt-lake", "canyon"]
 			},
 			{

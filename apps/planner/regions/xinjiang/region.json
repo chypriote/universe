@@ -5498,17 +5498,10 @@
 		],
 		"stays": [
 			{
-				"key": "stay.kashgar.hub",
-				"textKey": "stay.kashgar",
-				"hub": "kashgar",
-				"nights": 1,
-				"places": []
-			},
-			{
 				"key": "stay.kashgar.kashgar-market",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"kashgar-market"
 				]
@@ -5517,7 +5510,7 @@
 				"key": "stay.kashgar.simuhana",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"kashgar-market",
 					"simuhana"
@@ -5564,7 +5557,7 @@
 				"key": "stay.tashkurgan.muji",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
-				"nights": 6,
+				"nights": 5,
 				"places": [
 					"bandier",
 					"tahman",
@@ -5586,17 +5579,10 @@
 				]
 			},
 			{
-				"key": "stay.aksu.hub",
-				"textKey": "stay.aksu",
-				"hub": "aksu",
-				"nights": 1,
-				"places": []
-			},
-			{
 				"key": "stay.aksu.tomur",
 				"textKey": "stay.aksu",
 				"hub": "aksu",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"tomur"
 				]
@@ -5621,17 +5607,10 @@
 				]
 			},
 			{
-				"key": "stay.urumqi.hub",
-				"textKey": "stay.urumqi",
-				"hub": "urumqi",
-				"nights": 1,
-				"places": []
-			},
-			{
 				"key": "stay.urumqi.tianchi",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"tianchi"
 				]
@@ -5640,7 +5619,7 @@
 				"key": "stay.urumqi.ulungur",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 4,
+				"nights": 3,
 				"places": [
 					"tianchi",
 					"ulungur"
@@ -5650,7 +5629,7 @@
 				"key": "stay.urumqi.sayram",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 7,
+				"nights": 6,
 				"places": [
 					"tianchi",
 					"ulungur",
@@ -5658,11 +5637,13 @@
 				]
 			},
 			{
-				"key": "stay.turpan.hub",
+				"key": "stay.turpan.flaming",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 1,
-				"places": []
+				"places": [
+					"flaming"
+				]
 			},
 			{
 				"key": "stay.turpan.kumtag",
@@ -5705,12 +5686,14 @@
 				]
 			},
 			{
-				"key": "stay.yining.liuxing",
+				"key": "stay.yining.guozigou",
 				"textKey": "stay.yining",
 				"hub": "yining",
 				"nights": 1,
 				"places": [
-					"liuxing"
+					"liuxing",
+					"huocheng",
+					"guozigou"
 				]
 			},
 			{
@@ -5729,7 +5712,7 @@
 				"key": "stay.yining.xiata",
 				"textKey": "stay.yining",
 				"hub": "yining",
-				"nights": 4,
+				"nights": 3,
 				"places": [
 					"liuxing",
 					"huocheng",
@@ -6200,7 +6183,6 @@
 				"kind": "stay",
 				"hub": "kashgar",
 				"options": [
-					"stay.kashgar.hub",
 					"stay.kashgar.kashgar-market",
 					"stay.kashgar.simuhana"
 				]
@@ -6264,7 +6246,6 @@
 				"kind": "stay",
 				"hub": "aksu",
 				"options": [
-					"stay.aksu.hub",
 					"stay.aksu.tomur"
 				]
 			},
@@ -6300,7 +6281,6 @@
 				"kind": "stay",
 				"hub": "urumqi",
 				"options": [
-					"stay.urumqi.hub",
 					"stay.urumqi.tianchi",
 					"stay.urumqi.ulungur",
 					"stay.urumqi.sayram"
@@ -6327,7 +6307,7 @@
 				"kind": "stay",
 				"hub": "turpan",
 				"options": [
-					"stay.turpan.hub",
+					"stay.turpan.flaming",
 					"stay.turpan.kumtag"
 				]
 			},
@@ -6366,7 +6346,7 @@
 				"kind": "stay",
 				"hub": "yining",
 				"options": [
-					"stay.yining.liuxing",
+					"stay.yining.guozigou",
 					"stay.yining.manjiang",
 					"stay.yining.xiata"
 				]

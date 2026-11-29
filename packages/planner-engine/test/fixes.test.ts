@@ -56,11 +56,11 @@ describe('Removed Places', () => {
 
 	it('recounts Days, and putting the Place back restores them', () => {
 		const trip = walk(SHORT);
-		expect(days(trip)).toBe(5);
+		expect(days(trip)).toBe(4.5);
 		const without = remove(region, trip, 'lighthouse');
-		expect(days(without)).toBe(4.5);
+		expect(days(without)).toBe(4);
 		expect(view(region, without).itinerary.places).not.toContain('lighthouse');
-		expect(days(putBack(region, without, 'lighthouse'))).toBe(5);
+		expect(days(putBack(region, without, 'lighthouse'))).toBe(4.5);
 	});
 
 	it('frees a Day trip with a Stay, and only the visit with a Way', () => {
@@ -96,14 +96,14 @@ describe('Fixes', () => {
 		expect(fix).toMatchObject({
 			kind: 'add',
 			place: 'canyon',
-			days: 1.5,
+			days: 1,
 			changed: 1,
 			fits: false
 		});
 		expect(fix.gained).toEqual(['canyon']);
 		expect(fix.answers).toContain('stay.inland-town.canyon');
-		expect(fix.before.halfDays).toBe(10);
-		expect(fix.after.halfDays).toBe(13);
+		expect(fix.before.halfDays).toBe(9);
+		expect(fix.after.halfDays).toBe(11);
 	});
 
 	it('adds a missed rated Place that needs another Way and the longer Stay after it', () => {
@@ -171,7 +171,7 @@ describe('Fixes', () => {
 	it('offers a shorter Stay or one Removed Place, never a City', () => {
 		const trip = configure(region, walk(LONG), { tripLength: { min: 3, max: 5 } });
 		const list = fixes(region, trip);
-		expect(list.map((fix) => fix.kind).sort()).toEqual(['remove', 'remove', 'shorter']);
+		expect(list.map((fix) => fix.kind).sort()).toEqual(['remove', 'shorter', 'shorter']);
 		for (const fix of list.filter((f) => f.kind === 'remove'))
 			expect(region.places.find((p) => p.id === fix.place)?.city).toBe(false);
 		const shorter = list.find((fix) => fix.kind === 'shorter')!;

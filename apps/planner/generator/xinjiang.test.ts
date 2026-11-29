@@ -68,22 +68,22 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['draft28', 27, 69],
-		['draft28', 27, 69],
-		['south8', 9, 22],
-		['east8', 7.5, 9],
-		['ili8', 9.5, 19],
-		['north8', 6.5, 16],
-		['draft22', 26.5, 38],
-		['own22', 23, 48],
-		['silkroad12', 9.5, 2],
-		['aksu12', 10, -2],
-		['duku4', 6, 13],
-		['ili5', 8, 19],
-		['yining2', 3.5, 8],
-		['museum6', 9.5, 8],
-		['altay4', 6.5, 13],
-		['pamir4', 6.5, 18]
+		['draft28', 24, 67],
+		['draft28', 24, 67],
+		['south8', 7.5, 22],
+		['east8', 6.5, 12],
+		['ili8', 9.5, 25],
+		['north8', 6.5, 19],
+		['draft22', 23.5, 48],
+		['own22', 21, 51],
+		['silkroad12', 9, 10],
+		['aksu12', 9, 8],
+		['duku4', 5.5, 19],
+		['ili5', 8.5, 29],
+		['yining2', 3, 10],
+		['museum6', 8, 13],
+		['altay4', 6, 11],
+		['pamir4', 6, 17]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);
@@ -94,7 +94,7 @@ describe('the Xinjiang Region', () => {
 	it('offers the direct Way from Tashkurgan back to Kashgar after a Stay that saw its Places', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.hub',
+			'stay.kashgar.kashgar-market',
 			'way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman',
 			'stay.tashkurgan.khunjerab'
 		].reduce(
@@ -177,7 +177,7 @@ describe('walking the Xinjiang Tree', () => {
 			gatesKey('urumqi', 'kashgar'),
 			'stay.urumqi.sayram',
 			'way.urumqi.turpan.direct',
-			'stay.turpan.hub',
+			'stay.turpan.flaming',
 			'way.turpan.urumqi.kumtag'
 		]);
 		const decision = view(region, trip).decision;
@@ -213,7 +213,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
 			gatesKey('urumqi', 'kashgar'),
-			'stay.urumqi.hub',
+			'stay.urumqi.tianchi',
 			'way.urumqi.yining.direct',
 			'stay.yining.xiata',
 			'way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon',
@@ -230,7 +230,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers no Way back out of the exit Gate that needs a Way already used', () => {
 		const trip = walkKeys([
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.hub',
+			'stay.kashgar.kashgar-market',
 			'way.kashgar.kuqa.direct',
 			'stay.kuqa.kuqa-canyon',
 			'way.kuqa.kashgar.direct',

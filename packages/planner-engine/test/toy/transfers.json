@@ -27,7 +27,13 @@
 		"hours": 2,
 		"source": "toy-atlas"
 	},
-	{ "from": "mountain-pass", "to": "peak-city", "mode": "car", "hours": 3, "source": "toy-atlas" },
+	{
+		"from": "mountain-pass",
+		"to": "peak-city",
+		"mode": "car",
+		"hours": 4.5,
+		"source": "toy-atlas"
+	},
 	{ "from": "inland-town", "to": "peak-city", "mode": "car", "hours": 5, "source": "toy-diary" },
 	{ "from": "peak-city", "to": "harbor", "mode": "car", "hours": 11, "source": "not checked" },
 	{ "from": "harbor", "to": "peak-city", "mode": "plane", "hours": 2, "source": "toy-atlas" },

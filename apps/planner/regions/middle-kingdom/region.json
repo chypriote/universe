@@ -1125,7 +1125,7 @@
 			"lat": 29.54,
 			"lng": 103.77,
 			"city": false,
-			"durationHours": 4,
+			"durationHours": 4.5,
 			"interests": [
 				"history"
 			],
@@ -1435,7 +1435,7 @@
 			"lat": 29.55,
 			"lng": 106.53,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"nature"
 			],
@@ -1467,7 +1467,7 @@
 			"lat": 29.54,
 			"lng": 106.57,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"modern"
 			],
@@ -1497,7 +1497,7 @@
 			"lat": 29.56,
 			"lng": 106.57,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3,
 			"interests": [
 				"modern"
 			],
@@ -2362,14 +2362,14 @@
 			"from": "beijing",
 			"to": "summer-palace",
 			"mode": "car",
-			"hours": 0.9,
+			"hours": 1,
 			"source": "not checked"
 		},
 		{
 			"from": "beijing",
 			"to": "mutianyu",
 			"mode": "car",
-			"hours": 1.5,
+			"hours": 2,
 			"source": "not checked"
 		},
 		{
@@ -2600,8 +2600,8 @@
 			"from": "jiuzhaigou",
 			"to": "chengdu",
 			"mode": "train",
-			"hours": 2.27,
-			"source": "zhongguo-middle-kingdom"
+			"hours": 7,
+			"source": "not checked"
 		},
 		{
 			"from": "chengdu",
@@ -2614,22 +2614,22 @@
 			"from": "chengdu",
 			"to": "leshan-grand-buddha",
 			"mode": "train",
-			"hours": 0.77,
-			"source": "zhongguo-middle-kingdom"
+			"hours": 2,
+			"source": "not checked"
 		},
 		{
 			"from": "leshan-grand-buddha",
 			"to": "chaotianmen-square",
 			"mode": "train",
-			"hours": 2.47,
-			"source": "zhongguo-middle-kingdom"
+			"hours": 2,
+			"source": "not checked"
 		},
 		{
 			"from": "leshan-grand-buddha",
 			"to": "chongqing",
 			"mode": "train",
-			"hours": 2.47,
-			"source": "zhongguo-middle-kingdom"
+			"hours": 2,
+			"source": "not checked"
 		},
 		{
 			"from": "chengdu",
@@ -2917,6 +2917,55 @@
 			"mode": "car",
 			"hours": 0.1,
 			"source": "not checked"
+		},
+		{
+			"from": "giant-wild-goose-pagoda",
+			"to": "chengdu",
+			"mode": "train",
+			"hours": 3.87,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "tianmen-fox-fairy",
+			"mode": "train",
+			"hours": 4.8,
+			"source": "not checked"
+		},
+		{
+			"from": "golden-whip-stream",
+			"to": "changsha",
+			"mode": "train",
+			"hours": 3.27,
+			"source": "not checked"
+		},
+		{
+			"from": "huangshizhai",
+			"to": "changsha",
+			"mode": "train",
+			"hours": 3.37,
+			"source": "not checked"
+		},
+		{
+			"from": "bayi-square-changsha",
+			"to": "nanchang",
+			"mode": "train",
+			"hours": 1.53,
+			"source": "not checked"
+		},
+		{
+			"from": "du-fu-jiangge",
+			"to": "nanchang",
+			"mode": "train",
+			"hours": 1.53,
+			"source": "not checked"
+		},
+		{
+			"from": "wen-heyou",
+			"to": "nanchang",
+			"mode": "train",
+			"hours": 1.53,
+			"source": "not checked"
 		}
 	],
 	"guides": [
@@ -3189,7 +3238,7 @@
 				]
 			},
 			{
-				"key": "stay.xian.guang-ren-si",
+				"key": "stay.xian.yongxingfang",
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 1,
@@ -3197,29 +3246,15 @@
 					"bell-drum-tower",
 					"city-walls",
 					"datang-everbright-city",
-					"guang-ren-si"
-				]
-			},
-			{
-				"key": "stay.xian.song-of-everlasting-regret",
-				"textKey": "stay.xian",
-				"hub": "xian",
-				"nights": 2,
-				"places": [
-					"bell-drum-tower",
-					"city-walls",
-					"datang-everbright-city",
 					"guang-ren-si",
-					"yongxingfang",
-					"qin-mausoleum",
-					"song-of-everlasting-regret"
+					"yongxingfang"
 				]
 			},
 			{
 				"key": "stay.xian.terracotta-army",
 				"textKey": "stay.xian",
 				"hub": "xian",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"bell-drum-tower",
 					"city-walls",
@@ -3232,7 +3267,7 @@
 				]
 			},
 			{
-				"key": "stay.chengdu.huanhuaxi-park",
+				"key": "stay.chengdu.jiuyan-bridge",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 1,
@@ -3241,34 +3276,15 @@
 					"chunxi-road",
 					"daci-temple",
 					"du-fu-cottage",
-					"huanhuaxi-park"
+					"huanhuaxi-park",
+					"jiuyan-bridge"
 				]
 			},
 			{
-				"key": "stay.chengdu.wanping-jie",
+				"key": "stay.chengdu.wenshu-monastery",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 2,
-				"places": [
-					"chengdu-339",
-					"chunxi-road",
-					"daci-temple",
-					"du-fu-cottage",
-					"huanhuaxi-park",
-					"jiuyan-bridge",
-					"kuanzhai-alley",
-					"peoples-park",
-					"qingyang-palace",
-					"skp",
-					"tianfu-square",
-					"wanping-jie"
-				]
-			},
-			{
-				"key": "stay.chengdu.wuhou",
-				"textKey": "stay.chengdu",
-				"hub": "chengdu",
-				"nights": 3,
 				"places": [
 					"chengdu-339",
 					"chunxi-road",
@@ -3282,15 +3298,14 @@
 					"skp",
 					"tianfu-square",
 					"wanping-jie",
-					"wenshu-monastery",
-					"wuhou"
+					"wenshu-monastery"
 				]
 			},
 			{
 				"key": "stay.chengdu.panda-base",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
-				"nights": 4,
+				"nights": 3,
 				"places": [
 					"chengdu-339",
 					"chunxi-road",
@@ -3368,7 +3383,7 @@
 				"key": "stay.chongqing.three-natural-bridges",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
-				"nights": 5,
+				"nights": 4,
 				"places": [
 					"baixiang-street",
 					"bayi-square-chongqing",
@@ -3394,21 +3409,10 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.shili-gallery",
-				"textKey": "stay.zhangjiajie",
-				"hub": "zhangjiajie",
-				"nights": 2,
-				"places": [
-					"tianmen-mountain",
-					"bailong-elevator",
-					"shili-gallery"
-				]
-			},
-			{
 				"key": "stay.zhangjiajie.zhangjiajie-glass-bridge",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
@@ -3420,7 +3424,7 @@
 				"key": "stay.zhangjiajie.yuanjiajie",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
-				"nights": 5,
+				"nights": 3,
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
@@ -3624,8 +3628,7 @@
 				"kind": "stay",
 				"hub": "xian",
 				"options": [
-					"stay.xian.guang-ren-si",
-					"stay.xian.song-of-everlasting-regret",
+					"stay.xian.yongxingfang",
 					"stay.xian.terracotta-army"
 				]
 			},
@@ -3644,9 +3647,8 @@
 				"kind": "stay",
 				"hub": "chengdu",
 				"options": [
-					"stay.chengdu.huanhuaxi-park",
-					"stay.chengdu.wanping-jie",
-					"stay.chengdu.wuhou",
+					"stay.chengdu.jiuyan-bridge",
+					"stay.chengdu.wenshu-monastery",
 					"stay.chengdu.panda-base"
 				]
 			},
@@ -3703,7 +3705,6 @@
 				"hub": "zhangjiajie",
 				"options": [
 					"stay.zhangjiajie.tianmen-mountain",
-					"stay.zhangjiajie.shili-gallery",
 					"stay.zhangjiajie.zhangjiajie-glass-bridge",
 					"stay.zhangjiajie.yuanjiajie"
 				]
