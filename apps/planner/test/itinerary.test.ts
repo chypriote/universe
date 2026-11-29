@@ -1,0 +1,65 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { fixes, parseRegion, parseTrip, serialize, view, newTrip } from '@universe/planner-engine';
+import toy from '../../../packages/planner-engine/test/toy/region.json';
+import { ItineraryView } from '../app/components/Itinerary';
+import { complete } from './walk';
+
+const region = parseRegion(toy);
+
+describe('ItineraryView', () => {
+	it('renders an Itinerary from a saved file', () => {
+		const file = serialize(complete(region, newTrip(region.id)));
+		const { trip } = parseTrip(region, file);
+		const html = renderToStaticMarkup(
+			createElement(ItineraryView, {
+				region,
+				trip,
+				view: view(region, trip),
+				lang: 'en',
+				run: () => {}
+			})
+		);
+		expect(html).toContain('Day 1');
+		expect(html).toContain('Score');
+		expect(html.includes('Fixes')).toBe(fixes(region, trip).length > 0);
+	});
+
+	it('shows the Stay text above its first Day, in the chosen language', () => {
+		const { trip } = parseTrip(region, serialize(complete(region, newTrip(region.id))));
+		const stay = region.tree.stays.find((s) => trip.answers.includes(s.key))!;
+		const texted = {
+			...region,
+			texts: { [stay.textKey]: { en: 'Written stay', local: 'Local stay' } }
+		};
+		const render = (lang: 'en' | 'local') =>
+			renderToStaticMarkup(
+				createElement(ItineraryView, {
+					region: texted,
+					trip,
+					view: view(texted, trip),
+					lang,
+					run: () => {}
+				})
+			);
+		expect(render('en')).toContain('Written stay');
+		expect(render('local')).toContain('Local stay');
+	});
+
+	it('flags a removed Place as put back later', () => {
+		const { trip } = parseTrip(region, serialize(complete(region, newTrip(region.id))));
+		const place = view(region, trip).itinerary.places[0];
+		const removed = { ...trip, removed: [place] };
+		const html = renderToStaticMarkup(
+			createElement(ItineraryView, {
+				region,
+				trip: removed,
+				view: view(region, removed),
+				lang: 'en',
+				run: () => {}
+			})
+		);
+		expect(html).toContain('Put back');
+	});
+});
