@@ -31,15 +31,15 @@ const mustSee = (place: string) =>
 describe('Must-sees while planning', () => {
 	it('offers only the Stays that keep a Must-see', () => {
 		const trip = walk(
-			[gatesKey('harbor', 'peak-city'), 'stay.harbor.1', 'way.harbor.inland-town.g2'],
+			[gatesKey('harbor', 'peak-city'), 'stay.harbor.lighthouse', 'way.harbor.inland-town.direct'],
 			mustSee('canyon')
 		);
-		expect(keys(trip)).toEqual(['stay.inland-town.3']);
+		expect(keys(trip)).toEqual(['stay.inland-town.canyon']);
 	});
 
 	it('does not offer Finish while a Must-see can still be reached', () => {
 		const trip = walk(
-			[gatesKey('peak-city', 'peak-city'), 'stay.peak-city.1'],
+			[gatesKey('peak-city', 'peak-city'), 'stay.peak-city.night-bazaar'],
 			mustSee('salt-lake')
 		);
 		expect(keys(trip)).toEqual(['way.peak-city.harbor.direct']);
@@ -49,11 +49,11 @@ describe('Must-sees while planning', () => {
 		const late = walk(
 			[
 				gatesKey('harbor', 'peak-city'),
-				'stay.harbor.1',
-				'way.harbor.inland-town.g1',
-				'stay.inland-town.1',
-				'way.inland-town.peak-city.g1',
-				'stay.peak-city.1'
+				'stay.harbor.lighthouse',
+				'way.harbor.inland-town.cliff-path.fishing-village',
+				'stay.inland-town.salt-lake',
+				'way.inland-town.peak-city.mountain-pass',
+				'stay.peak-city.night-bazaar'
 			],
 			newTrip('toy')
 		);
@@ -65,11 +65,11 @@ describe('Must-sees while planning', () => {
 describe('Must-sees in Fixes', () => {
 	const SHORT = [
 		gatesKey('harbor', 'peak-city'),
-		'stay.harbor.1',
-		'way.harbor.inland-town.g1',
-		'stay.inland-town.1',
-		'way.inland-town.peak-city.g1',
-		'stay.peak-city.1',
+		'stay.harbor.lighthouse',
+		'way.harbor.inland-town.cliff-path.fishing-village',
+		'stay.inland-town.salt-lake',
+		'way.inland-town.peak-city.mountain-pass',
+		'stay.peak-city.night-bazaar',
 		FINISH
 	];
 

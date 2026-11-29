@@ -5,15 +5,23 @@ import regionFile from './toy/region.json';
 const region = parseRegion(regionFile);
 const PATH = [
 	gatesKey('harbor', 'peak-city'),
-	'stay.harbor.1',
-	'way.harbor.inland-town.g1',
-	'stay.inland-town.1',
-	'way.inland-town.peak-city.g1',
-	'stay.peak-city.1',
+	'stay.harbor.lighthouse',
+	'way.harbor.inland-town.cliff-path.fishing-village',
+	'stay.inland-town.salt-lake',
+	'way.inland-town.peak-city.mountain-pass',
+	'stay.peak-city.night-bazaar',
 	FINISH
 ];
 // Same route through the long Stay at the Inland town, which visits the canyon.
-const WITH_CANYON = [PATH[0], PATH[1], PATH[2], 'stay.inland-town.3', PATH[4], PATH[5], FINISH];
+const WITH_CANYON = [
+	PATH[0],
+	PATH[1],
+	PATH[2],
+	'stay.inland-town.canyon',
+	PATH[4],
+	PATH[5],
+	FINISH
+];
 
 function walk(answers: string[], startDate?: string, toy = region): Trip {
 	const trip = configure(toy, newTrip('toy'), { startDate });

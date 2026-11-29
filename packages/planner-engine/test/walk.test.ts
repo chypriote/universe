@@ -20,11 +20,11 @@ import regionFile from './toy/region.json';
 const region = parseRegion(regionFile);
 const PATH = [
 	gatesKey('harbor', 'peak-city'),
-	'stay.harbor.1',
-	'way.harbor.inland-town.g1',
-	'stay.inland-town.1',
-	'way.inland-town.peak-city.g1',
-	'stay.peak-city.1',
+	'stay.harbor.lighthouse',
+	'way.harbor.inland-town.cliff-path.fishing-village',
+	'stay.inland-town.salt-lake',
+	'way.inland-town.peak-city.mountain-pass',
+	'stay.peak-city.night-bazaar',
 	FINISH
 ];
 
@@ -64,7 +64,9 @@ describe('walking the Tree', () => {
 	});
 
 	it('refuses an answer the Decision does not offer', () => {
-		expect(() => answer(region, walk([PATH[0]]), 'way.harbor.inland-town.g1')).toThrow(TripError);
+		expect(() =>
+			answer(region, walk([PATH[0]]), 'way.harbor.inland-town.cliff-path.fishing-village')
+		).toThrow(TripError);
 	});
 
 	it('offers only Options that can still reach the exit Gate', () => {
@@ -76,17 +78,21 @@ describe('walking the Tree', () => {
 		expect(start).toMatchObject({
 			exits: { harbor: ['harbor', 'peak-city'], 'peak-city': ['peak-city'] }
 		});
-		const atHarbor = walk([gatesKey('harbor', 'harbor'), 'stay.harbor.1'], newTrip('toy'), trimmed);
+		const atHarbor = walk(
+			[gatesKey('harbor', 'harbor'), 'stay.harbor.lighthouse'],
+			newTrip('toy'),
+			trimmed
+		);
 		expect(options(atHarbor, trimmed).map((option) => option.key)).toEqual([FINISH]);
 	});
 
 	it('gives each Option its Days, with Half days', () => {
-		const atHarbor = walk([PATH[0], 'stay.harbor.1']);
+		const atHarbor = walk([PATH[0], 'stay.harbor.lighthouse']);
 		const days = Object.fromEntries(options(atHarbor).map((option) => [option.key, option.days]));
 		expect(days).toEqual({
-			'way.harbor.inland-town.g1': 1.5,
-			'way.harbor.inland-town.g1.cliff-path': 1,
-			'way.harbor.inland-town.g2': 0.5,
+			'way.harbor.inland-town.cliff-path.fishing-village': 1.5,
+			'way.harbor.inland-town.cliff-path': 1,
+			'way.harbor.inland-town.direct': 0.5,
 			'way.harbor.peak-city.direct': 0
 		});
 		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(5);
@@ -110,12 +116,15 @@ describe('walking the Tree', () => {
 	it('adds up the hours of visits and Transfers, and rounds up only at the end', () => {
 		const atInland = walk([
 			PATH[0],
-			'stay.harbor.1',
-			'way.harbor.inland-town.g2',
-			'stay.inland-town.1'
+			'stay.harbor.lighthouse',
+			'way.harbor.inland-town.direct',
+			'stay.inland-town.salt-lake'
 		]);
 		const before = view(region, atInland).itinerary;
-		const after = view(region, walk(['way.inland-town.peak-city.g1'], atInland)).itinerary;
+		const after = view(
+			region,
+			walk(['way.inland-town.peak-city.mountain-pass'], atInland)
+		).itinerary;
 		// 2 h of road to the pass, a visit of 1 h, 3 h to the city
 		expect(after.hours).toBe(before.hours + 6);
 		expect(after.halfDays).toBe(Math.ceil(after.hours / HALF_DAY_HOURS));
@@ -128,9 +137,9 @@ describe('where a Day sleeps', () => {
 			PATH[0],
 			PATH[1],
 			PATH[2],
-			'stay.inland-town.3',
+			'stay.inland-town.canyon',
 			PATH[4],
-			'stay.peak-city.2',
+			'stay.peak-city.glass-temple',
 			FINISH
 		];
 		const { days } = view(region, walk(long)).itinerary;
@@ -155,9 +164,12 @@ describe('going back', () => {
 		const back = goBack(region, walk(PATH), 2);
 		expect(back.answers).toEqual(PATH.slice(0, 2));
 		const marked = view(region, back).decision;
-		expect(marked).toMatchObject({ kind: 'way', previous: 'way.harbor.inland-town.g1' });
+		expect(marked).toMatchObject({
+			kind: 'way',
+			previous: 'way.harbor.inland-town.cliff-path.fishing-village'
+		});
 
-		const changed = answer(region, back, 'way.harbor.inland-town.g2');
+		const changed = answer(region, back, 'way.harbor.inland-town.direct');
 		const replayed = replay(region, changed);
 		expect(replayed.stoppedAt).toBeUndefined();
 		expect(view(region, replayed.trip).complete).toBe(true);
@@ -205,11 +217,11 @@ describe('the Saved trip file', () => {
 			region: 'toy',
 			arrival: 'harbor',
 			exit: 'peak-city',
-			choices: ['stay.harbor.1', 'way.gone.gone.g9', 'stay.inland-town.1']
+			choices: ['stay.harbor.lighthouse', 'way.gone.gone.g9', 'stay.inland-town.salt-lake']
 		});
 		const { trip, stoppedAt } = parseTrip(region, file);
 		expect(stoppedAt).toEqual({ step: 2, answer: 'way.gone.gone.g9' });
-		expect(trip.answers).toEqual([gatesKey('harbor', 'peak-city'), 'stay.harbor.1']);
+		expect(trip.answers).toEqual([gatesKey('harbor', 'peak-city'), 'stay.harbor.lighthouse']);
 	});
 
 	it('rejects a file with a date that does not exist or a Trip length that runs backwards', () => {
@@ -242,9 +254,9 @@ describe('dead ends', () => {
 	it('offers no Way that needs a Way already used to reach the exit Gate', () => {
 		const answers = [
 			gatesKey('harbor', 'harbor'),
-			'stay.harbor.1',
+			'stay.harbor.lighthouse',
 			'way.harbor.peak-city.direct',
-			'stay.peak-city.1',
+			'stay.peak-city.night-bazaar',
 			'way.peak-city.harbor.direct'
 		];
 		let trip = newTrip('toy');
@@ -262,15 +274,18 @@ describe('back at a Hub already stayed in', () => {
 	it('offers the Stays with a new Place and one Stay with nothing new', () => {
 		const back = walk([
 			gatesKey('peak-city', 'peak-city'),
-			'stay.peak-city.1',
+			'stay.peak-city.night-bazaar',
 			'way.peak-city.harbor.direct',
-			'stay.harbor.1',
+			'stay.harbor.lighthouse',
 			'way.harbor.peak-city.direct'
 		]);
 		const stays = options(back);
-		expect(stays.map((option) => option.key)).toEqual(['stay.peak-city.1', 'stay.peak-city.2']);
+		expect(stays.map((option) => option.key)).toEqual([
+			'stay.peak-city.night-bazaar',
+			'stay.peak-city.glass-temple'
+		]);
 		expect(stays[0]).toMatchObject({ kind: 'stay', back: true, days: 0, gains: [] });
-		const after = answer(region, back, 'stay.peak-city.1');
+		const after = answer(region, back, 'stay.peak-city.night-bazaar');
 		expect(options(after).map((option) => option.key)).toEqual([FINISH]);
 	});
 });

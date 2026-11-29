@@ -5153,14 +5153,14 @@
 		],
 		"stays": [
 			{
-				"key": "stay.kashgar.1",
+				"key": "stay.kashgar.hub",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
 				"nights": 1,
 				"places": []
 			},
 			{
-				"key": "stay.kashgar.3",
+				"key": "stay.kashgar.simuhana",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
 				"nights": 3,
@@ -5169,7 +5169,7 @@
 				]
 			},
 			{
-				"key": "stay.tashkurgan.1",
+				"key": "stay.tashkurgan.tahman",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 1,
@@ -5178,7 +5178,7 @@
 				]
 			},
 			{
-				"key": "stay.tashkurgan.2",
+				"key": "stay.tashkurgan.panlong",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 2,
@@ -5189,7 +5189,7 @@
 				]
 			},
 			{
-				"key": "stay.tashkurgan.3",
+				"key": "stay.tashkurgan.khunjerab",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 3,
@@ -5202,7 +5202,7 @@
 				]
 			},
 			{
-				"key": "stay.kuqa.1",
+				"key": "stay.kuqa.kuqa-canyon",
 				"textKey": "stay.kuqa",
 				"hub": "kuqa",
 				"nights": 1,
@@ -5211,7 +5211,7 @@
 				]
 			},
 			{
-				"key": "stay.kuqa.2",
+				"key": "stay.kuqa.kizil",
 				"textKey": "stay.kuqa",
 				"hub": "kuqa",
 				"nights": 2,
@@ -5221,14 +5221,14 @@
 				]
 			},
 			{
-				"key": "stay.urumqi.1",
+				"key": "stay.urumqi.hub",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 1,
 				"places": []
 			},
 			{
-				"key": "stay.urumqi.2",
+				"key": "stay.urumqi.tianchi",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 2,
@@ -5237,7 +5237,7 @@
 				]
 			},
 			{
-				"key": "stay.urumqi.4",
+				"key": "stay.urumqi.ulungur",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 4,
@@ -5247,7 +5247,7 @@
 				]
 			},
 			{
-				"key": "stay.urumqi.7",
+				"key": "stay.urumqi.sayram",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 7,
@@ -5258,14 +5258,14 @@
 				]
 			},
 			{
-				"key": "stay.turpan.1",
+				"key": "stay.turpan.hub",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 1,
 				"places": []
 			},
 			{
-				"key": "stay.turpan.2",
+				"key": "stay.turpan.kumtag",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 2,
@@ -5275,7 +5275,7 @@
 				]
 			},
 			{
-				"key": "stay.hami.1",
+				"key": "stay.hami.hami-yardang",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 1,
@@ -5284,7 +5284,7 @@
 				]
 			},
 			{
-				"key": "stay.hami.2",
+				"key": "stay.hami.yiwu",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 2,
@@ -5294,7 +5294,7 @@
 				]
 			},
 			{
-				"key": "stay.hami.3",
+				"key": "stay.hami.barkol",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 3,
@@ -5305,7 +5305,7 @@
 				]
 			},
 			{
-				"key": "stay.yining.1",
+				"key": "stay.yining.guozigou",
 				"textKey": "stay.yining",
 				"hub": "yining",
 				"nights": 1,
@@ -5314,7 +5314,7 @@
 				]
 			},
 			{
-				"key": "stay.yining.3",
+				"key": "stay.yining.xiata",
 				"textKey": "stay.yining",
 				"hub": "yining",
 				"nights": 3,
@@ -5324,7 +5324,7 @@
 				]
 			},
 			{
-				"key": "stay.tekes.1",
+				"key": "stay.tekes.qiongkushitai",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
 				"nights": 1,
@@ -5333,7 +5333,7 @@
 				]
 			},
 			{
-				"key": "stay.tekes.3",
+				"key": "stay.tekes.nalati",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
 				"nights": 3,
@@ -5343,14 +5343,14 @@
 				]
 			},
 			{
-				"key": "stay.dushanzi.1",
+				"key": "stay.dushanzi.hub",
 				"textKey": "stay.dushanzi",
 				"hub": "dushanzi",
 				"nights": 1,
 				"places": []
 			},
 			{
-				"key": "stay.burqin.1",
+				"key": "stay.burqin.wucaitan",
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 1,
@@ -5359,7 +5359,7 @@
 				]
 			},
 			{
-				"key": "stay.burqin.2",
+				"key": "stay.burqin.baihaba",
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 2,
@@ -5371,7 +5371,7 @@
 		],
 		"ways": [
 			{
-				"key": "way.kashgar.tashkurgan.draft28",
+				"key": "way.kashgar.tashkurgan.baisha.karakul",
 				"from": "kashgar",
 				"to": "tashkurgan",
 				"places": [
@@ -5380,13 +5380,13 @@
 				]
 			},
 			{
-				"key": "way.kashgar.kuqa.draft28",
+				"key": "way.kashgar.kuqa.direct",
 				"from": "kashgar",
 				"to": "kuqa",
 				"places": []
 			},
 			{
-				"key": "way.kashgar.tashkurgan.south8",
+				"key": "way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman",
 				"from": "kashgar",
 				"to": "tashkurgan",
 				"places": [
@@ -5397,7 +5397,7 @@
 				]
 			},
 			{
-				"key": "way.kashgar.turpan.own22",
+				"key": "way.kashgar.turpan.urumqi",
 				"from": "kashgar",
 				"to": "turpan",
 				"places": [
@@ -5405,21 +5405,7 @@
 				]
 			},
 			{
-				"key": "way.tashkurgan.kashgar.draft28",
-				"from": "tashkurgan",
-				"to": "kashgar",
-				"places": [
-					"baisha"
-				]
-			},
-			{
-				"key": "way.tashkurgan.kashgar.own22",
-				"from": "tashkurgan",
-				"to": "kashgar",
-				"places": []
-			},
-			{
-				"key": "way.tashkurgan.kashgar.south8",
+				"key": "way.tashkurgan.kashgar.aoyitake.zepu.yarkand",
 				"from": "tashkurgan",
 				"to": "kashgar",
 				"places": [
@@ -5429,7 +5415,21 @@
 				]
 			},
 			{
-				"key": "way.tashkurgan.kashgar.south8.aoyitake",
+				"key": "way.tashkurgan.kashgar.baisha",
+				"from": "tashkurgan",
+				"to": "kashgar",
+				"places": [
+					"baisha"
+				]
+			},
+			{
+				"key": "way.tashkurgan.kashgar.direct",
+				"from": "tashkurgan",
+				"to": "kashgar",
+				"places": []
+			},
+			{
+				"key": "way.tashkurgan.kashgar.aoyitake",
 				"from": "tashkurgan",
 				"to": "kashgar",
 				"places": [
@@ -5437,25 +5437,25 @@
 				]
 			},
 			{
-				"key": "way.kuqa.kashgar.own22",
+				"key": "way.kuqa.kashgar.direct",
 				"from": "kuqa",
 				"to": "kashgar",
 				"places": []
 			},
 			{
-				"key": "way.kuqa.turpan.draft28",
+				"key": "way.kuqa.turpan.direct",
 				"from": "kuqa",
 				"to": "turpan",
 				"places": []
 			},
 			{
-				"key": "way.urumqi.burqin.north8",
+				"key": "way.urumqi.burqin.direct",
 				"from": "urumqi",
 				"to": "burqin",
 				"places": []
 			},
 			{
-				"key": "way.urumqi.burqin.own22",
+				"key": "way.urumqi.burqin.urho.karamay",
 				"from": "urumqi",
 				"to": "burqin",
 				"places": [
@@ -5464,25 +5464,33 @@
 				]
 			},
 			{
-				"key": "way.urumqi.hami.draft22",
+				"key": "way.urumqi.hami.direct",
 				"from": "urumqi",
 				"to": "hami",
 				"places": []
 			},
 			{
-				"key": "way.urumqi.turpan.east8",
+				"key": "way.urumqi.turpan.direct",
 				"from": "urumqi",
 				"to": "turpan",
 				"places": []
 			},
 			{
-				"key": "way.urumqi.yining.draft22",
+				"key": "way.urumqi.yining.direct",
 				"from": "urumqi",
 				"to": "yining",
 				"places": []
 			},
 			{
-				"key": "way.urumqi.yining.draft28",
+				"key": "way.urumqi.yining.sayram",
+				"from": "urumqi",
+				"to": "yining",
+				"places": [
+					"sayram"
+				]
+			},
+			{
+				"key": "way.urumqi.yining.sayram.guozigou",
 				"from": "urumqi",
 				"to": "yining",
 				"places": [
@@ -5491,21 +5499,13 @@
 				]
 			},
 			{
-				"key": "way.urumqi.yining.own22",
-				"from": "urumqi",
-				"to": "yining",
-				"places": [
-					"sayram"
-				]
-			},
-			{
-				"key": "way.turpan.urumqi.draft22",
+				"key": "way.turpan.urumqi.direct",
 				"from": "turpan",
 				"to": "urumqi",
 				"places": []
 			},
 			{
-				"key": "way.turpan.hami.east8",
+				"key": "way.turpan.hami.kumtag.dahaidao.hami-yardang",
 				"from": "turpan",
 				"to": "hami",
 				"places": [
@@ -5515,7 +5515,7 @@
 				]
 			},
 			{
-				"key": "way.turpan.urumqi.draft28",
+				"key": "way.turpan.urumqi.kumtag",
 				"from": "turpan",
 				"to": "urumqi",
 				"places": [
@@ -5523,16 +5523,15 @@
 				]
 			},
 			{
-				"key": "way.turpan.hami.east8.dahaidao",
+				"key": "way.turpan.hami.kumtag",
 				"from": "turpan",
 				"to": "hami",
 				"places": [
-					"kumtag",
-					"dahaidao"
+					"kumtag"
 				]
 			},
 			{
-				"key": "way.hami.turpan.draft22",
+				"key": "way.hami.turpan.dahaidao",
 				"from": "hami",
 				"to": "turpan",
 				"places": [
@@ -5540,13 +5539,13 @@
 				]
 			},
 			{
-				"key": "way.hami.urumqi.east8",
+				"key": "way.hami.urumqi.direct",
 				"from": "hami",
 				"to": "urumqi",
 				"places": []
 			},
 			{
-				"key": "way.yining.tekes.draft28",
+				"key": "way.yining.tekes.xiata.zhaosu.kalajun",
 				"from": "yining",
 				"to": "tekes",
 				"places": [
@@ -5556,7 +5555,7 @@
 				]
 			},
 			{
-				"key": "way.yining.kuqa.own22",
+				"key": "way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon",
 				"from": "yining",
 				"to": "kuqa",
 				"places": [
@@ -5567,17 +5566,7 @@
 				]
 			},
 			{
-				"key": "way.yining.kuqa.own22.bayanbulak",
-				"from": "yining",
-				"to": "kuqa",
-				"places": [
-					"kalajun",
-					"nalati",
-					"bayanbulak"
-				]
-			},
-			{
-				"key": "way.yining.kuqa.own22.kalajun",
+				"key": "way.yining.kuqa.kalajun",
 				"from": "yining",
 				"to": "kuqa",
 				"places": [
@@ -5585,7 +5574,16 @@
 				]
 			},
 			{
-				"key": "way.tekes.dushanzi.draft28",
+				"key": "way.yining.kuqa.kalajun.nalati",
+				"from": "yining",
+				"to": "kuqa",
+				"places": [
+					"kalajun",
+					"nalati"
+				]
+			},
+			{
+				"key": "way.tekes.dushanzi.nalati.tangbula",
 				"from": "tekes",
 				"to": "dushanzi",
 				"places": [
@@ -5594,7 +5592,7 @@
 				]
 			},
 			{
-				"key": "way.tekes.dushanzi.draft28.nalati",
+				"key": "way.tekes.dushanzi.nalati",
 				"from": "tekes",
 				"to": "dushanzi",
 				"places": [
@@ -5602,7 +5600,7 @@
 				]
 			},
 			{
-				"key": "way.dushanzi.burqin.draft28",
+				"key": "way.dushanzi.burqin.urho",
 				"from": "dushanzi",
 				"to": "burqin",
 				"places": [
@@ -5610,7 +5608,7 @@
 				]
 			},
 			{
-				"key": "way.dushanzi.yining.ili8",
+				"key": "way.dushanzi.yining.sayram.guozigou",
 				"from": "dushanzi",
 				"to": "yining",
 				"places": [
@@ -5619,7 +5617,7 @@
 				]
 			},
 			{
-				"key": "way.dushanzi.yining.ili8.sayram",
+				"key": "way.dushanzi.yining.sayram",
 				"from": "dushanzi",
 				"to": "yining",
 				"places": [
@@ -5627,7 +5625,7 @@
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.draft28",
+				"key": "way.burqin.urumqi.baihaba.kanas.hemu.ahe.altay.ulungur",
 				"from": "burqin",
 				"to": "urumqi",
 				"places": [
@@ -5640,7 +5638,7 @@
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.own22",
+				"key": "way.burqin.urumqi.kanas.hemu.keketuohai",
 				"from": "burqin",
 				"to": "urumqi",
 				"places": [
@@ -5650,26 +5648,20 @@
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.draft28.ahe",
+				"key": "way.burqin.urumqi.baihaba",
 				"from": "burqin",
 				"to": "urumqi",
 				"places": [
-					"baihaba",
-					"kanas",
-					"hemu",
-					"ahe"
+					"baihaba"
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.draft28.altay",
+				"key": "way.burqin.urumqi.baihaba.kanas",
 				"from": "burqin",
 				"to": "urumqi",
 				"places": [
 					"baihaba",
-					"kanas",
-					"hemu",
-					"ahe",
-					"altay"
+					"kanas"
 				]
 			}
 		],
@@ -5679,8 +5671,8 @@
 				"kind": "stay",
 				"hub": "kashgar",
 				"options": [
-					"stay.kashgar.1",
-					"stay.kashgar.3"
+					"stay.kashgar.hub",
+					"stay.kashgar.simuhana"
 				]
 			},
 			{
@@ -5688,10 +5680,10 @@
 				"kind": "way",
 				"hub": "kashgar",
 				"options": [
-					"way.kashgar.tashkurgan.draft28",
-					"way.kashgar.kuqa.draft28",
-					"way.kashgar.tashkurgan.south8",
-					"way.kashgar.turpan.own22"
+					"way.kashgar.tashkurgan.baisha.karakul",
+					"way.kashgar.kuqa.direct",
+					"way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman",
+					"way.kashgar.turpan.urumqi"
 				]
 			},
 			{
@@ -5699,9 +5691,9 @@
 				"kind": "stay",
 				"hub": "tashkurgan",
 				"options": [
-					"stay.tashkurgan.1",
-					"stay.tashkurgan.2",
-					"stay.tashkurgan.3"
+					"stay.tashkurgan.tahman",
+					"stay.tashkurgan.panlong",
+					"stay.tashkurgan.khunjerab"
 				]
 			},
 			{
@@ -5709,10 +5701,10 @@
 				"kind": "way",
 				"hub": "tashkurgan",
 				"options": [
-					"way.tashkurgan.kashgar.draft28",
-					"way.tashkurgan.kashgar.own22",
-					"way.tashkurgan.kashgar.south8",
-					"way.tashkurgan.kashgar.south8.aoyitake"
+					"way.tashkurgan.kashgar.aoyitake.zepu.yarkand",
+					"way.tashkurgan.kashgar.baisha",
+					"way.tashkurgan.kashgar.direct",
+					"way.tashkurgan.kashgar.aoyitake"
 				]
 			},
 			{
@@ -5720,8 +5712,8 @@
 				"kind": "stay",
 				"hub": "kuqa",
 				"options": [
-					"stay.kuqa.1",
-					"stay.kuqa.2"
+					"stay.kuqa.kuqa-canyon",
+					"stay.kuqa.kizil"
 				]
 			},
 			{
@@ -5729,8 +5721,8 @@
 				"kind": "way",
 				"hub": "kuqa",
 				"options": [
-					"way.kuqa.kashgar.own22",
-					"way.kuqa.turpan.draft28"
+					"way.kuqa.kashgar.direct",
+					"way.kuqa.turpan.direct"
 				]
 			},
 			{
@@ -5738,10 +5730,10 @@
 				"kind": "stay",
 				"hub": "urumqi",
 				"options": [
-					"stay.urumqi.1",
-					"stay.urumqi.2",
-					"stay.urumqi.4",
-					"stay.urumqi.7"
+					"stay.urumqi.hub",
+					"stay.urumqi.tianchi",
+					"stay.urumqi.ulungur",
+					"stay.urumqi.sayram"
 				]
 			},
 			{
@@ -5749,13 +5741,13 @@
 				"kind": "way",
 				"hub": "urumqi",
 				"options": [
-					"way.urumqi.burqin.north8",
-					"way.urumqi.burqin.own22",
-					"way.urumqi.hami.draft22",
-					"way.urumqi.turpan.east8",
-					"way.urumqi.yining.draft22",
-					"way.urumqi.yining.draft28",
-					"way.urumqi.yining.own22"
+					"way.urumqi.burqin.direct",
+					"way.urumqi.burqin.urho.karamay",
+					"way.urumqi.hami.direct",
+					"way.urumqi.turpan.direct",
+					"way.urumqi.yining.direct",
+					"way.urumqi.yining.sayram",
+					"way.urumqi.yining.sayram.guozigou"
 				]
 			},
 			{
@@ -5763,8 +5755,8 @@
 				"kind": "stay",
 				"hub": "turpan",
 				"options": [
-					"stay.turpan.1",
-					"stay.turpan.2"
+					"stay.turpan.hub",
+					"stay.turpan.kumtag"
 				]
 			},
 			{
@@ -5772,10 +5764,10 @@
 				"kind": "way",
 				"hub": "turpan",
 				"options": [
-					"way.turpan.urumqi.draft22",
-					"way.turpan.hami.east8",
-					"way.turpan.urumqi.draft28",
-					"way.turpan.hami.east8.dahaidao"
+					"way.turpan.urumqi.direct",
+					"way.turpan.hami.kumtag.dahaidao.hami-yardang",
+					"way.turpan.urumqi.kumtag",
+					"way.turpan.hami.kumtag"
 				]
 			},
 			{
@@ -5783,9 +5775,9 @@
 				"kind": "stay",
 				"hub": "hami",
 				"options": [
-					"stay.hami.1",
-					"stay.hami.2",
-					"stay.hami.3"
+					"stay.hami.hami-yardang",
+					"stay.hami.yiwu",
+					"stay.hami.barkol"
 				]
 			},
 			{
@@ -5793,8 +5785,8 @@
 				"kind": "way",
 				"hub": "hami",
 				"options": [
-					"way.hami.turpan.draft22",
-					"way.hami.urumqi.east8"
+					"way.hami.turpan.dahaidao",
+					"way.hami.urumqi.direct"
 				]
 			},
 			{
@@ -5802,8 +5794,8 @@
 				"kind": "stay",
 				"hub": "yining",
 				"options": [
-					"stay.yining.1",
-					"stay.yining.3"
+					"stay.yining.guozigou",
+					"stay.yining.xiata"
 				]
 			},
 			{
@@ -5811,10 +5803,10 @@
 				"kind": "way",
 				"hub": "yining",
 				"options": [
-					"way.yining.tekes.draft28",
-					"way.yining.kuqa.own22",
-					"way.yining.kuqa.own22.bayanbulak",
-					"way.yining.kuqa.own22.kalajun"
+					"way.yining.tekes.xiata.zhaosu.kalajun",
+					"way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon",
+					"way.yining.kuqa.kalajun",
+					"way.yining.kuqa.kalajun.nalati"
 				]
 			},
 			{
@@ -5822,8 +5814,8 @@
 				"kind": "stay",
 				"hub": "tekes",
 				"options": [
-					"stay.tekes.1",
-					"stay.tekes.3"
+					"stay.tekes.qiongkushitai",
+					"stay.tekes.nalati"
 				]
 			},
 			{
@@ -5831,8 +5823,8 @@
 				"kind": "way",
 				"hub": "tekes",
 				"options": [
-					"way.tekes.dushanzi.draft28",
-					"way.tekes.dushanzi.draft28.nalati"
+					"way.tekes.dushanzi.nalati.tangbula",
+					"way.tekes.dushanzi.nalati"
 				]
 			},
 			{
@@ -5840,7 +5832,7 @@
 				"kind": "stay",
 				"hub": "dushanzi",
 				"options": [
-					"stay.dushanzi.1"
+					"stay.dushanzi.hub"
 				]
 			},
 			{
@@ -5848,9 +5840,9 @@
 				"kind": "way",
 				"hub": "dushanzi",
 				"options": [
-					"way.dushanzi.burqin.draft28",
-					"way.dushanzi.yining.ili8",
-					"way.dushanzi.yining.ili8.sayram"
+					"way.dushanzi.burqin.urho",
+					"way.dushanzi.yining.sayram.guozigou",
+					"way.dushanzi.yining.sayram"
 				]
 			},
 			{
@@ -5858,8 +5850,8 @@
 				"kind": "stay",
 				"hub": "burqin",
 				"options": [
-					"stay.burqin.1",
-					"stay.burqin.2"
+					"stay.burqin.wucaitan",
+					"stay.burqin.baihaba"
 				]
 			},
 			{
@@ -5867,10 +5859,10 @@
 				"kind": "way",
 				"hub": "burqin",
 				"options": [
-					"way.burqin.urumqi.draft28",
-					"way.burqin.urumqi.own22",
-					"way.burqin.urumqi.draft28.ahe",
-					"way.burqin.urumqi.draft28.altay"
+					"way.burqin.urumqi.baihaba.kanas.hemu.ahe.altay.ulungur",
+					"way.burqin.urumqi.kanas.hemu.keketuohai",
+					"way.burqin.urumqi.baihaba",
+					"way.burqin.urumqi.baihaba.kanas"
 				]
 			}
 		]

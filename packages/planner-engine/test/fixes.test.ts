@@ -21,20 +21,20 @@ const region = parseRegion(regionFile);
 const G = gatesKey('harbor', 'peak-city');
 const SHORT = [
 	G,
-	'stay.harbor.1',
-	'way.harbor.inland-town.g1',
-	'stay.inland-town.1',
-	'way.inland-town.peak-city.g1',
-	'stay.peak-city.1',
+	'stay.harbor.lighthouse',
+	'way.harbor.inland-town.cliff-path.fishing-village',
+	'stay.inland-town.salt-lake',
+	'way.inland-town.peak-city.mountain-pass',
+	'stay.peak-city.night-bazaar',
 	FINISH
 ];
 const LONG = [
 	G,
-	'stay.harbor.1',
-	'way.harbor.inland-town.g1',
-	'stay.inland-town.3',
-	'way.inland-town.peak-city.g1',
-	'stay.peak-city.2',
+	'stay.harbor.lighthouse',
+	'way.harbor.inland-town.cliff-path.fishing-village',
+	'stay.inland-town.canyon',
+	'way.inland-town.peak-city.mountain-pass',
+	'stay.peak-city.glass-temple',
 	FINISH
 ];
 
@@ -44,10 +44,14 @@ const days = (trip: Trip) => view(region, trip).itinerary.halfDays / 2;
 
 describe('Removed Places', () => {
 	it('offers no longer Stay whose only new Places are Removed', () => {
-		const trip = remove(region, walk([G, 'stay.harbor.1', 'way.harbor.inland-town.g2']), 'canyon');
+		const trip = remove(
+			region,
+			walk([G, 'stay.harbor.lighthouse', 'way.harbor.inland-town.direct']),
+			'canyon'
+		);
 		const { decision } = view(region, trip);
 		const keys = decision && decision.kind !== 'gates' ? decision.options.map((o) => o.key) : [];
-		expect(keys).toEqual(['stay.inland-town.1']);
+		expect(keys).toEqual(['stay.inland-town.salt-lake']);
 	});
 
 	it('recounts Days, and putting the Place back restores them', () => {
@@ -73,7 +77,11 @@ describe('Removed Places', () => {
 		const trip = remove(region, walk(SHORT.slice(0, 2)), 'cliff-path');
 		const { decision } = view(region, trip);
 		const way =
-			decision?.kind === 'way' ? decision.options.find((o) => o.key.endsWith('.g1')) : undefined;
+			decision?.kind === 'way'
+				? decision.options.find(
+						(o) => o.key === 'way.harbor.inland-town.cliff-path.fishing-village'
+					)
+				: undefined;
 		expect(way?.kind === 'way' && way.gains.map((g) => g.place)).toEqual(['fishing-village']);
 	});
 });
@@ -93,17 +101,23 @@ describe('Fixes', () => {
 			fits: false
 		});
 		expect(fix.gained).toEqual(['canyon']);
-		expect(fix.answers).toContain('stay.inland-town.3');
+		expect(fix.answers).toContain('stay.inland-town.canyon');
 		expect(fix.before.halfDays).toBe(10);
 		expect(fix.after.halfDays).toBe(13);
 	});
 
 	it('adds a missed rated Place that needs another Way and the longer Stay after it', () => {
-		const direct = [G, 'stay.harbor.1', 'way.harbor.peak-city.direct', 'stay.peak-city.1', FINISH];
+		const direct = [
+			G,
+			'stay.harbor.lighthouse',
+			'way.harbor.peak-city.direct',
+			'stay.peak-city.night-bazaar',
+			FINISH
+		];
 		const trip = rate(region, walk(direct), 'canyon', 4);
 		const add = fixes(region, trip).find((fix) => fix.kind === 'add');
 		expect(add).toMatchObject({ place: 'canyon' });
-		expect(add!.answers).toContain('stay.inland-town.3');
+		expect(add!.answers).toContain('stay.inland-town.canyon');
 		expect(view(region, applyFix(region, trip, add!)).itinerary.places).toContain('canyon');
 	});
 
@@ -134,9 +148,10 @@ describe('Fixes', () => {
 		const routes = fixes(region, trip);
 		expect(routes.map((fix) => fix.kind)).toEqual(['avoid', 'avoid']);
 		expect(routes.map((fix) => fix.changed)).toEqual([1, 1]);
-		expect(routes[0].answers).toContain('way.harbor.inland-town.g2');
+		expect(routes[0].answers).toContain('way.harbor.inland-town.direct');
 		expect(routes[0].lost).toEqual(['fishing-village']);
-		for (const fix of routes) expect(fix.answers).not.toContain('way.harbor.inland-town.g1');
+		for (const fix of routes)
+			expect(fix.answers).not.toContain('way.harbor.inland-town.cliff-path.fishing-village');
 	});
 
 	it('offers no other route when no Removed Place is on the route', () => {

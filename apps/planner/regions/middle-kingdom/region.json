@@ -3145,7 +3145,7 @@
 		],
 		"stays": [
 			{
-				"key": "stay.beijing.1",
+				"key": "stay.beijing.summer-palace",
 				"textKey": "stay.beijing",
 				"hub": "beijing",
 				"nights": 1,
@@ -3154,7 +3154,7 @@
 				]
 			},
 			{
-				"key": "stay.beijing.2",
+				"key": "stay.beijing.mutianyu",
 				"textKey": "stay.beijing",
 				"hub": "beijing",
 				"nights": 2,
@@ -3164,7 +3164,7 @@
 				]
 			},
 			{
-				"key": "stay.xian.1",
+				"key": "stay.xian.guang-ren-si",
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 1,
@@ -3176,7 +3176,7 @@
 				]
 			},
 			{
-				"key": "stay.xian.2",
+				"key": "stay.xian.song-of-everlasting-regret",
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 2,
@@ -3191,7 +3191,7 @@
 				]
 			},
 			{
-				"key": "stay.xian.3",
+				"key": "stay.xian.terracotta-army",
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 3,
@@ -3207,7 +3207,7 @@
 				]
 			},
 			{
-				"key": "stay.chengdu.1",
+				"key": "stay.chengdu.huanhuaxi-park",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 1,
@@ -3220,7 +3220,7 @@
 				]
 			},
 			{
-				"key": "stay.chengdu.2",
+				"key": "stay.chengdu.wanping-jie",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 2,
@@ -3240,7 +3240,7 @@
 				]
 			},
 			{
-				"key": "stay.chengdu.3",
+				"key": "stay.chengdu.wuhou",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 3,
@@ -3262,7 +3262,7 @@
 				]
 			},
 			{
-				"key": "stay.chengdu.4",
+				"key": "stay.chengdu.panda-base",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 4,
@@ -3285,14 +3285,14 @@
 				]
 			},
 			{
-				"key": "stay.jiuzhaigou.1",
+				"key": "stay.jiuzhaigou.hub",
 				"textKey": "stay.jiuzhaigou",
 				"hub": "jiuzhaigou",
 				"nights": 1,
 				"places": []
 			},
 			{
-				"key": "stay.chongqing.1",
+				"key": "stay.chongqing.jiefangbei",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 1,
@@ -3305,7 +3305,7 @@
 				]
 			},
 			{
-				"key": "stay.chongqing.2",
+				"key": "stay.chongqing.xiahaoli",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 2,
@@ -3322,7 +3322,7 @@
 				]
 			},
 			{
-				"key": "stay.chongqing.3",
+				"key": "stay.chongqing.ciqikou",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 3,
@@ -3340,7 +3340,7 @@
 				]
 			},
 			{
-				"key": "stay.chongqing.5",
+				"key": "stay.chongqing.three-natural-bridges",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 5,
@@ -3360,7 +3360,7 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.1",
+				"key": "stay.zhangjiajie.tianmen-mountain",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 1,
@@ -3369,7 +3369,7 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.2",
+				"key": "stay.zhangjiajie.shili-gallery",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 2,
@@ -3380,7 +3380,7 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.3",
+				"key": "stay.zhangjiajie.zhangjiajie-glass-bridge",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 3,
@@ -3392,7 +3392,7 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.5",
+				"key": "stay.zhangjiajie.yuanjiajie",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 5,
@@ -3407,7 +3407,7 @@
 				]
 			},
 			{
-				"key": "stay.changsha.1",
+				"key": "stay.changsha.yuelu-mountain",
 				"textKey": "stay.changsha",
 				"hub": "changsha",
 				"nights": 1,
@@ -3418,7 +3418,7 @@
 				]
 			},
 			{
-				"key": "stay.nanchang.1",
+				"key": "stay.nanchang.wanshou-palace",
 				"textKey": "stay.nanchang",
 				"hub": "nanchang",
 				"nights": 1,
@@ -3431,7 +3431,7 @@
 		],
 		"ways": [
 			{
-				"key": "way.beijing.xian.zhongguo-middle-kingdom-trip",
+				"key": "way.beijing.xian.pingyao",
 				"from": "beijing",
 				"to": "xian",
 				"places": [
@@ -3445,7 +3445,7 @@
 				"places": []
 			},
 			{
-				"key": "way.xian.chengdu.zhongguo-middle-kingdom-trip",
+				"key": "way.xian.chengdu.giant-wild-goose-pagoda",
 				"from": "xian",
 				"to": "chengdu",
 				"places": [
@@ -3465,7 +3465,7 @@
 				"places": []
 			},
 			{
-				"key": "way.chengdu.chongqing.zhongguo-middle-kingdom-trip",
+				"key": "way.chengdu.chongqing.leshan-grand-buddha.chaotianmen-square",
 				"from": "chengdu",
 				"to": "chongqing",
 				"places": [
@@ -3474,7 +3474,7 @@
 				]
 			},
 			{
-				"key": "way.chengdu.jiuzhaigou.zhongguo-middle-kingdom-trip",
+				"key": "way.chengdu.jiuzhaigou.huanglong",
 				"from": "chengdu",
 				"to": "jiuzhaigou",
 				"places": [
@@ -3482,7 +3482,7 @@
 				]
 			},
 			{
-				"key": "way.chengdu.chongqing.zhongguo-middle-kingdom-trip.leshan-grand-buddha",
+				"key": "way.chengdu.chongqing.leshan-grand-buddha",
 				"from": "chengdu",
 				"to": "chongqing",
 				"places": [
@@ -3496,13 +3496,13 @@
 				"places": []
 			},
 			{
-				"key": "way.jiuzhaigou.chengdu.zhongguo-middle-kingdom-trip",
+				"key": "way.jiuzhaigou.chengdu.direct",
 				"from": "jiuzhaigou",
 				"to": "chengdu",
 				"places": []
 			},
 			{
-				"key": "way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip",
+				"key": "way.chongqing.zhangjiajie.tianmen-fox-fairy",
 				"from": "chongqing",
 				"to": "zhangjiajie",
 				"places": [
@@ -3510,7 +3510,7 @@
 				]
 			},
 			{
-				"key": "way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip",
+				"key": "way.zhangjiajie.changsha.huangshizhai.golden-whip-stream",
 				"from": "zhangjiajie",
 				"to": "changsha",
 				"places": [
@@ -3519,7 +3519,7 @@
 				]
 			},
 			{
-				"key": "way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip.huangshizhai",
+				"key": "way.zhangjiajie.changsha.huangshizhai",
 				"from": "zhangjiajie",
 				"to": "changsha",
 				"places": [
@@ -3527,7 +3527,7 @@
 				]
 			},
 			{
-				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip",
+				"key": "way.changsha.nanchang.du-fu-jiangge.wen-heyou.taiping-old-street.wuyi-square.bayi-square-changsha",
 				"from": "changsha",
 				"to": "nanchang",
 				"places": [
@@ -3545,7 +3545,7 @@
 				"places": []
 			},
 			{
-				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip.du-fu-jiangge",
+				"key": "way.changsha.nanchang.du-fu-jiangge",
 				"from": "changsha",
 				"to": "nanchang",
 				"places": [
@@ -3553,13 +3553,12 @@
 				]
 			},
 			{
-				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip.taiping-old-street",
+				"key": "way.changsha.nanchang.du-fu-jiangge.wen-heyou",
 				"from": "changsha",
 				"to": "nanchang",
 				"places": [
 					"du-fu-jiangge",
-					"wen-heyou",
-					"taiping-old-street"
+					"wen-heyou"
 				]
 			},
 			{
@@ -3575,8 +3574,8 @@
 				"kind": "stay",
 				"hub": "beijing",
 				"options": [
-					"stay.beijing.1",
-					"stay.beijing.2"
+					"stay.beijing.summer-palace",
+					"stay.beijing.mutianyu"
 				]
 			},
 			{
@@ -3584,7 +3583,7 @@
 				"kind": "way",
 				"hub": "beijing",
 				"options": [
-					"way.beijing.xian.zhongguo-middle-kingdom-trip",
+					"way.beijing.xian.pingyao",
 					"way.beijing.xian.direct"
 				]
 			},
@@ -3593,9 +3592,9 @@
 				"kind": "stay",
 				"hub": "xian",
 				"options": [
-					"stay.xian.1",
-					"stay.xian.2",
-					"stay.xian.3"
+					"stay.xian.guang-ren-si",
+					"stay.xian.song-of-everlasting-regret",
+					"stay.xian.terracotta-army"
 				]
 			},
 			{
@@ -3603,7 +3602,7 @@
 				"kind": "way",
 				"hub": "xian",
 				"options": [
-					"way.xian.chengdu.zhongguo-middle-kingdom-trip",
+					"way.xian.chengdu.giant-wild-goose-pagoda",
 					"way.xian.beijing.direct",
 					"way.xian.chengdu.direct"
 				]
@@ -3613,10 +3612,10 @@
 				"kind": "stay",
 				"hub": "chengdu",
 				"options": [
-					"stay.chengdu.1",
-					"stay.chengdu.2",
-					"stay.chengdu.3",
-					"stay.chengdu.4"
+					"stay.chengdu.huanhuaxi-park",
+					"stay.chengdu.wanping-jie",
+					"stay.chengdu.wuhou",
+					"stay.chengdu.panda-base"
 				]
 			},
 			{
@@ -3624,9 +3623,9 @@
 				"kind": "way",
 				"hub": "chengdu",
 				"options": [
-					"way.chengdu.chongqing.zhongguo-middle-kingdom-trip",
-					"way.chengdu.jiuzhaigou.zhongguo-middle-kingdom-trip",
-					"way.chengdu.chongqing.zhongguo-middle-kingdom-trip.leshan-grand-buddha",
+					"way.chengdu.chongqing.leshan-grand-buddha.chaotianmen-square",
+					"way.chengdu.jiuzhaigou.huanglong",
+					"way.chengdu.chongqing.leshan-grand-buddha",
 					"way.chengdu.xian.direct"
 				]
 			},
@@ -3635,7 +3634,7 @@
 				"kind": "stay",
 				"hub": "jiuzhaigou",
 				"options": [
-					"stay.jiuzhaigou.1"
+					"stay.jiuzhaigou.hub"
 				]
 			},
 			{
@@ -3643,7 +3642,7 @@
 				"kind": "way",
 				"hub": "jiuzhaigou",
 				"options": [
-					"way.jiuzhaigou.chengdu.zhongguo-middle-kingdom-trip"
+					"way.jiuzhaigou.chengdu.direct"
 				]
 			},
 			{
@@ -3651,10 +3650,10 @@
 				"kind": "stay",
 				"hub": "chongqing",
 				"options": [
-					"stay.chongqing.1",
-					"stay.chongqing.2",
-					"stay.chongqing.3",
-					"stay.chongqing.5"
+					"stay.chongqing.jiefangbei",
+					"stay.chongqing.xiahaoli",
+					"stay.chongqing.ciqikou",
+					"stay.chongqing.three-natural-bridges"
 				]
 			},
 			{
@@ -3662,7 +3661,7 @@
 				"kind": "way",
 				"hub": "chongqing",
 				"options": [
-					"way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip"
+					"way.chongqing.zhangjiajie.tianmen-fox-fairy"
 				]
 			},
 			{
@@ -3670,10 +3669,10 @@
 				"kind": "stay",
 				"hub": "zhangjiajie",
 				"options": [
-					"stay.zhangjiajie.1",
-					"stay.zhangjiajie.2",
-					"stay.zhangjiajie.3",
-					"stay.zhangjiajie.5"
+					"stay.zhangjiajie.tianmen-mountain",
+					"stay.zhangjiajie.shili-gallery",
+					"stay.zhangjiajie.zhangjiajie-glass-bridge",
+					"stay.zhangjiajie.yuanjiajie"
 				]
 			},
 			{
@@ -3681,8 +3680,8 @@
 				"kind": "way",
 				"hub": "zhangjiajie",
 				"options": [
-					"way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip",
-					"way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip.huangshizhai"
+					"way.zhangjiajie.changsha.huangshizhai.golden-whip-stream",
+					"way.zhangjiajie.changsha.huangshizhai"
 				]
 			},
 			{
@@ -3690,7 +3689,7 @@
 				"kind": "stay",
 				"hub": "changsha",
 				"options": [
-					"stay.changsha.1"
+					"stay.changsha.yuelu-mountain"
 				]
 			},
 			{
@@ -3698,10 +3697,10 @@
 				"kind": "way",
 				"hub": "changsha",
 				"options": [
-					"way.changsha.nanchang.zhongguo-middle-kingdom-trip",
+					"way.changsha.nanchang.du-fu-jiangge.wen-heyou.taiping-old-street.wuyi-square.bayi-square-changsha",
 					"way.changsha.nanchang.direct",
-					"way.changsha.nanchang.zhongguo-middle-kingdom-trip.du-fu-jiangge",
-					"way.changsha.nanchang.zhongguo-middle-kingdom-trip.taiping-old-street"
+					"way.changsha.nanchang.du-fu-jiangge",
+					"way.changsha.nanchang.du-fu-jiangge.wen-heyou"
 				]
 			},
 			{
@@ -3709,7 +3708,7 @@
 				"kind": "stay",
 				"hub": "nanchang",
 				"options": [
-					"stay.nanchang.1"
+					"stay.nanchang.wanshou-palace"
 				]
 			},
 			{

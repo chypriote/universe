@@ -8,7 +8,7 @@ const tree = {
 	hubs: ['harbor', 'inland-town', 'peak-city'],
 	stays: [
 		{
-			key: 'stay.harbor.1',
+			key: 'stay.harbor.lighthouse',
 			textKey: 'stay.harbor',
 			hub: 'harbor',
 			nights: 1,
@@ -17,15 +17,20 @@ const tree = {
 	],
 	ways: [
 		{
-			key: 'way.harbor.inland-town.g2',
+			key: 'way.harbor.inland-town.direct',
 			from: 'harbor',
 			to: 'inland-town',
 			places: [] as string[] as string[]
 		}
 	],
 	decisions: [
-		{ key: 'decide.stay.harbor', kind: 'stay', hub: 'harbor', options: ['stay.harbor.1'] },
-		{ key: 'decide.way.harbor', kind: 'way', hub: 'harbor', options: ['way.harbor.inland-town.g2'] }
+		{ key: 'decide.stay.harbor', kind: 'stay', hub: 'harbor', options: ['stay.harbor.lighthouse'] },
+		{
+			key: 'decide.way.harbor',
+			kind: 'way',
+			hub: 'harbor',
+			options: ['way.harbor.inland-town.direct']
+		}
 	]
 };
 const toy = () => structuredClone({ ...toyResearch, tree });
