@@ -28,3 +28,15 @@ export function rate(
 	else throw new TripError('A Rating is 1, 2, 3 or 4');
 	return { ...trip, ratings };
 }
+
+/** Take a Place out of the Itinerary. Its visit leaves the count of Days; a Stay also frees its Day trip. */
+export function remove(region: Region, trip: Trip, placeId: string): Trip {
+	if (!region.places.some((place) => place.id === placeId))
+		throw new TripError(`Unknown place "${placeId}"`);
+	return trip.removed.includes(placeId) ? trip : { ...trip, removed: [...trip.removed, placeId] };
+}
+
+/** Put a Removed Place back. */
+export function putBack(_region: Region, trip: Trip, placeId: string): Trip {
+	return { ...trip, removed: trip.removed.filter((id) => id !== placeId) };
+}

@@ -1,7 +1,9 @@
 export { parseRegion, parseResearch, RegionError } from './region';
 export { baseRating, ratingOf } from './rating';
 export type { Rated } from './rating';
-export { configure, rate } from './config';
+export { configure, putBack, rate, remove } from './config';
+export { applyFix, fixes } from './fixes';
+export type { Fix, FixKind } from './fixes';
 export { BEST_PERIOD_YEAR, addDays, bestPeriod, flagsOf } from './timing';
 export type { BestPeriod, Flag } from './timing';
 export { LONG_DAY_COST, scoreOf } from './score';
