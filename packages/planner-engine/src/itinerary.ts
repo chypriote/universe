@@ -119,7 +119,9 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	const ends: { slot: number; at: string }[] = [];
 	let at = start;
 	items.forEach((item, i) => {
-		const day = days[Math.min(Math.floor(starts[i] / 2), days.length - 1)];
+		// An item with no length belongs to the Day it follows.
+		const slot = items[i].halfDays === 0 ? Math.max(starts[i] - 1, 0) : starts[i];
+		const day = days[Math.min(Math.floor(slot / 2), days.length - 1)];
 		day.items.push(item);
 		if (item.kind === 'visit') day.places.push(item.place);
 		else at = item.to;
