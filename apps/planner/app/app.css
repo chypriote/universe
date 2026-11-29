@@ -791,3 +791,65 @@ select {
 		width: 100%;
 	}
 }
+
+.rate {
+	overflow: hidden;
+}
+
+.rate img,
+.rate .no-photo {
+	display: block;
+	width: 100%;
+	height: 320px;
+	object-fit: cover;
+}
+
+.rate .body {
+	display: grid;
+	gap: 12px;
+	padding: 20px;
+}
+
+.rate-values {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.rate-values .btn {
+	justify-content: flex-start;
+	text-align: left;
+}
+
+.rate-values .btn[aria-pressed='true'] {
+	border-color: var(--pine);
+	background: var(--pine);
+	color: var(--surface);
+}
+
+.rate-values .btn[aria-pressed='true'] .muted {
+	color: inherit;
+	opacity: 0.75;
+}
+
+.rate-progress {
+	width: 100%;
+	height: 8px;
+	appearance: none;
+	border: 0;
+	border-radius: 4px;
+	overflow: hidden;
+	background: var(--rule);
+}
+
+.rate-progress::-webkit-progress-bar {
+	background: var(--rule);
+}
+
+.rate-progress::-webkit-progress-value {
+	background: var(--pine);
+}
+
+.rate-progress::-moz-progress-bar {
+	background: var(--pine);
+}

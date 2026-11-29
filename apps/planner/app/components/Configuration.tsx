@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import {
 	INTERESTS,
+	ratingOf,
 	type Configuration,
 	type Famous,
 	type Interest,
 	type Region,
 	type Trip
 } from '@universe/planner-engine';
-import { nameOf, pick, type Lang } from '../lib/texts';
+import { areaName, nameOf, pick, type Lang } from '../lib/texts';
 import { Photo } from './Photo';
 
-export type Step = 'trip' | 'sights' | 'plan';
+export type Step = 'trip' | 'sights' | 'rate' | 'plan';
 
 const STEPS: [Step, string][] = [
 	['trip', 'Your trip'],
 	['sights', 'Famous sights'],
+	['rate', 'Rate the Places'],
 	['plan', 'Arrival and exit']
 ];
 const INTEREST: Record<Interest, string> = {
@@ -23,11 +25,19 @@ const INTEREST: Record<Interest, string> = {
 	modern: 'Modern city',
 	show: 'Show'
 };
+const RATING = ['Not for me', 'If it is on the way', 'I want to see it', 'Do not miss'];
 const FAMOUS: [Famous, string][] = [
 	['must', 'Must see'],
-	['open', 'Open'],
+	['open', 'Maybe'],
 	['excluded', 'Not for me']
 ];
+
+/** Trip length choices, as a range of Days around each number of weeks. */
+const LENGTHS = [1, 2, 3, 4].map((weeks) => ({
+	label: `${weeks} week${weeks === 1 ? '' : 's'}`,
+	min: weeks * 7 - 2,
+	max: weeks * 7 + 2
+}));
 
 export function Steps({ current }: { current: Step }) {
 	return (
@@ -54,6 +64,8 @@ type Props = {
 export function TripQuestions({ trip, onChange, go }: Props) {
 	const config = trip.configuration;
 	const length = config.tripLength;
+	const preset = LENGTHS.find((l) => l.min === length?.min && l.max === length?.max);
+	const [exact, setExact] = useState(length !== undefined && !preset);
 	const setLength = (key: 'min' | 'max', value: string) => {
 		const next = { min: length?.min ?? 0, max: length?.max ?? 0, [key]: Number(value) };
 		onChange({ tripLength: next.min === 0 && next.max === 0 ? undefined : next });
@@ -113,27 +125,52 @@ export function TripQuestions({ trip, onChange, go }: Props) {
 					</div>
 				</fieldset>
 				<fieldset className="question">
-					<legend>Trip length in Days</legend>
-					<label>
-						From{' '}
-						<input
-							className="field"
-							type="number"
-							min={0}
-							value={length?.min || ''}
-							onChange={(e) => setLength('min', e.target.value)}
-						/>
-					</label>
-					<label>
-						to{' '}
-						<input
-							className="field"
-							type="number"
-							min={0}
-							value={length?.max || ''}
-							onChange={(e) => setLength('max', e.target.value)}
-						/>
-					</label>
+					<legend>How long is your trip?</legend>
+					<div className="seg">
+						{LENGTHS.map(({ label, min, max }) => (
+							<button
+								key={label}
+								type="button"
+								aria-pressed={!exact && preset?.label === label}
+								onClick={() => {
+									setExact(false);
+									onChange({
+										tripLength: !exact && preset?.label === label ? undefined : { min, max }
+									});
+								}}
+							>
+								{label}
+							</button>
+						))}
+						<button type="button" aria-pressed={exact} onClick={() => setExact(!exact)}>
+							Exact Days
+						</button>
+					</div>
+					{exact && (
+						<p className="row">
+							<label>
+								From{' '}
+								<input
+									className="field"
+									type="number"
+									min={0}
+									value={length?.min || ''}
+									onChange={(e) => setLength('min', e.target.value)}
+								/>
+							</label>
+							<label>
+								to{' '}
+								<input
+									className="field"
+									type="number"
+									min={0}
+									value={length?.max || ''}
+									onChange={(e) => setLength('max', e.target.value)}
+								/>{' '}
+								Days
+							</label>
+						</p>
+					)}
 				</fieldset>
 				<div className="question">
 					<label className="name" htmlFor="start-date">
@@ -171,19 +208,15 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 			<div className="row">
 				<div className="grow">
 					<h1>Famous sights of {pick(region.name, lang)}</h1>
-					<p className="muted">
-						Must see: every Itinerary includes it. Not for me: the planner does not add it by
-						choice. Open: the Decisions settle it.
-					</p>
 				</div>
 				<button type="button" className="btn" onClick={() => go('trip')}>
 					Back
 				</button>
-				<button type="button" className="btn" onClick={() => go('plan')}>
+				<button type="button" className="btn" onClick={() => go('rate')}>
 					Skip
 				</button>
-				<button type="button" className="btn btn-primary" onClick={() => go('plan')}>
-					Next: arrival and exit
+				<button type="button" className="btn btn-primary" onClick={() => go('rate')}>
+					Next: rate the Places
 				</button>
 			</div>
 			<div className="sights">
@@ -216,11 +249,98 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 						</article>
 					))}
 			</div>
+			<p className="muted">
+				Must see: every Itinerary includes it. Maybe: the Decisions settle it. Not for me: the
+				planner does not add it by choice.
+			</p>
 		</>
 	);
 }
 
-/** Step 3: the first Decision, where the trip starts and ends. */
+/** Step 3: the Visitor rates the Places one by one. A Place left alone keeps its Suggested rating. */
+export function RatePlaces(props: {
+	region: Region;
+	trip: Trip;
+	lang: Lang;
+	go: (step: Step) => void;
+	onRate: (place: string, value: number) => void;
+}) {
+	const { region, trip, lang, go, onRate } = props;
+	const places = region.places.filter((place) => !place.city);
+	const [at, setAt] = useState(0);
+	const place = places[at];
+	const other = lang === 'en' ? 'local' : 'en';
+	const next = () => (at + 1 < places.length ? setAt(at + 1) : go('plan'));
+	if (!place) return null;
+	const rated = ratingOf(region, trip, place.id);
+	return (
+		<>
+			<Steps current="rate" />
+			<div className="row">
+				<div className="grow">
+					<h1>Rate the Places</h1>
+					<p className="muted">
+						Your Ratings decide which Places the planner prefers. You can stop at any time: a Place
+						without your Rating keeps the suggested one.
+					</p>
+				</div>
+				<button type="button" className="btn" onClick={() => go('plan')}>
+					Use the suggested Ratings
+				</button>
+			</div>
+			<article className="card rate">
+				<Photo region={region} places={[place.id]} />
+				<div className="body">
+					<p className="label">
+						{areaName(region, place.area ?? '', lang)} · Place {at + 1} of {places.length}
+					</p>
+					<h2>
+						{pick(place.name, lang)}{' '}
+						{place.name.en !== place.name.local && (
+							<span className="muted">{pick(place.name, other)}</span>
+						)}
+					</h2>
+					<p>{pick(place.summary, lang)}</p>
+					<div className="rate-values" role="group" aria-label="Rating">
+						{RATING.map((label, index) => (
+							<button
+								key={label}
+								type="button"
+								className="btn"
+								aria-pressed={rated.value === index + 1}
+								onClick={() => {
+									onRate(place.id, index + 1);
+									next();
+								}}
+							>
+								<b>{index + 1}</b> {label}
+								{rated.suggested && rated.value === index + 1 && (
+									<span className="muted"> (suggested)</span>
+								)}
+							</button>
+						))}
+					</div>
+					<div className="row">
+						<button
+							type="button"
+							className="btn"
+							onClick={() => (at > 0 ? setAt(at - 1) : go('sights'))}
+						>
+							Back
+						</button>
+						<span className="grow" />
+						<button type="button" className="btn" onClick={next}>
+							Skip this Place
+						</button>
+					</div>
+				</div>
+			</article>
+			<progress className="rate-progress" value={at + 1} max={places.length} />
+		</>
+	);
+}
+
+/** Step 4: the first Decision, where the trip starts and ends. */
 export function Gates(props: {
 	region: Region;
 	lang: Lang;
