@@ -680,7 +680,7 @@
 			"lat": 30.66,
 			"lng": 104.08,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 1,
 			"interests": [
 				"modern"
 			],
@@ -837,7 +837,7 @@
 			"lat": 30.66,
 			"lng": 104.06,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"nature"
 			],
@@ -1058,7 +1058,7 @@
 			"lat": 32.75,
 			"lng": 103.82,
 			"city": false,
-			"durationHours": 4.5,
+			"durationHours": 5,
 			"interests": [
 				"nature"
 			],
@@ -1090,7 +1090,7 @@
 			"lat": 33.26,
 			"lng": 103.92,
 			"city": true,
-			"durationHours": 7,
+			"durationHours": 8,
 			"interests": [
 				"nature"
 			],
@@ -1122,7 +1122,7 @@
 			"lat": 29.54,
 			"lng": 103.77,
 			"city": false,
-			"durationHours": 3.5,
+			"durationHours": 4,
 			"interests": [
 				"history"
 			],
@@ -1492,7 +1492,7 @@
 			"lat": 29.56,
 			"lng": 106.57,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"modern"
 			],
@@ -1674,38 +1674,6 @@
 			"extra": []
 		},
 		{
-			"id": "zhangjiajie-forest-park",
-			"name": {
-				"en": "Zhangjiajie National Forest Park",
-				"local": "张家界国家森林公园"
-			},
-			"lat": 29.32,
-			"lng": 110.43,
-			"city": false,
-			"durationHours": 6,
-			"interests": [
-				"nature"
-			],
-			"themes": [
-				"pillars"
-			],
-			"famous": true,
-			"evening": false,
-			"summary": {
-				"en": "",
-				"local": ""
-			},
-			"tips": {
-				"en": "",
-				"local": ""
-			},
-			"photos": [],
-			"sources": [
-				"zhongguo-middle-kingdom"
-			],
-			"extra": []
-		},
-		{
 			"id": "bailong-elevator",
 			"name": {
 				"en": "Bailong Elevator",
@@ -1838,7 +1806,7 @@
 			"lat": 29.2,
 			"lng": 110.3,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 4,
 			"interests": [
 				"nature"
 			],
@@ -2122,7 +2090,7 @@
 			"lat": 28.2,
 			"lng": 112.97,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"modern"
 			],
@@ -2307,7 +2275,7 @@
 			"lat": 28.68,
 			"lng": 115.87,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"history"
 			],
@@ -2798,13 +2766,6 @@
 		},
 		{
 			"from": "zhangjiajie",
-			"to": "zhangjiajie-forest-park",
-			"mode": "car",
-			"hours": 1,
-			"source": "not checked"
-		},
-		{
-			"from": "zhangjiajie",
 			"to": "bailong-elevator",
 			"mode": "car",
 			"hours": 1,
@@ -3104,7 +3065,6 @@
 				},
 				{
 					"places": [
-						"zhangjiajie-forest-park",
 						"bailong-elevator",
 						"yuanjiajie",
 						"tianzi-shan",
@@ -3341,8 +3301,7 @@
 					"bayi-square-chongqing",
 					"eling-park",
 					"hongyadong",
-					"jiefangbei",
-					"liziba"
+					"jiefangbei"
 				]
 			},
 			{
@@ -3359,8 +3318,7 @@
 					"liziba",
 					"shibati",
 					"testbed-2",
-					"xiahaoli",
-					"ciqikou"
+					"xiahaoli"
 				]
 			},
 			{
@@ -3378,15 +3336,14 @@
 					"shibati",
 					"testbed-2",
 					"xiahaoli",
-					"ciqikou",
-					"longshui-gorge"
+					"ciqikou"
 				]
 			},
 			{
-				"key": "stay.chongqing.4",
+				"key": "stay.chongqing.5",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
-				"nights": 4,
+				"nights": 5,
 				"places": [
 					"baixiang-street",
 					"bayi-square-chongqing",
@@ -3418,7 +3375,8 @@
 				"nights": 2,
 				"places": [
 					"tianmen-mountain",
-					"bailong-elevator"
+					"bailong-elevator",
+					"shili-gallery"
 				]
 			},
 			{
@@ -3429,19 +3387,18 @@
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
-					"zhangjiajie-forest-park",
-					"shili-gallery"
+					"shili-gallery",
+					"zhangjiajie-glass-bridge"
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.6",
+				"key": "stay.zhangjiajie.5",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
-				"nights": 6,
+				"nights": 5,
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
-					"zhangjiajie-forest-park",
 					"shili-gallery",
 					"zhangjiajie-glass-bridge",
 					"baofeng-lake",
@@ -3697,7 +3654,7 @@
 					"stay.chongqing.1",
 					"stay.chongqing.2",
 					"stay.chongqing.3",
-					"stay.chongqing.4"
+					"stay.chongqing.5"
 				]
 			},
 			{
@@ -3716,7 +3673,7 @@
 					"stay.zhangjiajie.1",
 					"stay.zhangjiajie.2",
 					"stay.zhangjiajie.3",
-					"stay.zhangjiajie.6"
+					"stay.zhangjiajie.5"
 				]
 			},
 			{

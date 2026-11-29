@@ -68,13 +68,13 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['south8', 7, 20],
-		['east8', 7, 10],
-		['ili8', 7.5, 16],
-		['north8', 6, 17],
-		['draft28', 24, 67],
-		['draft22', 24, 45],
-		['own22', 20.5, 44]
+		['south8', 7.5, 21],
+		['east8', 7.5, 12],
+		['ili8', 8, 19],
+		['north8', 6.5, 15],
+		['draft28', 26, 58],
+		['draft22', 25.5, 42],
+		['own22', 22.5, 48]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);
@@ -100,7 +100,7 @@ describe('the Xinjiang Region', () => {
 	it('does not ask for a Stay again at a Hub already stayed in with nothing new to see', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.2',
+			'stay.kashgar.3',
 			'way.kashgar.tashkurgan.south8',
 			'stay.tashkurgan.3',
 			'way.tashkurgan.kashgar.south8.aoyitake'
@@ -115,7 +115,7 @@ describe('the Xinjiang Region', () => {
 	it('does not list a Place as missed when the Option still reaches it later', () => {
 		const trip = [
 			gatesKey('kashgar', 'kashgar'),
-			'stay.kashgar.2',
+			'stay.kashgar.3',
 			'way.kashgar.tashkurgan.south8',
 			'stay.tashkurgan.3',
 			'way.tashkurgan.kashgar.south8.aoyitake'
@@ -204,7 +204,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
 			gatesKey('yining', 'kashgar'),
-			'stay.yining.2',
+			'stay.yining.3',
 			'way.yining.kuqa.own22',
 			'stay.kuqa.1'
 		]);
@@ -223,7 +223,7 @@ describe('walking the Xinjiang Tree', () => {
 			'way.kashgar.kuqa.draft28',
 			'stay.kuqa.1',
 			'way.kuqa.kashgar.own22',
-			'stay.kashgar.2'
+			'stay.kashgar.3'
 		]);
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];

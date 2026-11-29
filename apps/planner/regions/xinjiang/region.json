@@ -5064,10 +5064,10 @@
 				"places": []
 			},
 			{
-				"key": "stay.kashgar.2",
+				"key": "stay.kashgar.3",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
-				"nights": 2,
+				"nights": 3,
 				"places": [
 					"simuhana"
 				]
@@ -5078,8 +5078,7 @@
 				"hub": "tashkurgan",
 				"nights": 1,
 				"places": [
-					"tahman",
-					"muztagh"
+					"tahman"
 				]
 			},
 			{
@@ -5167,9 +5166,7 @@
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 1,
-				"places": [
-					"flaming"
-				]
+				"places": []
 			},
 			{
 				"key": "stay.turpan.2",
@@ -5221,10 +5218,10 @@
 				]
 			},
 			{
-				"key": "stay.yining.2",
+				"key": "stay.yining.3",
 				"textKey": "stay.yining",
 				"hub": "yining",
-				"nights": 2,
+				"nights": 3,
 				"places": [
 					"guozigou",
 					"xiata"
@@ -5587,7 +5584,7 @@
 				"hub": "kashgar",
 				"options": [
 					"stay.kashgar.1",
-					"stay.kashgar.2"
+					"stay.kashgar.3"
 				]
 			},
 			{
@@ -5710,7 +5707,7 @@
 				"hub": "yining",
 				"options": [
 					"stay.yining.1",
-					"stay.yining.2"
+					"stay.yining.3"
 				]
 			},
 			{

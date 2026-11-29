@@ -3,8 +3,8 @@ import { baseRating, bestTransfer, halfDaysOf, parseResearch } from '../src';
 import { toyResearch } from './toy';
 
 describe('Half days', () => {
-	it('counts 4.25 hours, half of the hours a Day fills, as one Half day, rounded up', () => {
-		expect([0, 1, 4.25, 4.5, 8.5, 12.5].map(halfDaysOf)).toEqual([0, 1, 1, 2, 2, 3]);
+	it('counts 4 hours, half of the hours a Day fills, as one Half day, rounded up', () => {
+		expect([0, 1, 4, 4.5, 8, 12].map(halfDaysOf)).toEqual([0, 1, 1, 2, 2, 3]);
 	});
 });
 

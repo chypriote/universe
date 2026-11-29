@@ -81,14 +81,14 @@ describe('Fixes', () => {
 		expect(fix).toMatchObject({
 			kind: 'add',
 			place: 'canyon',
-			days: 1,
+			days: 1.5,
 			changed: 1,
 			fits: false
 		});
 		expect(fix.gained).toEqual(['canyon']);
 		expect(fix.answers).toContain('stay.inland-town.3');
 		expect(fix.before.halfDays).toBe(10);
-		expect(fix.after.halfDays).toBe(12);
+		expect(fix.after.halfDays).toBe(13);
 	});
 
 	it('says an added Place fits when the Days left are enough', () => {
@@ -140,7 +140,7 @@ describe('Fixes', () => {
 	it('offers a shorter Stay or one Removed Place, never a City', () => {
 		const trip = configure(region, walk(LONG), { tripLength: { min: 3, max: 5 } });
 		const list = fixes(region, trip);
-		expect(list.map((fix) => fix.kind).sort()).toEqual(['remove', 'shorter', 'shorter']);
+		expect(list.map((fix) => fix.kind).sort()).toEqual(['remove', 'remove', 'shorter']);
 		for (const fix of list.filter((f) => f.kind === 'remove'))
 			expect(region.places.find((p) => p.id === fix.place)?.city).toBe(false);
 		const shorter = list.find((fix) => fix.kind === 'shorter')!;
@@ -151,8 +151,8 @@ describe('Fixes', () => {
 	it('under the fewest Days: up to 3 longer Stays, the most Rating points gained', () => {
 		const trip = configure(region, walk(SHORT), { tripLength: { min: 8, max: 12 } });
 		const list = fixes(region, trip);
-		expect(list.map((fix) => fix.kind)).toEqual(['longer']);
-		expect(list.map((fix) => fix.points)).toEqual([3]);
+		expect(list.map((fix) => fix.kind)).toEqual(['longer', 'longer']);
+		expect(list.map((fix) => fix.points)).toEqual([3, 3]);
 		for (const fix of list) {
 			expect(fix.days).toBeGreaterThan(0);
 			expect(applyFix(region, trip, fix).answers).toEqual(fix.answers);
