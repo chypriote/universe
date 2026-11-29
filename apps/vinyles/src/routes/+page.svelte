@@ -5,7 +5,7 @@
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import type { PageProps } from './$types';
 	import type { WithCoverUrl } from '#lib/covers';
-	import type { RecordView } from '#lib/server/catalog/types';
+	import type { Acquisition, HiddenAcquisition, RecordView } from '#lib/server/catalog/types';
 	import { formatCents, formatDate } from '@universe/universe/format';
 	import MultiSelectFilter from '@universe/showcase/components/MultiSelectFilter.svelte';
 	import Button from '@universe/showcase/components/Button.svelte';
@@ -24,7 +24,9 @@
 	import StickyBar from '@universe/showcase/components/StickyBar.svelte';
 	import { lists } from '#lib/lists';
 
-	type Row = WithCoverUrl<RecordView>;
+	type Row = WithCoverUrl<
+		Omit<RecordView, 'acquisition'> & { acquisition: Acquisition | HiddenAcquisition }
+	>;
 
 	let { data }: PageProps = $props();
 
@@ -89,6 +91,12 @@
 
 	let selectedId = $state<number | null>(null);
 	const selected = $derived<Row | null>(data.records.find((row) => row.id === selectedId) ?? null);
+	// A Viewer's rows have a hidden Acquisition; only the Owner edits, and gets the full one.
+	const editable = $derived(
+		selected && selected.acquisition.kind !== 'hidden'
+			? (selected as Row & { acquisition: Acquisition })
+			: null
+	);
 	let anchor = $state<HTMLElement | null>(null);
 	let open = $state(false);
 	let editOpen = $state(false);
@@ -126,12 +134,14 @@
 			value={String(data.totals.recordCount)}
 			icon={DiscIcon}
 		/>
-		<Chip
-			tone="success"
-			label="spent"
-			value={formatCents(data.totals.totalSpentCents)}
-			icon={WalletIcon}
-		/>
+		{#if data.totals.totalSpentCents !== undefined}
+			<Chip
+				tone="success"
+				label="spent"
+				value={formatCents(data.totals.totalSpentCents)}
+				icon={WalletIcon}
+			/>
+		{/if}
 	{/snippet}
 	{#snippet login()}
 		<LoginAction isOwner={data.isOwner} adminHref={resolve('/admin')} />
@@ -207,7 +217,10 @@
 					<dt class="text-muted-foreground">Variant</dt>
 					<dd>{selected.variant}</dd>
 				{/if}
-				{#if selected?.acquisition.kind === 'purchase'}
+				{#if selected?.acquisition.kind === 'hidden'}
+					<dt class="text-muted-foreground">Acquired</dt>
+					<dd>{formatDate(selected.acquisition.date)}</dd>
+				{:else if selected?.acquisition.kind === 'purchase'}
 					<dt class="text-muted-foreground">Acquired</dt>
 					<dd>
 						Purchase · <span class="whitespace-nowrap">
@@ -245,7 +258,7 @@
 	</Popup>
 {/if}
 
-{#if data.isOwner && selected}
+{#if data.isOwner && editable}
 	<Popup
 		bind:open={editOpen}
 		album="Edit record"
@@ -255,8 +268,8 @@
 		{#snippet details()}
 			{#if changingCover}
 				<CoverPicker
-					albumId={selected.album.id}
-					query={`${selected.album.artist} ${selected.album.title}`}
+					albumId={editable.album.id}
+					query={`${editable.album.artist} ${editable.album.title}`}
 					onBack={() => (changingCover = false)}
 					onDone={() => {
 						changingCover = false;
@@ -265,7 +278,7 @@
 				/>
 			{:else}
 				<RecordForm
-					record={selected}
+					record={editable}
 					artists={data.artists}
 					stores={data.stores}
 					onDone={() => (editOpen = false)}
