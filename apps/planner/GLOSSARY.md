@@ -102,7 +102,7 @@ A Hub where a Visitor can arrive or leave: the start or end of a Route guide, or
 _Avoid_: Airport, entry
 
 **Saved trip**:
-Everything a Visitor keeps: Configuration, Ratings, chosen Options and Removed Places. It can be exported and imported as a file.
+Everything a Visitor keeps: Configuration, Ratings, chosen Options and Removed Places. It can be exported and imported as a file, which carries a format version so that an older file still loads.
 _Avoid_: Picks, profile
 
 ## The route
@@ -127,14 +127,18 @@ Moving from one Place to another by car, train or plane, with a travel time. It 
 _Avoid_: Leg, hop, journey
 
 **Removed Place**:
-A Place the Visitor took out of the current Itinerary, for example to make the route leaner. It is not refused: they can put it back, and another route can offer it again.
+A Place the Visitor took out of the current Itinerary, for example to make the route leaner. Its visit leaves the count of Days. It is not refused: they can put it back, and another route can offer it again.
 _Avoid_: Skipped, excluded
+
+**Fix**:
+A change the planner suggests for an Itinerary: add a missed Place, take another route without a Place, or make a Stay shorter or longer. The Visitor sees what it gains, what it loses and the route before and after, then uses it or not.
+_Avoid_: Suggestion, tip
 
 **Score**:
 One number that compares Itineraries: the Ratings of the Places visited, minus the Long travel cost. Timing never changes it.
 
 **Long travel cost**:
-Points lost for a long Transfer day with little to see on it.
+Points lost for a Day that Transfers fill, with little to see on it.
 
 ## Timing
 
