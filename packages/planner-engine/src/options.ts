@@ -93,9 +93,10 @@ const EXCLUDED_COST = 1000;
 
 /**
  * The shortest way to finish a trip: the Stays and Ways the planner would pick, the quickest first.
- * It avoids Excluded Famous sights when it can. Undefined when no route reaches the exit Gate.
+ * It avoids Excluded Famous sights when it can. With a `target`, only a trip that visits it. Undefined
+ * when no route reaches the exit Gate.
  */
-export function completeTrip(region: Region, from: Trip): Trip | undefined {
+export function completeTrip(region: Region, from: Trip, target?: string): Trip | undefined {
 	const excluded = new Set(
 		Object.entries(from.configuration.famous)
 			.filter(([, kind]) => kind === 'excluded')
@@ -127,7 +128,10 @@ export function completeTrip(region: Region, from: Trip): Trip | undefined {
 		const itinerary = itineraryOf(region, trip);
 		const state = stateOf(region, trip);
 		const stage = stageOf(region, state);
-		if (stage === 'done') return trip;
+		if (stage === 'done') {
+			if (!target || itinerary.places.includes(target)) return trip;
+			continue;
+		}
 		const at = [
 			stage,
 			state.hub,
@@ -144,8 +148,16 @@ export function completeTrip(region: Region, from: Trip): Trip | undefined {
 			const after = push(trip, key);
 			return { trip: after, cost: cost(itineraryOf(region, after)) };
 		});
-		// At "How long?", only the shortest Stay.
-		const picked = stage === 'stay' ? next.sort((a, b) => a.cost - b.cost).slice(0, 1) : next;
+		// At "How long?", only the shortest Stay, and the shortest that visits the target.
+		next.sort((a, b) => a.cost - b.cost);
+		const visits = (option: { trip: Trip }) =>
+			!!target &&
+			!itinerary.places.includes(target) &&
+			itineraryOf(region, option.trip).places.includes(target);
+		const picked =
+			stage === 'stay'
+				? next.filter((option, at) => at === 0 || option === next.find(visits))
+				: next;
 		for (const option of picked) enqueue(option.trip, option.cost);
 	}
 	return undefined;

@@ -43,7 +43,8 @@ function rebuild(
 	region: Region,
 	base: Trip,
 	prefix: string[],
-	tail: string[]
+	tail: string[],
+	target?: string
 ): Candidate | undefined {
 	let trip: Trip = { ...base, answers: [], later: [] };
 	for (const key of prefix) {
@@ -51,7 +52,7 @@ function rebuild(
 		trip = push(trip, key);
 	}
 	for (const key of tail) if (accepted(region, trip).includes(key)) trip = push(trip, key);
-	const done = completeTrip(region, trip);
+	const done = completeTrip(region, trip, target);
 	if (!done) return undefined;
 	return {
 		answers: done.answers,
@@ -99,13 +100,18 @@ function describe(
 	};
 }
 
-/** Other answers to the Decision at `step`, with the later answers kept where they fit. */
-function alternatives(region: Region, trip: Trip, step: number): Candidate[] {
+/**
+ * Other answers to the Decision at `step`, with the later answers kept where they fit. With a
+ * `target`, the planner finishes each route through the Place.
+ */
+function alternatives(region: Region, trip: Trip, step: number, target?: string): Candidate[] {
 	const prefix = trip.answers.slice(0, step);
 	const at: Trip = { ...trip, answers: prefix, later: [] };
 	return offered(region, at)
 		.filter((key) => key !== trip.answers[step])
-		.flatMap((key) => rebuild(region, trip, [...prefix, key], trip.answers.slice(step + 1)) ?? []);
+		.flatMap(
+			(key) => rebuild(region, trip, [...prefix, key], trip.answers.slice(step + 1), target) ?? []
+		);
 }
 
 function touches(region: Region, answers: string[], places: Set<string>): boolean {
@@ -145,7 +151,7 @@ export function fixes(region: Region, trip: Trip): Fix[] {
 	const wanted = [...musts, ...rated];
 	for (const place of wanted) {
 		for (let step = trip.answers.length - 1; step >= 1; step--) {
-			const best = alternatives(region, trip, step)
+			const best = alternatives(region, trip, step, place)
 				.filter((c) =>
 					itineraryOf(region, { ...trip, answers: c.answers, later: [] }).places.includes(place)
 				)

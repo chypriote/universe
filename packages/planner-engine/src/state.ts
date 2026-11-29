@@ -16,6 +16,7 @@ export type State = {
 	stayedHubs: Set<string>;
 	/** Places of every Stay and Way answered so far. */
 	seen: Set<string>;
+	removed: Set<string>;
 };
 
 export function stateOf(region: Region, trip: Trip): State {
@@ -27,7 +28,8 @@ export function stateOf(region: Region, trip: Trip): State {
 		usedStays: new Set(),
 		usedWays: new Set(),
 		stayedHubs: new Set(),
-		seen: new Set()
+		seen: new Set(),
+		removed: new Set(trip.removed)
 	};
 	for (const answer of trip.answers) {
 		if (state.stage === 'gates') {
@@ -60,17 +62,23 @@ function openStays(region: Region, state: State): string[] {
 }
 
 /**
- * The Stays the Visitor is asked about. Back at a Hub already stayed in: the Stays with a new Place,
- * and the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped.
+ * The Stays the Visitor is asked about, without a longer Stay that adds no Place beyond a shorter one
+ * (its other Places seen or Removed). Back at a Hub already stayed in: the Stays with a new Place, and
+ * the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped.
  */
 export function stayKeys(region: Region, state: State): string[] {
 	const open = openStays(region, state);
-	if (!state.stayedHubs.has(state.hub)) return open;
 	const stays = indexOf(region).stays;
-	const hasNew = (key: string) => stays.get(key)!.places.some((place) => !state.seen.has(place));
-	if (!open.some(hasNew)) return [];
-	const goOn = open.find((key) => !hasNew(key));
-	return open.filter((key) => hasNew(key) || key === goOn);
+	const fresh = (key: string) =>
+		stays
+			.get(key)!
+			.places.filter((place) => !state.seen.has(place) && !state.removed.has(place))
+			.join();
+	const distinct = open.filter(
+		(key, at) => !open.slice(0, at).some((shorter) => fresh(shorter) === fresh(key))
+	);
+	if (!state.stayedHubs.has(state.hub)) return distinct;
+	return distinct.some((key) => fresh(key) !== '') ? distinct : [];
 }
 
 /** Whether the route can still go from `hub` to `exit` with the Ways not used yet. */
@@ -120,34 +128,42 @@ export function accepted(region: Region, trip: Trip): string[] {
 	return [...new Set([...choices(region, trip), ...hidden])];
 }
 
-/** The Places a route can still visit after this trip on its way to the exit Gate, without coming back to a Hub it stayed at. */
+/** States the search for later Places looks at, at most: past it, the list may miss a Place. */
+const LATER_CAP = 5000;
+
+/**
+ * The Places a route can still visit after this trip on its way to the exit Gate. It follows chains
+ * of unused Ways, back through Hubs stayed in too, and uses each Way once.
+ */
 export function laterPlaces(region: Region, trip: Trip): Set<string> {
 	const index = indexOf(region);
 	const state = stateOf(region, trip);
 	const found = new Set<string>();
-	const done = new Set<string>();
-	const stayed = new Set([...state.usedStays].map((key) => index.stays.get(key)!.hub));
-	const queue: [string, boolean][] = [[state.hub, state.stage !== 'way']];
-	for (const [hub, withStays] of queue) {
-		if (done.has(`${hub}:${withStays}`)) continue;
-		done.add(`${hub}:${withStays}`);
+	// A Hub reached before with fewer Ways used, and Stays when this visit has them, finds no more.
+	const seenAt = new Map<string, { withStays: boolean; used: Set<string> }[]>();
+	let budget = LATER_CAP;
+	const walk = (hub: string, withStays: boolean, used: Set<string>) => {
+		const earlier = seenAt.get(hub) ?? [];
+		const covered = earlier.some(
+			(e) => (e.withStays || !withStays) && [...e.used].every((key) => used.has(key))
+		);
+		if (covered || budget-- <= 0) return;
+		seenAt.set(hub, [...earlier, { withStays, used }]);
 		if (withStays) {
 			found.add(hub);
 			for (const stay of region.tree.stays)
 				if (stay.hub === hub) stay.places.forEach((p) => found.add(p));
 		}
 		for (const key of index.decision('way', hub)?.options ?? []) {
+			if (used.has(key)) continue;
 			const way = index.ways.get(key)!;
-			if (
-				state.usedWays.has(key) ||
-				stayed.has(way.to) ||
-				!canReach(region, way.to, state.exit, new Set([...state.usedWays, key]))
-			)
-				continue;
+			const after = new Set([...used, key]);
+			if (!canReach(region, way.to, state.exit, after)) continue;
 			way.places.forEach((p) => found.add(p));
-			queue.push([way.to, true]);
+			walk(way.to, true, after);
 		}
-	}
+	};
+	walk(state.hub, state.stage !== 'way', state.usedWays);
 	for (const place of trip.removed) found.delete(place);
 	return found;
 }

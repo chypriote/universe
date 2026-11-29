@@ -117,21 +117,41 @@ export function goBack(_region: Region, trip: Trip, step: number): Trip {
 
 export type Replay = { trip: Trip; stoppedAt?: { step: number; answer: string } };
 
-/** Replay the waiting answers to the end, or until one no longer fits. */
+/**
+ * Replay the waiting answers after going back, matched by Stay and Way: each Decision takes the first
+ * waiting answer that fits it, and drops the ones before it. It stops at a Decision that no waiting
+ * answer fits.
+ */
 export function replay(region: Region, trip: Trip): Replay {
+	return replayFrom(region, trip, true);
+}
+
+function replayFrom(region: Region, trip: Trip, match: boolean): Replay {
 	let current = trip;
 	while (current.later.length > 0) {
-		const next = current.later[0];
-		if (!accepted(region, current).includes(next))
-			return { trip: current, stoppedAt: { step: current.answers.length, answer: next } };
-		current = answer(region, current, next);
+		const fits = accepted(region, current);
+		const at = match
+			? current.later.findIndex((key) => fits.includes(key))
+			: fits.includes(current.later[0])
+				? 0
+				: -1;
+		if (at < 0)
+			return {
+				trip: current,
+				stoppedAt: { step: current.answers.length, answer: current.later[0] }
+			};
+		current = {
+			...current,
+			answers: [...current.answers, current.later[at]],
+			later: current.later.slice(at + 1)
+		};
 	}
 	return { trip: current };
 }
 
 /**
- * Read a Saved trip file and replay its answers. It stops at the first answer that no longer fits
- * (an older Region, say); the rest stay in `later`.
+ * Read a Saved trip file and replay its answers in order. It stops at the first answer that no
+ * longer fits (an older Region, say); the rest stay in `later`.
  */
 export function parseTrip(region: Region, file: string | unknown): Replay {
 	let json: unknown;
@@ -148,13 +168,17 @@ export function parseTrip(region: Region, file: string | unknown): Replay {
 	if (data.region !== region.id)
 		throw new TripError(`This Saved trip is for Region "${data.region}"`);
 	const gates = data.arrival && data.exit ? [gatesKey(data.arrival, data.exit)] : [];
-	return replay(region, {
-		regionId: data.region,
-		configuration: data.configuration,
-		ratings: data.ratings,
-		answers: [],
-		later: [...gates, ...data.choices],
-		removed: data.removed,
-		skipped: data.skipped
-	});
+	return replayFrom(
+		region,
+		{
+			regionId: data.region,
+			configuration: data.configuration,
+			ratings: data.ratings,
+			answers: [],
+			later: [...gates, ...data.choices],
+			removed: data.removed,
+			skipped: data.skipped
+		},
+		false
+	);
 }

@@ -43,6 +43,13 @@ const walk = (answers: string[], trip: Trip = newTrip('toy')) =>
 const days = (trip: Trip) => view(region, trip).itinerary.halfDays / 2;
 
 describe('Removed Places', () => {
+	it('offers no longer Stay whose only new Places are Removed', () => {
+		const trip = remove(region, walk([G, 'stay.harbor.1', 'way.harbor.inland-town.g2']), 'canyon');
+		const { decision } = view(region, trip);
+		const keys = decision && decision.kind !== 'gates' ? decision.options.map((o) => o.key) : [];
+		expect(keys).toEqual(['stay.inland-town.1']);
+	});
+
 	it('recounts Days, and putting the Place back restores them', () => {
 		const trip = walk(SHORT);
 		expect(days(trip)).toBe(5);
@@ -89,6 +96,15 @@ describe('Fixes', () => {
 		expect(fix.answers).toContain('stay.inland-town.3');
 		expect(fix.before.halfDays).toBe(10);
 		expect(fix.after.halfDays).toBe(13);
+	});
+
+	it('adds a missed rated Place that needs another Way and the longer Stay after it', () => {
+		const direct = [G, 'stay.harbor.1', 'way.harbor.peak-city.direct', 'stay.peak-city.1', FINISH];
+		const trip = rate(region, walk(direct), 'canyon', 4);
+		const add = fixes(region, trip).find((fix) => fix.kind === 'add');
+		expect(add).toMatchObject({ place: 'canyon' });
+		expect(add!.answers).toContain('stay.inland-town.3');
+		expect(view(region, applyFix(region, trip, add!)).itinerary.places).toContain('canyon');
 	});
 
 	it('says an added Place fits when the Days left are enough', () => {

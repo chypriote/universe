@@ -214,6 +214,13 @@ describe('Option values', () => {
 		expect(long.gains.map((gain) => gain.place)).toEqual(['salt-lake', 'canyon', 'inland-town']);
 	});
 
+	it('does not list a Place as missed when the route reaches it later through a Hub stayed in', () => {
+		// Harbor, Peak city, back to the Harbor, then the long Way to the Inland town.
+		const direct = options(walk(AT_HARBOR))['way.harbor.peak-city.direct'];
+		if (direct.kind === 'finish') throw new Error('unexpected');
+		expect(direct.misses.map((miss) => miss.place)).not.toContain('cliff-path');
+	});
+
 	it('gives the shortest full trip after the Option', () => {
 		const choices = options(walk(AT_HARBOR));
 		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 2 });
