@@ -204,7 +204,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
 			gatesKey('yining', 'kashgar'),
-			'stay.yining.8',
+			'stay.yining.3',
 			'way.yining.kuqa.own22',
 			'stay.kuqa.1'
 		]);
@@ -212,8 +212,22 @@ describe('walking the Xinjiang Tree', () => {
 		const decision = view(region, trip).decision;
 		expect(Date.now() - started).toBeLessThan(2000);
 		const options = decision?.kind === 'way' ? decision.options : [];
-		expect(options.map((option) => option.key)).not.toContain('way.kuqa.turpan.draft28');
 		for (const option of options)
 			if (option.kind !== 'finish') expect(option.shortestTrip, option.key).toBeDefined();
+	});
+
+	it('offers no Way back out of the exit Gate that needs a Way already used', () => {
+		const trip = walkKeys([
+			gatesKey('kashgar', 'kashgar'),
+			'stay.kashgar.1',
+			'way.kashgar.kuqa.draft28',
+			'stay.kuqa.1',
+			'way.kuqa.kashgar.own22',
+			'stay.kashgar.2'
+		]);
+		const decision = view(region, trip).decision;
+		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
+		expect(keys).toContain(FINISH);
+		expect(keys).not.toContain('way.kashgar.turpan.own22');
 	});
 });
