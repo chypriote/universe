@@ -54,8 +54,11 @@ _Avoid_: Highlight, landmark
 ## Choosing
 
 **Configuration**:
-The step before a Region: first time in the country, Interests, length, Famous sights and an optional start date.
+The step before a Region's Tree: first time in the country, Interests, Trip length and an optional start date, asked once for all Regions, then the Famous sights of the chosen Region. Every question can be skipped, and the Visitor can change the answers at any time.
 _Avoid_: Intake, onboarding, settings
+
+**Trip length**:
+The fewest and most Days the Visitor wants. It is a target: no Option is hidden, and the Itinerary shows its Days against the range.
 
 **Must-see**:
 A Famous sight the Visitor answered "yes" to. Every Itinerary includes it.
@@ -64,13 +67,13 @@ A Famous sight the Visitor answered "yes" to. Every Itinerary includes it.
 A Famous sight the Visitor did not decide on (the default). The Decisions settle it.
 
 **Excluded**:
-A Famous sight the Visitor does not want. It never appears in an Itinerary. It is not a Removed Place.
+A Famous sight the Visitor does not want. The planner never adds it by choice. When a Way cannot avoid it, or the Visitor excludes it after choosing an Option that visits it, the Itinerary keeps it with a warning. It is not a Removed Place.
 
 **Rating**:
 The Visitor's own value of a Place, from 1 to 4. The levels match the Zhongguo Activity rating (Do not miss = 4, Avoid = 1); the display differs.
 
 **Suggested rating**:
-The Rating a Place has until the Visitor rates it. It comes from the Owner's research or from a feeding app. The Visitor's Rating always wins.
+The Rating a Place has until the Visitor rates it. It comes from the Owner's research or from a feeding app. The Configuration raises it by 1 for Famous sights when it is the Visitor's first time, and by 1 for Places of a picked Interest (4 at most). The Visitor's Rating always wins.
 
 **Decision**:
 One question in the route, for example the arrival city. Each Decision has Options.
@@ -143,6 +146,9 @@ Dates when a visit is poor but possible, such as 45 degrees in Kashgar or bare f
 
 **Closed**:
 Dates when a visit is not possible, such as the Duku Highway before June. The Itinerary shows it as impossible.
+
+**Best period**:
+The start dates when a Visitor with no start date gets the best Itinerary: no Closed Place first, then the fewest Degraded Places, then the most Places at their Best time. It is shown at the end of the Tree, never to a Visitor who set a start date.
 
 ## Research
 
