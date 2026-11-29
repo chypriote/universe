@@ -53,6 +53,21 @@ describe('texts', () => {
 		}
 	});
 
+	it('titles a Stay back at a Hub by its new Places', () => {
+		const back = [
+			gatesKey('peak-city', 'peak-city'),
+			'stay.peak-city.1',
+			'way.peak-city.harbor.direct',
+			'stay.harbor.1',
+			'way.harbor.peak-city.direct'
+		].reduce((trip, key) => answer(region, trip, key), newTrip(region.id));
+		const current = view(region, back);
+		const options =
+			current.decision && current.decision.kind !== 'gates' ? current.decision.options : [];
+		const titles = options.map((option) => textFor(region, option, 'en').title);
+		expect(titles).toEqual(['Back in Peak city: go on', 'Back in Peak city: + Night bazaar']);
+	});
+
 	it('counts Days by Area', () => {
 		const itinerary = itineraryOf(region, newTrip(region.id));
 		expect(daysByArea(region, itinerary).reduce((sum, a) => sum + a.days, 0)).toBe(

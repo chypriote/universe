@@ -230,4 +230,20 @@ describe('walking the Xinjiang Tree', () => {
 		expect(keys).toContain(FINISH);
 		expect(keys).not.toContain('way.kashgar.turpan.own22');
 	});
+
+	it('lets the Visitor click every Route guide to its end with the Options the page offers', () => {
+		for (const guide of region.guides) {
+			const keys = pathOf(region, guide);
+			const hub = (key: string) => region.tree.stays.find((s) => s.key === key)!.hub;
+			let trip = walkKeys([gatesKey(hub(keys[0]), hub(keys[keys.length - 1]))]);
+			for (const key of [...keys, FINISH]) {
+				const decision = view(region, trip).decision;
+				const offered =
+					decision && decision.kind !== 'gates' ? decision.options.map((o) => o.key) : [];
+				if (key.startsWith('stay.') && decision?.kind === 'way') continue;
+				expect(offered, `${guide.id} at ${key}`).toContain(key);
+				trip = answer(region, trip, key);
+			}
+		}
+	});
 });

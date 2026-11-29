@@ -34,7 +34,14 @@ type Common = {
 };
 
 export type OptionView =
-	| (Common & { kind: 'stay'; textKey: string; hub: string; nights: number })
+	| (Common & {
+			kind: 'stay';
+			textKey: string;
+			hub: string;
+			nights: number;
+			/** The Hub was stayed in before: the Stay counts only its new Places. */
+			back: boolean;
+	  })
 	| (Common & { kind: 'way'; textKey: string; from: string; to: string })
 	| { key: typeof FINISH; kind: 'finish'; days: 0 };
 
@@ -221,7 +228,14 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 		};
 		const stay = index.stays.get(key);
 		if (stay)
-			return { ...common, kind: 'stay', textKey: stay.textKey, hub: stay.hub, nights: stay.nights };
+			return {
+				...common,
+				kind: 'stay',
+				textKey: stay.textKey,
+				hub: stay.hub,
+				nights: stay.nights,
+				back: stateOf(region, trip).stayedHubs.has(stay.hub)
+			};
 		const way = index.ways.get(key)!;
 		return { ...common, kind: 'way', textKey: way.key, from: way.from, to: way.to };
 	});

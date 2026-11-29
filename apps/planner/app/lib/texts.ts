@@ -38,6 +38,13 @@ export function textFor(
 	if (option.kind === 'finish') return { title: 'Finish the trip here', body: '' };
 	const name = (id: string) => nameOf(region, id, lang);
 	const written = pick(region.texts[option.textKey], lang);
+	if (option.kind === 'stay' && option.back) {
+		const added = option.gains.map((gain) => name(gain.place));
+		return {
+			title: `Back in ${name(option.hub)}: ${added.length > 0 ? `+ ${list(added)}` : 'go on'}`,
+			body: added.length > 0 ? `Day trips to ${list(added)}.` : 'Nothing new to see here.'
+		};
+	}
 	if (option.kind === 'stay') {
 		const nights = `${option.nights} night${option.nights === 1 ? '' : 's'} in ${name(option.hub)}`;
 		const stay = region.tree.stays.find((s) => s.key === option.key);

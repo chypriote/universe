@@ -183,3 +183,20 @@ describe('dead ends', () => {
 		expect(options(trip).map((option) => option.key)).toEqual([FINISH]);
 	});
 });
+
+describe('back at a Hub already stayed in', () => {
+	it('offers the Stays with a new Place and one Stay with nothing new', () => {
+		const back = walk([
+			gatesKey('peak-city', 'peak-city'),
+			'stay.peak-city.1',
+			'way.peak-city.harbor.direct',
+			'stay.harbor.1',
+			'way.harbor.peak-city.direct'
+		]);
+		const stays = options(back);
+		expect(stays.map((option) => option.key)).toEqual(['stay.peak-city.1', 'stay.peak-city.2']);
+		expect(stays[0]).toMatchObject({ kind: 'stay', back: true, days: 0, gains: [] });
+		const after = answer(region, back, 'stay.peak-city.1');
+		expect(options(after).map((option) => option.key)).toEqual([FINISH]);
+	});
+});
