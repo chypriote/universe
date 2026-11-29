@@ -1,4 +1,10 @@
-import { newTrip, view, type Configuration, type Region, type Trip } from '@universe/planner-engine';
+import {
+	newTrip,
+	view,
+	type Configuration,
+	type Region,
+	type Trip
+} from '@universe/planner-engine';
 import type { Lang } from './texts';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
