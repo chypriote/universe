@@ -191,6 +191,11 @@ select {
 	font-size: 13px;
 	cursor: pointer;
 	white-space: nowrap;
+	transition: background-color var(--universe-duration-hover) var(--universe-easing);
+}
+
+.seg button:hover {
+	background: var(--paper);
 }
 
 .seg button + button {
@@ -200,6 +205,10 @@ select {
 .seg button[aria-pressed='true'] {
 	background: var(--ink);
 	color: var(--surface);
+}
+
+.seg button[aria-pressed='true']:hover {
+	background: color-mix(in srgb, var(--ink) 85%, var(--surface));
 }
 
 .field {
