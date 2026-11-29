@@ -313,10 +313,6 @@ export function RatePlaces(props: {
 			<div className="row">
 				<div className="grow">
 					<h1>Rate the Places</h1>
-					<p className="muted">
-						Your Ratings decide which Places the planner prefers. You can stop at any time: a Place
-						without your Rating keeps the suggested one.
-					</p>
 				</div>
 				<button type="button" className="btn" onClick={() => go('plan')}>
 					Use the suggested Ratings
@@ -328,12 +324,12 @@ export function RatePlaces(props: {
 					<p className="label">
 						{areaName(region, place.area ?? '', lang)} · Place {at + 1} of {places.length}
 					</p>
-					<h2>
-						{pick(place.name, lang)}{' '}
+					<div>
+						<h2>{pick(place.name, lang)}</h2>
 						{place.name.en !== place.name.local && (
-							<span className="muted">{pick(place.name, other)}</span>
+							<p className="muted">{pick(place.name, other)}</p>
 						)}
-					</h2>
+					</div>
 					<p>{pick(place.summary, lang)}</p>
 					{pick(place.tips, lang) && <p className="muted">Tips: {pick(place.tips, lang)}</p>}
 					<div className="rate-values" role="group" aria-label="Rating">
@@ -363,12 +359,16 @@ export function RatePlaces(props: {
 						<span className="grow" />
 						<span className="muted">Keys 1 to 4 also rate.</span>
 						<button type="button" className="btn" onClick={next}>
-							Skip this Place
+							Skip the Rating
 						</button>
 					</div>
 				</div>
 			</article>
 			<progress className="rate-progress" value={at + 1} max={places.length} />
+			<p className="muted small">
+				Your Ratings decide which Places the planner prefers. You can stop at any time: a Place
+				without your Rating keeps the suggested one.
+			</p>
 		</>
 	);
 }
