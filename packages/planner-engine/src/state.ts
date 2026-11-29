@@ -12,6 +12,10 @@ export type State = {
 	exit: string;
 	usedStays: Set<string>;
 	usedWays: Set<string>;
+	/** Hubs the Visitor stayed in. */
+	stayedHubs: Set<string>;
+	/** Places of every Stay and Way answered so far. */
+	seen: Set<string>;
 	emptyWay: boolean;
 };
 
@@ -23,6 +27,8 @@ export function stateOf(region: Region, trip: Trip): State {
 		exit: '',
 		usedStays: new Set(),
 		usedWays: new Set(),
+		stayedHubs: new Set(),
+		seen: new Set(),
 		emptyWay: false
 	};
 	for (const answer of trip.answers) {
@@ -31,12 +37,16 @@ export function stateOf(region: Region, trip: Trip): State {
 			state.stage = 'stay';
 		} else if (answer === FINISH) state.stage = 'done';
 		else if (index.stays.has(answer)) {
+			const stay = index.stays.get(answer)!;
 			state.usedStays.add(answer);
+			state.stayedHubs.add(stay.hub);
+			stay.places.forEach((place) => state.seen.add(place));
 			state.emptyWay = false;
 			state.stage = 'way';
 		} else {
 			const way = index.ways.get(answer)!;
 			state.usedWays.add(answer);
+			way.places.forEach((place) => state.seen.add(place));
 			// Coming back to a Hub gives its Stays again.
 			for (const stay of region.tree.stays)
 				if (stay.hub === way.to) state.usedStays.delete(stay.key);
@@ -48,9 +58,17 @@ export function stateOf(region: Region, trip: Trip): State {
 	return state;
 }
 
-export function stayKeys(region: Region, state: State): string[] {
+function openStays(region: Region, state: State): string[] {
 	const decision = indexOf(region).decision('stay', state.hub);
 	return (decision?.options ?? []).filter((key) => !state.usedStays.has(key));
+}
+
+/** The Stays the Visitor is asked about. Back at a Hub already stayed in, a Stay with no new Place is not asked. */
+export function stayKeys(region: Region, state: State): string[] {
+	const open = openStays(region, state);
+	if (!state.stayedHubs.has(state.hub)) return open;
+	const stays = indexOf(region).stays;
+	return open.filter((key) => stays.get(key)!.places.some((place) => !state.seen.has(place)));
 }
 
 function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
@@ -73,6 +91,16 @@ function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 
 export function stageOf(region: Region, state: State): Stage {
 	return state.stage === 'stay' && stayKeys(region, state).length === 0 ? 'way' : state.stage;
+}
+
+/**
+ * The answers a Saved trip or a Route guide may give: the offered ones, plus the Stays that are not
+ * asked at a Hub already stayed in, so that every Route guide stays a full path.
+ */
+export function accepted(region: Region, trip: Trip): string[] {
+	const state = stateOf(region, trip);
+	const hidden = state.stage === 'stay' ? openStays(region, state) : [];
+	return [...new Set([...offered(region, trip), ...hidden])];
 }
 
 /** The answers the current Decision offers. */

@@ -2,7 +2,7 @@ import { itineraryOf, type Itinerary } from './itinerary';
 import { optionViews, type OptionView } from './options';
 import { scoreOf } from './score';
 import { bestPeriod, flagsOf, type BestPeriod, type Flag } from './timing';
-import { offered, stageOf, stateOf } from './state';
+import { accepted, stageOf, stateOf } from './state';
 import type { Region } from './schema';
 import { indexOf } from './tree';
 import { TRIP_FORMAT, TripError, gatesKey, tripFileSchema, type Trip } from './trip';
@@ -84,7 +84,7 @@ export function view(region: Region, trip: Trip): View {
 
 /** Answer the current Decision: a Stay or Way Key, `FINISH`, or `gatesKey(arrival, exit)`. */
 export function answer(region: Region, trip: Trip, key: string): Trip {
-	if (!offered(region, trip).includes(key))
+	if (!accepted(region, trip).includes(key))
 		throw new TripError(`"${key}" is not an Option of this Decision`);
 	return { ...trip, answers: [...trip.answers, key], later: trip.later.slice(1) };
 }
@@ -107,7 +107,7 @@ export function replay(region: Region, trip: Trip): Replay {
 	let current = trip;
 	while (current.later.length > 0) {
 		const next = current.later[0];
-		if (!offered(region, current).includes(next))
+		if (!accepted(region, current).includes(next))
 			return { trip: current, stoppedAt: { step: current.answers.length, answer: next } };
 		current = answer(region, current, next);
 	}

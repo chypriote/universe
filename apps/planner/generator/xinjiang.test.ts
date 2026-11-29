@@ -77,6 +77,21 @@ describe('the Xinjiang Region', () => {
 		expect(keys).toContain('way.tashkurgan.kashgar.own22');
 	});
 
+	it('does not ask for a Stay again at a Hub already stayed in with nothing new to see', () => {
+		const trip = [
+			gatesKey('kashgar', 'kashgar'),
+			'stay.kashgar.2',
+			'way.kashgar.tashkurgan.south8',
+			'stay.tashkurgan.5',
+			'way.tashkurgan.kashgar.south8.aoyitake'
+		].reduce(
+			(t, key) => answer(region, t, key),
+			configure(region, newTrip('xinjiang'), { tripLength: { min: 21, max: 28 } })
+		);
+		const decision = view(region, trip).decision;
+		expect(decision?.kind).toBe('way');
+	});
+
 	it('offers a Way that stops at Aoyitake and drives straight to Kashgar, with an estimated time', () => {
 		const way = region.tree.ways.find((w) => w.key === 'way.tashkurgan.kashgar.south8.aoyitake');
 		expect(way).toMatchObject({ from: 'tashkurgan', to: 'kashgar', places: ['aoyitake'] });
