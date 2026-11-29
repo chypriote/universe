@@ -5517,17 +5517,18 @@
 				]
 			},
 			{
-				"key": "stay.tashkurgan.tahman",
+				"key": "stay.tashkurgan.panlong",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 1,
 				"places": [
 					"bandier",
-					"tahman"
+					"tahman",
+					"panlong"
 				]
 			},
 			{
-				"key": "stay.tashkurgan.muztagh",
+				"key": "stay.tashkurgan.wakhan",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 2,
@@ -5535,7 +5536,8 @@
 					"bandier",
 					"tahman",
 					"panlong",
-					"muztagh"
+					"muztagh",
+					"wakhan"
 				]
 			},
 			{
@@ -5588,19 +5590,10 @@
 				]
 			},
 			{
-				"key": "stay.kuqa.kuqa-canyon",
-				"textKey": "stay.kuqa",
-				"hub": "kuqa",
-				"nights": 1,
-				"places": [
-					"kuqa-canyon"
-				]
-			},
-			{
 				"key": "stay.kuqa.kizil",
 				"textKey": "stay.kuqa",
 				"hub": "kuqa",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"kuqa-canyon",
 					"kizil"
@@ -5637,19 +5630,10 @@
 				]
 			},
 			{
-				"key": "stay.turpan.flaming",
-				"textKey": "stay.turpan",
-				"hub": "turpan",
-				"nights": 1,
-				"places": [
-					"flaming"
-				]
-			},
-			{
 				"key": "stay.turpan.kumtag",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"flaming",
 					"kumtag"
@@ -5665,20 +5649,10 @@
 				]
 			},
 			{
-				"key": "stay.hami.yiwu",
-				"textKey": "stay.hami",
-				"hub": "hami",
-				"nights": 2,
-				"places": [
-					"hami-yardang",
-					"yiwu"
-				]
-			},
-			{
 				"key": "stay.hami.barkol",
 				"textKey": "stay.hami",
 				"hub": "hami",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"hami-yardang",
 					"yiwu",
@@ -5734,7 +5708,7 @@
 				"key": "stay.tekes.nalati",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"qiongkushitai",
 					"nalati"
@@ -5748,19 +5722,10 @@
 				"places": []
 			},
 			{
-				"key": "stay.burqin.wucaitan",
-				"textKey": "stay.burqin",
-				"hub": "burqin",
-				"nights": 1,
-				"places": [
-					"wucaitan"
-				]
-			},
-			{
 				"key": "stay.burqin.baihaba",
 				"textKey": "stay.burqin",
 				"hub": "burqin",
-				"nights": 2,
+				"nights": 1,
 				"places": [
 					"wucaitan",
 					"baihaba"
@@ -6206,8 +6171,8 @@
 				"kind": "stay",
 				"hub": "tashkurgan",
 				"options": [
-					"stay.tashkurgan.tahman",
-					"stay.tashkurgan.muztagh",
+					"stay.tashkurgan.panlong",
+					"stay.tashkurgan.wakhan",
 					"stay.tashkurgan.khunjerab",
 					"stay.tashkurgan.muji"
 				]
@@ -6262,7 +6227,6 @@
 				"kind": "stay",
 				"hub": "kuqa",
 				"options": [
-					"stay.kuqa.kuqa-canyon",
 					"stay.kuqa.kizil"
 				]
 			},
@@ -6307,7 +6271,6 @@
 				"kind": "stay",
 				"hub": "turpan",
 				"options": [
-					"stay.turpan.flaming",
 					"stay.turpan.kumtag"
 				]
 			},
@@ -6328,7 +6291,6 @@
 				"hub": "hami",
 				"options": [
 					"stay.hami.hami-yardang",
-					"stay.hami.yiwu",
 					"stay.hami.barkol"
 				]
 			},
@@ -6406,7 +6368,6 @@
 				"kind": "stay",
 				"hub": "burqin",
 				"options": [
-					"stay.burqin.wucaitan",
 					"stay.burqin.baihaba"
 				]
 			},

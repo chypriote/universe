@@ -485,7 +485,7 @@
 			"from": "peak-city",
 			"to": "glass-temple",
 			"mode": "car",
-			"hours": 0.5,
+			"hours": 2.5,
 			"source": "toy-atlas"
 		}
 	],

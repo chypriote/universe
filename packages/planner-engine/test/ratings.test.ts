@@ -117,16 +117,18 @@ describe('Score', () => {
 		FINISH
 	];
 
+	// Day 3 has 8 h of road and visits only the Mountain pass, rated 2 here: 3 - 1 = 2 off.
+	const lowPass = (trip: Trip) => rate(region, walk(PATH, trip), 'mountain-pass', 2);
+
 	it('adds the Ratings of the Places seen, minus the Long travel cost', () => {
-		// Day 2 has 4.5 h of road and visits Fishing village and Inland town: 3 - 2 = 1 off.
-		// Day 3 has 5 h of road and visits only Salt lake: 3 - 1 = 2 off.
-		expect(view(region, walk(PATH)).score).toBe(17 - 3);
-		expect(view(region, rate(region, walk(PATH), 'cliff-path', 1)).score).toBe(14 - 3);
+		expect(view(region, walk(PATH)).score).toBe(17);
+		expect(view(region, lowPass(newTrip('toy'))).score).toBe(17 - 2 - 2);
+		expect(view(region, rate(region, lowPass(newTrip('toy')), 'cliff-path', 1)).score).toBe(13 - 3);
 	});
 
 	it('counts an Excluded Famous sight as 0', () => {
 		const trip = configure(region, newTrip('toy'), { famous: { lighthouse: 'excluded' } });
-		expect(view(region, walk(PATH, trip)).score).toBe(14 - 3);
+		expect(view(region, lowPass(trip)).score).toBe(13 - 3);
 		const choices = options(walk([AT_HARBOR[0]], trip));
 		expect(choices['stay.harbor.lighthouse']).toMatchObject({ scoreChange: 0 });
 	});
@@ -155,22 +157,27 @@ describe('Score', () => {
 	});
 
 	describe('a Day filled by Transfers around Places', () => {
-		// Day 4 of the path: over 4 h of road, the Mountain pass (4) and the Peak city (unrated).
-		const score = (pass: number, city: number) =>
-			view(region, rate(region, rate(region, walk(PATH), 'mountain-pass', pass), 'peak-city', city))
+		// The Peak city, a Day trip to the Night bazaar, then 11 h of car: the only Places of Day 1.
+		const trip = walk([
+			gatesKey('peak-city', 'harbor'),
+			'stay.peak-city.night-bazaar',
+			'way.peak-city.harbor.direct'
+		]);
+		const score = (bazaar: number, city: number) =>
+			view(region, rate(region, rate(region, trip, 'night-bazaar', bazaar), 'peak-city', city))
 				.score;
 
 		it('takes 3 minus the Places visited on it off', () => {
-			expect(score(2, 2)).toBe(17 - 4 + 2 + 2 - 2 - (3 - 2));
+			expect(score(2, 2)).toBe(2 + 2 - (3 - 2));
 		});
 
 		it('takes nothing off when it visits one Place rated 4', () => {
-			expect(score(4, 1)).toBe(17 + 1 - 3);
+			expect(score(4, 1)).toBe(4 + 1);
 		});
 
 		it('takes nothing off when it visits two Places rated 3', () => {
-			expect(score(3, 3)).toBe(17 - 4 + 3 + 3 - 3);
-			expect(score(3, 2)).toBe(17 - 4 + 3 + 2 - 2 - (3 - 2));
+			expect(score(3, 3)).toBe(3 + 3);
+			expect(score(3, 2)).toBe(3 + 2 - (3 - 2));
 		});
 	});
 });
@@ -184,8 +191,8 @@ describe('Option values', () => {
 		expect(long.gains.map((gain) => gain.place)).toEqual(['cliff-path', 'fishing-village']);
 		expect(long.gains[0]).toMatchObject({ rating: 4, note: 'later' });
 		expect(long.days).toBe(1.5);
-		// The Cliff path (4), minus 2 for the long Day that visits only the Fishing village.
-		expect(long.scoreChange).toBe(2);
+		// The Cliff path (4); the Day ends at the Fishing village, a Night stop, so no Day is long.
+		expect(long.scoreChange).toBe(4);
 		const short = choices['way.harbor.inland-town.direct'];
 		if (short.kind === 'finish') throw new Error('unexpected');
 		expect(short.misses.map((miss) => [miss.place, miss.note])).toEqual([
@@ -217,9 +224,9 @@ describe('Option values', () => {
 
 	it('gives the shortest full trip after the Option', () => {
 		const choices = options(walk(AT_HARBOR));
-		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 1.5 });
+		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 1 });
 		expect(choices['way.harbor.inland-town.cliff-path.fishing-village']).toMatchObject({
-			shortestTrip: 4.5
+			shortestTrip: 4
 		});
 	});
 

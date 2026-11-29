@@ -16,7 +16,8 @@ export {
 	DAYTIME_HOURS,
 	EVENING_HOURS,
 	HALF_DAY_HOURS,
-	halfDaysOf
+	halfDaysOf,
+	LONG_DAY_HOURS
 } from './time';
 export { daysOf, itineraryOf, stayNights } from './itinerary';
 export type { DayPlan, Item, Itinerary, Segment } from './itinerary';

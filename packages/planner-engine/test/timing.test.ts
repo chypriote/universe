@@ -117,10 +117,10 @@ describe('Best period', () => {
 		delete (shut.timing as Record<string, unknown>)['salt-lake'];
 		delete (shut.timing as Record<string, unknown>)['night-bazaar'];
 		const toy = parseRegion(shut);
-		// the pass is closed from 1 Nov to 31 Mar and is visited on Day 4
+		// the pass is closed from 1 Nov to 31 Mar and is visited on Day 3
 		expect(view(toy, walk(PATH, undefined, toy)).bestPeriod).toEqual({
-			from: '03-29',
-			to: '10-28',
+			from: '03-30',
+			to: '10-29',
 			closed: []
 		});
 	});
@@ -131,15 +131,15 @@ describe('Best period', () => {
 		const toy = parseRegion(weekdays);
 		const period = view(toy, walk(WITH_CANYON, undefined, toy)).bestPeriod;
 		// nothing closed or degraded from April to October; the salt lake is at its best in summer,
-		// and it is visited 2 days after the start
-		expect(period).toEqual({ from: '05-30', to: '08-29', closed: [] });
+		// and it is visited 1 day after the start
+		expect(period).toEqual({ from: '05-31', to: '08-30', closed: [] });
 	});
 
 	it('leaves weekday rules out', () => {
 		// The night bazaar is at its best on Fridays and Saturdays.
 		const toy = parseRegion(open);
 		const period = view(toy, walk(WITH_CANYON, undefined, toy)).bestPeriod;
-		expect(period).toEqual({ from: '05-30', to: '08-29', closed: [] });
+		expect(period).toEqual({ from: '05-31', to: '08-30', closed: [] });
 	});
 
 	it('says so, and names the Place, when every start date has a Closed Place', () => {
