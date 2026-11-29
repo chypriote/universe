@@ -1,5 +1,95 @@
 [
 	{
+		"id": "draft28",
+		"source": "draft",
+		"days": [
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["baisha", "karakul", "tashkurgan"]
+			},
+			{
+				"places": ["muztagh", "tahman", "tashkurgan"]
+			},
+			{
+				"places": ["khunjerab", "panlong", "tashkurgan"]
+			},
+			{
+				"places": ["baisha", "kashgar"]
+			},
+			{
+				"places": ["simuhana"]
+			},
+			{
+				"places": ["kashgar", "kuqa"]
+			},
+			{
+				"places": ["kuqa-canyon"]
+			},
+			{
+				"places": ["kuqa", "turpan"]
+			},
+			{
+				"places": ["turpan", "flaming"]
+			},
+			{
+				"places": ["kumtag"]
+			},
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["tianchi"]
+			},
+			{
+				"places": ["urumqi", "sayram", "guozigou", "yining"]
+			},
+			{
+				"places": ["yining", "xiata", "zhaosu"]
+			},
+			{
+				"places": ["kalajun", "tekes"]
+			},
+			{
+				"places": ["qiongkushitai", "tekes"]
+			},
+			{
+				"places": ["nalati"]
+			},
+			{
+				"places": ["nalati"]
+			},
+			{
+				"places": ["nalati", "tangbula", "dushanzi"]
+			},
+			{
+				"places": ["dushanzi", "urho", "burqin", "wucaitan"]
+			},
+			{
+				"places": ["burqin", "baihaba"]
+			},
+			{
+				"places": ["baihaba", "kanas"]
+			},
+			{
+				"places": ["kanas", "hemu"]
+			},
+			{
+				"places": ["hemu", "ahe", "altay"]
+			},
+			{
+				"places": ["altay", "ulungur", "urumqi"]
+			},
+			{
+				"places": ["urumqi"]
+			}
+		]
+	},
+	{
 		"id": "south8",
 		"source": "xhs-itin8",
 		"days": [

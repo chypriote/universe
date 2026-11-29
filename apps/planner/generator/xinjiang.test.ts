@@ -1,6 +1,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FINISH, answer, gatesKey, newTrip, parseRegion, view } from '@universe/planner-engine';
+import {
+	FINISH,
+	answer,
+	configure,
+	gatesKey,
+	newTrip,
+	parseRegion,
+	view
+} from '@universe/planner-engine';
 import { generate, pathOf } from './generate';
 
 const dir = new URL('../regions/xinjiang/', import.meta.url);
@@ -14,7 +22,10 @@ function walkGuide(id: string) {
 	const answers = [gatesKey(hub(keys[0]), hub(keys[keys.length - 1])), ...keys, FINISH];
 	return view(
 		region,
-		answers.reduce((trip, key) => answer(region, trip, key), newTrip('xinjiang'))
+		answers.reduce(
+			(trip, key) => answer(region, trip, key),
+			configure(region, newTrip('xinjiang'), { tripLength: { min: 0, max: 60 } })
+		)
 	);
 }
 
@@ -36,10 +47,11 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['south8', 10, 27],
-		['east8', 11, 15],
+		['south8', 10, 25],
+		['east8', 12, 13],
 		['ili8', 9, 19],
-		['north8', 11, 10]
+		['north8', 11, 12],
+		['draft28', 35, 58]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);

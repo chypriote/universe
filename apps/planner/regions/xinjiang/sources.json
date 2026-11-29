@@ -89,5 +89,12 @@
 		"site": "Bastille Post / CCTV+",
 		"url": "https://www.bastillepost.com/global/article/5963126-duke-highway-in-xinjiang-starts-reservation-based-traffic-control-in-its-north-section",
 		"date": "2026-11-28"
+	},
+	{
+		"id": "draft",
+		"title": "A combined draft from the published sources",
+		"site": "Owner",
+		"url": "https://github.com/chypriote/universe",
+		"date": "2026-11-29"
 	}
 ]

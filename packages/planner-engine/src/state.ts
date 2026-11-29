@@ -32,6 +32,7 @@ export function stateOf(region: Region, trip: Trip): State {
 		} else if (answer === FINISH) state.stage = 'done';
 		else if (index.stays.has(answer)) {
 			state.usedStays.add(answer);
+			state.emptyWay = false;
 			state.stage = 'way';
 		} else {
 			const way = index.ways.get(answer)!;
