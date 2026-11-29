@@ -45,7 +45,7 @@ function walkGuide(id: string, regionId: string) {
 // the engine counts the real number of Days: the Days of the guide.
 describe.each([
 	['hexi', 'zhongguo-hexi-trip', 10, 84],
-	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 248]
+	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 251]
 ])('the %s Region', (regionId, guideId, days, score) => {
 	const { built, region } = load(regionId);
 	const guide = region.guides.find((g) => g.id === guideId)!;
@@ -66,10 +66,8 @@ describe.each([
 		expect(done.score).toBe(score);
 	});
 
-	it('has Shows or sunsets to plan around', () => {
-		const evening = region.places.filter(
-			(p) => p.interests.includes('show') || p.themes.includes('sunset')
-		);
+	it('has evening Places (Shows, sunsets, night markets)', () => {
+		const evening = region.places.filter((p) => p.evening);
 		expect(evening.length).toBeGreaterThan(0);
 	});
 });

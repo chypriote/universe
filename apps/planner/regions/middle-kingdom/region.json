@@ -22,6 +22,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -43,10 +44,11 @@
 			"lat": 39.92,
 			"lng": 116.4,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 4.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -68,10 +70,11 @@
 			"lat": 39.91,
 			"lng": 116.4,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -93,10 +96,11 @@
 			"lat": 39.93,
 			"lng": 116.4,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["nature", "history"],
 			"themes": ["viewpoint"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -118,10 +122,11 @@
 			"lat": 40,
 			"lng": 116.28,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 4.5,
 			"interests": ["history", "nature"],
 			"themes": ["garden"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -143,10 +148,11 @@
 			"lat": 40.43,
 			"lng": 116.57,
 			"city": false,
-			"durationHours": 4,
+			"durationHours": 5.5,
 			"interests": ["history", "nature"],
 			"themes": ["great-wall"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -172,6 +178,7 @@
 			"interests": ["history"],
 			"themes": ["old-town"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -198,6 +205,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -219,10 +227,11 @@
 			"lat": 34.38,
 			"lng": 109.28,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 4.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -244,10 +253,11 @@
 			"lat": 34.38,
 			"lng": 109.25,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -269,10 +279,11 @@
 			"lat": 34.36,
 			"lng": 109.21,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["show"],
 			"themes": ["evening-show"],
 			"famous": false,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -294,10 +305,11 @@
 			"lat": 34.26,
 			"lng": 108.94,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -323,6 +335,7 @@
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -344,10 +357,11 @@
 			"lat": 34.26,
 			"lng": 108.95,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["history"],
 			"themes": ["city-wall"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -369,10 +383,11 @@
 			"lat": 34.21,
 			"lng": 108.96,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["modern"],
 			"themes": ["night-lights"],
 			"famous": false,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -394,10 +409,11 @@
 			"lat": 34.27,
 			"lng": 108.94,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": ["street-food"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -419,10 +435,11 @@
 			"lat": 34.22,
 			"lng": 108.96,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["history"],
 			"themes": ["pagoda"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -449,6 +466,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -470,10 +488,11 @@
 			"lat": 30.65,
 			"lng": 104.05,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -499,6 +518,7 @@
 			"interests": ["modern"],
 			"themes": ["riverside"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -520,10 +540,11 @@
 			"lat": 30.66,
 			"lng": 104.08,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -545,10 +566,11 @@
 			"lat": 30.66,
 			"lng": 104.08,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["modern"],
 			"themes": ["shopping"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -574,6 +596,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -595,10 +618,11 @@
 			"lat": 30.62,
 			"lng": 104.1,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": ["viewpoint"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -620,10 +644,11 @@
 			"lat": 30.73,
 			"lng": 104.15,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 4.5,
 			"interests": ["nature"],
 			"themes": ["animals"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -645,10 +670,11 @@
 			"lat": 30.66,
 			"lng": 104.06,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -670,10 +696,11 @@
 			"lat": 30.66,
 			"lng": 104.06,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": ["park", "teahouse"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -699,6 +726,7 @@
 			"interests": ["modern"],
 			"themes": ["shopping"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -720,10 +748,11 @@
 			"lat": 30.67,
 			"lng": 104.07,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -745,10 +774,11 @@
 			"lat": 30.66,
 			"lng": 104.03,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -770,10 +800,11 @@
 			"lat": 30.66,
 			"lng": 104.02,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": ["park"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -795,10 +826,11 @@
 			"lat": 30.66,
 			"lng": 104.04,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -824,6 +856,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -845,10 +878,11 @@
 			"lat": 32.75,
 			"lng": 103.82,
 			"city": false,
-			"durationHours": 4,
+			"durationHours": 5.5,
 			"interests": ["nature"],
 			"themes": ["travertine"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -874,6 +908,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -895,10 +930,11 @@
 			"lat": 29.54,
 			"lng": 103.77,
 			"city": false,
-			"durationHours": 3,
+			"durationHours": 4.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -924,6 +960,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -945,10 +982,11 @@
 			"lat": 29.57,
 			"lng": 106.58,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": ["riverside"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -970,10 +1008,11 @@
 			"lat": 29.56,
 			"lng": 106.58,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -999,6 +1038,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1020,10 +1060,11 @@
 			"lat": 29.55,
 			"lng": 106.57,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1049,6 +1090,7 @@
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1074,6 +1116,7 @@
 			"interests": ["modern"],
 			"themes": ["monorail"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1095,10 +1138,11 @@
 			"lat": 29.55,
 			"lng": 106.59,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1120,10 +1164,11 @@
 			"lat": 29.58,
 			"lng": 106.45,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3,
 			"interests": ["history"],
 			"themes": ["old-town", "street-food"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1145,10 +1190,11 @@
 			"lat": 29.55,
 			"lng": 106.53,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": ["viewpoint"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1170,10 +1216,11 @@
 			"lat": 29.54,
 			"lng": 106.57,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1195,10 +1242,11 @@
 			"lat": 29.56,
 			"lng": 106.57,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": ["night-lights"],
 			"famous": true,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1220,10 +1268,11 @@
 			"lat": 29.4,
 			"lng": 107.8,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["karst"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1245,10 +1294,11 @@
 			"lat": 29.4,
 			"lng": 107.7,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["gorge"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1274,6 +1324,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1295,10 +1346,11 @@
 			"lat": 29.1,
 			"lng": 110.48,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["show"],
 			"themes": ["evening-show"],
 			"famous": false,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1320,10 +1372,11 @@
 			"lat": 29.05,
 			"lng": 110.48,
 			"city": false,
-			"durationHours": 4.5,
+			"durationHours": 6.5,
 			"interests": ["nature"],
 			"themes": ["cable-car"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1345,10 +1398,11 @@
 			"lat": 29.32,
 			"lng": 110.43,
 			"city": false,
-			"durationHours": 6,
+			"durationHours": 9,
 			"interests": ["nature"],
 			"themes": ["pillars"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1374,6 +1428,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1395,10 +1450,11 @@
 			"lat": 29.34,
 			"lng": 110.44,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["pillars"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1420,10 +1476,11 @@
 			"lat": 29.4,
 			"lng": 110.4,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["pillars"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1445,10 +1502,11 @@
 			"lat": 29.35,
 			"lng": 110.46,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1470,10 +1528,11 @@
 			"lat": 29.2,
 			"lng": 110.3,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["canyon"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1495,10 +1554,11 @@
 			"lat": 29.33,
 			"lng": 110.45,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3,
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1520,10 +1580,11 @@
 			"lat": 29.35,
 			"lng": 110.43,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["viewpoint"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1545,10 +1606,11 @@
 			"lat": 29.33,
 			"lng": 110.43,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1575,6 +1637,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1596,10 +1659,11 @@
 			"lat": 28.2,
 			"lng": 112.97,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3,
 			"interests": ["nature"],
 			"themes": ["river-island"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1621,10 +1685,11 @@
 			"lat": 28.18,
 			"lng": 112.94,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["nature"],
 			"themes": ["viewpoint"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1646,10 +1711,11 @@
 			"lat": 28.19,
 			"lng": 112.94,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1675,6 +1741,7 @@
 			"interests": ["history"],
 			"themes": ["riverside"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1696,10 +1763,11 @@
 			"lat": 28.2,
 			"lng": 112.97,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["modern"],
 			"themes": ["street-food"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1721,10 +1789,11 @@
 			"lat": 28.19,
 			"lng": 112.97,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1750,6 +1819,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1775,6 +1845,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1801,6 +1872,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1822,10 +1894,11 @@
 			"lat": 28.67,
 			"lng": 115.88,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1847,10 +1920,11 @@
 			"lat": 28.68,
 			"lng": 115.87,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": ["history"],
 			"themes": ["riverside"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1876,6 +1950,7 @@
 			"interests": ["modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -2652,13 +2727,7 @@
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 1,
-				"places": [
-					"bell-drum-tower",
-					"city-walls",
-					"datang-everbright-city",
-					"guang-ren-si",
-					"yongxingfang"
-				]
+				"places": ["bell-drum-tower", "city-walls", "datang-everbright-city", "guang-ren-si"]
 			},
 			{
 				"key": "stay.xian.2",
@@ -2696,7 +2765,7 @@
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 1,
-				"places": ["chengdu-339", "chunxi-road", "daci-temple", "du-fu-cottage", "huanhuaxi-park"]
+				"places": ["chengdu-339", "chunxi-road", "daci-temple", "du-fu-cottage"]
 			},
 			{
 				"key": "stay.chengdu.2",
@@ -2713,8 +2782,7 @@
 					"kuanzhai-alley",
 					"peoples-park",
 					"qingyang-palace",
-					"skp",
-					"tianfu-square"
+					"skp"
 				]
 			},
 			{
@@ -2796,8 +2864,7 @@
 					"liziba",
 					"shibati",
 					"testbed-2",
-					"xiahaoli",
-					"ciqikou"
+					"xiahaoli"
 				]
 			},
 			{
@@ -2866,10 +2933,10 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.5",
+				"key": "stay.zhangjiajie.6",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
-				"nights": 5,
+				"nights": 6,
 				"places": [
 					"tianmen-mountain",
 					"bailong-elevator",
@@ -3090,7 +3157,7 @@
 					"stay.zhangjiajie.1",
 					"stay.zhangjiajie.2",
 					"stay.zhangjiajie.3",
-					"stay.zhangjiajie.5"
+					"stay.zhangjiajie.6"
 				]
 			},
 			{

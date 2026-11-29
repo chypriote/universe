@@ -2,7 +2,7 @@
 	"id": "hexi",
 	"name": {
 		"en": "Hexi Corridor",
-		"local": "河西走廊"
+		"local": "青甘大环线"
 	},
 	"localLanguage": "zh",
 	"extra": [],
@@ -22,6 +22,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -43,10 +44,11 @@
 			"lat": 36.33,
 			"lng": 101.33,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1,
 			"interests": ["nature"],
 			"themes": ["pass"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -68,10 +70,11 @@
 			"lat": 36.75,
 			"lng": 100.4,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2.5,
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -97,6 +100,7 @@
 			"interests": ["nature"],
 			"themes": ["salt-lake", "sunset"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -122,6 +126,7 @@
 			"interests": ["nature"],
 			"themes": ["salt-lake"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -143,10 +148,11 @@
 			"lat": 36.9,
 			"lng": 95.3,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1,
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -168,10 +174,11 @@
 			"lat": 38.2,
 			"lng": 91.8,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": ["yardang"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -193,10 +200,11 @@
 			"lat": 38.7,
 			"lng": 92.5,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -222,6 +230,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -243,10 +252,11 @@
 			"lat": 40.04,
 			"lng": 94.81,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 3.5,
 			"interests": ["history"],
 			"themes": ["caves"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -268,10 +278,11 @@
 			"lat": 40.09,
 			"lng": 94.67,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2.5,
 			"interests": ["nature"],
 			"themes": ["desert", "sunset"],
 			"famous": true,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -293,10 +304,11 @@
 			"lat": 40.14,
 			"lng": 94.66,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["modern"],
 			"themes": ["night-market"],
 			"famous": false,
+			"evening": true,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -318,10 +330,11 @@
 			"lat": 40.12,
 			"lng": 94.64,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -343,10 +356,11 @@
 			"lat": 39.9,
 			"lng": 93.92,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["pass"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -368,10 +382,11 @@
 			"lat": 40.35,
 			"lng": 93.85,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["pass"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -393,10 +408,11 @@
 			"lat": 40.3,
 			"lng": 93.2,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 2,
 			"interests": ["nature"],
 			"themes": ["yardang", "sunset"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -418,10 +434,11 @@
 			"lat": 40.5,
 			"lng": 95.9,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1,
 			"interests": ["nature"],
 			"themes": ["art"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -443,10 +460,11 @@
 			"lat": 39.06,
 			"lng": 95.9,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["caves"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -472,6 +490,7 @@
 			"interests": ["history"],
 			"themes": ["fortress"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -493,10 +512,11 @@
 			"lat": 39.85,
 			"lng": 98.37,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["great-wall"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -522,6 +542,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -543,10 +564,11 @@
 			"lat": 38.96,
 			"lng": 100.1,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2.5,
 			"interests": ["nature"],
 			"themes": ["danxia", "sunset"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -568,10 +590,11 @@
 			"lat": 38.45,
 			"lng": 100,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["temple"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -593,10 +616,11 @@
 			"lat": 38.2,
 			"lng": 100.25,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -618,10 +642,11 @@
 			"lat": 36.62,
 			"lng": 101.79,
 			"city": false,
-			"durationHours": 0.5,
+			"durationHours": 1.5,
 			"interests": ["history"],
 			"themes": ["mosque"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -643,10 +668,11 @@
 			"lat": 36.46,
 			"lng": 101.57,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2.5,
 			"interests": ["history"],
 			"themes": ["monastery"],
 			"famous": true,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -668,10 +694,11 @@
 			"lat": 36.6,
 			"lng": 101.72,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": ["nature"],
 			"themes": ["animals"],
 			"famous": false,
+			"evening": false,
 			"summary": {
 				"en": "",
 				"local": ""
@@ -1021,8 +1048,7 @@
 					"mingsha",
 					"silk-road-heritage-city",
 					"mogao",
-					"yangguan",
-					"yumenguan"
+					"yangguan"
 				]
 			},
 			{
