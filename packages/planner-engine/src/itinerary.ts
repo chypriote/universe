@@ -19,7 +19,7 @@ export type DayPlan = {
 	number: number;
 	items: Item[];
 	places: string[];
-	/** Where the Visitor sleeps that night. */
+	/** Where the Visitor sleeps that night: the Hub during a Stay, the last Place reached on a Way. */
 	sleeps: string;
 	/** YYYY-MM-DD, when the Visitor gave a start date. */
 	date?: string;
@@ -121,6 +121,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 		}
 	}
 	const items = segments.flatMap((segment) => segment.items);
+	const owners = segments.flatMap((segment) => segment.items.map(() => segment));
 	const starts: number[] = [];
 	const lengths: number[] = [];
 	const evenings = new Set<number>();
@@ -156,7 +157,8 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 		const day = days[Math.max(0, Math.min(Math.floor(slot / DAY_HOURS), days.length - 1))];
 		day.items.push(item);
 		if (item.kind === 'visit') day.places.push(item.place);
-		else at = item.to;
+		// A Day trip comes back to its Hub for the night; a Way may stop for it at a Place.
+		else at = owners[i].kind === 'stay' ? owners[i].hub : item.to;
 		ends.push({ slot: starts[i] + lengths[i], at });
 	});
 	for (const day of days) {
