@@ -410,7 +410,7 @@ select {
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	border: 2px solid var(--rule-strong);
+	border: 1px solid var(--rule-strong);
 	display: flex;
 	align-items: center;
 	justify-content: center;

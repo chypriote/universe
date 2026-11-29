@@ -335,7 +335,14 @@ export function RatePlaces(props: {
 	const rated = ratingOf(region, trip, place.id);
 	return (
 		<>
-			<Head current="rate" title="Choose where you want to go" go={go} back="sights" next="plan" />
+			<Head
+				current="rate"
+				title="Choose where you want to go"
+				go={go}
+				back="sights"
+				skip="plan"
+				next="plan"
+			/>
 			<article className="card rate">
 				<Photo region={region} places={[place.id]} />
 				<div className="body">
