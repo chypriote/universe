@@ -27,17 +27,25 @@ import { ItineraryView } from '../components/Itinerary';
 import { PdfButton } from '../components/PdfButton';
 import { TripFile } from '../components/TripFile';
 import { Places } from '../components/Places';
+import { shareMeta } from '../lib/share';
 import { answerLabel, pick, type Lang } from '../lib/texts';
 import type { Route } from './+types/plan';
 
-export async function loader({ params, context }: Route.LoaderArgs) {
+export async function loader({ params, request, context }: Route.LoaderArgs) {
 	const region = await loadRegion(params.id, context.get(cloudflareContext).env.FILES);
 	if (!region) throw new Response('Unknown Region', { status: 404 });
-	return { region };
+	return { region, origin: new URL(request.url).origin, path: `/plan/${params.id}` };
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
-	return [{ title: loaderData ? `${loaderData.region.name.en} - Planner` : 'Planner' }];
+	if (!loaderData) return [{ title: 'Planner' }];
+	const { region, origin, path } = loaderData;
+	return shareMeta({
+		title: `${region.name.en} - Planner`,
+		description: `Plan a day-by-day trip through ${region.name.en} on a map.`,
+		origin,
+		path
+	});
 }
 
 export default function Plan({ loaderData }: Route.ComponentProps) {

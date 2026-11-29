@@ -2,6 +2,7 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import Signature from '@universe/showcase/components/Signature.svelte';
+	import ShareMeta from '@universe/showcase/components/ShareMeta.svelte';
 	import SkipLink from '@universe/showcase/components/SkipLink.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -11,6 +12,8 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
+
+<ShareMeta title="Vinyles" description="Nico's vinyl collection and wishlist." image="/og.png" />
 
 <SkipLink />
 
