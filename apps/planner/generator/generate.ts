@@ -79,7 +79,7 @@ function findHubs(research: Research, allRuns: Run[][]): string[] {
 		});
 	}
 	for (const [city, others] of [...before, ...after]) if (others.size > 1) hubs.add(city);
-	for (const place of research.places) if (place.capital) hubs.add(place.id);
+	for (const place of research.places) if (place.capital || place.gate) hubs.add(place.id);
 	return research.places.filter((place) => hubs.has(place.id)).map((place) => place.id);
 }
 
@@ -153,10 +153,7 @@ export function buildTree(research: Research): Tree {
 	const hubs = findHubs(research, allRuns);
 	const hubSet = new Set(hubs);
 	const capitals = research.places.filter((place) => place.capital).map((place) => place.id);
-	const gates = new Set([
-		...capitals,
-		...allRuns.flatMap((runs) => [runs[0].city, runs[runs.length - 1].city])
-	]);
+	const gates = new Set(research.places.filter((place) => place.gate).map((place) => place.id));
 
 	const ways: { way: Way; used: number }[] = [];
 	const addWay = (way: Way) => {

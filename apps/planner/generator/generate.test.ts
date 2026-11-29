@@ -86,7 +86,7 @@ describe('a Hub with many Ways out', () => {
 		id: 'star',
 		name: { en: 'Star', local: 'Star' },
 		localLanguage: 'zh',
-		places: [city('centre', { capital: 'Star' }), ...spokes.map((id) => city(id))],
+		places: [city('centre', { capital: 'Star' }), ...spokes.map((id) => city(id, { gate: true }))],
 		transfers: spokes.map((id) => ({
 			from: 'centre',
 			to: id,

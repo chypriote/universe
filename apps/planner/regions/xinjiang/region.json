@@ -86,6 +86,7 @@
 			"lat": 39.47,
 			"lng": 75.99,
 			"city": true,
+			"gate": true,
 			"durationHours": 6,
 			"interests": [
 				"history",
@@ -760,6 +761,7 @@
 			"lng": 87.62,
 			"city": true,
 			"capital": "Xinjiang",
+			"gate": true,
 			"durationHours": 5,
 			"interests": [
 				"history",
@@ -5477,11 +5479,7 @@
 	"tree": {
 		"gates": [
 			"kashgar",
-			"kuqa",
-			"urumqi",
-			"yining",
-			"dushanzi",
-			"jiadengyu"
+			"urumqi"
 		],
 		"hubs": [
 			"kashgar",
@@ -6167,15 +6165,6 @@
 				]
 			},
 			{
-				"key": "way.burqin.jiadengyu.hemu.kanas",
-				"from": "burqin",
-				"to": "jiadengyu",
-				"places": [
-					"hemu",
-					"kanas"
-				]
-			},
-			{
 				"key": "way.burqin.urumqi.kanas.hemu.keketuohai",
 				"from": "burqin",
 				"to": "urumqi",
@@ -6186,11 +6175,20 @@
 				]
 			},
 			{
-				"key": "way.burqin.jiadengyu.hemu",
+				"key": "way.burqin.urumqi.baihaba",
 				"from": "burqin",
-				"to": "jiadengyu",
+				"to": "urumqi",
 				"places": [
-					"hemu"
+					"baihaba"
+				]
+			},
+			{
+				"key": "way.burqin.urumqi.baihaba.kanas",
+				"from": "burqin",
+				"to": "urumqi",
+				"places": [
+					"baihaba",
+					"kanas"
 				]
 			}
 		],
@@ -6436,9 +6434,9 @@
 				"hub": "burqin",
 				"options": [
 					"way.burqin.urumqi.baihaba.kanas.hemu.ahe.altay.ulungur",
-					"way.burqin.jiadengyu.hemu.kanas",
 					"way.burqin.urumqi.kanas.hemu.keketuohai",
-					"way.burqin.jiadengyu.hemu"
+					"way.burqin.urumqi.baihaba",
+					"way.burqin.urumqi.baihaba.kanas"
 				]
 			},
 			{

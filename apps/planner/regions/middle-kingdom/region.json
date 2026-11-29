@@ -18,6 +18,7 @@
 			"lng": 116.4,
 			"city": true,
 			"capital": "China",
+			"gate": true,
 			"durationHours": 1,
 			"interests": [
 				"history",
@@ -241,6 +242,7 @@
 			"lng": 108.95,
 			"city": true,
 			"capital": "Shaanxi",
+			"gate": true,
 			"durationHours": 1,
 			"interests": [
 				"history",
@@ -555,6 +557,7 @@
 			"lng": 104.07,
 			"city": true,
 			"capital": "Sichuan",
+			"gate": true,
 			"durationHours": 1,
 			"interests": [
 				"history",
@@ -1152,6 +1155,8 @@
 			"lat": 29.56,
 			"lng": 106.55,
 			"city": true,
+			"capital": "Chongqing",
+			"gate": true,
 			"durationHours": 1,
 			"interests": [
 				"history",
@@ -1933,6 +1938,7 @@
 			"lng": 112.94,
 			"city": true,
 			"capital": "Hunan",
+			"gate": true,
 			"durationHours": 1,
 			"interests": [
 				"history",
@@ -2214,6 +2220,7 @@
 			"lng": 115.86,
 			"city": true,
 			"capital": "Jiangxi",
+			"gate": true,
 			"durationHours": 1,
 			"interests": [
 				"history",
@@ -3130,6 +3137,7 @@
 			"beijing",
 			"xian",
 			"chengdu",
+			"chongqing",
 			"changsha",
 			"nanchang"
 		],
@@ -3482,18 +3490,18 @@
 				]
 			},
 			{
+				"key": "way.chengdu.chongqing.direct",
+				"from": "chengdu",
+				"to": "chongqing",
+				"places": []
+			},
+			{
 				"key": "way.chengdu.chongqing.leshan-grand-buddha",
 				"from": "chengdu",
 				"to": "chongqing",
 				"places": [
 					"leshan-grand-buddha"
 				]
-			},
-			{
-				"key": "way.chengdu.xian.direct",
-				"from": "chengdu",
-				"to": "xian",
-				"places": []
 			},
 			{
 				"key": "way.jiuzhaigou.chengdu.direct",
@@ -3508,6 +3516,12 @@
 				"places": [
 					"tianmen-fox-fairy"
 				]
+			},
+			{
+				"key": "way.chongqing.chengdu.direct",
+				"from": "chongqing",
+				"to": "chengdu",
+				"places": []
 			},
 			{
 				"key": "way.zhangjiajie.changsha.huangshizhai.golden-whip-stream",
@@ -3625,8 +3639,8 @@
 				"options": [
 					"way.chengdu.chongqing.leshan-grand-buddha.chaotianmen-square",
 					"way.chengdu.jiuzhaigou.huanglong",
-					"way.chengdu.chongqing.leshan-grand-buddha",
-					"way.chengdu.xian.direct"
+					"way.chengdu.chongqing.direct",
+					"way.chengdu.chongqing.leshan-grand-buddha"
 				]
 			},
 			{
@@ -3661,7 +3675,8 @@
 				"kind": "way",
 				"hub": "chongqing",
 				"options": [
-					"way.chongqing.zhangjiajie.tianmen-fox-fairy"
+					"way.chongqing.zhangjiajie.tianmen-fox-fairy",
+					"way.chongqing.chengdu.direct"
 				]
 			},
 			{

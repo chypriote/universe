@@ -33,6 +33,8 @@ const place = z.object({
 	lng: z.number().min(-180).max(180),
 	city: z.boolean(),
 	capital: z.string().min(1).optional(),
+	/** A way into or out of the Region, such as an international airport. Set by hand. */
+	gate: z.boolean().optional(),
 	durationHours: z.number().min(0),
 	interests: z.array(z.enum(INTERESTS)).min(1),
 	themes: z.array(z.string().min(1)).default([]),
