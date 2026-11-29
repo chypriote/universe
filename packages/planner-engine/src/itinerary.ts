@@ -1,5 +1,5 @@
 import { transferOrEstimate, type Leg } from './transfers';
-import { DAY_HOURS, halfDaysOf } from './time';
+import { DAY_HOURS, EVENING_HOURS, halfDaysOf } from './time';
 import { addDays } from './timing';
 import type { Region } from './schema';
 import { GATES_SEPARATOR, type Trip } from './trip';
@@ -27,7 +27,7 @@ export type DayPlan = {
 
 export type Itinerary = {
 	segments: Segment[];
-	/** Hours of visits and Transfers. */
+	/** Daytime hours of visits and Transfers; an evening visit is not in them. */
 	hours: number;
 	/** Length in Half days, the hours rounded up once; the Visitor sees `halfDays / 2` Days. */
 	halfDays: number;
@@ -122,10 +122,20 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	}
 	const items = segments.flatMap((segment) => segment.items);
 	const starts: number[] = [];
+	const lengths: number[] = [];
+	const evenings = new Set<number>();
 	let hours = 0;
 	for (const item of items) {
+		const night = Math.max(0, Math.floor((hours - EPSILON) / DAY_HOURS));
+		const evening =
+			item.kind === 'visit' &&
+			index.place(item.place).evening &&
+			item.hours <= EVENING_HOURS + EPSILON &&
+			!evenings.has(night);
+		if (evening) evenings.add(night);
 		starts.push(hours);
-		hours += item.hours;
+		lengths.push(evening ? 0 : item.hours);
+		hours += lengths.at(-1)!;
 	}
 	const halfDays = halfDaysOf(hours);
 
@@ -141,12 +151,12 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	let at = start;
 	items.forEach((item, i) => {
 		// An item with no length belongs to the Day it follows.
-		const slot = item.hours === 0 ? starts[i] - EPSILON : starts[i] + EPSILON;
+		const slot = lengths[i] === 0 ? starts[i] - EPSILON : starts[i] + EPSILON;
 		const day = days[Math.max(0, Math.min(Math.floor(slot / DAY_HOURS), days.length - 1))];
 		day.items.push(item);
 		if (item.kind === 'visit') day.places.push(item.place);
 		else at = item.to;
-		ends.push({ slot: starts[i] + item.hours, at });
+		ends.push({ slot: starts[i] + lengths[i], at });
 	});
 	for (const day of days) {
 		const done = ends.filter((e) => e.slot <= day.number * DAY_HOURS + EPSILON).at(-1);

@@ -68,13 +68,13 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['south8', 8.5, 20],
-		['east8', 8, 13],
-		['ili8', 8.5, 18],
-		['north8', 7, 18],
-		['draft28', 27.5, 64],
-		['draft22', 26, 44],
-		['own22', 22, 43]
+		['south8', 7, 20],
+		['east8', 6.5, 17],
+		['ili8', 7, 19],
+		['north8', 6, 20],
+		['draft28', 22.5, 67],
+		['draft22', 21.5, 49],
+		['own22', 18.5, 47]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);
@@ -166,7 +166,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
 		const trip = walkKeys([
 			gatesKey('urumqi', 'yining'),
-			'stay.urumqi.7',
+			'stay.urumqi.6',
 			'way.urumqi.turpan.east8',
 			'stay.turpan.1',
 			'way.turpan.urumqi.draft28'
@@ -187,8 +187,8 @@ describe('walking the Xinjiang Tree', () => {
 		const done = rate(
 			region,
 			walkKeys([gatesKey(hub(keys[0]), hub(keys[keys.length - 1])), ...keys, FINISH], {
-				min: 15,
-				max: 20
+				min: 12,
+				max: 16
 			}),
 			'wucaitan',
 			4
@@ -204,7 +204,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
 			gatesKey('yining', 'kashgar'),
-			'stay.yining.3',
+			'stay.yining.2',
 			'way.yining.kuqa.own22',
 			'stay.kuqa.1'
 		]);

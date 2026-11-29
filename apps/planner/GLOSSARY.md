@@ -115,7 +115,7 @@ _Avoid_: Plan, route
 One day of an Itinerary, with its Places. A Day is two Half days.
 
 **Half day**:
-The unit of length the Visitor sees: four hours. The hours of visits and Transfers fill the Days in route order, and the total is rounded up to a Half day only at the end. An Itinerary shows its length in Days, with ".5" for a Half day.
+The unit of length the Visitor sees: half of a Day's 9.5 daytime hours (8:30 to 18:00 on a travel Day, 9:30 to 19:00 on another). The hours of visits and Transfers fill the Days in route order, and the total is rounded up to a Half day only at the end. After the daytime, 19:00 to 22:00 holds one evening Place (a show, a sunset), outside the daytime hours. An Itinerary shows its length in Days, with ".5" for a Half day.
 _Avoid_: Block, slot
 
 **Day trip**:

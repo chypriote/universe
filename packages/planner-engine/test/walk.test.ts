@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
 	FINISH,
+	HALF_DAY_HOURS,
 	TripError,
 	answer,
 	gatesKey,
@@ -82,12 +83,23 @@ describe('walking the Tree', () => {
 		const atHarbor = walk([PATH[0], 'stay.harbor.1']);
 		const days = Object.fromEntries(options(atHarbor).map((option) => [option.key, option.days]));
 		expect(days).toEqual({
-			'way.harbor.inland-town.g1': 1.5,
+			'way.harbor.inland-town.g1': 1,
 			'way.harbor.inland-town.g1.cliff-path': 1,
-			'way.harbor.inland-town.g2': 0.5,
+			'way.harbor.inland-town.g2': 0,
 			'way.harbor.peak-city.direct': 0
 		});
-		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(5);
+		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(4.5);
+	});
+
+	it('puts an evening Place in the evening, outside the hours of the Day', () => {
+		const file = structuredClone(regionFile);
+		file.places.find((place) => place.id === 'night-bazaar')!.evening = true;
+		const evening = parseRegion(file);
+		const plain = view(region, walk(PATH)).itinerary;
+		const late = view(evening, walk(PATH, newTrip('toy'), evening)).itinerary;
+		expect(late.hours).toBe(plain.hours - 3);
+		const bazaar = late.days.find((day) => day.places.includes('night-bazaar'))!;
+		expect(bazaar.places).toContain('peak-city');
 	});
 
 	it('adds up the hours of visits and Transfers, and rounds up only at the end', () => {
@@ -101,7 +113,7 @@ describe('walking the Tree', () => {
 		const after = view(region, walk(['way.inland-town.peak-city.g1'], atInland)).itinerary;
 		// 2 h of road to the pass, a visit of 1 h, 3 h to the city
 		expect(after.hours).toBe(before.hours + 6);
-		expect(after.halfDays).toBe(Math.ceil(after.hours / 4));
+		expect(after.halfDays).toBe(Math.ceil(after.hours / HALF_DAY_HOURS));
 	});
 });
 
