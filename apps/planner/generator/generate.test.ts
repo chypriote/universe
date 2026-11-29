@@ -168,3 +168,42 @@ describe('a Way that passes a Place twice', () => {
 		expect(new Set(keys).size).toBe(keys.length);
 	});
 });
+
+describe('a first Day that lists Places before its City', () => {
+	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
+	const place = (id: string, city: boolean, lng: number, gate = false) => ({
+		id,
+		name: { en: id, local: id },
+		lat: 0,
+		lng,
+		city,
+		durationHours: 1,
+		interests: ['history'],
+		...(gate ? { gate } : {})
+	});
+	const car = (from: string, to: string) => ({ from, to, mode: 'car', hours: 1, source: 'src' });
+	const research = {
+		id: 'first',
+		name: { en: 'First', local: 'First' },
+		localLanguage: 'zh',
+		places: [
+			place('start', true, 0, true),
+			place('museum', false, 0.1),
+			place('end', true, 1, true)
+		],
+		transfers: [car('start', 'museum'), car('start', 'end')],
+		guides: [
+			{
+				id: 'g1',
+				source: 'src',
+				days: [{ places: ['museum', 'start'] }, { places: ['end'] }]
+			}
+		],
+		sources: [source]
+	};
+
+	it('makes them Day trips from that City', () => {
+		const stays = generate(research).tree.stays.filter((stay) => stay.hub === 'start');
+		expect(stays.some((stay) => stay.places.includes('museum'))).toBe(true);
+	});
+});

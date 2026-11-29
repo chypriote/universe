@@ -3153,11 +3153,25 @@
 		],
 		"stays": [
 			{
-				"key": "stay.beijing.summer-palace",
+				"key": "stay.beijing.tiananmen-square",
 				"textKey": "stay.beijing",
 				"hub": "beijing",
 				"nights": 1,
 				"places": [
+					"forbidden-city",
+					"jingshan-park",
+					"tiananmen-square"
+				]
+			},
+			{
+				"key": "stay.beijing.summer-palace",
+				"textKey": "stay.beijing",
+				"hub": "beijing",
+				"nights": 2,
+				"places": [
+					"forbidden-city",
+					"jingshan-park",
+					"tiananmen-square",
 					"summer-palace"
 				]
 			},
@@ -3165,8 +3179,11 @@
 				"key": "stay.beijing.mutianyu",
 				"textKey": "stay.beijing",
 				"hub": "beijing",
-				"nights": 2,
+				"nights": 3,
 				"places": [
+					"forbidden-city",
+					"jingshan-park",
+					"tiananmen-square",
 					"summer-palace",
 					"mutianyu"
 				]
@@ -3588,6 +3605,7 @@
 				"kind": "stay",
 				"hub": "beijing",
 				"options": [
+					"stay.beijing.tiananmen-square",
 					"stay.beijing.summer-palace",
 					"stay.beijing.mutianyu"
 				]

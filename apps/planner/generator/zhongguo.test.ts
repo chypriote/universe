@@ -45,7 +45,7 @@ function walkGuide(id: string, regionId: string) {
 // counts can differ from the real trip: Hexi had long driving Days.
 describe.each([
 	['hexi', 'zhongguo-hexi-trip', 10, 12.5, 82],
-	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 27, 242]
+	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 27.5, 253]
 ])('the %s Region', (regionId, guideId, days, counted, score) => {
 	const { built, region } = load(regionId);
 	const guide = region.guides.find((g) => g.id === guideId)!;

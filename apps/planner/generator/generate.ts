@@ -24,7 +24,7 @@ export type Run = { city: string; nights: number; enRoute: string[]; trips: stri
 
 /**
  * A guide sleeps in the last City of a Day. Places before that City, on the day of arrival, are on
- * the way; the others are Day trips from it. A Day with no City is a Day trip from the City of the
+ * the way (on the first Day, Day trips); the others are Day trips from it. A Day with no City is a Day trip from the City of the
  * night before when the next Day with a City comes back to it; otherwise the guide sleeps at its
  * last Place, and its Places are on the way to that next City.
  */
@@ -56,7 +56,12 @@ export function runsOf(research: Research, guide: Guide): Run[] {
 			previous.nights += 1;
 			previous.trips.push(...before, ...after);
 		} else {
-			runs.push({ city: sleeps, nights: 1, enRoute: before, trips: after });
+			// Nothing leads into a guide's first City, so the Places before it are Day trips from it.
+			runs.push(
+				previous
+					? { city: sleeps, nights: 1, enRoute: before, trips: after }
+					: { city: sleeps, nights: 1, enRoute: [], trips: [...before, ...after] }
+			);
 		}
 	});
 	for (const run of runs) run.trips = [...new Set(run.trips)].filter((id) => id !== run.city);
