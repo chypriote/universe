@@ -168,15 +168,17 @@ export function laterPlaces(region: Region, trip: Trip): Set<string> {
 	const state = stateOf(region, trip);
 	const found = new Set<string>();
 	// A Hub reached before with fewer Ways used, and Stays when this visit has them, finds no more.
-	const seenAt = new Map<string, { withStays: boolean; used: Set<string> }[]>();
+	// The used Ways are also kept as a bit mask, so that "fewer Ways used" is one operation.
+	const bitOf = new Map(region.tree.ways.map((way, at) => [way.key, 1n << BigInt(at)]));
+	const maskOf = (keys: Iterable<string>) =>
+		[...keys].reduce((mask, key) => mask | bitOf.get(key)!, 0n);
+	const seenAt = new Map<string, { withStays: boolean; mask: bigint }[]>();
 	let budget = LATER_CAP;
-	const walk = (hub: string, withStays: boolean, used: Set<string>) => {
+	const walk = (hub: string, withStays: boolean, used: Set<string>, mask: bigint) => {
 		const earlier = seenAt.get(hub) ?? [];
-		const covered = earlier.some(
-			(e) => (e.withStays || !withStays) && [...e.used].every((key) => used.has(key))
-		);
+		const covered = earlier.some((e) => (e.withStays || !withStays) && (e.mask & ~mask) === 0n);
 		if (covered || budget-- <= 0) return;
-		seenAt.set(hub, [...earlier, { withStays, used }]);
+		seenAt.set(hub, [...earlier, { withStays, mask }]);
 		if (withStays) {
 			found.add(hub);
 			for (const stay of region.tree.stays)
@@ -188,10 +190,10 @@ export function laterPlaces(region: Region, trip: Trip): Set<string> {
 			const after = new Set([...used, key]);
 			if (!canReach(region, way.to, state.exit, after)) continue;
 			way.places.forEach((p) => found.add(p));
-			walk(way.to, true, after);
+			walk(way.to, true, after, mask | bitOf.get(key)!);
 		}
 	};
-	walk(state.hub, state.stage !== 'way', state.usedWays);
+	walk(state.hub, state.stage !== 'way', state.usedWays, maskOf(state.usedWays));
 	for (const place of trip.removed) found.delete(place);
 	return found;
 }
