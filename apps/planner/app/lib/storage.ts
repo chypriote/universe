@@ -1,4 +1,10 @@
-import { newTrip, type Configuration, type Trip } from '@universe/planner-engine';
+import {
+	newTrip,
+	view,
+	type Configuration,
+	type Region,
+	type Trip
+} from '@universe/planner-engine';
 import type { Lang } from './texts';
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
@@ -38,10 +44,23 @@ const isTrip = (value: unknown, regionId: string): value is Trip => {
 	);
 };
 
-/** The Saved trip of a Region, or a new one that starts from the general answers. */
-export function loadTrip(store: Store | undefined, regionId: string): Trip {
+/** A save from before the Region's Keys changed holds answers the engine cannot read. */
+const readable = (region: Region, trip: Trip) => {
+	try {
+		view(region, trip);
+		return true;
+	} catch {
+		return false;
+	}
+};
+
+/**
+ * The Saved trip of a Region, or a new one that starts from the general answers. With the Region,
+ * a save the Region can no longer read is dropped too.
+ */
+export function loadTrip(store: Store | undefined, regionId: string, region?: Region): Trip {
 	const saved = read<unknown>(store, tripKey(regionId));
-	if (isTrip(saved, regionId)) return saved;
+	if (isTrip(saved, regionId) && (!region || readable(region, saved))) return saved;
 	const trip = newTrip(regionId);
 	const general = read<General>(store, 'planner.general');
 	return general
