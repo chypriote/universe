@@ -1,0 +1,254 @@
+[
+	{
+		"from": "xining",
+		"to": "riyue-shan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "riyue-shan",
+		"to": "qinghai-lake",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "qinghai-lake",
+		"to": "chaka",
+		"mode": "car",
+		"hours": 2.2,
+		"source": "not checked"
+	},
+	{
+		"from": "xining",
+		"to": "qinghai-lake",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "xining",
+		"to": "chaka",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "chaka",
+		"to": "charhan",
+		"mode": "car",
+		"hours": 5.0,
+		"source": "not checked"
+	},
+	{
+		"from": "charhan",
+		"to": "lonely-star",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "lonely-star",
+		"to": "yardang",
+		"mode": "car",
+		"hours": 4.5,
+		"source": "not checked"
+	},
+	{
+		"from": "yardang",
+		"to": "heidu-shan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "heidu-shan",
+		"to": "dunhuang",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "mogao",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "mingsha",
+		"mode": "car",
+		"hours": 0.3,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "shazhou-night-market",
+		"mode": "car",
+		"hours": 0.2,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "silk-road-heritage-city",
+		"mode": "car",
+		"hours": 0.3,
+		"source": "not checked"
+	},
+	{
+		"from": "silk-road-heritage-city",
+		"to": "yangguan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "yangguan",
+		"to": "yumenguan",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "yumenguan",
+		"to": "dunhuang-yadan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "dunhuang-yadan",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "yangguan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "yumenguan",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "son-of-earth",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "son-of-earth",
+		"to": "yulin-caves",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "yulin-caves",
+		"to": "jiayuguan",
+		"mode": "car",
+		"hours": 3.0,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "yulin-caves",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dunhuang",
+		"to": "jiayuguan",
+		"mode": "car",
+		"hours": 5.0,
+		"source": "not checked"
+	},
+	{
+		"from": "jiayuguan",
+		"to": "overhanging-wall",
+		"mode": "car",
+		"hours": 0.3,
+		"source": "not checked"
+	},
+	{
+		"from": "overhanging-wall",
+		"to": "zhangye-danxia",
+		"mode": "car",
+		"hours": 3.0,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangye-danxia",
+		"to": "zhangye",
+		"mode": "car",
+		"hours": 0.7,
+		"source": "not checked"
+	},
+	{
+		"from": "jiayuguan",
+		"to": "zhangye",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangye",
+		"to": "mati-temple",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "mati-temple",
+		"to": "qilian-steppe",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "qilian-steppe",
+		"to": "xining",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangye",
+		"to": "xining",
+		"mode": "car",
+		"hours": 5.0,
+		"source": "not checked"
+	},
+	{
+		"from": "xining",
+		"to": "dongguan-mosque",
+		"mode": "car",
+		"hours": 0.3,
+		"source": "not checked"
+	},
+	{
+		"from": "xining",
+		"to": "kumbum",
+		"mode": "car",
+		"hours": 0.7,
+		"source": "not checked"
+	},
+	{
+		"from": "xining",
+		"to": "xining-wildlife-park",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	}
+]

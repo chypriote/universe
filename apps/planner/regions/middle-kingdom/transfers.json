@@ -1,0 +1,590 @@
+[
+	{
+		"from": "beijing",
+		"to": "forbidden-city",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "beijing",
+		"to": "tiananmen-square",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "beijing",
+		"to": "jingshan-park",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "beijing",
+		"to": "summer-palace",
+		"mode": "car",
+		"hours": 0.9,
+		"source": "not checked"
+	},
+	{
+		"from": "beijing",
+		"to": "mutianyu",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "beijing",
+		"to": "pingyao",
+		"mode": "train",
+		"hours": 3.67,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "pingyao",
+		"to": "xian",
+		"mode": "train",
+		"hours": 2.65,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "beijing",
+		"to": "xian",
+		"mode": "train",
+		"hours": 4.5,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "terracotta-army",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "qin-mausoleum",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "song-of-everlasting-regret",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "bell-drum-tower",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "guang-ren-si",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "city-walls",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "datang-everbright-city",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "yongxingfang",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "giant-wild-goose-pagoda",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "terracotta-army",
+		"to": "qin-mausoleum",
+		"mode": "car",
+		"hours": 0.3,
+		"source": "not checked"
+	},
+	{
+		"from": "qin-mausoleum",
+		"to": "song-of-everlasting-regret",
+		"mode": "car",
+		"hours": 0.4,
+		"source": "not checked"
+	},
+	{
+		"from": "xian",
+		"to": "chengdu",
+		"mode": "train",
+		"hours": 3.87,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "chengdu",
+		"to": "wuhou",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "jiuyan-bridge",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "daci-temple",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "chunxi-road",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "wanping-jie",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "chengdu-339",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "panda-base",
+		"mode": "car",
+		"hours": 0.8,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "kuanzhai-alley",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "peoples-park",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "skp",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "wenshu-monastery",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "du-fu-cottage",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "huanhuaxi-park",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "qingyang-palace",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "tianfu-square",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chengdu",
+		"to": "huanglong",
+		"mode": "train",
+		"hours": 1.85,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "huanglong",
+		"to": "jiuzhaigou",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "jiuzhaigou",
+		"to": "chengdu",
+		"mode": "train",
+		"hours": 2.27,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "chengdu",
+		"to": "jiuzhaigou",
+		"mode": "train",
+		"hours": 1.85,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "chengdu",
+		"to": "leshan-grand-buddha",
+		"mode": "train",
+		"hours": 0.77,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "leshan-grand-buddha",
+		"to": "chaotianmen-square",
+		"mode": "train",
+		"hours": 2.47,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "leshan-grand-buddha",
+		"to": "chongqing",
+		"mode": "train",
+		"hours": 2.47,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "chengdu",
+		"to": "chongqing",
+		"mode": "train",
+		"hours": 1.6,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "chaotianmen-square",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "jiefangbei",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "bayi-square-chongqing",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "shibati",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "baixiang-street",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "liziba",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "xiahaoli",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "ciqikou",
+		"mode": "car",
+		"hours": 0.7,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "eling-park",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "testbed-2",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "hongyadong",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "chongqing",
+		"to": "three-natural-bridges",
+		"mode": "train",
+		"hours": 1.75,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "three-natural-bridges",
+		"to": "chongqing",
+		"mode": "train",
+		"hours": 3.27,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "three-natural-bridges",
+		"to": "longshui-gorge",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "longshui-gorge",
+		"to": "chongqing",
+		"mode": "train",
+		"hours": 3.27,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "chongqing",
+		"to": "longshui-gorge",
+		"mode": "train",
+		"hours": 1.75,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "chongqing",
+		"to": "zhangjiajie",
+		"mode": "train",
+		"hours": 4.72,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "tianmen-fox-fairy",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "tianmen-mountain",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "zhangjiajie-forest-park",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "bailong-elevator",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "yuanjiajie",
+		"mode": "car",
+		"hours": 1.3,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "tianzi-shan",
+		"mode": "car",
+		"hours": 1.3,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "shili-gallery",
+		"mode": "car",
+		"hours": 1.2,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "zhangjiajie-glass-bridge",
+		"mode": "car",
+		"hours": 1.2,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "baofeng-lake",
+		"mode": "car",
+		"hours": 1.3,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "huangshizhai",
+		"mode": "car",
+		"hours": 1.3,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "golden-whip-stream",
+		"mode": "car",
+		"hours": 1.2,
+		"source": "not checked"
+	},
+	{
+		"from": "zhangjiajie",
+		"to": "changsha",
+		"mode": "train",
+		"hours": 2.07,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "changsha",
+		"to": "juzizhou",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "yuelu-mountain",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "yuelu-academy",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "du-fu-jiangge",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "wen-heyou",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "taiping-old-street",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "wuyi-square",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "bayi-square-changsha",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "changsha",
+		"to": "nanchang",
+		"mode": "train",
+		"hours": 1.53,
+		"source": "zhongguo-middle-kingdom"
+	},
+	{
+		"from": "nanchang",
+		"to": "wanshou-palace",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "nanchang",
+		"to": "tengwang-pavilion",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	},
+	{
+		"from": "nanchang",
+		"to": "qiushui-square",
+		"mode": "car",
+		"hours": 0.1,
+		"source": "not checked"
+	}
+]
