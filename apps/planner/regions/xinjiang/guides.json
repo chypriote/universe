@@ -208,5 +208,77 @@
 				"places": ["urumqi"]
 			}
 		]
+	},
+	{
+		"id": "draft22",
+		"source": "draft",
+		"days": [
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["urumqi", "hami"]
+			},
+			{
+				"places": ["hami-yardang"]
+			},
+			{
+				"places": ["yiwu"]
+			},
+			{
+				"places": ["hami", "dahaidao", "turpan"]
+			},
+			{
+				"places": ["flaming"]
+			},
+			{
+				"places": ["kumtag"]
+			},
+			{
+				"places": ["turpan", "urumqi"]
+			},
+			{
+				"places": ["tianchi"]
+			},
+			{
+				"places": ["sayram"]
+			},
+			{
+				"places": ["ulungur"]
+			},
+			{
+				"places": ["urumqi", "yining"]
+			},
+			{
+				"places": ["xiata"]
+			},
+			{
+				"places": ["guozigou"]
+			},
+			{
+				"places": ["yining", "xiata", "zhaosu"]
+			},
+			{
+				"places": ["kalajun", "tekes"]
+			},
+			{
+				"places": ["nalati"]
+			},
+			{
+				"places": ["nalati", "tangbula", "dushanzi"]
+			},
+			{
+				"places": ["dushanzi", "urho", "burqin"]
+			},
+			{
+				"places": ["baihaba", "kanas"]
+			},
+			{
+				"places": ["hemu", "ahe", "altay"]
+			},
+			{
+				"places": ["altay", "ulungur", "urumqi"]
+			}
+		]
 	}
 ]

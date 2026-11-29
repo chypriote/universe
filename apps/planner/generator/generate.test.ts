@@ -89,9 +89,10 @@ describe('a Hub with many Ways out', () => {
 	};
 	const star = generate(research);
 
-	it('offers at most 4 Ways and no Option that dead-ends', () => {
+	it('keeps every Way a Route guide takes, even past 4, and no Option that dead-ends', () => {
 		const out = star.tree.decisions.find((decision) => decision.key === 'decide.way.centre')!;
-		expect(out.options).toHaveLength(4);
+		expect(out.options).toHaveLength(spokes.length);
+		for (const guide of star.guides) expect(() => pathOf(star, guide)).not.toThrow();
 		const gates = new Set(star.tree.gates);
 		for (const key of out.options) {
 			const way = star.tree.ways.find((w) => w.key === key)!;

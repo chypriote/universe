@@ -83,10 +83,10 @@ describe('parseRegion', () => {
 		).toContain('timing.lighthouse[0]');
 	});
 
-	it('rejects a Decision with more than 4 Options', () => {
+	it('rejects a Stay Decision with more than 4 Options', () => {
 		expect(
 			problems((r) => {
-				r.tree.decisions[1].options = ['a', 'b', 'c', 'd', 'e'];
+				r.tree.decisions[0].options = ['a', 'b', 'c', 'd', 'e'];
 			})
 		).toContain('at most 4 Options');
 	});
