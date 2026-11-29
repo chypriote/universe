@@ -122,6 +122,24 @@ describe('walking the Tree', () => {
 	});
 });
 
+describe('where a Day sleeps', () => {
+	it('sleeps at the Hub during a Stay, and may sleep at a Place on a Way', () => {
+		const long = [
+			PATH[0],
+			PATH[1],
+			PATH[2],
+			'stay.inland-town.3',
+			PATH[4],
+			'stay.peak-city.2',
+			FINISH
+		];
+		const { days } = view(region, walk(long)).itinerary;
+		const dayTrips = ['lighthouse', 'salt-lake', 'canyon', 'night-bazaar', 'glass-temple'];
+		expect(days.map((day) => day.sleeps).filter((at) => dayTrips.includes(at))).toEqual([]);
+		expect(days[0].sleeps).toBe('cliff-path');
+	});
+});
+
 describe('an Itinerary with no length', () => {
 	it('gives no Days', () => {
 		const file = structuredClone(regionFile);
