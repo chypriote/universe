@@ -1,27 +1,37 @@
+import { formatDate, formatDayMonth } from '@universe/universe/format';
 import type { Region, Trip, View } from '@universe/planner-engine';
-import { LEG_STYLE, daysText, routeOf, type LatLng } from './route';
+import { LEG_STYLE, routeOf, type LatLng, type MapLeg } from './route';
 import { coverOf } from './places';
-import { bothNames, dayDate, nameOf, pick, type Lang } from './texts';
+import { dayDate, nameOf, pick, type Lang } from './texts';
+
+/** A Place name in the chosen language, and in the other one when it differs. */
+type Names = { name: string; other: string };
 
 export type PdfModel = {
 	title: string;
 	/** The Region name in the other language, when it differs. */
 	otherTitle: string;
-	summary: string[];
-	/** One line per Transfer and per Place, in the order of the Day, then the night and the flags. */
+	/** Under the title: the number of Days and, with a start date, the dates. */
+	summary: string;
 	days: {
 		number: number;
-		heading: string;
-		lines: string[];
-		/** For each of the first `lines`: a Place (true) or a Transfer (false). */
-		places: boolean[];
+		/** "Thu 20 May", or empty without a start date. */
+		date: string;
 		photo?: string;
+		places: Names[];
+		/** One text per Transfer, such as "Train 9 h to Kuqa". */
+		transfers: string[];
+		sleep: Names;
+		/** Degraded and Closed Places on this Day. */
+		flags: string[];
 	}[];
-	/** The label of each night stop of `route`, in the same order. */
-	stops: string[];
 	notes: string[];
-	credits: string[];
-	route: ReturnType<typeof routeOf>;
+	/** The map: the Transfers, the Places with a night (a city gets its name), and the other Places the trip visits. */
+	route: {
+		legs: MapLeg[];
+		stops: { point: LatLng; name: string; city: boolean }[];
+		visits: LatLng[];
+	};
 };
 
 const MODE = { car: 'Car', train: 'Train', plane: 'Plane' };
@@ -29,11 +39,15 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /** Everything the PDF says, as text and map data. Drawing is separate and runs in the browser. */
 export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): PdfModel {
+	const other = lang === 'en' ? 'local' : 'en';
 	const name = (id: string) => nameOf(region, id, lang);
-	const both = (id: string) => bothNames(region, id, lang);
+	const names = (id: string): Names => {
+		const second = nameOf(region, id, other);
+		return { name: name(id), other: second === name(id) ? '' : second };
+	};
 	const { itinerary } = view;
-	const route = routeOf(region, itinerary, trip);
-	const length = trip.configuration.tripLength;
+	const { legs, nights, places } = routeOf(region, itinerary, trip);
+	const slept = new Set(nights.map((stop) => stop.place));
 	const notes = [
 		...view.warnings.map((w) => `You excluded ${name(w.place)}, but this trip keeps it.`)
 	];
@@ -44,47 +58,46 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 					? ` Closed on the best dates: ${view.bestPeriod.closed.map(name).join(', ')}.`
 					: '')
 		);
-	const credits = itinerary.places.flatMap((id) => {
-		const place = region.places.find((p) => p.id === id);
-		return (place?.photos ?? []).map((photo) => `${name(id)}: ${photo.credit}`);
-	});
+	const first = itinerary.days[0]?.date;
+	const last = itinerary.days.at(-1)?.date;
 	return {
 		title: pick(region.name, lang),
-		otherTitle:
-			region.name.en === region.name.local ? '' : pick(region.name, lang === 'en' ? 'local' : 'en'),
-		summary: [
-			`${plural(itinerary.halfDays / 2, 'Day')}${length ? ` (Trip length ${length.min} to ${length.max})` : ''}`,
-			`Score ${view.score}`,
-			`Places: ${itinerary.places.map(name).join(', ')}`
-		],
+		otherTitle: region.name.en === region.name.local ? '' : pick(region.name, other),
+		summary:
+			plural(itinerary.halfDays / 2, 'Day') +
+			(first && last ? ` · ${formatDayMonth(first)} to ${formatDate(last)}` : ''),
 		days: itinerary.days.map((day) => ({
 			number: day.number,
-			heading: `Day ${day.number}${day.date ? ` · ${dayDate(day.date)}` : ''}`,
-			lines: [
-				...day.items.map((item) =>
-					item.kind === 'transfer'
-						? `${MODE[item.mode]}: ${both(item.from)} to ${both(item.to)} (${item.hours} h)`
-						: both(item.place)
-				),
-				`Sleep in ${both(day.sleeps)}.`,
-				...view.flags
-					.filter((flag) => flag.day === day.number)
-					.map(
-						(flag) =>
-							`${name(flag.place)} is ${flag.level} on this Day.${flag.text ? ` ${pick(flag.text, lang)}` : ''}`
-					)
-			],
-			places: day.items.map((item) => item.kind === 'visit'),
-			photo: coverOf(region, [...day.places, day.sleeps])?.url
+			date: day.date ? dayDate(day.date) : '',
+			photo: coverOf(region, day.places)?.url,
+			places: day.places.map(names),
+			transfers: day.items.flatMap((item) =>
+				item.kind === 'transfer' ? [`${MODE[item.mode]} ${item.hours} h to ${name(item.to)}`] : []
+			),
+			sleep: names(day.sleeps),
+			flags: view.flags
+				.filter((flag) => flag.day === day.number)
+				.map(
+					(flag) =>
+						`${name(flag.place)} is ${flag.level} on this Day.${flag.text ? ` ${pick(flag.text, lang)}` : ''}`
+				)
 		})),
-		stops: route.nights.map((stop) => `${both(stop.place)} · ${daysText(stop.days)}`),
 		notes,
-		credits: [...new Set(credits)],
-		route
+		route: {
+			legs,
+			stops: nights.map((stop) => ({
+				point: stop.point,
+				name: name(stop.place),
+				city: region.places.some((place) => place.id === stop.place && place.city)
+			})),
+			visits: places
+				.filter((place) => place.kind === 'seen' && !slept.has(place.id))
+				.map((place) => place.point)
+		}
 	};
 }
 
-export const PAGE = { width: 1190, height: 1684, margin: 80 };
+export const PAGE = { width: 1190, height: 1684, margin: 70 };
 const CJK = '"Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei"';
 const BODY = `Manrope, ${CJK}, "Segoe UI", Arial, sans-serif`;
 const TITLE = `Fraunces, Georgia, ${CJK}, serif`;
@@ -95,9 +108,19 @@ const RULE = '#d8cdb6';
 const PINE = '#1f5246';
 const SURFACE = '#fffcf5';
 const ROUTE = '#b4541a';
+const WARN = '#8a3f06';
 const LAND = '#eadfc8';
-const BAND = 210;
-const THUMB = { w: 150, h: 104 };
+const BAND = 200;
+const THUMB = { w: 126, h: 88 };
+/** The table columns: where each starts and how wide its text is. */
+const COLUMNS = {
+	day: { x: 70, w: 60, label: 'Day' },
+	photo: { x: 134, w: THUMB.w, label: '' },
+	date: { x: 284, w: 120, label: 'Date' },
+	places: { x: 418, w: 330, label: 'Places' },
+	transfers: { x: 772, w: 170, label: 'Transfer' },
+	sleep: { x: 966, w: 154, label: 'Sleep' }
+};
 
 /** Fit points in a box, with the east-west scale shrunk by latitude. */
 export function project(points: LatLng[], box: { x: number; y: number; w: number; h: number }) {
@@ -133,8 +156,10 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
 	return lines;
 }
 
+type Line = { text: string; size: number; weight: string; color: string };
+
 /**
- * Draw the model on A4 canvases, one per page: title band, map, then a row per Day.
+ * Draw the model on A4 canvases, one per page: title band and map, then a table with a row per Day.
  * Text uses the browser's fonts, so any language works. `photos` holds the loaded Day photos by URL.
  */
 export function drawPages(
@@ -144,9 +169,11 @@ export function drawPages(
 	const pages: HTMLCanvasElement[] = [];
 	const left = PAGE.margin;
 	const width = PAGE.width - 2 * PAGE.margin;
-	const bottom = PAGE.height - PAGE.margin;
+	const bottom = PAGE.height - PAGE.margin - 30;
 	let ctx!: CanvasRenderingContext2D;
 	let y = 0;
+	const font = (size: number, family = BODY, weight = '400') =>
+		(ctx.font = `${weight} ${size}px ${family}`);
 	const next = () => {
 		const canvas = document.createElement('canvas');
 		canvas.width = PAGE.width;
@@ -158,28 +185,39 @@ export function drawPages(
 		pages.push(canvas);
 		y = PAGE.margin;
 	};
-	const font = (size: number, family = BODY, weight = '400') =>
-		(ctx.font = `${weight} ${size}px ${family}`);
-	/** Write wrapped text at `x`; a new page starts when the next line does not fit. */
-	const write = (
-		text: string,
-		size: number,
-		opts: { x?: number; bold?: boolean; color?: string } = {}
-	) => {
-		const x = opts.x ?? left;
-		const set = () => {
-			font(size, BODY, opts.bold ? '700' : '400');
-			ctx.fillStyle = opts.color ?? INK;
-		};
-		set();
-		for (const line of wrap(ctx, text, left + width - x)) {
-			if (y + size * 1.4 > bottom) {
-				next();
-				set();
-			}
-			ctx.fillText(line, x, y);
-			y += size * 1.4;
+	/** Wrap texts for a column `w` wide. */
+	const lay = (parts: Line[], w: number): Line[] =>
+		parts.flatMap((part) => {
+			font(part.size, BODY, part.weight);
+			return wrap(ctx, part.text, w).map((text) => ({ ...part, text }));
+		});
+	const heightOf = (lines: Line[]) => lines.reduce((sum, line) => sum + line.size * 1.4, 0);
+	const put = (lines: Line[], x: number, top: number) => {
+		let at = top;
+		for (const line of lines) {
+			font(line.size, BODY, line.weight);
+			ctx.fillStyle = line.color;
+			ctx.fillText(line.text, x, at);
+			at += line.size * 1.4;
 		}
+	};
+	const text = (value: string, size = 18, weight = '400', color = INK): Line => ({
+		text: value,
+		size,
+		weight,
+		color
+	});
+	const tableHead = () => {
+		font(13, BODY, '700');
+		ctx.fillStyle = MUTED;
+		ctx.letterSpacing = '1px';
+		for (const column of Object.values(COLUMNS))
+			ctx.fillText(column.label.toUpperCase(), column.x, y);
+		ctx.letterSpacing = '0px';
+		y += 24;
+		ctx.fillStyle = PINE;
+		ctx.fillRect(left, y, width, 3);
+		y += 3;
 	};
 
 	next();
@@ -187,24 +225,24 @@ export function drawPages(
 	ctx.fillRect(0, 0, PAGE.width, BAND);
 	ctx.fillStyle = SURFACE;
 	font(64, TITLE, '700');
-	ctx.fillText(model.title, left, 52);
+	ctx.fillText(model.title, left, 46);
 	const titleWidth = ctx.measureText(model.title).width;
 	font(40, TITLE, '600');
-	ctx.fillText(model.otherTitle, left + titleWidth + 20, 72);
+	ctx.fillText(model.otherTitle, left + titleWidth + 20, 66);
 	font(24);
 	ctx.fillStyle = '#cfdcd3';
-	ctx.fillText(model.summary.slice(0, 2).join(' · '), left, 140);
+	ctx.fillText(model.summary, left, 134);
 	y = BAND + 30;
 
-	const box = { x: left, y, w: width, h: 480 };
+	const box = { x: left, y, w: width, h: 430 };
 	ctx.fillStyle = LAND;
 	ctx.beginPath();
 	ctx.roundRect(box.x, box.y, box.w, box.h, 12);
 	ctx.fill();
-	const { legs, nights, places } = model.route;
-	const points = [...legs.flatMap((l) => l.line), ...places.map((p) => p.point)];
+	const { legs, stops, visits } = model.route;
+	const points = [...legs.flatMap((l) => l.line), ...stops.map((s) => s.point), ...visits];
 	if (points.length > 0) {
-		const at = project(points, { x: box.x + 40, y: box.y + 40, w: box.w - 260, h: box.h - 80 });
+		const at = project(points, { x: box.x + 40, y: box.y + 40, w: box.w - 140, h: box.h - 80 });
 		for (const leg of legs) {
 			const style = LEG_STYLE[leg.mode];
 			ctx.strokeStyle = ROUTE;
@@ -226,75 +264,126 @@ export function drawPages(
 			ctx.fill();
 		}
 		ctx.setLineDash([]);
-		for (const place of places) {
-			const [px, py] = at(place.point);
+		ctx.lineWidth = 3;
+		ctx.strokeStyle = PINE;
+		for (const [px, py] of visits.map(at)) {
 			ctx.beginPath();
-			ctx.arc(px, py, 8, 0, Math.PI * 2);
-			ctx.lineWidth = 3;
-			ctx.strokeStyle = place.color;
-			ctx.fillStyle = place.kind === 'seen' ? place.color : SURFACE;
+			ctx.arc(px, py, 6, 0, Math.PI * 2);
+			ctx.fillStyle = SURFACE;
 			ctx.fill();
 			ctx.stroke();
 		}
-		font(19, BODY, '700');
+		ctx.fillStyle = PINE;
+		for (const [px, py] of stops.map((stop) => at(stop.point))) {
+			ctx.beginPath();
+			ctx.arc(px, py, 8, 0, Math.PI * 2);
+			ctx.fill();
+		}
+		font(17, BODY, '700');
 		ctx.lineWidth = 5;
 		ctx.strokeStyle = LAND;
 		ctx.fillStyle = INK;
-		nights.forEach((stop, index) => {
+		/** The labels drawn so far, to keep the next one clear of them. */
+		const taken: { x: number; y: number; w: number }[] = [];
+		for (const stop of stops.filter((s) => s.city)) {
 			const [px, py] = at(stop.point);
-			ctx.strokeText(model.stops[index], px + 14, py - 11);
-			ctx.fillText(model.stops[index], px + 14, py - 11);
-		});
-	}
-	y = box.y + box.h + 14;
-	write(
-		'Solid line: car. Dashed: train. Dotted: plane. After each name: the Days of the nights there.',
-		17,
-		{
-			color: MUTED
+			const w = ctx.measureText(stop.name).width;
+			const spots = [
+				{ x: px + 14, y: py - 10 },
+				{ x: px - 14 - w, y: py - 10 },
+				{ x: px - w / 2, y: py - 34 },
+				{ x: px - w / 2, y: py + 14 }
+			];
+			const spot =
+				spots.find(
+					(s) =>
+						s.x > box.x &&
+						s.x + w < box.x + box.w &&
+						taken.every((t) => s.x > t.x + t.w || s.x + w < t.x || Math.abs(s.y - t.y) > 20)
+				) ?? spots[0];
+			taken.push({ ...spot, w });
+			ctx.strokeText(stop.name, spot.x, spot.y);
+			ctx.fillText(stop.name, spot.x, spot.y);
 		}
+	}
+	y = box.y + box.h + 12;
+	const notes = lay(
+		[
+			text(
+				'Full dot: a night there. Ring: a visit without a night. Solid line: car. Dashed: train. Dotted: plane.',
+				16,
+				'400',
+				MUTED
+			),
+			...model.notes.map((note) => text(note, 18))
+		],
+		width
 	);
-	y += 10;
-	for (const line of model.summary.slice(2)) write(line, 19, { color: MUTED });
-	for (const note of model.notes) write(note, 20);
-	y += 16;
+	put(notes, left, y);
+	y += heightOf(notes) + 24;
+	tableHead();
 
-	const textX = left + 110 + THUMB.w + 24;
 	for (const day of model.days) {
-		font(21);
-		const lineCount = day.lines.reduce(
-			(count, line) => count + wrap(ctx, line, left + width - textX).length,
-			0
-		);
-		const height = Math.max(THUMB.h, 24 + lineCount * 21 * 1.4) + 28;
-		if (y + Math.min(height, 300) > bottom) next();
-		ctx.fillStyle = RULE;
-		ctx.fillRect(left, y, width, 2);
-		y += 14;
-		const top = y;
+		const cells = {
+			date: lay([text(day.date)], COLUMNS.date.w),
+			places: lay(
+				[
+					...day.places.flatMap((place) => [
+						text(place.name, 19, '700'),
+						...(place.other ? [text(place.other, 17, '400', MUTED)] : [])
+					]),
+					...day.flags.map((flag) => text(flag, 15, '600', WARN))
+				],
+				COLUMNS.places.w
+			),
+			transfers: lay(
+				day.transfers.map((transfer) => text(transfer, 17, '400', MUTED)),
+				COLUMNS.transfers.w
+			),
+			sleep: lay(
+				[
+					text(day.sleep.name),
+					...(day.sleep.other ? [text(day.sleep.other, 16, '400', MUTED)] : [])
+				],
+				COLUMNS.sleep.w
+			)
+		};
+		const height = Math.max(THUMB.h, ...Object.values(cells).map(heightOf)) + 28;
+		if (y + height > bottom) {
+			next();
+			tableHead();
+		}
+		const top = y + 14;
 		ctx.fillStyle = PINE;
-		font(44, TITLE, '700');
-		ctx.fillText(String(day.number), left, top - 4);
+		font(34, TITLE, '700');
+		ctx.fillText(String(day.number), COLUMNS.day.x, top - 4);
 		const photo = day.photo ? photos.get(day.photo) : undefined;
 		if (photo) {
 			ctx.save();
 			ctx.beginPath();
-			ctx.roundRect(left + 110, top, THUMB.w, THUMB.h, 8);
+			ctx.roundRect(COLUMNS.photo.x, top, THUMB.w, THUMB.h, 6);
 			ctx.clip();
-			ctx.drawImage(photo, left + 110, top, THUMB.w, THUMB.h);
+			ctx.drawImage(photo, COLUMNS.photo.x, top, THUMB.w, THUMB.h);
 			ctx.restore();
 		}
-		write(day.heading, 17, { x: textX, bold: true, color: MUTED });
-		day.lines.forEach((line, at) =>
-			write(line, 21, { x: textX, bold: day.places[at], color: day.places[at] ? INK : MUTED })
-		);
-		y = Math.max(y, y < top ? 0 : top + (photo ? THUMB.h : 0)) + 14;
+		put(cells.date, COLUMNS.date.x, top);
+		put(cells.places, COLUMNS.places.x, top);
+		put(cells.transfers, COLUMNS.transfers.x, top);
+		put(cells.sleep, COLUMNS.sleep.x, top);
+		y += height;
+		ctx.fillStyle = RULE;
+		ctx.fillRect(left, y, width, 1.5);
 	}
-	if (model.credits.length > 0) {
-		y += 10;
-		write('Photo credits', 22, { bold: true });
-		for (const credit of model.credits) write(credit, 15, { color: MUTED });
-	}
+
+	pages.forEach((canvas, index) => {
+		const page = canvas.getContext('2d')!;
+		page.font = `400 14px ${BODY}`;
+		page.fillStyle = MUTED;
+		page.textBaseline = 'top';
+		page.fillText(`Planner · ${model.title} ${model.otherTitle}`, left, PAGE.height - PAGE.margin);
+		page.textAlign = 'right';
+		page.fillText(`${index + 1} / ${pages.length}`, left + width, PAGE.height - PAGE.margin);
+	});
 	return pages;
 }
 
