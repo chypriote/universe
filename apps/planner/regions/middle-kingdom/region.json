@@ -1,0 +1,3204 @@
+{
+	"id": "middle-kingdom",
+	"name": {
+		"en": "Middle Kingdom",
+		"local": "中国"
+	},
+	"localLanguage": "zh",
+	"extra": [],
+	"areas": [],
+	"places": [
+		{
+			"id": "beijing",
+			"name": {
+				"en": "Beijing",
+				"local": "北京"
+			},
+			"lat": 39.9,
+			"lng": 116.4,
+			"city": true,
+			"capital": "China",
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "forbidden-city",
+			"name": {
+				"en": "Forbidden City",
+				"local": "故宫"
+			},
+			"lat": 39.92,
+			"lng": 116.4,
+			"city": false,
+			"durationHours": 4.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "tiananmen-square",
+			"name": {
+				"en": "Tiananmen Square",
+				"local": "天安门广场"
+			},
+			"lat": 39.91,
+			"lng": 116.4,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "jingshan-park",
+			"name": {
+				"en": "Jingshan Park",
+				"local": "景山公园"
+			},
+			"lat": 39.93,
+			"lng": 116.4,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature", "history"],
+			"themes": ["viewpoint"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "summer-palace",
+			"name": {
+				"en": "Summer Palace",
+				"local": "颐和园"
+			},
+			"lat": 40,
+			"lng": 116.28,
+			"city": false,
+			"durationHours": 4.5,
+			"interests": ["history", "nature"],
+			"themes": ["garden"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "mutianyu",
+			"name": {
+				"en": "Mutianyu Great Wall",
+				"local": "慕田峪长城"
+			},
+			"lat": 40.43,
+			"lng": 116.57,
+			"city": false,
+			"durationHours": 5.5,
+			"interests": ["history", "nature"],
+			"themes": ["great-wall"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "pingyao",
+			"name": {
+				"en": "Pingyao Ancient City",
+				"local": "平遥古城"
+			},
+			"lat": 37.2,
+			"lng": 112.18,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["history"],
+			"themes": ["old-town"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "xian",
+			"name": {
+				"en": "Xi'an",
+				"local": "西安"
+			},
+			"lat": 34.27,
+			"lng": 108.95,
+			"city": true,
+			"capital": "Shaanxi",
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "terracotta-army",
+			"name": {
+				"en": "Terracotta Army",
+				"local": "兵马俑"
+			},
+			"lat": 34.38,
+			"lng": 109.28,
+			"city": false,
+			"durationHours": 4.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "qin-mausoleum",
+			"name": {
+				"en": "Mausoleum of Qin Shi Huang",
+				"local": "秦始皇陵"
+			},
+			"lat": 34.38,
+			"lng": 109.25,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "song-of-everlasting-regret",
+			"name": {
+				"en": "The Song of Everlasting Regret",
+				"local": "长恨歌"
+			},
+			"lat": 34.36,
+			"lng": 109.21,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["show"],
+			"themes": ["evening-show"],
+			"famous": false,
+			"evening": true,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "bell-drum-tower",
+			"name": {
+				"en": "Bell and Drum Tower",
+				"local": "钟鼓楼"
+			},
+			"lat": 34.26,
+			"lng": 108.94,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "guang-ren-si",
+			"name": {
+				"en": "Guang Ren Si",
+				"local": "广仁寺"
+			},
+			"lat": 34.27,
+			"lng": 108.93,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "city-walls",
+			"name": {
+				"en": "Xi'an City Walls",
+				"local": "西安城墙"
+			},
+			"lat": 34.26,
+			"lng": 108.95,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["city-wall"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "datang-everbright-city",
+			"name": {
+				"en": "Datang Everbright City",
+				"local": "大唐不夜城"
+			},
+			"lat": 34.21,
+			"lng": 108.96,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["modern"],
+			"themes": ["night-lights"],
+			"famous": false,
+			"evening": true,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "yongxingfang",
+			"name": {
+				"en": "Yongxingfang",
+				"local": "永兴坊"
+			},
+			"lat": 34.27,
+			"lng": 108.94,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": ["street-food"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "giant-wild-goose-pagoda",
+			"name": {
+				"en": "Giant Wild Goose Pagoda",
+				"local": "大雁塔"
+			},
+			"lat": 34.22,
+			"lng": 108.96,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["pagoda"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "chengdu",
+			"name": {
+				"en": "Chengdu",
+				"local": "成都"
+			},
+			"lat": 30.57,
+			"lng": 104.07,
+			"city": true,
+			"capital": "Sichuan",
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "wuhou",
+			"name": {
+				"en": "Wuhou District",
+				"local": "武侯区"
+			},
+			"lat": 30.65,
+			"lng": 104.05,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "jiuyan-bridge",
+			"name": {
+				"en": "Jiuyan Bridge",
+				"local": "九眼桥"
+			},
+			"lat": 30.64,
+			"lng": 104.09,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": ["riverside"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "daci-temple",
+			"name": {
+				"en": "Daci Temple",
+				"local": "大慈寺"
+			},
+			"lat": 30.66,
+			"lng": 104.08,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "chunxi-road",
+			"name": {
+				"en": "Chunxi Road Taikooli",
+				"local": "春熙路太古里"
+			},
+			"lat": 30.66,
+			"lng": 104.08,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["modern"],
+			"themes": ["shopping"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "wanping-jie",
+			"name": {
+				"en": "Wanping Jie",
+				"local": "望平街"
+			},
+			"lat": 30.64,
+			"lng": 104.09,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "chengdu-339",
+			"name": {
+				"en": "Chengdu 339",
+				"local": "成都339"
+			},
+			"lat": 30.62,
+			"lng": 104.1,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": ["viewpoint"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "panda-base",
+			"name": {
+				"en": "Research Base of Giant Panda Breeding",
+				"local": "成都大熊猫繁育研究基地"
+			},
+			"lat": 30.73,
+			"lng": 104.15,
+			"city": false,
+			"durationHours": 4.5,
+			"interests": ["nature"],
+			"themes": ["animals"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "kuanzhai-alley",
+			"name": {
+				"en": "Kuanzhai Alley",
+				"local": "宽窄巷子"
+			},
+			"lat": 30.66,
+			"lng": 104.06,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "peoples-park",
+			"name": {
+				"en": "People's Park",
+				"local": "人民公园"
+			},
+			"lat": 30.66,
+			"lng": 104.06,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": ["park", "teahouse"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "skp",
+			"name": {
+				"en": "SKP",
+				"local": "SKP"
+			},
+			"lat": 30.63,
+			"lng": 104.08,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": ["shopping"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "wenshu-monastery",
+			"name": {
+				"en": "Wenshu Monastery",
+				"local": "文殊院"
+			},
+			"lat": 30.67,
+			"lng": 104.07,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "du-fu-cottage",
+			"name": {
+				"en": "Du Fu Thatched Cottage",
+				"local": "杜甫草堂"
+			},
+			"lat": 30.66,
+			"lng": 104.03,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "huanhuaxi-park",
+			"name": {
+				"en": "Huanhuaxi Park",
+				"local": "浣花溪公园"
+			},
+			"lat": 30.66,
+			"lng": 104.02,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": ["park"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "qingyang-palace",
+			"name": {
+				"en": "Qingyang Palace",
+				"local": "青羊宫"
+			},
+			"lat": 30.66,
+			"lng": 104.04,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "tianfu-square",
+			"name": {
+				"en": "Tianfu Square",
+				"local": "天府广场"
+			},
+			"lat": 30.66,
+			"lng": 104.07,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "huanglong",
+			"name": {
+				"en": "Huanglong",
+				"local": "黄龙"
+			},
+			"lat": 32.75,
+			"lng": 103.82,
+			"city": false,
+			"durationHours": 5.5,
+			"interests": ["nature"],
+			"themes": ["travertine"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "jiuzhaigou",
+			"name": {
+				"en": "Jiuzhaigou",
+				"local": "九寨沟"
+			},
+			"lat": 33.26,
+			"lng": 103.92,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "leshan-grand-buddha",
+			"name": {
+				"en": "Leshan Grand Buddha",
+				"local": "乐山大佛"
+			},
+			"lat": 29.54,
+			"lng": 103.77,
+			"city": false,
+			"durationHours": 4.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "chongqing",
+			"name": {
+				"en": "Chongqing",
+				"local": "重庆"
+			},
+			"lat": 29.56,
+			"lng": 106.55,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "chaotianmen-square",
+			"name": {
+				"en": "Chaotianmen Square",
+				"local": "朝天门广场"
+			},
+			"lat": 29.57,
+			"lng": 106.58,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": ["riverside"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "jiefangbei",
+			"name": {
+				"en": "Jiefangbei",
+				"local": "解放碑"
+			},
+			"lat": 29.56,
+			"lng": 106.58,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "bayi-square-chongqing",
+			"name": {
+				"en": "Bayi Square",
+				"local": "八一广场"
+			},
+			"lat": 29.56,
+			"lng": 106.57,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "shibati",
+			"name": {
+				"en": "Shibati",
+				"local": "十八梯"
+			},
+			"lat": 29.55,
+			"lng": 106.57,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "baixiang-street",
+			"name": {
+				"en": "Baixiang Street",
+				"local": "白象街"
+			},
+			"lat": 29.55,
+			"lng": 106.58,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "liziba",
+			"name": {
+				"en": "Liziba",
+				"local": "李子坝"
+			},
+			"lat": 29.56,
+			"lng": 106.53,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": ["monorail"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "xiahaoli",
+			"name": {
+				"en": "Xiahaoli",
+				"local": "下浩里"
+			},
+			"lat": 29.55,
+			"lng": 106.59,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "ciqikou",
+			"name": {
+				"en": "Ciqikou Ancient Town",
+				"local": "磁器口古镇"
+			},
+			"lat": 29.58,
+			"lng": 106.45,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["old-town", "street-food"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "eling-park",
+			"name": {
+				"en": "Eling Park",
+				"local": "鹅岭公园"
+			},
+			"lat": 29.55,
+			"lng": 106.53,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["nature"],
+			"themes": ["viewpoint"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "testbed-2",
+			"name": {
+				"en": "Testbed 2",
+				"local": "贰厂"
+			},
+			"lat": 29.54,
+			"lng": 106.57,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "hongyadong",
+			"name": {
+				"en": "HongyaDong",
+				"local": "洪崖洞"
+			},
+			"lat": 29.56,
+			"lng": 106.57,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["modern"],
+			"themes": ["night-lights"],
+			"famous": true,
+			"evening": true,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "three-natural-bridges",
+			"name": {
+				"en": "Three Natural Bridges",
+				"local": "天生三桥"
+			},
+			"lat": 29.4,
+			"lng": 107.8,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": ["karst"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "longshui-gorge",
+			"name": {
+				"en": "Longshui Gorge Seam",
+				"local": "龙水峡地缝"
+			},
+			"lat": 29.4,
+			"lng": 107.7,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": ["gorge"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "zhangjiajie",
+			"name": {
+				"en": "Zhangjiajie",
+				"local": "张家界"
+			},
+			"lat": 29.12,
+			"lng": 110.48,
+			"city": true,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "tianmen-fox-fairy",
+			"name": {
+				"en": "TianMen Fox Fairy",
+				"local": "天门狐仙"
+			},
+			"lat": 29.1,
+			"lng": 110.48,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["show"],
+			"themes": ["evening-show"],
+			"famous": false,
+			"evening": true,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "tianmen-mountain",
+			"name": {
+				"en": "TianMen Mountain",
+				"local": "天门山"
+			},
+			"lat": 29.05,
+			"lng": 110.48,
+			"city": false,
+			"durationHours": 6.5,
+			"interests": ["nature"],
+			"themes": ["cable-car"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "zhangjiajie-forest-park",
+			"name": {
+				"en": "Zhangjiajie National Forest Park",
+				"local": "张家界国家森林公园"
+			},
+			"lat": 29.32,
+			"lng": 110.43,
+			"city": false,
+			"durationHours": 9,
+			"interests": ["nature"],
+			"themes": ["pillars"],
+			"famous": true,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "bailong-elevator",
+			"name": {
+				"en": "Bailong Elevator",
+				"local": "百龙电梯"
+			},
+			"lat": 29.33,
+			"lng": 110.45,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "yuanjiajie",
+			"name": {
+				"en": "Yuanjiajie",
+				"local": "袁家界"
+			},
+			"lat": 29.34,
+			"lng": 110.44,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": ["pillars"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "tianzi-shan",
+			"name": {
+				"en": "Tianzi Shan",
+				"local": "天子山"
+			},
+			"lat": 29.4,
+			"lng": 110.4,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": ["pillars"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "shili-gallery",
+			"name": {
+				"en": "Shili Gallery",
+				"local": "十里画廊"
+			},
+			"lat": 29.35,
+			"lng": 110.46,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "zhangjiajie-glass-bridge",
+			"name": {
+				"en": "Zhangjiajie Glass Bridge Canyon",
+				"local": "张家界大峡谷玻璃桥"
+			},
+			"lat": 29.2,
+			"lng": 110.3,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "baofeng-lake",
+			"name": {
+				"en": "Baofeng Lake",
+				"local": "宝峰湖"
+			},
+			"lat": 29.33,
+			"lng": 110.45,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "huangshizhai",
+			"name": {
+				"en": "Huangshizhai",
+				"local": "黄石寨"
+			},
+			"lat": 29.35,
+			"lng": 110.43,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": ["viewpoint"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "golden-whip-stream",
+			"name": {
+				"en": "Golden Whip Stream",
+				"local": "金鞭溪"
+			},
+			"lat": 29.33,
+			"lng": 110.43,
+			"city": false,
+			"durationHours": 3.5,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "changsha",
+			"name": {
+				"en": "Changsha",
+				"local": "长沙"
+			},
+			"lat": 28.23,
+			"lng": 112.94,
+			"city": true,
+			"capital": "Hunan",
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "juzizhou",
+			"name": {
+				"en": "Juzizhou Island",
+				"local": "橘子洲"
+			},
+			"lat": 28.2,
+			"lng": 112.97,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["river-island"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "yuelu-mountain",
+			"name": {
+				"en": "Yuelu Mountain",
+				"local": "岳麓山"
+			},
+			"lat": 28.18,
+			"lng": 112.94,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["nature"],
+			"themes": ["viewpoint"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "yuelu-academy",
+			"name": {
+				"en": "Yuelu Academy",
+				"local": "岳麓书院"
+			},
+			"lat": 28.19,
+			"lng": 112.94,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "du-fu-jiangge",
+			"name": {
+				"en": "Du Fu Jiangge",
+				"local": "杜甫江阁"
+			},
+			"lat": 28.19,
+			"lng": 112.97,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["history"],
+			"themes": ["riverside"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "wen-heyou",
+			"name": {
+				"en": "Wen Heyou",
+				"local": "文和友"
+			},
+			"lat": 28.2,
+			"lng": 112.97,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["modern"],
+			"themes": ["street-food"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "taiping-old-street",
+			"name": {
+				"en": "Taiping Old Street",
+				"local": "太平老街"
+			},
+			"lat": 28.19,
+			"lng": 112.97,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "wuyi-square",
+			"name": {
+				"en": "Wuyi Square",
+				"local": "五一广场"
+			},
+			"lat": 28.19,
+			"lng": 112.98,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "bayi-square-changsha",
+			"name": {
+				"en": "Bayi Square",
+				"local": "八一广场"
+			},
+			"lat": 28.2,
+			"lng": 112.98,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "nanchang",
+			"name": {
+				"en": "Nanchang",
+				"local": "南昌"
+			},
+			"lat": 28.68,
+			"lng": 115.86,
+			"city": true,
+			"capital": "Jiangxi",
+			"durationHours": 1,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "wanshou-palace",
+			"name": {
+				"en": "Wanshou Palace",
+				"local": "万寿宫"
+			},
+			"lat": 28.67,
+			"lng": 115.88,
+			"city": false,
+			"durationHours": 1.5,
+			"interests": ["history"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "tengwang-pavilion",
+			"name": {
+				"en": "Tengwang Pavilion",
+				"local": "滕王阁"
+			},
+			"lat": 28.68,
+			"lng": 115.87,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["riverside"],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		},
+		{
+			"id": "qiushui-square",
+			"name": {
+				"en": "Qiushui Square",
+				"local": "秋水广场"
+			},
+			"lat": 28.68,
+			"lng": 115.87,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["modern"],
+			"themes": [],
+			"famous": false,
+			"evening": false,
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["zhongguo-middle-kingdom"],
+			"extra": []
+		}
+	],
+	"transfers": [
+		{
+			"from": "beijing",
+			"to": "forbidden-city",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "beijing",
+			"to": "tiananmen-square",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "beijing",
+			"to": "jingshan-park",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "beijing",
+			"to": "summer-palace",
+			"mode": "car",
+			"hours": 0.9,
+			"source": "not checked"
+		},
+		{
+			"from": "beijing",
+			"to": "mutianyu",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "not checked"
+		},
+		{
+			"from": "beijing",
+			"to": "pingyao",
+			"mode": "train",
+			"hours": 3.67,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "pingyao",
+			"to": "xian",
+			"mode": "train",
+			"hours": 2.65,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "beijing",
+			"to": "xian",
+			"mode": "train",
+			"hours": 4.5,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "terracotta-army",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "qin-mausoleum",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "song-of-everlasting-regret",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "bell-drum-tower",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "guang-ren-si",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "city-walls",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "datang-everbright-city",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "yongxingfang",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "giant-wild-goose-pagoda",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "terracotta-army",
+			"to": "qin-mausoleum",
+			"mode": "car",
+			"hours": 0.3,
+			"source": "not checked"
+		},
+		{
+			"from": "qin-mausoleum",
+			"to": "song-of-everlasting-regret",
+			"mode": "car",
+			"hours": 0.4,
+			"source": "not checked"
+		},
+		{
+			"from": "xian",
+			"to": "chengdu",
+			"mode": "train",
+			"hours": 3.87,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "chengdu",
+			"to": "wuhou",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "jiuyan-bridge",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "daci-temple",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "chunxi-road",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "wanping-jie",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "chengdu-339",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "panda-base",
+			"mode": "car",
+			"hours": 0.8,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "kuanzhai-alley",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "peoples-park",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "skp",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "wenshu-monastery",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "du-fu-cottage",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "huanhuaxi-park",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "qingyang-palace",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "tianfu-square",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chengdu",
+			"to": "huanglong",
+			"mode": "train",
+			"hours": 1.85,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "huanglong",
+			"to": "jiuzhaigou",
+			"mode": "car",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "jiuzhaigou",
+			"to": "chengdu",
+			"mode": "train",
+			"hours": 2.27,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "chengdu",
+			"to": "jiuzhaigou",
+			"mode": "train",
+			"hours": 1.85,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "chengdu",
+			"to": "leshan-grand-buddha",
+			"mode": "train",
+			"hours": 0.77,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "leshan-grand-buddha",
+			"to": "chaotianmen-square",
+			"mode": "train",
+			"hours": 2.47,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "leshan-grand-buddha",
+			"to": "chongqing",
+			"mode": "train",
+			"hours": 2.47,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "chengdu",
+			"to": "chongqing",
+			"mode": "train",
+			"hours": 1.6,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "chaotianmen-square",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "jiefangbei",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "bayi-square-chongqing",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "shibati",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "baixiang-street",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "liziba",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "xiahaoli",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "ciqikou",
+			"mode": "car",
+			"hours": 0.7,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "eling-park",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "testbed-2",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "hongyadong",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "chongqing",
+			"to": "three-natural-bridges",
+			"mode": "train",
+			"hours": 1.75,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "three-natural-bridges",
+			"to": "chongqing",
+			"mode": "train",
+			"hours": 3.27,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "three-natural-bridges",
+			"to": "longshui-gorge",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "longshui-gorge",
+			"to": "chongqing",
+			"mode": "train",
+			"hours": 3.27,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "chongqing",
+			"to": "longshui-gorge",
+			"mode": "train",
+			"hours": 1.75,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "chongqing",
+			"to": "zhangjiajie",
+			"mode": "train",
+			"hours": 4.72,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "tianmen-fox-fairy",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "tianmen-mountain",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "zhangjiajie-forest-park",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "bailong-elevator",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "yuanjiajie",
+			"mode": "car",
+			"hours": 1.3,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "tianzi-shan",
+			"mode": "car",
+			"hours": 1.3,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "shili-gallery",
+			"mode": "car",
+			"hours": 1.2,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "zhangjiajie-glass-bridge",
+			"mode": "car",
+			"hours": 1.2,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "baofeng-lake",
+			"mode": "car",
+			"hours": 1.3,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "huangshizhai",
+			"mode": "car",
+			"hours": 1.3,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "golden-whip-stream",
+			"mode": "car",
+			"hours": 1.2,
+			"source": "not checked"
+		},
+		{
+			"from": "zhangjiajie",
+			"to": "changsha",
+			"mode": "train",
+			"hours": 2.07,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "changsha",
+			"to": "juzizhou",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "yuelu-mountain",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "yuelu-academy",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "du-fu-jiangge",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "wen-heyou",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "taiping-old-street",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "wuyi-square",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "bayi-square-changsha",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "changsha",
+			"to": "nanchang",
+			"mode": "train",
+			"hours": 1.53,
+			"source": "zhongguo-middle-kingdom"
+		},
+		{
+			"from": "nanchang",
+			"to": "wanshou-palace",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "nanchang",
+			"to": "tengwang-pavilion",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		},
+		{
+			"from": "nanchang",
+			"to": "qiushui-square",
+			"mode": "car",
+			"hours": 0.1,
+			"source": "not checked"
+		}
+	],
+	"guides": [
+		{
+			"id": "zhongguo-middle-kingdom-trip",
+			"source": "zhongguo-middle-kingdom",
+			"days": [
+				{
+					"places": ["forbidden-city", "tiananmen-square", "jingshan-park", "beijing"]
+				},
+				{
+					"places": ["summer-palace", "beijing"]
+				},
+				{
+					"places": ["mutianyu", "beijing"]
+				},
+				{
+					"places": ["pingyao"]
+				},
+				{
+					"places": ["xian"]
+				},
+				{
+					"places": ["terracotta-army", "qin-mausoleum", "song-of-everlasting-regret", "xian"]
+				},
+				{
+					"places": [
+						"bell-drum-tower",
+						"guang-ren-si",
+						"city-walls",
+						"datang-everbright-city",
+						"yongxingfang",
+						"xian"
+					]
+				},
+				{
+					"places": ["giant-wild-goose-pagoda", "chengdu"]
+				},
+				{
+					"places": [
+						"wuhou",
+						"jiuyan-bridge",
+						"daci-temple",
+						"chunxi-road",
+						"wanping-jie",
+						"chengdu-339",
+						"chengdu"
+					]
+				},
+				{
+					"places": ["panda-base", "kuanzhai-alley", "peoples-park", "skp", "chengdu"]
+				},
+				{
+					"places": [
+						"wenshu-monastery",
+						"du-fu-cottage",
+						"huanhuaxi-park",
+						"qingyang-palace",
+						"tianfu-square",
+						"chengdu"
+					]
+				},
+				{
+					"places": ["huanglong", "jiuzhaigou"]
+				},
+				{
+					"places": ["jiuzhaigou"]
+				},
+				{
+					"places": ["chengdu"]
+				},
+				{
+					"places": ["leshan-grand-buddha", "chaotianmen-square", "chongqing"]
+				},
+				{
+					"places": [
+						"shibati",
+						"baixiang-street",
+						"liziba",
+						"jiefangbei",
+						"bayi-square-chongqing",
+						"xiahaoli",
+						"ciqikou",
+						"chongqing"
+					]
+				},
+				{
+					"places": ["eling-park", "testbed-2", "hongyadong", "chongqing"]
+				},
+				{
+					"places": ["three-natural-bridges", "longshui-gorge", "chongqing"]
+				},
+				{
+					"places": ["tianmen-fox-fairy", "zhangjiajie"]
+				},
+				{
+					"places": ["tianmen-mountain", "zhangjiajie"]
+				},
+				{
+					"places": [
+						"zhangjiajie-forest-park",
+						"bailong-elevator",
+						"yuanjiajie",
+						"tianzi-shan",
+						"shili-gallery",
+						"zhangjiajie"
+					]
+				},
+				{
+					"places": ["zhangjiajie-glass-bridge", "baofeng-lake", "zhangjiajie"]
+				},
+				{
+					"places": ["huangshizhai", "golden-whip-stream", "changsha"]
+				},
+				{
+					"places": ["juzizhou", "yuelu-mountain", "yuelu-academy", "changsha"]
+				},
+				{
+					"places": [
+						"du-fu-jiangge",
+						"wen-heyou",
+						"taiping-old-street",
+						"wuyi-square",
+						"bayi-square-changsha",
+						"nanchang"
+					]
+				},
+				{
+					"places": ["wanshou-palace", "tengwang-pavilion", "qiushui-square", "nanchang"]
+				}
+			]
+		}
+	],
+	"timing": {},
+	"sources": [
+		{
+			"id": "zhongguo-middle-kingdom",
+			"title": "Spring Across the Middle Kingdom",
+			"site": "Zhongguo",
+			"url": "https://zhongguo.nicolastemeni.workers.dev/trips/china-360",
+			"date": "2026-11-29"
+		}
+	],
+	"tree": {
+		"gates": ["beijing", "xian", "chengdu", "changsha", "nanchang"],
+		"hubs": [
+			"beijing",
+			"xian",
+			"chengdu",
+			"jiuzhaigou",
+			"chongqing",
+			"zhangjiajie",
+			"changsha",
+			"nanchang"
+		],
+		"stays": [
+			{
+				"key": "stay.beijing.1",
+				"textKey": "stay.beijing",
+				"hub": "beijing",
+				"nights": 1,
+				"places": ["summer-palace"]
+			},
+			{
+				"key": "stay.beijing.2",
+				"textKey": "stay.beijing",
+				"hub": "beijing",
+				"nights": 2,
+				"places": ["summer-palace", "mutianyu"]
+			},
+			{
+				"key": "stay.xian.1",
+				"textKey": "stay.xian",
+				"hub": "xian",
+				"nights": 1,
+				"places": ["bell-drum-tower", "city-walls", "datang-everbright-city", "guang-ren-si"]
+			},
+			{
+				"key": "stay.xian.2",
+				"textKey": "stay.xian",
+				"hub": "xian",
+				"nights": 2,
+				"places": [
+					"bell-drum-tower",
+					"city-walls",
+					"datang-everbright-city",
+					"guang-ren-si",
+					"yongxingfang",
+					"qin-mausoleum",
+					"song-of-everlasting-regret"
+				]
+			},
+			{
+				"key": "stay.xian.3",
+				"textKey": "stay.xian",
+				"hub": "xian",
+				"nights": 3,
+				"places": [
+					"bell-drum-tower",
+					"city-walls",
+					"datang-everbright-city",
+					"guang-ren-si",
+					"yongxingfang",
+					"qin-mausoleum",
+					"song-of-everlasting-regret",
+					"terracotta-army"
+				]
+			},
+			{
+				"key": "stay.chengdu.1",
+				"textKey": "stay.chengdu",
+				"hub": "chengdu",
+				"nights": 1,
+				"places": ["chengdu-339", "chunxi-road", "daci-temple", "du-fu-cottage"]
+			},
+			{
+				"key": "stay.chengdu.2",
+				"textKey": "stay.chengdu",
+				"hub": "chengdu",
+				"nights": 2,
+				"places": [
+					"chengdu-339",
+					"chunxi-road",
+					"daci-temple",
+					"du-fu-cottage",
+					"huanhuaxi-park",
+					"jiuyan-bridge",
+					"kuanzhai-alley",
+					"peoples-park",
+					"qingyang-palace",
+					"skp"
+				]
+			},
+			{
+				"key": "stay.chengdu.3",
+				"textKey": "stay.chengdu",
+				"hub": "chengdu",
+				"nights": 3,
+				"places": [
+					"chengdu-339",
+					"chunxi-road",
+					"daci-temple",
+					"du-fu-cottage",
+					"huanhuaxi-park",
+					"jiuyan-bridge",
+					"kuanzhai-alley",
+					"peoples-park",
+					"qingyang-palace",
+					"skp",
+					"tianfu-square",
+					"wanping-jie",
+					"wenshu-monastery",
+					"wuhou"
+				]
+			},
+			{
+				"key": "stay.chengdu.4",
+				"textKey": "stay.chengdu",
+				"hub": "chengdu",
+				"nights": 4,
+				"places": [
+					"chengdu-339",
+					"chunxi-road",
+					"daci-temple",
+					"du-fu-cottage",
+					"huanhuaxi-park",
+					"jiuyan-bridge",
+					"kuanzhai-alley",
+					"peoples-park",
+					"qingyang-palace",
+					"skp",
+					"tianfu-square",
+					"wanping-jie",
+					"wenshu-monastery",
+					"wuhou",
+					"panda-base"
+				]
+			},
+			{
+				"key": "stay.jiuzhaigou.1",
+				"textKey": "stay.jiuzhaigou",
+				"hub": "jiuzhaigou",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.chongqing.1",
+				"textKey": "stay.chongqing",
+				"hub": "chongqing",
+				"nights": 1,
+				"places": [
+					"baixiang-street",
+					"bayi-square-chongqing",
+					"eling-park",
+					"hongyadong",
+					"jiefangbei"
+				]
+			},
+			{
+				"key": "stay.chongqing.2",
+				"textKey": "stay.chongqing",
+				"hub": "chongqing",
+				"nights": 2,
+				"places": [
+					"baixiang-street",
+					"bayi-square-chongqing",
+					"eling-park",
+					"hongyadong",
+					"jiefangbei",
+					"liziba",
+					"shibati",
+					"testbed-2",
+					"xiahaoli"
+				]
+			},
+			{
+				"key": "stay.chongqing.3",
+				"textKey": "stay.chongqing",
+				"hub": "chongqing",
+				"nights": 3,
+				"places": [
+					"baixiang-street",
+					"bayi-square-chongqing",
+					"eling-park",
+					"hongyadong",
+					"jiefangbei",
+					"liziba",
+					"shibati",
+					"testbed-2",
+					"xiahaoli",
+					"ciqikou",
+					"longshui-gorge"
+				]
+			},
+			{
+				"key": "stay.chongqing.4",
+				"textKey": "stay.chongqing",
+				"hub": "chongqing",
+				"nights": 4,
+				"places": [
+					"baixiang-street",
+					"bayi-square-chongqing",
+					"eling-park",
+					"hongyadong",
+					"jiefangbei",
+					"liziba",
+					"shibati",
+					"testbed-2",
+					"xiahaoli",
+					"ciqikou",
+					"longshui-gorge",
+					"three-natural-bridges"
+				]
+			},
+			{
+				"key": "stay.zhangjiajie.1",
+				"textKey": "stay.zhangjiajie",
+				"hub": "zhangjiajie",
+				"nights": 1,
+				"places": ["tianmen-mountain"]
+			},
+			{
+				"key": "stay.zhangjiajie.2",
+				"textKey": "stay.zhangjiajie",
+				"hub": "zhangjiajie",
+				"nights": 2,
+				"places": ["tianmen-mountain", "bailong-elevator"]
+			},
+			{
+				"key": "stay.zhangjiajie.3",
+				"textKey": "stay.zhangjiajie",
+				"hub": "zhangjiajie",
+				"nights": 3,
+				"places": [
+					"tianmen-mountain",
+					"bailong-elevator",
+					"zhangjiajie-forest-park",
+					"shili-gallery"
+				]
+			},
+			{
+				"key": "stay.zhangjiajie.6",
+				"textKey": "stay.zhangjiajie",
+				"hub": "zhangjiajie",
+				"nights": 6,
+				"places": [
+					"tianmen-mountain",
+					"bailong-elevator",
+					"zhangjiajie-forest-park",
+					"shili-gallery",
+					"zhangjiajie-glass-bridge",
+					"baofeng-lake",
+					"tianzi-shan",
+					"yuanjiajie"
+				]
+			},
+			{
+				"key": "stay.changsha.1",
+				"textKey": "stay.changsha",
+				"hub": "changsha",
+				"nights": 1,
+				"places": ["juzizhou", "yuelu-academy", "yuelu-mountain"]
+			},
+			{
+				"key": "stay.nanchang.1",
+				"textKey": "stay.nanchang",
+				"hub": "nanchang",
+				"nights": 1,
+				"places": ["qiushui-square", "tengwang-pavilion", "wanshou-palace"]
+			}
+		],
+		"ways": [
+			{
+				"key": "way.beijing.xian.zhongguo-middle-kingdom-trip",
+				"from": "beijing",
+				"to": "xian",
+				"places": ["pingyao"]
+			},
+			{
+				"key": "way.beijing.xian.direct",
+				"from": "beijing",
+				"to": "xian",
+				"places": []
+			},
+			{
+				"key": "way.xian.chengdu.zhongguo-middle-kingdom-trip",
+				"from": "xian",
+				"to": "chengdu",
+				"places": ["giant-wild-goose-pagoda"]
+			},
+			{
+				"key": "way.xian.beijing.direct",
+				"from": "xian",
+				"to": "beijing",
+				"places": []
+			},
+			{
+				"key": "way.xian.chengdu.direct",
+				"from": "xian",
+				"to": "chengdu",
+				"places": []
+			},
+			{
+				"key": "way.chengdu.chongqing.zhongguo-middle-kingdom-trip",
+				"from": "chengdu",
+				"to": "chongqing",
+				"places": ["leshan-grand-buddha", "chaotianmen-square"]
+			},
+			{
+				"key": "way.chengdu.jiuzhaigou.zhongguo-middle-kingdom-trip",
+				"from": "chengdu",
+				"to": "jiuzhaigou",
+				"places": ["huanglong"]
+			},
+			{
+				"key": "way.chengdu.chongqing.zhongguo-middle-kingdom-trip.leshan-grand-buddha",
+				"from": "chengdu",
+				"to": "chongqing",
+				"places": ["leshan-grand-buddha"]
+			},
+			{
+				"key": "way.chengdu.xian.direct",
+				"from": "chengdu",
+				"to": "xian",
+				"places": []
+			},
+			{
+				"key": "way.jiuzhaigou.chengdu.zhongguo-middle-kingdom-trip",
+				"from": "jiuzhaigou",
+				"to": "chengdu",
+				"places": []
+			},
+			{
+				"key": "way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip",
+				"from": "chongqing",
+				"to": "zhangjiajie",
+				"places": ["tianmen-fox-fairy"]
+			},
+			{
+				"key": "way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip",
+				"from": "zhangjiajie",
+				"to": "changsha",
+				"places": ["huangshizhai", "golden-whip-stream"]
+			},
+			{
+				"key": "way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip.huangshizhai",
+				"from": "zhangjiajie",
+				"to": "changsha",
+				"places": ["huangshizhai"]
+			},
+			{
+				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip",
+				"from": "changsha",
+				"to": "nanchang",
+				"places": [
+					"du-fu-jiangge",
+					"wen-heyou",
+					"taiping-old-street",
+					"wuyi-square",
+					"bayi-square-changsha"
+				]
+			},
+			{
+				"key": "way.changsha.nanchang.direct",
+				"from": "changsha",
+				"to": "nanchang",
+				"places": []
+			},
+			{
+				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip.du-fu-jiangge",
+				"from": "changsha",
+				"to": "nanchang",
+				"places": ["du-fu-jiangge"]
+			},
+			{
+				"key": "way.changsha.nanchang.zhongguo-middle-kingdom-trip.taiping-old-street",
+				"from": "changsha",
+				"to": "nanchang",
+				"places": ["du-fu-jiangge", "wen-heyou", "taiping-old-street"]
+			},
+			{
+				"key": "way.nanchang.changsha.direct",
+				"from": "nanchang",
+				"to": "changsha",
+				"places": []
+			}
+		],
+		"decisions": [
+			{
+				"key": "decide.stay.beijing",
+				"kind": "stay",
+				"hub": "beijing",
+				"options": ["stay.beijing.1", "stay.beijing.2"]
+			},
+			{
+				"key": "decide.way.beijing",
+				"kind": "way",
+				"hub": "beijing",
+				"options": ["way.beijing.xian.zhongguo-middle-kingdom-trip", "way.beijing.xian.direct"]
+			},
+			{
+				"key": "decide.stay.xian",
+				"kind": "stay",
+				"hub": "xian",
+				"options": ["stay.xian.1", "stay.xian.2", "stay.xian.3"]
+			},
+			{
+				"key": "decide.way.xian",
+				"kind": "way",
+				"hub": "xian",
+				"options": [
+					"way.xian.chengdu.zhongguo-middle-kingdom-trip",
+					"way.xian.beijing.direct",
+					"way.xian.chengdu.direct"
+				]
+			},
+			{
+				"key": "decide.stay.chengdu",
+				"kind": "stay",
+				"hub": "chengdu",
+				"options": ["stay.chengdu.1", "stay.chengdu.2", "stay.chengdu.3", "stay.chengdu.4"]
+			},
+			{
+				"key": "decide.way.chengdu",
+				"kind": "way",
+				"hub": "chengdu",
+				"options": [
+					"way.chengdu.chongqing.zhongguo-middle-kingdom-trip",
+					"way.chengdu.jiuzhaigou.zhongguo-middle-kingdom-trip",
+					"way.chengdu.chongqing.zhongguo-middle-kingdom-trip.leshan-grand-buddha",
+					"way.chengdu.xian.direct"
+				]
+			},
+			{
+				"key": "decide.stay.jiuzhaigou",
+				"kind": "stay",
+				"hub": "jiuzhaigou",
+				"options": ["stay.jiuzhaigou.1"]
+			},
+			{
+				"key": "decide.way.jiuzhaigou",
+				"kind": "way",
+				"hub": "jiuzhaigou",
+				"options": ["way.jiuzhaigou.chengdu.zhongguo-middle-kingdom-trip"]
+			},
+			{
+				"key": "decide.stay.chongqing",
+				"kind": "stay",
+				"hub": "chongqing",
+				"options": ["stay.chongqing.1", "stay.chongqing.2", "stay.chongqing.3", "stay.chongqing.4"]
+			},
+			{
+				"key": "decide.way.chongqing",
+				"kind": "way",
+				"hub": "chongqing",
+				"options": ["way.chongqing.zhangjiajie.zhongguo-middle-kingdom-trip"]
+			},
+			{
+				"key": "decide.stay.zhangjiajie",
+				"kind": "stay",
+				"hub": "zhangjiajie",
+				"options": [
+					"stay.zhangjiajie.1",
+					"stay.zhangjiajie.2",
+					"stay.zhangjiajie.3",
+					"stay.zhangjiajie.6"
+				]
+			},
+			{
+				"key": "decide.way.zhangjiajie",
+				"kind": "way",
+				"hub": "zhangjiajie",
+				"options": [
+					"way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip",
+					"way.zhangjiajie.changsha.zhongguo-middle-kingdom-trip.huangshizhai"
+				]
+			},
+			{
+				"key": "decide.stay.changsha",
+				"kind": "stay",
+				"hub": "changsha",
+				"options": ["stay.changsha.1"]
+			},
+			{
+				"key": "decide.way.changsha",
+				"kind": "way",
+				"hub": "changsha",
+				"options": [
+					"way.changsha.nanchang.zhongguo-middle-kingdom-trip",
+					"way.changsha.nanchang.direct",
+					"way.changsha.nanchang.zhongguo-middle-kingdom-trip.du-fu-jiangge",
+					"way.changsha.nanchang.zhongguo-middle-kingdom-trip.taiping-old-street"
+				]
+			},
+			{
+				"key": "decide.stay.nanchang",
+				"kind": "stay",
+				"hub": "nanchang",
+				"options": ["stay.nanchang.1"]
+			},
+			{
+				"key": "decide.way.nanchang",
+				"kind": "way",
+				"hub": "nanchang",
+				"options": ["way.nanchang.changsha.direct"]
+			}
+		]
+	},
+	"texts": {}
+}

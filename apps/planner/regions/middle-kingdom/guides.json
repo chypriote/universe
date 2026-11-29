@@ -1,0 +1,131 @@
+[
+	{
+		"id": "zhongguo-middle-kingdom-trip",
+		"source": "zhongguo-middle-kingdom",
+		"days": [
+			{
+				"places": ["forbidden-city", "tiananmen-square", "jingshan-park", "beijing"]
+			},
+			{
+				"places": ["summer-palace", "beijing"]
+			},
+			{
+				"places": ["mutianyu", "beijing"]
+			},
+			{
+				"places": ["pingyao"]
+			},
+			{
+				"places": ["xian"]
+			},
+			{
+				"places": ["terracotta-army", "qin-mausoleum", "song-of-everlasting-regret", "xian"]
+			},
+			{
+				"places": [
+					"bell-drum-tower",
+					"guang-ren-si",
+					"city-walls",
+					"datang-everbright-city",
+					"yongxingfang",
+					"xian"
+				]
+			},
+			{
+				"places": ["giant-wild-goose-pagoda", "chengdu"]
+			},
+			{
+				"places": [
+					"wuhou",
+					"jiuyan-bridge",
+					"daci-temple",
+					"chunxi-road",
+					"wanping-jie",
+					"chengdu-339",
+					"chengdu"
+				]
+			},
+			{
+				"places": ["panda-base", "kuanzhai-alley", "peoples-park", "skp", "chengdu"]
+			},
+			{
+				"places": [
+					"wenshu-monastery",
+					"du-fu-cottage",
+					"huanhuaxi-park",
+					"qingyang-palace",
+					"tianfu-square",
+					"chengdu"
+				]
+			},
+			{
+				"places": ["huanglong", "jiuzhaigou"]
+			},
+			{
+				"places": ["jiuzhaigou"]
+			},
+			{
+				"places": ["chengdu"]
+			},
+			{
+				"places": ["leshan-grand-buddha", "chaotianmen-square", "chongqing"]
+			},
+			{
+				"places": [
+					"shibati",
+					"baixiang-street",
+					"liziba",
+					"jiefangbei",
+					"bayi-square-chongqing",
+					"xiahaoli",
+					"ciqikou",
+					"chongqing"
+				]
+			},
+			{
+				"places": ["eling-park", "testbed-2", "hongyadong", "chongqing"]
+			},
+			{
+				"places": ["three-natural-bridges", "longshui-gorge", "chongqing"]
+			},
+			{
+				"places": ["tianmen-fox-fairy", "zhangjiajie"]
+			},
+			{
+				"places": ["tianmen-mountain", "zhangjiajie"]
+			},
+			{
+				"places": [
+					"zhangjiajie-forest-park",
+					"bailong-elevator",
+					"yuanjiajie",
+					"tianzi-shan",
+					"shili-gallery",
+					"zhangjiajie"
+				]
+			},
+			{
+				"places": ["zhangjiajie-glass-bridge", "baofeng-lake", "zhangjiajie"]
+			},
+			{
+				"places": ["huangshizhai", "golden-whip-stream", "changsha"]
+			},
+			{
+				"places": ["juzizhou", "yuelu-mountain", "yuelu-academy", "changsha"]
+			},
+			{
+				"places": [
+					"du-fu-jiangge",
+					"wen-heyou",
+					"taiping-old-street",
+					"wuyi-square",
+					"bayi-square-changsha",
+					"nanchang"
+				]
+			},
+			{
+				"places": ["wanshou-palace", "tengwang-pavilion", "qiushui-square", "nanchang"]
+			}
+		]
+	}
+]
