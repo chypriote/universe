@@ -1,13 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
 	answer,
 	configure,
 	gatesKey,
 	goBack,
+	remove,
 	replay,
 	view,
 	type Configuration,
 	type Famous,
+	type Fix,
 	type Interest,
 	type OptionView,
 	type Region,
@@ -18,6 +20,7 @@ import { cloudflareContext } from '../context';
 import { loadRegion } from '../lib/regions';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../lib/storage';
 import { ItineraryView } from '../components/Itinerary';
+import { RouteMap } from '../components/RouteMap';
 import { TripFile } from '../components/TripFile';
 import { Places } from '../components/Places';
 import { answerLabel, areaName, daysByArea, nameOf, pick, textFor, type Lang } from '../lib/texts';
@@ -41,13 +44,15 @@ function Planner({ region }: { region: Region }) {
 	const [trip, setTrip] = useState<Trip | null>(null);
 	const [lang, setLang] = useState<Lang>('en');
 	const [notice, setNotice] = useState('');
+	const [preview, setPreview] = useState<Fix | null>(null);
+	const current = useMemo(() => (trip ? view(region, trip) : null), [region, trip]);
 
 	useEffect(() => {
 		setTrip(loadTrip(localStorage, region.id));
 		setLang(loadLang(localStorage));
 	}, [region.id]);
 
-	if (!trip) return <p>Loading</p>;
+	if (!trip || !current) return <p>Loading</p>;
 
 	const update = (next: Trip) => {
 		setTrip(next);
@@ -87,7 +92,22 @@ function Planner({ region }: { region: Region }) {
 				onChange={(change) => run((t) => configure(region, t, change))}
 			/>
 			<Walk region={region} trip={trip} lang={lang} run={run} setNotice={setNotice} />
-			<ItineraryView region={region} trip={trip} view={view(region, trip)} lang={lang} run={run} />
+			<ItineraryView
+				region={region}
+				trip={trip}
+				view={current}
+				lang={lang}
+				run={run}
+				onPreview={setPreview}
+			/>
+			<RouteMap
+				region={region}
+				trip={trip}
+				itinerary={preview ? preview.after : current.itinerary}
+				compare={preview ? preview.before : undefined}
+				lang={lang}
+				onRemove={(id) => run((t) => remove(region, t, id))}
+			/>
 			<TripFile
 				region={region}
 				trip={trip}
@@ -98,13 +118,7 @@ function Planner({ region }: { region: Region }) {
 				}}
 				onError={setNotice}
 			/>
-			<Places
-				region={region}
-				trip={trip}
-				itinerary={view(region, trip).itinerary}
-				lang={lang}
-				run={run}
-			/>
+			<Places region={region} trip={trip} itinerary={current.itinerary} lang={lang} run={run} />
 		</main>
 	);
 }
