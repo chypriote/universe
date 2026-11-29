@@ -16,7 +16,6 @@ export type State = {
 	stayedHubs: Set<string>;
 	/** Places of every Stay and Way answered so far. */
 	seen: Set<string>;
-	emptyWay: boolean;
 };
 
 export function stateOf(region: Region, trip: Trip): State {
@@ -28,8 +27,7 @@ export function stateOf(region: Region, trip: Trip): State {
 		usedStays: new Set(),
 		usedWays: new Set(),
 		stayedHubs: new Set(),
-		seen: new Set(),
-		emptyWay: false
+		seen: new Set()
 	};
 	for (const answer of trip.answers) {
 		if (state.stage === 'gates') {
@@ -41,7 +39,6 @@ export function stateOf(region: Region, trip: Trip): State {
 			state.usedStays.add(answer);
 			state.stayedHubs.add(stay.hub);
 			stay.places.forEach((place) => state.seen.add(place));
-			state.emptyWay = false;
 			state.stage = 'way';
 		} else {
 			const way = index.ways.get(answer)!;
@@ -50,7 +47,6 @@ export function stateOf(region: Region, trip: Trip): State {
 			// Coming back to a Hub gives its Stays again.
 			for (const stay of region.tree.stays)
 				if (stay.hub === way.to) state.usedStays.delete(stay.key);
-			state.emptyWay = way.places.length === 0;
 			state.hub = way.to;
 			state.stage = 'stay';
 		}
@@ -83,8 +79,9 @@ function wayKeys(region: Region, state: State, seen: Set<string>): string[] {
 		);
 	const worthIt = open.filter((key) => {
 		const way = index.ways.get(key)!;
-		if (way.places.length === 0) return !state.emptyWay;
-		return way.places.some((place) => !seen.has(place)) || hubHasNew(way.to);
+		return (
+			way.places.length === 0 || way.places.some((place) => !seen.has(place)) || hubHasNew(way.to)
+		);
 	});
 	return worthIt.length > 0 || state.hub === state.exit ? worthIt : open;
 }

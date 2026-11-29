@@ -2,7 +2,7 @@ import { itineraryOf, daysOf, type Itinerary } from './itinerary';
 import { completeTrip, push } from './options';
 import { ratingOf } from './rating';
 import type { Region } from './schema';
-import { FINISH, offered, stageOf, stateOf } from './state';
+import { FINISH, accepted, offered, stageOf, stateOf } from './state';
 import { indexOf } from './tree';
 import { TripError, type Trip } from './trip';
 
@@ -45,10 +45,10 @@ function rebuild(
 ): Candidate | undefined {
 	let trip: Trip = { ...base, answers: [], later: [] };
 	for (const key of prefix) {
-		if (!offered(region, trip).includes(key)) return undefined;
+		if (!accepted(region, trip).includes(key)) return undefined;
 		trip = push(trip, key);
 	}
-	for (const key of tail) if (offered(region, trip).includes(key)) trip = push(trip, key);
+	for (const key of tail) if (accepted(region, trip).includes(key)) trip = push(trip, key);
 	const done = completeTrip(region, trip);
 	if (!done) return undefined;
 	return {
@@ -210,7 +210,7 @@ export function fixes(region: Region, trip: Trip): Fix[] {
 export function applyFix(region: Region, trip: Trip, fix: Fix): Trip {
 	let next: Trip = { ...trip, answers: [], later: [], removed: fix.removed };
 	for (const key of fix.answers) {
-		if (!offered(region, next).includes(key))
+		if (!accepted(region, next).includes(key))
 			throw new TripError('This Fix no longer fits the Saved trip');
 		next = push(next, key);
 	}
