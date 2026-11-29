@@ -71,7 +71,8 @@ describe('the Xinjiang Region', () => {
 			(t, key) => answer(region, t, key),
 			configure(region, newTrip('xinjiang'), { tripLength: { min: 0, max: 60 } })
 		);
-		const keys = view(region, trip).decision.options.map((option) => option.key);
+		const decision = view(region, trip).decision;
+		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
 		expect(keys).toContain('way.tashkurgan.kashgar.own22');
 	});
 
