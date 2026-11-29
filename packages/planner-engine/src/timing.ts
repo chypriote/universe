@@ -36,16 +36,18 @@ function matches(rule: TimingRule, date: string): boolean {
 
 type Status = { best: boolean; degraded: boolean; closed: boolean; text?: Text };
 
-function statusOn(region: Region, place: string, date: string): Status {
+/** A Place's status on a date: Closed wins over Degraded, and Degraded over Best. */
+function statusOn(region: Region, place: string, date: string, weekdays = true): Status {
 	const status: Status = { best: false, degraded: false, closed: false };
 	for (const rule of region.timing[place] ?? []) {
-		if (!matches(rule, date)) continue;
+		if (!matches(rule, date) || (rule.weekdays && !weekdays)) continue;
 		if (rule.kind === 'best') status.best = true;
 		else {
 			status[rule.kind] = true;
 			status.text ??= rule.text;
 		}
 	}
+	if (status.closed || status.degraded) status.best = false;
 	return status;
 }
 
@@ -56,7 +58,8 @@ function statusOn(region: Region, place: string, date: string): Status {
 export function flagsOf(
 	region: Region,
 	itinerary: Itinerary,
-	startDate: string | undefined
+	startDate: string | undefined,
+	weekdays = true
 ): Flag[] {
 	if (!startDate) return [];
 	const visits = new Map<string, { day: number; date: string; status: Status }[]>();
@@ -65,7 +68,7 @@ export function flagsOf(
 		for (const place of day.places)
 			visits.set(place, [
 				...(visits.get(place) ?? []),
-				{ day: day.number, date, status: statusOn(region, place, date) }
+				{ day: day.number, date, status: statusOn(region, place, date, weekdays) }
 			]);
 	}
 	const flags: Flag[] = [];
@@ -86,7 +89,8 @@ export function flagsOf(
 
 /**
  * For a Visitor with no start date: the start dates that give the best Itinerary, ranked by no Closed
- * Place, then the fewest Degraded, then the most Places at their Best time.
+ * Place, then the fewest Degraded, then the most Places at their Best time. Weekday rules are left
+ * out: they hold on some days of every week.
  */
 export function bestPeriod(region: Region, itinerary: Itinerary): BestPeriod {
 	const start = `${BEST_PERIOD_YEAR}-01-01`;
@@ -95,11 +99,11 @@ export function bestPeriod(region: Region, itinerary: Itinerary): BestPeriod {
 		const closed = new Set<string>();
 		const degraded = new Set<string>();
 		const best = new Set<string>();
-		for (const flag of flagsOf(region, itinerary, date))
+		for (const flag of flagsOf(region, itinerary, date, false))
 			(flag.level === 'closed' ? closed : degraded).add(flag.place);
 		for (const day of itinerary.days)
 			for (const place of day.places)
-				if (statusOn(region, place, addDays(date, day.number - 1)).best) best.add(place);
+				if (statusOn(region, place, addDays(date, day.number - 1), false).best) best.add(place);
 		return { date, closed: [...closed], score: [closed.size, degraded.size, -best.size] };
 	});
 	const compare = (a: number[], b: number[]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
