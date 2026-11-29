@@ -51,6 +51,15 @@ describe('Ratings', () => {
 		expect(rating(trip, 'harbor').value).toBeUndefined();
 	});
 
+	it('divides by the most guides of a Place that is not a City', () => {
+		// A third guide stays in the Harbor only: the Harbor is in 3 guides, the Mountain pass in 2.
+		const file = structuredClone(regionFile);
+		file.guides.push({ id: 'g3', source: file.guides[0].source, days: [{ places: ['harbor'] }] });
+		const toy = parseRegion(file);
+		expect(ratingOf(toy, newTrip('toy'), 'mountain-pass').value).toBe(4);
+		expect(ratingOf(toy, newTrip('toy'), 'lighthouse').value).toBe(3);
+	});
+
 	it('raises Famous sights on a first time and picked Interests by 1, 4 at most', () => {
 		const first = configure(region, newTrip('toy'), { firstTime: true });
 		expect(rating(first, 'salt-lake').value).toBe(4);
@@ -103,6 +112,13 @@ describe('Score', () => {
 	it('adds the Ratings of the Places seen', () => {
 		expect(view(region, walk(PATH)).score).toBe(16);
 		expect(view(region, rate(region, walk(PATH), 'cliff-path', 1)).score).toBe(13);
+	});
+
+	it('counts an Excluded Famous sight as 0', () => {
+		const trip = configure(region, newTrip('toy'), { famous: { lighthouse: 'excluded' } });
+		expect(view(region, walk(PATH, trip)).score).toBe(16 - 3);
+		const choices = options(walk([AT_HARBOR[0]], trip));
+		expect(choices['stay.harbor.1']).toMatchObject({ scoreChange: 0 });
 	});
 
 	// Peak city, then 11 h of car to a Harbor that is not rated and not visited: one long Day.

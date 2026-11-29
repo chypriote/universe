@@ -5111,7 +5111,7 @@
 				"hub": "kuqa",
 				"nights": 1,
 				"places": [
-					"kizil"
+					"kuqa-canyon"
 				]
 			},
 			{
@@ -5120,8 +5120,8 @@
 				"hub": "kuqa",
 				"nights": 2,
 				"places": [
-					"kizil",
-					"kuqa-canyon"
+					"kuqa-canyon",
+					"kizil"
 				]
 			},
 			{

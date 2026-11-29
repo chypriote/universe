@@ -11,7 +11,8 @@ function baseRatings(research: Research): Map<string, number | undefined> {
 		for (const id of new Set(guide.days.flatMap((day) => day.places)))
 			counts.set(id, (counts.get(id) ?? 0) + 1);
 	}
-	const most = Math.max(0, ...counts.values());
+	const cities = new Set(research.places.filter((place) => place.city).map((place) => place.id));
+	const most = Math.max(0, ...[...counts].filter(([id]) => !cities.has(id)).map(([, n]) => n));
 	const ratings = new Map<string, number | undefined>();
 	for (const place of research.places) {
 		if (place.rating !== undefined) ratings.set(place.id, place.rating);
@@ -28,7 +29,8 @@ function baseRatings(research: Research): Map<string, number | undefined> {
 
 /**
  * The Rating a Place has before any Configuration raise: its own value if set, otherwise
- * 1 + 3 x (guides listing it / the most guides any Place has), rounded. A City has none unless set.
+ * 1 + 3 x (guides listing it / the most guides a Place that is not a City has), rounded. A City has
+ * none unless set.
  */
 export function baseRating(research: Research, placeId: string): number | undefined {
 	return baseRatings(research).get(placeId);
