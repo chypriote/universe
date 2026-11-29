@@ -10,6 +10,12 @@ The public trip planner (see `GLOSSARY.md` and `docs/adr/`). The rules live in `
 
 A Region is a folder `regions/<id>/` with five research files: `places.json` (Region, Areas, Places), `transfers.json`, `guides.json`, `timing.json` and `sources.json`. The generator writes `region.json` beside them: the research plus the Tree, with Keys and no text. The toy Region's research files are in `packages/planner-engine/test/toy/`.
 
+## Admin
+
+`/admin` is the Owner's page. It uses the shared Owner login (`packages/owner`): a session cookie from another app is accepted. The Owner edits Stay and Way texts and a Place's summary, tips and Extra entries in both languages; edits save to R2 (`edits/<region>.json`) and show on the public pages at once. Reset removes an edit. "Texts still to write" lists Drafts and half-written texts, sorted by Hub.
+
+Secrets the Owner sets (the same values as the other apps, so one login covers them all): `OWNER_PASSWORD` and `JWT_SECRET`. For local work, put them in `apps/planner/.dev.vars` (git-ignored) and add `OWNER_COOKIE_DOMAIN=` so the cookie works on localhost.
+
 ## Commands
 
 From the repo root:

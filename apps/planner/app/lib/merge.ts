@@ -1,11 +1,12 @@
 import type { Region, Text } from '@universe/planner-engine';
 
-type Photo = Region['places'][number]['photos'][number];
+type Place = Region['places'][number];
+type Photo = Place['photos'][number];
 
 /** The Owner's changes to one Region, as saved in R2 (planner ADR 0001). */
 export type Edits = {
 	texts?: Record<string, Text>;
-	places?: Record<string, { summary?: Text; tips?: Text }>;
+	places?: Record<string, { summary?: Text; tips?: Text; extra?: Place['extra'] }>;
 	photos?: Record<string, Photo[]>;
 };
 
@@ -28,6 +29,7 @@ export function mergeRegion(region: Region, written: Record<string, Text>, edits
 			...place,
 			...(edit?.summary && { summary: edit.summary }),
 			...(edit?.tips && { tips: edit.tips }),
+			...(edit?.extra && { extra: edit.extra }),
 			...(photos && photos.length > 0 && { photos })
 		};
 	});
