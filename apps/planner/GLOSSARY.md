@@ -94,7 +94,7 @@ _Avoid_: Node, base
 The nights spent at one Hub, with the Places done from it. "How long?" offers Stays from one night up to all the Places around the Hub.
 
 **Way**:
-The route from one Hub to the next Hub, or back to the same Hub (a loop), with the Places on the way. It comes from a Route guide, or from a direct Transfer between two Capitals. "Which way?" offers the Ways out of a Hub.
+The route from one Hub to the next Hub, or back to the same Hub (a loop), with the Places on the way. It comes from a Route guide, or from a direct Transfer between two Capitals. "Which way?" offers the Ways out of a Hub. It always offers every Way a Route guide takes, even when that makes more than 4 Options, so that each Route guide stays a full path. Direct Ways are added only while the Hub has fewer than 4 Options. "How long?" never offers more than 4 Stays.
 _Avoid_: Leg, stretch
 
 **Gate**:

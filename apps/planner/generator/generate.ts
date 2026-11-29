@@ -172,7 +172,8 @@ export function buildTree(research: Research): Tree {
 		}
 	}
 
-	// Keep at most 4 Ways out of a Hub, the most used first, and none that dead-ends.
+	// Keep every Way a Route guide takes, so each guide stays a full path. Fill the Hub up to 4 Ways
+	// with the others, and drop any that dead-end.
 	let kept = ways;
 	for (;;) {
 		const reach = new Set(gates);
@@ -185,12 +186,13 @@ export function buildTree(research: Research): Tree {
 				}
 			}
 		}
-		const next = hubs.flatMap((hub) =>
-			kept
+		const next = hubs.flatMap((hub) => {
+			const out = kept
 				.filter(({ way }) => way.from === hub && reach.has(way.to))
-				.sort((a, b) => b.used - a.used || a.way.key.localeCompare(b.way.key))
-				.slice(0, MAX_OPTIONS)
-		);
+				.sort((a, b) => b.used - a.used || a.way.key.localeCompare(b.way.key));
+			const taken = out.filter(({ used }) => used > 0).length;
+			return out.slice(0, Math.max(taken, MAX_OPTIONS));
+		});
 		if (next.length === kept.length) break;
 		kept = next;
 	}

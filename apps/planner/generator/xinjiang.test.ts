@@ -48,10 +48,11 @@ describe('the Xinjiang Region', () => {
 
 	it.each([
 		['south8', 10, 25],
-		['east8', 12, 13],
-		['ili8', 9, 19],
-		['north8', 11, 12],
-		['draft28', 35, 58]
+		['east8', 11, 14],
+		['ili8', 9.5, 19],
+		['north8', 11, 10],
+		['draft28', 40, 63],
+		['draft22', 36, 37]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);

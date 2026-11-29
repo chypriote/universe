@@ -94,12 +94,17 @@ const way = z.object({
 	places: z.array(id)
 });
 
-const decision = z.object({
-	key,
-	kind: z.enum(['stay', 'way']),
-	hub: id,
-	options: z.array(key).min(1).max(4, 'at most 4 Options per Decision')
-});
+const decision = z
+	.object({
+		key,
+		kind: z.enum(['stay', 'way']),
+		hub: id,
+		options: z.array(key).min(1)
+	})
+	.refine((d) => d.kind === 'way' || d.options.length <= 4, {
+		message: 'at most 4 Options per Stay Decision',
+		path: ['options']
+	});
 
 const tree = z.object({
 	gates: z.array(id).min(1),
