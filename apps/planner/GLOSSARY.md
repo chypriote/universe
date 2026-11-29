@@ -25,6 +25,9 @@ _Avoid_: Sight, attraction, activity
 A Place where the route can stop for the night. It can be rated. Without a Rating it adds nothing to the Score, and the route can still stop there. Same meaning as a Zhongguo City; the planner keeps its own data.
 _Avoid_: Town
 
+**Capital**:
+A City that is the capital of a province or a country, such as Lanzhou or Beijing. It is a fact on the Place, filled in with its name. Every Capital is a Hub and a Gate.
+
 **Area**:
 An optional part of a Region, for example South or Ili Valley in Xinjiang. A Place can belong to one Area. The map and the Tree use it.
 _Avoid_: Sub-region, zone
@@ -78,7 +81,22 @@ One answer to a Decision. It adds Half days and Places, and shows what it gains 
 _Avoid_: Choice, branch
 
 **Tree**:
-All Decisions of a Region. Only the Owner sees it, as a graphic tree in the admin panel.
+All Decisions of a Region. The generator builds it from the Route guides and Places; nobody draws it by hand. The Owner sees its Hubs and Ways as a graph in the admin panel.
+
+**Hub**:
+A City where the Tree asks Decisions. The generator finds Hubs itself: the start or end of a Route guide, a City where a Route guide sleeps two nights in a row, a City where Route guides split or join, or a Capital. There is no Hub switch.
+_Avoid_: Node, base
+
+**Stay**:
+The nights spent at one Hub, with the Places done from it. "How long?" offers Stays from one night up to all the Places around the Hub.
+
+**Way**:
+The route from one Hub to the next Hub, or back to the same Hub (a loop), with the Places on the way. It comes from a Route guide, or from a direct Transfer between two Capitals. "Which way?" offers the Ways out of a Hub.
+_Avoid_: Leg, stretch
+
+**Gate**:
+A Hub where a Visitor can arrive or leave: the start or end of a Route guide, or a Capital. The Visitor picks an arrival Gate and an exit Gate; the exit Gate limits the Ways to those that can still reach it.
+_Avoid_: Airport, entry
 
 **Saved trip**:
 Everything a Visitor keeps: Configuration, Ratings, chosen Options and Removed Places. It can be exported and imported as a file.
@@ -94,11 +112,11 @@ _Avoid_: Plan, route
 One day of an Itinerary, with its Places. A Day is two Half days.
 
 **Half day**:
-The unit of length the Visitor sees. A short Transfer or one or two visits take a Half day; a long Transfer takes a Day. An Itinerary shows its length in Days, with ".5" for a Half day.
+The unit of length the Visitor sees. Four hours of visit, or a short Transfer, take a Half day; a long Transfer takes a Day. An Itinerary shows its length in Days, with ".5" for a Half day.
 _Avoid_: Block, slot
 
 **Day trip**:
-A visit to one or more Places reached from a City and back to it the same day. It takes a whole Day.
+A visit to one or more Places reached from a City and back to it the same day. Its length is the way out, the visit and the way back, in Half days.
 _Avoid_: Excursion
 
 **Transfer**:
