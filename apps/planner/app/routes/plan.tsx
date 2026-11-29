@@ -20,6 +20,7 @@ import {
 	TripQuestions,
 	type Step
 } from '../components/Configuration';
+import { DebugState } from '../components/DebugState';
 import { Decision } from '../components/Decision';
 import { Frame } from '../components/Frame';
 import { ItineraryView } from '../components/Itinerary';
@@ -242,6 +243,9 @@ function Planner({ region }: { region: Region }) {
 					)}
 				</>
 			)}
+			<DebugState
+				state={{ step, decision: decision?.kind ?? null, complete: current.complete, trip }}
+			/>
 		</Frame>
 	);
 }
