@@ -165,7 +165,9 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 			}))
 		);
 		const missed = [...new Set(others.flatMap((o) => o.gained))].filter((p) => !mine.has(p));
+		// A Place this Option still reaches later is not missed.
 		const misses = missed
+			.filter((place) => !me.later.has(place))
 			.map((place) => ({
 				place,
 				rating: rated(place),
