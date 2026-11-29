@@ -9,6 +9,7 @@ import type {
 import { optionShape } from '../lib/route';
 import { nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
+import { FinishCard } from './FinishCard';
 import { OptionsMap, optionLetter } from './OptionsMap';
 import { Photo } from './Photo';
 import { RatingStar } from './RatingStar';
@@ -47,17 +48,29 @@ export function Decision(props: {
 				lang={lang}
 			/>
 			<div className="options">
-				{decision.options.map((option, index) => (
-					<Option
-						key={option.key}
-						region={region}
-						option={option}
-						index={index}
-						lang={lang}
-						marked={decision.previous === option.key}
-						onPick={() => onPick(option.key)}
-					/>
-				))}
+				{decision.options.map((option, index) =>
+					option.kind === 'finish' ? (
+						<FinishCard
+							key={option.key}
+							region={region}
+							trip={trip}
+							itinerary={itinerary}
+							hub={decision.hub}
+							lang={lang}
+							onPick={() => onPick(option.key)}
+						/>
+					) : (
+						<Option
+							key={option.key}
+							region={region}
+							option={option}
+							index={index}
+							lang={lang}
+							marked={decision.previous === option.key}
+							onPick={() => onPick(option.key)}
+						/>
+					)
+				)}
 			</div>
 		</>
 	);
@@ -65,7 +78,7 @@ export function Decision(props: {
 
 function Option(props: {
 	region: Region;
-	option: OptionView;
+	option: Exclude<OptionView, { kind: 'finish' }>;
 	index: number;
 	lang: Lang;
 	marked: boolean;
@@ -74,20 +87,6 @@ function Option(props: {
 	const { region, option, index, lang, marked, onPick } = props;
 	const { title, body } = textFor(region, option, lang);
 	const letter = optionLetter(index);
-	if (option.kind === 'finish')
-		return (
-			<article className="card option">
-				<div className="body">
-					<h3>{title}</h3>
-					<div className="foot">
-						<span className="muted" />
-						<button type="button" className="btn btn-primary" onClick={onPick}>
-							Finish
-						</button>
-					</div>
-				</div>
-			</article>
-		);
 	const place = (id: string) => nameOf(region, id, lang);
 	const shown = optionShape(region, option).places;
 	return (
