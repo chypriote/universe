@@ -289,3 +289,23 @@ export function pathOf(region: Region, guide: Guide): string[] {
 		throw new Error(`Route guide "${guide.id}" does not start and end at a Gate`);
 	return path;
 }
+
+/** The legs of the Tree with no Transfer row in the research: their time is a car estimate. */
+export function estimatedLegs(region: Region): { from: string; to: string; hours: number }[] {
+	const pairs = new Map<string, [string, string]>();
+	const add = (from: string, to: string) => pairs.set(`${from}>${to}`, [from, to]);
+	for (const stay of region.tree.stays)
+		for (const place of stay.places) {
+			add(stay.hub, place);
+			add(place, stay.hub);
+		}
+	for (const way of region.tree.ways) {
+		const chain = [way.from, ...way.places, way.to];
+		chain.forEach((place, at) => at > 0 && add(chain[at - 1], place));
+	}
+	return [...pairs.values()].flatMap(([from, to]) =>
+		bestTransfer(region.transfers, from, to)
+			? []
+			: [{ from, to, hours: transferOrEstimate(region.transfers, region.places, from, to)!.hours }]
+	);
+}
