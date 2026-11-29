@@ -1,0 +1,429 @@
+[
+	{
+		"from": "ahe",
+		"to": "altay",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "ahe",
+		"to": "hemu",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "altay",
+		"to": "hemu",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "altay",
+		"to": "ulungur",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "altay",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 9.5,
+		"source": "not checked"
+	},
+	{
+		"from": "aoyitake",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 3.0,
+		"source": "not checked"
+	},
+	{
+		"from": "aoyitake",
+		"to": "yarkand",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "aoyitake",
+		"to": "zepu",
+		"mode": "car",
+		"hours": 4.0,
+		"source": "not checked"
+	},
+	{
+		"from": "baihaba",
+		"to": "burqin",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "baihaba",
+		"to": "kanas",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "baisha",
+		"to": "karakul",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "baisha",
+		"to": "kashgar",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "baisha",
+		"to": "panlong",
+		"mode": "car",
+		"hours": 3.0,
+		"source": "not checked"
+	},
+	{
+		"from": "baisha",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "barkol",
+		"to": "hami",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "barkol",
+		"to": "yiwu",
+		"mode": "car",
+		"hours": 3.0,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "hemu",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "kanas",
+		"mode": "car",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "burqin",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 9.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dahaidao",
+		"to": "hami",
+		"mode": "car",
+		"hours": 4.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dahaidao",
+		"to": "hami-yardang",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dahaidao",
+		"to": "turpan",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dushanzi",
+		"to": "nalati",
+		"mode": "car",
+		"hours": 3.0,
+		"source": "not checked"
+	},
+	{
+		"from": "dushanzi",
+		"to": "sayram",
+		"mode": "car",
+		"hours": 6.5,
+		"source": "not checked"
+	},
+	{
+		"from": "dushanzi",
+		"to": "tangbula",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "dushanzi",
+		"to": "yining",
+		"mode": "car",
+		"hours": 6.5,
+		"source": "not checked"
+	},
+	{
+		"from": "flaming",
+		"to": "kumtag",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "flaming",
+		"to": "turpan",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "guozigou",
+		"to": "sayram",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "guozigou",
+		"to": "yining",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "hami",
+		"to": "hami-yardang",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "hami",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 10.5,
+		"source": "not checked"
+	},
+	{
+		"from": "hami",
+		"to": "urumqi",
+		"mode": "train",
+		"hours": 7.0,
+		"source": "not checked"
+	},
+	{
+		"from": "hami",
+		"to": "yiwu",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "hemu",
+		"to": "kanas",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kalajun",
+		"to": "tekes",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kalajun",
+		"to": "zhaosu",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "karakul",
+		"to": "muztagh",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "karakul",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "simuhana",
+		"mode": "car",
+		"hours": 4.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "yarkand",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "khunjerab",
+		"to": "panlong",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "khunjerab",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "kumtag",
+		"to": "turpan",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "muztagh",
+		"to": "tahman",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "muztagh",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "nalati",
+		"to": "tangbula",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "nalati",
+		"to": "tekes",
+		"mode": "car",
+		"hours": 4.0,
+		"source": "not checked"
+	},
+	{
+		"from": "panlong",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "qiongkushitai",
+		"to": "tekes",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "sayram",
+		"to": "yining",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "tahman",
+		"to": "tashkurgan",
+		"mode": "car",
+		"hours": 0.5,
+		"source": "not checked"
+	},
+	{
+		"from": "tekes",
+		"to": "zhaosu",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "turpan",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "turpan",
+		"to": "urumqi",
+		"mode": "train",
+		"hours": 2.5,
+		"source": "not checked"
+	},
+	{
+		"from": "ulungur",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 8.0,
+		"source": "not checked"
+	},
+	{
+		"from": "xiata",
+		"to": "yining",
+		"mode": "car",
+		"hours": 3.5,
+		"source": "not checked"
+	},
+	{
+		"from": "xiata",
+		"to": "zhaosu",
+		"mode": "car",
+		"hours": 1.5,
+		"source": "not checked"
+	},
+	{
+		"from": "yarkand",
+		"to": "zepu",
+		"mode": "car",
+		"hours": 1.0,
+		"source": "not checked"
+	},
+	{
+		"from": "yining",
+		"to": "zhaosu",
+		"mode": "car",
+		"hours": 2.0,
+		"source": "not checked"
+	},
+	{
+		"from": "altay",
+		"to": "urumqi",
+		"mode": "plane",
+		"hours": 2.0,
+		"source": "not checked"
+	}
+]

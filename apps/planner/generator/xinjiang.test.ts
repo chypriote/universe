@@ -1,0 +1,65 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { FINISH, answer, gatesKey, newTrip, parseRegion, view } from '@universe/planner-engine';
+import { generate, pathOf } from './generate';
+
+const dir = new URL('../regions/xinjiang/', import.meta.url);
+const read = (name: string) => JSON.parse(readFileSync(new URL(name, dir), 'utf8'));
+const region = parseRegion(read('region.json'));
+
+function walkGuide(id: string) {
+	const guide = region.guides.find((g) => g.id === id)!;
+	const keys = pathOf(region, guide);
+	const hub = (key: string) => region.tree.stays.find((s) => s.key === key)!.hub;
+	const answers = [gatesKey(hub(keys[0]), hub(keys[keys.length - 1])), ...keys, FINISH];
+	return view(
+		region,
+		answers.reduce((trip, key) => answer(region, trip, key), newTrip('xinjiang'))
+	);
+}
+
+describe('the Xinjiang Region', () => {
+	it('is what the generator builds from its research files', () => {
+		const built = generate({
+			...read('places.json'),
+			transfers: read('transfers.json'),
+			guides: read('guides.json'),
+			timing: read('timing.json'),
+			sources: read('sources.json')
+		});
+		expect(JSON.parse(JSON.stringify(built))).toEqual(read('region.json'));
+	});
+
+	it('makes every Route guide a full path in its Tree', () => {
+		expect(region.guides.length).toBeGreaterThan(0);
+		for (const guide of region.guides) expect(() => pathOf(region, guide), guide.id).not.toThrow();
+	});
+
+	it.each([
+		['south8', 10, 27],
+		['east8', 11, 15],
+		['ili8', 9, 19],
+		['north8', 11, 10]
+	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
+		const done = walkGuide(id);
+		expect(done.complete).toBe(true);
+		expect(done.itinerary.halfDays / 2).toBe(days);
+		expect(done.score).toBe(score);
+	});
+
+	it('gives every photo a credit and a file', () => {
+		const photos = region.places.flatMap((place) => place.photos);
+		expect(photos.length).toBeGreaterThan(0);
+		for (const photo of photos) {
+			expect(photo.credit).toMatch(/Unsplash|CC|Public/);
+			const file = new URL(`../../public${photo.url}`, dir);
+			expect(existsSync(file), photo.url).toBe(true);
+		}
+	});
+
+	it('is the only place that names Xinjiang: no engine code does', () => {
+		const src = new URL('../../../packages/planner-engine/src/', import.meta.url);
+		for (const name of readdirSync(src))
+			expect(readFileSync(new URL(name, src), 'utf8')).not.toMatch(/xinjiang/i);
+	});
+});

@@ -36,6 +36,9 @@ export function stateOf(region: Region, trip: Trip): State {
 		} else {
 			const way = index.ways.get(answer)!;
 			state.usedWays.add(answer);
+			// Coming back to a Hub gives its Stays again.
+			for (const stay of region.tree.stays)
+				if (stay.hub === way.to) state.usedStays.delete(stay.key);
 			state.emptyWay = way.places.length === 0;
 			state.hub = way.to;
 			state.stage = 'stay';
