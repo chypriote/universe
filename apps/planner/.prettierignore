@@ -1,1 +1,6 @@
 *.md
+build
+.react-router
+worker-configuration.d.ts
+regions
+public
