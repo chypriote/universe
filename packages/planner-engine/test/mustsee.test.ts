@@ -15,7 +15,10 @@ import {
 } from '../src';
 import regionFile from './toy/region.json';
 
-const region = parseRegion(regionFile);
+// The Canyon, only in the longer Stay at the Inland town, as a Famous sight.
+const file = structuredClone(regionFile);
+file.places.find((place) => place.id === 'canyon')!.famous = true;
+const region = parseRegion(file);
 const walk = (answers: string[], trip: Trip) =>
 	answers.reduce((current, key) => answer(region, current, key), trip);
 const keys = (trip: Trip) => {
@@ -29,7 +32,7 @@ describe('Must-sees while planning', () => {
 	it('offers only the Stays that keep a Must-see', () => {
 		const trip = walk(
 			[gatesKey('harbor', 'peak-city'), 'stay.harbor.1', 'way.harbor.inland-town.g2'],
-			mustSee('salt-lake')
+			mustSee('canyon')
 		);
 		expect(keys(trip)).toEqual(['stay.inland-town.3']);
 	});
@@ -54,7 +57,7 @@ describe('Must-sees while planning', () => {
 			],
 			newTrip('toy')
 		);
-		const trip = configure(region, late, { famous: { 'salt-lake': 'must' } });
+		const trip = configure(region, late, { famous: { canyon: 'must' } });
 		expect(keys(trip)).toContain(FINISH);
 	});
 });
@@ -72,16 +75,16 @@ describe('Must-sees in Fixes', () => {
 
 	it('gives a Fix that adds a missed Must-see', () => {
 		const trip = configure(region, walk(SHORT, newTrip('toy')), {
-			famous: { 'salt-lake': 'must' }
+			famous: { canyon: 'must' }
 		});
 		expect(fixes(region, trip)).toContainEqual(
-			expect.objectContaining({ kind: 'add', place: 'salt-lake' })
+			expect.objectContaining({ kind: 'add', place: 'canyon' })
 		);
 	});
 
 	it('says which Fix skips a Must-see, and records it in the Saved trip', () => {
 		const trip = configure(region, walk(SHORT, mustSee('lighthouse')), {
-			tripLength: { min: 1, max: 5 }
+			tripLength: { min: 1, max: 4 }
 		});
 		const fix = fixes(region, trip).find((f) => f.kind === 'remove' && f.place === 'lighthouse');
 		expect(fix?.skipsMustSee).toEqual(['lighthouse']);

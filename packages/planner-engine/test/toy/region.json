@@ -608,28 +608,28 @@
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
 				"nights": 1,
-				"places": []
+				"places": ["salt-lake"]
 			},
 			{
 				"key": "stay.inland-town.3",
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
 				"nights": 3,
-				"places": ["canyon", "salt-lake"]
+				"places": ["salt-lake", "canyon"]
 			},
 			{
 				"key": "stay.peak-city.1",
 				"textKey": "stay.peak-city",
 				"hub": "peak-city",
 				"nights": 1,
-				"places": ["glass-temple"]
+				"places": ["night-bazaar"]
 			},
 			{
 				"key": "stay.peak-city.2",
 				"textKey": "stay.peak-city",
 				"hub": "peak-city",
 				"nights": 2,
-				"places": ["glass-temple", "night-bazaar"]
+				"places": ["night-bazaar", "glass-temple"]
 			}
 		],
 		"ways": [

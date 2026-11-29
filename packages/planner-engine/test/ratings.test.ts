@@ -9,6 +9,7 @@ import {
 	parseRegion,
 	rate,
 	ratingOf,
+	remove,
 	view,
 	type Trip
 } from '../src';
@@ -22,8 +23,8 @@ function walk(answers: string[], trip: Trip = newTrip('toy'), toy = region) {
 
 const AT_HARBOR = [gatesKey('harbor', 'peak-city'), 'stay.harbor.1'];
 
-function options(trip: Trip) {
-	const { decision } = view(region, trip);
+function options(trip: Trip, toy = region) {
+	const { decision } = view(toy, trip);
 	if (!decision || decision.kind === 'gates') throw new Error('no options');
 	return Object.fromEntries(decision.options.map((option) => [option.key, option]));
 }
@@ -100,27 +101,23 @@ describe('Score', () => {
 	];
 
 	it('adds the Ratings of the Places seen', () => {
-		expect(view(region, walk(PATH)).score).toBe(14);
-		expect(view(region, rate(region, walk(PATH), 'cliff-path', 1)).score).toBe(11);
+		expect(view(region, walk(PATH)).score).toBe(16);
+		expect(view(region, rate(region, walk(PATH), 'cliff-path', 1)).score).toBe(13);
 	});
 
+	// Peak city, then 11 h of car to a Harbor that is not rated and not visited: one long Day.
+	const long = remove(
+		region,
+		walk([gatesKey('peak-city', 'harbor'), 'stay.peak-city.1', 'way.peak-city.harbor.direct']),
+		'night-bazaar'
+	);
+
 	it('takes a long Day off: 3 by road, minus 1 per Place on it', () => {
-		const long = walk([
-			gatesKey('peak-city', 'harbor'),
-			'stay.peak-city.1',
-			'way.peak-city.harbor.direct'
-		]);
-		// glass-temple 3 + peak-city 0, then 11 h of car (a whole Day) to a Harbor that is not rated
-		expect(view(region, long).score).toBe(3 - 2);
+		expect(view(region, long).score).toBe(0 - (3 - 2));
 	});
 
 	it('takes nothing off when the long Day passes a Place rated 4', () => {
-		const long = walk([
-			gatesKey('peak-city', 'harbor'),
-			'stay.peak-city.1',
-			'way.peak-city.harbor.direct'
-		]);
-		expect(view(region, rate(region, long, 'harbor', 4)).score).toBe(3);
+		expect(view(region, rate(region, long, 'harbor', 4)).score).toBe(0);
 	});
 
 	describe('a Day filled by two Transfers around a Place', () => {
@@ -167,7 +164,8 @@ describe('Option values', () => {
 		expect(long.gains.map((gain) => gain.place)).toEqual(['cliff-path', 'fishing-village']);
 		expect(long.gains[0]).toMatchObject({ rating: 4, note: 'later' });
 		expect(long.days).toBe(1.5);
-		expect(long.scoreChange).toBe(4);
+		// cliff-path 4, minus 1 for the Day of road through Fishing village
+		expect(long.scoreChange).toBe(3);
 		const short = choices['way.harbor.inland-town.g2'];
 		if (short.kind === 'finish') throw new Error('unexpected');
 		expect(short.misses.map((miss) => [miss.place, miss.note])).toEqual([
@@ -183,26 +181,33 @@ describe('Option values', () => {
 		const short = choices['stay.inland-town.1'];
 		if (short.kind === 'finish') throw new Error('unexpected');
 		expect(short.misses.map((miss) => [miss.place, miss.note])).toEqual([
-			['canyon', 'last-chance'],
-			['salt-lake', 'last-chance']
+			['canyon', 'last-chance']
 		]);
 		const long = choices['stay.inland-town.3'];
 		if (long.kind === 'finish') throw new Error('unexpected');
-		expect(long.gains.map((gain) => gain.place)).toEqual(['canyon', 'salt-lake', 'inland-town']);
+		expect(long.gains.map((gain) => gain.place)).toEqual(['salt-lake', 'canyon', 'inland-town']);
 	});
 
 	it('gives the shortest full trip after the Option', () => {
 		const choices = options(walk(AT_HARBOR));
-		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 2.5 });
-		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 5.5 });
+		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 2 });
+		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 5 });
 	});
 
 	it('says an Option loses a Must-see when no Option can keep it', () => {
-		const stayed = walk([...AT_HARBOR, 'way.harbor.inland-town.g2', 'stay.inland-town.1']);
-		const trip = configure(region, stayed, { famous: { 'salt-lake': 'must' } });
-		const only = options(trip)['way.inland-town.peak-city.g1'];
+		// The Canyon, only in the longer Stay, as a Famous sight.
+		const file = structuredClone(regionFile);
+		file.places.find((place) => place.id === 'canyon')!.famous = true;
+		const toy = parseRegion(file);
+		const stayed = walk(
+			[...AT_HARBOR, 'way.harbor.inland-town.g2', 'stay.inland-town.1'],
+			newTrip('toy'),
+			toy
+		);
+		const trip = configure(toy, stayed, { famous: { canyon: 'must' } });
+		const only = options(trip, toy)['way.inland-town.peak-city.g1'];
 		if (only.kind === 'finish') throw new Error('unexpected');
-		expect(only.losesMustSee).toEqual(['salt-lake']);
+		expect(only.losesMustSee).toEqual(['canyon']);
 	});
 
 	it('warns when the Itinerary keeps an Excluded Famous sight', () => {

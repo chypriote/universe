@@ -2,6 +2,7 @@ import { daysOf, itineraryOf, type Itinerary } from './itinerary';
 import { ratingOf } from './rating';
 import { scoreOf } from './score';
 import { flagsOf } from './timing';
+import { HALF_DAY_HOURS } from './time';
 import { transferOrEstimate } from './transfers';
 import type { Region, Way } from './schema';
 import { FINISH, laterPlaces, offered, stageOf, stateOf } from './state';
@@ -65,8 +66,9 @@ function halfDaysToExit(region: Region, exit: string): Map<string, number> {
 				at === 0
 					? sum
 					: sum +
-						(transferOrEstimate(region.transfers, region.places, chain[at - 1], place)?.halfDays ??
-							0),
+						(transferOrEstimate(region.transfers, region.places, chain[at - 1], place)?.hours ??
+							0) /
+							HALF_DAY_HOURS,
 			0
 		);
 	const found = new Map([[exit, 0]]);
@@ -129,7 +131,7 @@ export function completeTrip(region: Region, from: Trip): Trip | undefined {
 		const at = [
 			stage,
 			state.hub,
-			itinerary.halfDays % 2,
+			(itinerary.hours % HALF_DAY_HOURS).toFixed(2),
 			[...state.usedWays].sort(),
 			[...state.usedStays].sort(),
 			[...state.stayedHubs].sort(),

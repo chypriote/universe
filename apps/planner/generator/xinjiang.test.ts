@@ -68,13 +68,13 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['south8', 10, 21],
-		['east8', 11, 11],
-		['ili8', 9.5, 18],
-		['north8', 8, 13],
-		['draft28', 37, 58],
-		['draft22', 33, 37],
-		['own22', 29.5, 31]
+		['south8', 8.5, 20],
+		['east8', 8, 13],
+		['ili8', 8.5, 18],
+		['north8', 7, 18],
+		['draft28', 27.5, 64],
+		['draft22', 26, 44],
+		['own22', 22, 43]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);
@@ -87,7 +87,7 @@ describe('the Xinjiang Region', () => {
 			gatesKey('kashgar', 'kashgar'),
 			'stay.kashgar.1',
 			'way.kashgar.tashkurgan.south8',
-			'stay.tashkurgan.5'
+			'stay.tashkurgan.4'
 		].reduce(
 			(t, key) => answer(region, t, key),
 			configure(region, newTrip('xinjiang'), { tripLength: { min: 0, max: 60 } })
@@ -102,7 +102,7 @@ describe('the Xinjiang Region', () => {
 			gatesKey('kashgar', 'kashgar'),
 			'stay.kashgar.2',
 			'way.kashgar.tashkurgan.south8',
-			'stay.tashkurgan.5',
+			'stay.tashkurgan.4',
 			'way.tashkurgan.kashgar.south8.aoyitake'
 		].reduce(
 			(t, key) => answer(region, t, key),
@@ -117,7 +117,7 @@ describe('the Xinjiang Region', () => {
 			gatesKey('kashgar', 'kashgar'),
 			'stay.kashgar.2',
 			'way.kashgar.tashkurgan.south8',
-			'stay.tashkurgan.5',
+			'stay.tashkurgan.4',
 			'way.tashkurgan.kashgar.south8.aoyitake'
 		].reduce(
 			(t, key) => answer(region, t, key),
@@ -166,7 +166,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
 		const trip = walkKeys([
 			gatesKey('urumqi', 'yining'),
-			'stay.urumqi.8',
+			'stay.urumqi.7',
 			'way.urumqi.turpan.east8',
 			'stay.turpan.1',
 			'way.turpan.urumqi.draft28'
@@ -187,8 +187,8 @@ describe('walking the Xinjiang Tree', () => {
 		const done = rate(
 			region,
 			walkKeys([gatesKey(hub(keys[0]), hub(keys[keys.length - 1])), ...keys, FINISH], {
-				min: 21,
-				max: 28
+				min: 15,
+				max: 20
 			}),
 			'wucaitan',
 			4

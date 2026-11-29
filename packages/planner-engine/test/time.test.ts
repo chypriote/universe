@@ -1,39 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import {
-	baseRating,
-	bestTransfer,
-	pack,
-	parseResearch,
-	transferHalfDays,
-	visitHalfDays
-} from '../src';
+import { baseRating, bestTransfer, halfDaysOf, parseResearch } from '../src';
 import { toyResearch } from './toy';
 
 describe('Half days', () => {
-	it('counts car, train and plane Transfers by their own thresholds', () => {
-		expect([1.5, 1.6, 4, 4.1].map((h) => transferHalfDays('car', h))).toEqual([0, 1, 1, 2]);
-		expect([0.5, 3, 3.1].map((h) => transferHalfDays('train', h))).toEqual([1, 1, 2]);
-		expect([3, 3.5].map((h) => transferHalfDays('plane', h))).toEqual([1, 2]);
-	});
-
-	it('counts four hours of visit as one Half day', () => {
-		expect([0, 1, 4, 4.5, 8].map(visitHalfDays)).toEqual([0, 1, 1, 2, 2]);
-	});
-
-	it('starts a full Day in a morning and leaves a lone Half day free', () => {
-		expect(pack([1, 1, 2])).toEqual({ starts: [0, 1, 2], end: 4 });
-		expect(pack([1, 2])).toEqual({ starts: [0, 2], end: 4 });
-		expect(pack([2, 1])).toEqual({ starts: [0, 2], end: 3 });
+	it('counts four hours as one Half day, rounded up', () => {
+		expect([0, 1, 4, 4.5, 8, 11.5].map(halfDaysOf)).toEqual([0, 1, 1, 2, 2, 3]);
 	});
 });
 
 describe('bestTransfer', () => {
 	const research = parseResearch(toyResearch);
 
-	it('takes the quickest mode in Half days', () => {
+	it('takes the quickest mode', () => {
 		expect(bestTransfer(research.transfers, 'harbor', 'inland-town')).toMatchObject({
 			mode: 'train',
-			halfDays: 1
+			hours: 3
 		});
 	});
 

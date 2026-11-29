@@ -1,12 +1,11 @@
 import { transferOrEstimate, type Leg } from './transfers';
-import { pack, visitHalfDays } from './time';
+import { DAY_HOURS, halfDaysOf } from './time';
 import { addDays } from './timing';
 import type { Region } from './schema';
 import { GATES_SEPARATOR, type Trip } from './trip';
 import { indexOf } from './tree';
 
-export type Item =
-	({ kind: 'transfer' } & Leg) | { kind: 'visit'; place: string; halfDays: number };
+export type Item = ({ kind: 'transfer' } & Leg) | { kind: 'visit'; place: string; hours: number };
 
 export type Segment = {
 	kind: 'stay' | 'way';
@@ -28,7 +27,9 @@ export type DayPlan = {
 
 export type Itinerary = {
 	segments: Segment[];
-	/** Length in Half days; the Visitor sees `halfDays / 2` Days. */
+	/** Hours of visits and Transfers. */
+	hours: number;
+	/** Length in Half days, the hours rounded up once; the Visitor sees `halfDays / 2` Days. */
 	halfDays: number;
 	days: DayPlan[];
 	/** Places seen, in route order. */
@@ -38,6 +39,8 @@ export type Itinerary = {
 };
 
 export const daysOf = (halfDays: number) => halfDays / 2;
+
+const EPSILON = 1e-9;
 
 function stayItems(
 	region: Region,
@@ -50,7 +53,7 @@ function stayItems(
 	const items: Item[] = [];
 	const visit = (place: string) => {
 		seen.add(place);
-		items.push({ kind: 'visit', place, halfDays: visitHalfDays(index.place(place).durationHours) });
+		items.push({ kind: 'visit', place, hours: index.place(place).durationHours });
 	};
 	if (!seen.has(hub) && !removed.has(hub)) visit(hub);
 	for (const place of places) {
@@ -75,11 +78,7 @@ function wayItems(
 		items.push({ kind: 'transfer', ...leg(region, chain[at - 1], place) });
 		if (at < chain.length - 1 && !seen.has(place) && !removed.has(place)) {
 			seen.add(place);
-			items.push({
-				kind: 'visit',
-				place,
-				halfDays: visitHalfDays(index.place(place).durationHours)
-			});
+			items.push({ kind: 'visit', place, hours: index.place(place).durationHours });
 		}
 	});
 	return items;
@@ -91,7 +90,7 @@ function leg(region: Region, from: string, to: string): Leg {
 	return found;
 }
 
-/** Lay the answered Stays and Ways out as Days. Half days go end to end in route order. */
+/** Lay the answered Stays and Ways out as Days: their hours fill each Day in route order. */
 export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	const index = indexOf(region);
 	const seen = new Set<string>();
@@ -122,10 +121,16 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 		}
 	}
 	const items = segments.flatMap((segment) => segment.items);
-	const { starts, end } = pack(items.map((item) => item.halfDays));
+	const starts: number[] = [];
+	let hours = 0;
+	for (const item of items) {
+		starts.push(hours);
+		hours += item.hours;
+	}
+	const halfDays = halfDaysOf(hours);
 
 	const start = trip.answers[0]?.split(GATES_SEPARATOR)[0] ?? '';
-	const days: DayPlan[] = Array.from({ length: Math.ceil(end / 2) }, (_, n) => ({
+	const days: DayPlan[] = Array.from({ length: Math.ceil(halfDays / 2) }, (_, n) => ({
 		number: n + 1,
 		items: [],
 		places: [],
@@ -136,16 +141,16 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	let at = start;
 	items.forEach((item, i) => {
 		// An item with no length belongs to the Day it follows.
-		const slot = items[i].halfDays === 0 ? Math.max(starts[i] - 1, 0) : starts[i];
-		const day = days[Math.min(Math.floor(slot / 2), days.length - 1)];
+		const slot = item.hours === 0 ? starts[i] - EPSILON : starts[i] + EPSILON;
+		const day = days[Math.max(0, Math.min(Math.floor(slot / DAY_HOURS), days.length - 1))];
 		day.items.push(item);
 		if (item.kind === 'visit') day.places.push(item.place);
 		else at = item.to;
-		ends.push({ slot: starts[i] + item.halfDays, at });
+		ends.push({ slot: starts[i] + item.hours, at });
 	});
 	for (const day of days) {
-		const done = ends.filter((e) => e.slot <= day.number * 2).at(-1);
+		const done = ends.filter((e) => e.slot <= day.number * DAY_HOURS + EPSILON).at(-1);
 		day.sleeps = done?.at ?? start;
 	}
-	return { segments, halfDays: end, days, places: [...seen], hub };
+	return { segments, hours, halfDays, days, places: [...seen], hub };
 }

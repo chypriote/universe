@@ -34,7 +34,7 @@ describe('generate', () => {
 		expect(pathOf(toy, toyResearch.guides[0])).toEqual([
 			'stay.harbor.1',
 			'way.harbor.inland-town.g1',
-			'stay.inland-town.3',
+			'stay.inland-town.1',
 			'way.inland-town.peak-city.g1',
 			'stay.peak-city.2'
 		]);
