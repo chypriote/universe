@@ -8,9 +8,13 @@ const read = (name: string) =>
 	JSON.parse(readFileSync(new URL(`../regions/xinjiang/${name}`, import.meta.url), 'utf8'));
 const region = parseRegion(read('region.json'));
 
+// The same search runs in several tests, so it runs once.
+let found: ReturnType<typeof bestRoutes> | undefined;
+const baseRoutes = () => (found ??= bestRoutes(region, { cap: 300 }));
+
 describe('bestRoutes', () => {
 	it('gives at most 5 Itineraries, best Score first, the fewest Days on a tie', () => {
-		const results = bestRoutes(region, { cap: 300 });
+		const results = baseRoutes();
 		expect(results.length).toBeGreaterThan(0);
 		expect(results.length).toBeLessThanOrEqual(5);
 		for (let i = 1; i < results.length; i++) {
@@ -20,7 +24,7 @@ describe('bestRoutes', () => {
 	});
 
 	it('scores each Itinerary with the engine', () => {
-		for (const result of bestRoutes(region, { cap: 300 })) {
+		for (const result of baseRoutes()) {
 			const shown = view(region, result.trip);
 			expect(shown.score).toBe(result.score);
 			expect(shown.itinerary.halfDays / 2).toBe(result.days);
@@ -29,7 +33,7 @@ describe('bestRoutes', () => {
 
 	it('keeps to the Days range', () => {
 		// The first paths of a big Region have no fixed length, so take the range from one of them.
-		const [any] = bestRoutes(region, { cap: 300 });
+		const [any] = baseRoutes();
 		const [min, max] = [any.days - 1, any.days + 1];
 		const results = bestRoutes(region, { cap: 300, days: { min, max } });
 		expect(results.length).toBeGreaterThan(0);
@@ -50,7 +54,7 @@ describe('bestRoutes', () => {
 	});
 
 	it('shows the Best period without a start date, and drops a Closed Place with one', () => {
-		for (const result of bestRoutes(region, { cap: 300 })) expect(result.best).toBeDefined();
+		for (const result of baseRoutes()) expect(result.best).toBeDefined();
 		const dated = (startDate: string): Trip => ({
 			regionId: region.id,
 			configuration: { interests: [], famous: {}, startDate },
@@ -69,7 +73,7 @@ describe('bestRoutes', () => {
 	});
 
 	it('uses the Ratings of a Saved trip', () => {
-		const high = bestRoutes(region, { cap: 300 })[0];
+		const high = baseRoutes()[0];
 		const place = high.itinerary.places.find(
 			(id) => !region.places.find((p) => p.id === id)!.city
 		)!;
@@ -81,7 +85,7 @@ describe('bestRoutes', () => {
 	});
 
 	it('writes Saved trip files the planner reads back', () => {
-		for (const result of bestRoutes(region, { cap: 300 })) {
+		for (const result of baseRoutes()) {
 			const back = parseTrip(region, serialize(result.trip));
 			expect(back.stoppedAt).toBeUndefined();
 			expect(back.trip.answers).toEqual(result.trip.answers);
@@ -89,7 +93,7 @@ describe('bestRoutes', () => {
 	});
 
 	it('prints the best one as a Route guide entry that the generator accepts', () => {
-		const [best] = bestRoutes(region, { cap: 300 });
+		const [best] = baseRoutes();
 		const entry = guideEntry(region, best, 'best-test');
 		const research = {
 			...read('places.json'),
