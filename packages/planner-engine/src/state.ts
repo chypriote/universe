@@ -104,17 +104,90 @@ export function stageOf(region: Region, state: State): Stage {
 }
 
 /**
- * The answers a Saved trip or a Route guide may give: the offered ones, plus the Stays that are not
- * asked at a Hub already stayed in, so that every Route guide stays a full path.
+ * The answers a Saved trip or a Route guide may give: the offered ones, also those that skip a
+ * Must-see, plus the Stays that are not asked at a Hub already stayed in, so that every Route guide
+ * stays a full path.
  */
 export function accepted(region: Region, trip: Trip): string[] {
 	const state = stateOf(region, trip);
 	const hidden = state.stage === 'stay' ? openStays(region, state) : [];
-	return [...new Set([...offered(region, trip), ...hidden])];
+	return [...new Set([...choices(region, trip), ...hidden])];
+}
+
+/** The Places a route can still visit after this trip on its way to the exit Gate, without coming back to a Hub it stayed at. */
+export function laterPlaces(region: Region, trip: Trip): Set<string> {
+	const index = indexOf(region);
+	const state = stateOf(region, trip);
+	const found = new Set<string>();
+	const done = new Set<string>();
+	const stayed = new Set([...state.usedStays].map((key) => index.stays.get(key)!.hub));
+	const queue: [string, boolean][] = [[state.hub, state.stage !== 'way']];
+	for (const [hub, withStays] of queue) {
+		if (done.has(`${hub}:${withStays}`)) continue;
+		done.add(`${hub}:${withStays}`);
+		if (withStays) {
+			found.add(hub);
+			for (const stay of region.tree.stays)
+				if (stay.hub === hub) stay.places.forEach((p) => found.add(p));
+		}
+		for (const key of index.decision('way', hub)?.options ?? []) {
+			const way = index.ways.get(key)!;
+			if (
+				state.usedWays.has(key) ||
+				stayed.has(way.to) ||
+				!canReach(region, way.to, state.exit, new Set([...state.usedWays, key]))
+			)
+				continue;
+			way.places.forEach((p) => found.add(p));
+			queue.push([way.to, true]);
+		}
+	}
+	for (const place of trip.removed) found.delete(place);
+	return found;
+}
+
+/** Must-sees the Visitor did not remove and the route has not seen yet. */
+function mustSeesLeft(trip: Trip, seen: string[]): string[] {
+	return Object.entries(trip.configuration.famous)
+		.filter(
+			([place, kind]) => kind === 'must' && !seen.includes(place) && !trip.removed.includes(place)
+		)
+		.map(([place]) => place);
+}
+
+/**
+ * While planning, an Option never gives up a Must-see that the route can still reach, and Finish
+ * waits until none is left. Only a Fix at the end may skip one.
+ */
+function keepMustSees(region: Region, trip: Trip, keys: string[]): string[] {
+	const must = mustSeesLeft(trip, itineraryOf(region, trip).places);
+	if (must.length === 0) return keys;
+	const index = indexOf(region);
+	const now = laterPlaces(region, trip);
+	const reachable = must.filter((place) => now.has(place));
+	if (reachable.length === 0) return keys;
+	const kept = keys.filter((key) => {
+		if (key === FINISH) return false;
+		const next = { ...trip, answers: [...trip.answers, key], later: [] };
+		const stay = index.stays.get(key);
+		const way = index.ways.get(key);
+		const gained = new Set([
+			...laterPlaces(region, next),
+			...(stay ? [stay.hub, ...stay.places] : []),
+			...(way ? [...way.places, way.to] : [])
+		]);
+		return reachable.every((place) => gained.has(place));
+	});
+	return kept.length > 0 ? kept : keys;
 }
 
 /** The answers the current Decision offers. */
 export function offered(region: Region, trip: Trip): string[] {
+	return keepMustSees(region, trip, choices(region, trip));
+}
+
+/** The answers the current Decision offers, before the Must-see rule. */
+function choices(region: Region, trip: Trip): string[] {
 	const state = stateOf(region, trip);
 	const stage = stageOf(region, state);
 	if (stage === 'gates') {

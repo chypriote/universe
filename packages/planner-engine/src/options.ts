@@ -4,7 +4,7 @@ import { scoreOf } from './score';
 import { flagsOf } from './timing';
 import { transferOrEstimate } from './transfers';
 import type { Region, Way } from './schema';
-import { FINISH, canReach, offered, stageOf, stateOf } from './state';
+import { FINISH, laterPlaces, offered, stageOf, stateOf } from './state';
 import { indexOf } from './tree';
 import type { Trip } from './trip';
 
@@ -42,38 +42,6 @@ const CAP = 20000;
 
 export function push(trip: Trip, key: string): Trip {
 	return { ...trip, answers: [...trip.answers, key], later: [] };
-}
-
-/** The Places a route can still visit after this trip on its way to the exit Gate, without coming back to a Hub it stayed at. */
-function laterPlaces(region: Region, trip: Trip): Set<string> {
-	const index = indexOf(region);
-	const state = stateOf(region, trip);
-	const found = new Set<string>();
-	const done = new Set<string>();
-	const stayed = new Set([...state.usedStays].map((key) => index.stays.get(key)!.hub));
-	const queue: [string, boolean][] = [[state.hub, state.stage !== 'way']];
-	for (const [hub, withStays] of queue) {
-		if (done.has(`${hub}:${withStays}`)) continue;
-		done.add(`${hub}:${withStays}`);
-		if (withStays) {
-			found.add(hub);
-			for (const stay of region.tree.stays)
-				if (stay.hub === hub) stay.places.forEach((p) => found.add(p));
-		}
-		for (const key of index.decision('way', hub)?.options ?? []) {
-			const way = index.ways.get(key)!;
-			if (
-				state.usedWays.has(key) ||
-				stayed.has(way.to) ||
-				!canReach(region, way.to, state.exit, new Set([...state.usedWays, key]))
-			)
-				continue;
-			way.places.forEach((p) => found.add(p));
-			queue.push([way.to, true]);
-		}
-	}
-	for (const place of trip.removed) found.delete(place);
-	return found;
 }
 
 const exitCache = new WeakMap<Region, Map<string, Map<string, number>>>();

@@ -17,6 +17,7 @@ import {
 	itemLine,
 	nameOf,
 	pick,
+	warningText,
 	type Lang
 } from '../lib/texts';
 import { Photo } from './Photo';
@@ -78,7 +79,7 @@ export function ItineraryView(props: {
 			</div>
 			{view.warnings.map((warning) => (
 				<p key={warning.place} role="alert" className="notice">
-					You excluded {name(warning.place)}, but this trip keeps it.
+					{warningText(region, trip, warning, lang)}
 				</p>
 			))}
 			{view.bestPeriod && (
@@ -157,6 +158,11 @@ export function ItineraryView(props: {
 								{fix.lost.length > 0 && ` Loses ${fix.lost.map(name).join(', ')}.`}
 								{fix.changed > 0 && ` ${plural(fix.changed, 'Decision')} changed.`}
 							</span>
+							{fix.skipsMustSee.length > 0 && (
+								<p role="alert" className="notice">
+									Skips a must see: {fix.skipsMustSee.map(name).join(', ')}
+								</p>
+							)}
 							<div className="row">
 								<button
 									type="button"

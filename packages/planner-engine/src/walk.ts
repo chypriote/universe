@@ -2,6 +2,7 @@ import { itineraryOf, type Itinerary } from './itinerary';
 import { optionViews, type OptionView } from './options';
 import { scoreOf } from './score';
 import { bestPeriod, flagsOf, type BestPeriod, type Flag } from './timing';
+import type { FixKind } from './fixes';
 import { accepted, stageOf, stateOf } from './state';
 import type { Region } from './schema';
 import { indexOf } from './tree';
@@ -34,8 +35,13 @@ export type View = {
 	flags: Flag[];
 	/** Without a start date, at the end of the Tree: the start dates that suit the Itinerary best. */
 	bestPeriod?: BestPeriod;
-	/** Famous sights the Visitor excluded that the Itinerary keeps. */
-	warnings: { kind: 'excluded'; place: string }[];
+	/**
+	 * Famous sights the Visitor excluded that the Itinerary keeps, and, at the end, Must-sees it
+	 * leaves out, with the kind of Fix that skipped each one (none when the route could not reach it).
+	 */
+	warnings: (
+		{ kind: 'excluded'; place: string } | { kind: 'must-see'; place: string; fix?: FixKind }
+	)[];
 	/** The answers so far, to go back to: `goBack(region, trip, step)`. */
 	history: { step: number; answer: string }[];
 };
@@ -57,7 +63,16 @@ export function view(region: Region, trip: Trip): View {
 	};
 	if (stage === 'done') {
 		const period = trip.configuration.startDate ? undefined : bestPeriod(region, itinerary);
-		return { complete: true, decision: null, ...common, bestPeriod: period };
+		const missed = Object.entries(trip.configuration.famous)
+			.filter(([place, kind]) => kind === 'must' && !itinerary.places.includes(place))
+			.map(([place]) => ({ kind: 'must-see' as const, place, fix: trip.skipped[place] }));
+		return {
+			complete: true,
+			decision: null,
+			...common,
+			warnings: [...common.warnings, ...missed],
+			bestPeriod: period
+		};
 	}
 	if (stage === 'gates') {
 		const { gates } = region.tree;
@@ -139,6 +154,7 @@ export function parseTrip(region: Region, file: string | unknown): Replay {
 		ratings: data.ratings,
 		answers: [],
 		later: [...gates, ...data.choices],
-		removed: data.removed
+		removed: data.removed,
+		skipped: data.skipped
 	});
 }

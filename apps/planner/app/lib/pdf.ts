@@ -2,7 +2,7 @@ import { formatDate, formatDayMonth } from '@universe/universe/format';
 import type { Region, Trip, View } from '@universe/planner-engine';
 import { LEG_STYLE, routeOf, type LatLng, type MapLeg } from './route';
 import { coverOf } from './places';
-import { dayDate, nameOf, pick, type Lang } from './texts';
+import { dayDate, nameOf, pick, warningText, type Lang } from './texts';
 
 /** A Place name in the chosen language, and in the other one when it differs. */
 type Names = { name: string; other: string };
@@ -48,9 +48,7 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 	const { itinerary } = view;
 	const { legs, nights, places } = routeOf(region, itinerary, trip);
 	const slept = new Set(nights.map((stop) => stop.place));
-	const notes = [
-		...view.warnings.map((w) => `You excluded ${name(w.place)}, but this trip keeps it.`)
-	];
+	const notes = [...view.warnings.map((w) => warningText(region, trip, w, lang))];
 	if (view.bestPeriod)
 		notes.push(
 			`Best period to start: ${view.bestPeriod.from} to ${view.bestPeriod.to}.` +

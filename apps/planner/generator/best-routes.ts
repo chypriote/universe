@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { parseRegion, parseTrip, serialize } from '@universe/planner-engine';
+import { newTrip, parseRegion, parseTrip, serialize } from '@universe/planner-engine';
 import { bestRoutes, guideEntry } from './best';
 
 const { values } = parseArgs({
@@ -33,14 +33,7 @@ if (values.start) {
 		console.error(`--start is YYYY-MM-DD.\n${usage}`);
 		process.exit(1);
 	}
-	const base = from ?? {
-		regionId: region.id,
-		configuration: { interests: [], famous: {} },
-		ratings: {},
-		answers: [],
-		later: [],
-		removed: []
-	};
+	const base = from ?? newTrip(region.id);
 	from = { ...base, configuration: { ...base.configuration, startDate: values.start } };
 }
 

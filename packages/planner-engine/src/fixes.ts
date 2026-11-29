@@ -25,6 +25,8 @@ export type Fix = {
 	changed: number;
 	/** Rating points gained, or lost for `shorter` and `remove`. */
 	points: number;
+	/** Must-sees the Itinerary had and the Fix leaves out. */
+	skipsMustSee: string[];
 	/** `add` with a Trip length: it fits in the Days left. */
 	fits?: boolean;
 	before: Itinerary;
@@ -78,9 +80,11 @@ function describe(
 		kind === 'shorter' || kind === 'remove'
 			? worth(region, trip, lost)
 			: worth(region, trip, gained);
+	const must = (id: string) => trip.configuration.famous[id] === 'must';
 	return {
 		kind,
 		place,
+		skipsMustSee: lost.filter(must),
 		answers: candidate.answers,
 		removed: candidate.removed,
 		picked: candidate.picked,
@@ -129,13 +133,16 @@ export function fixes(region: Region, trip: Trip): Fix[] {
 	const make = (kind: FixKind, candidate: Candidate, place?: string) =>
 		describe(region, trip, before, kind, candidate, place);
 
-	// Add a rated Place the Itinerary missed: change the latest Decision that can bring it.
-	const wanted = Object.entries(trip.ratings)
-		.filter(
-			([id, rating]) => rating >= 3 && !before.places.includes(id) && !trip.removed.includes(id)
-		)
+	// Add a missed Must-see, then a rated Place: change the latest Decision that can bring it.
+	const missing = (id: string) => !before.places.includes(id) && !trip.removed.includes(id);
+	const musts = Object.entries(trip.configuration.famous)
+		.filter(([id, kind]) => kind === 'must' && missing(id))
+		.map(([id]) => id);
+	const rated = Object.entries(trip.ratings)
+		.filter(([id, rating]) => rating >= 3 && missing(id) && !musts.includes(id))
 		.sort((a, b) => b[1] - a[1])
 		.map(([id]) => id);
+	const wanted = [...musts, ...rated];
 	for (const place of wanted) {
 		for (let step = trip.answers.length - 1; step >= 1; step--) {
 			const best = alternatives(region, trip, step)
@@ -206,9 +213,15 @@ export function fixes(region: Region, trip: Trip): Fix[] {
 	return out;
 }
 
-/** The Saved trip after a Fix. Ratings and Configuration stay; the answers must still fit. */
+/**
+ * The Saved trip after a Fix. Ratings and Configuration stay; the answers must still fit. A Must-see
+ * the Fix leaves out is recorded with the kind of the Fix.
+ */
 export function applyFix(region: Region, trip: Trip, fix: Fix): Trip {
-	let next: Trip = { ...trip, answers: [], later: [], removed: fix.removed };
+	const skipped = { ...trip.skipped };
+	for (const place of fix.skipsMustSee) skipped[place] = fix.kind;
+	for (const place of fix.after.places) delete skipped[place];
+	let next: Trip = { ...trip, answers: [], later: [], removed: fix.removed, skipped };
 	for (const key of fix.answers) {
 		if (!accepted(region, next).includes(key))
 			throw new TripError('This Fix no longer fits the Saved trip');
