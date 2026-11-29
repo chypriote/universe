@@ -9,14 +9,15 @@ const trip = complete(region, newTrip(region.id));
 const current = view(region, trip);
 
 describe('pdfModel', () => {
-	it('holds the name, Days, Places, Score, a card per Day and the map', () => {
+	it('holds the name, the Days, the Places of each Day and the map', () => {
 		const model = pdfModel(region, trip, current, 'en');
 		expect(model.title).toBe(region.name.en);
-		expect(model.summary.join(' ')).toContain(`Score ${current.score}`);
+		expect(model.summary).toContain('Day');
 		expect(model.days).toHaveLength(current.itinerary.days.length);
 		expect(model.route.legs.length).toBeGreaterThan(0);
+		const shown = model.days.flatMap((day) => day.places.map((place) => place.name));
 		for (const id of current.itinerary.places)
-			expect(model.summary.join(' ')).toContain(region.places.find((p) => p.id === id)!.name.en);
+			expect(shown).toContain(region.places.find((p) => p.id === id)!.name.en);
 	});
 
 	it('writes in the chosen language', () => {
@@ -24,16 +25,12 @@ describe('pdfModel', () => {
 		expect(model.title).toBe(region.name.local);
 	});
 
-	it('flags Excluded sights that stay and lists photo credits', () => {
+	it('leaves out the Score', () => {
+		expect(JSON.stringify(pdfModel(region, trip, current, 'en'))).not.toContain('Score');
+	});
+
+	it('flags Excluded sights that stay', () => {
 		const place = current.itinerary.places[0];
-		const withPhoto = {
-			...region,
-			places: region.places.map((p) =>
-				p.id === place ? { ...p, photos: [{ url: '/a.jpg', credit: 'Ann' }] } : p
-			)
-		};
-		const model = pdfModel(withPhoto, trip, current, 'en');
-		expect(model.credits.some((c) => c.endsWith(': Ann'))).toBe(true);
 		const warned = pdfModel(
 			region,
 			trip,
@@ -51,21 +48,23 @@ describe('pdfModel', () => {
 			{ ...current, flags: [{ place, level: 'closed', day: 1, date: '2027-01-01' }] },
 			'en'
 		);
-		expect(flagged.days[0].lines.join(' ')).toContain('closed');
+		expect(flagged.days[0].flags.join(' ')).toContain('closed');
 	});
 
-	it('gives each Place and each Transfer of a Day its own line, with both names', () => {
+	it('gives each Day its Places with both names, its Transfers and its night', () => {
 		const model = pdfModel(region, trip, current, 'en');
+		const named = (id: string) => region.places.find((p) => p.id === id)!.name;
 		current.itinerary.days.forEach((day, at) => {
-			const lines = model.days[at].lines;
-			for (const id of day.places) {
-				const place = region.places.find((p) => p.id === id)!;
-				expect(lines.some((l) => l.includes(place.name.en) && l.includes(place.name.local))).toBe(
-					true
-				);
-			}
-			const transfers = day.items.filter((item) => item.kind === 'transfer');
-			expect(lines.length).toBeGreaterThanOrEqual(day.places.length + transfers.length);
+			expect(model.days[at].places).toEqual(
+				day.places.map((id) => ({
+					name: named(id).en,
+					other: named(id).local === named(id).en ? '' : named(id).local
+				}))
+			);
+			expect(model.days[at].transfers).toHaveLength(
+				day.items.filter((item) => item.kind === 'transfer').length
+			);
+			expect(model.days[at].sleep.name).toBe(named(day.sleeps).en);
 		});
 	});
 });

@@ -51,7 +51,7 @@ All in `app/app.css` and `app/components`.
 - `.map`: a Leaflet map with a sepia filter on the tiles. `.badge` is a round mark on the map or in a title: an Option letter, or the nights at a stop.
 - `Decision`: map band on top with every Option as a lettered, coloured line; then one photo card per Option with Gains and Misses. An Option never shows its Score change.
 - `ItineraryView`: large map, the card of the selected Day on the map, the Fixes in a column at the right, the Day strip with photos at the bottom.
-- PDF (`app/lib/pdf.ts`): pine title band, the map, then a row per Day: number, photo, one line per Place and per Transfer. Each Place shows both names.
+- PDF (`app/lib/pdf.ts`): pine title band, the map, then a table with a row per Day: number, photo, date, Places (both names), Transfer, Sleep. No Score and no photo credits: it is made to print.
 
 ## 5. Layout
 
