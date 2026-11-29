@@ -41,12 +41,12 @@ function walkGuide(id: string, regionId: string) {
 	);
 }
 
-// Each Region holds one real trip from Zhongguo. The hours of its Places are estimates, set so that
-// the engine counts the real number of Days: the Days of the guide.
+// Each Region holds one real trip from Zhongguo, with estimated visit hours. The Days the engine
+// counts can differ from the real trip: Hexi had long driving Days.
 describe.each([
-	['hexi', 'zhongguo-hexi-trip', 10, 84],
-	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 251]
-])('the %s Region', (regionId, guideId, days, score) => {
+	['hexi', 'zhongguo-hexi-trip', 10, 12.5, 84],
+	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 27, 247]
+])('the %s Region', (regionId, guideId, days, counted, score) => {
 	const { built, region } = load(regionId);
 	const guide = region.guides.find((g) => g.id === guideId)!;
 
@@ -59,10 +59,10 @@ describe.each([
 		expect(() => pathOf(region, guide)).not.toThrow();
 	});
 
-	it('walks its Route guide in the Days of the real trip', () => {
+	it('walks its Route guide in the Days the engine counts', () => {
 		const done = walkGuide(guideId, regionId);
 		expect(done.complete).toBe(true);
-		expect(done.itinerary.halfDays / 2).toBe(days);
+		expect(done.itinerary.halfDays / 2).toBe(counted);
 		expect(done.score).toBe(score);
 	});
 

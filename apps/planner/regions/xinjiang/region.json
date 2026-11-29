@@ -86,9 +86,15 @@
 			"lat": 39.47,
 			"lng": 75.99,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern", "show"],
-			"themes": ["bazaar"],
+			"durationHours": 6,
+			"interests": [
+				"history",
+				"modern",
+				"show"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "south",
@@ -128,7 +134,9 @@
 			"lng": 73.95,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -147,7 +155,10 @@
 					"credit": "Radosław Botev, CC BY 3.0 pl, https://commons.wikimedia.org/wiki/File:Xinjiang_Wuqia_County_(5).jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -160,8 +171,12 @@
 			"lng": 75.45,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["canyon"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"canyon"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -179,7 +194,10 @@
 					"credit": "rheins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E5%B1%B1%E5%B2%A9_-_Red_Mountains_-_2015.04_-_panoramio.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -191,9 +209,13 @@
 			"lat": 38.67,
 			"lng": 75.06,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": false,
 			"evening": true,
 			"area": "south",
@@ -211,7 +233,13 @@
 					"credit": "rheins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E5%B8%83%E4%BC%A6%E5%8F%A3%E6%B0%B4%E5%BA%93(%E7%99%BD%E6%B2%99%E6%B9%96)_-_Bulungkol_Reservoir_(White_Sand_Lake)_-_2015.04_-_panoramio.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-regions3", "xhs-south10"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -223,9 +251,13 @@
 			"lat": 38.43,
 			"lng": 75.05,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -243,7 +275,12 @@
 					"credit": "Yoshi Canopus, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Karakul_Lake_-_Muztag_Ata,_China.jpg"
 				}
 			],
-			"sources": ["chinaxiantour-permit", "xhs-itin8", "xhs-loops9", "xhs-south10"],
+			"sources": [
+				"chinaxiantour-permit",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -255,9 +292,13 @@
 			"lat": 38.28,
 			"lng": 75.12,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["high"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"high"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -275,7 +316,12 @@
 					"credit": "jony Y, Unsplash License, https://unsplash.com/photos/snow-capped-mountain-illuminated-by-sunset-with-road-M167xYZzqVk"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-south10"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -287,8 +333,10 @@
 			"lat": 37.98,
 			"lng": 75.25,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -307,7 +355,10 @@
 					"credit": "rheins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%8E%9F%E6%B9%BF%E5%9C%B0_-_Alpine_Wetlands_-_2015.04_-_panoramio.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -319,8 +370,11 @@
 			"lat": 37.77,
 			"lng": 75.23,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 2,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -361,9 +415,13 @@
 			"lat": 37.43,
 			"lng": 75.6,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["road"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"road"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -381,7 +439,12 @@
 					"credit": "Yang🙋‍♂️🙏❤️ Song, Unsplash License, https://unsplash.com/photos/an-aerial-view-of-a-winding-road-in-the-mountains-RFMkXd3BjUI"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9", "xhs-regions3", "xhs-south10"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-regions3",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -393,9 +456,13 @@
 			"lat": 36.85,
 			"lng": 75.43,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["high"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"high"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -413,7 +480,12 @@
 					"credit": "Ahmed Raza, Unsplash License, https://unsplash.com/photos/white-van-on-road-near-brown-mountain-during-daytime-x4gP--e-8RY"
 				}
 			],
-			"sources": ["chinaxiantour-permit", "wtp-tashkurgan", "xhs-itin8", "xhs-south10"],
+			"sources": [
+				"chinaxiantour-permit",
+				"wtp-tashkurgan",
+				"xhs-itin8",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -426,8 +498,13 @@
 			"lng": 77.24,
 			"city": true,
 			"durationHours": 3,
-			"interests": ["history", "modern"],
-			"themes": ["bazaar"],
+			"interests": [
+				"history",
+				"modern"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -445,7 +522,10 @@
 					"credit": "Colegota, CC BY-SA 2.5 es, https://commons.wikimedia.org/wiki/File:Yarkand-puerta-antigua-ciudadela-d01.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-south10"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -457,9 +537,13 @@
 			"lat": 38.05,
 			"lng": 77.05,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["poplar"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"poplar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -472,7 +556,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8"],
+			"sources": [
+				"xhs-itin8"
+			],
 			"extra": []
 		},
 		{
@@ -484,9 +570,14 @@
 			"lat": 37.11,
 			"lng": 79.92,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
-			"themes": ["bazaar"],
+			"durationHours": 4,
+			"interests": [
+				"history",
+				"modern"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -504,7 +595,12 @@
 					"credit": "John Hill, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Collecting_jade_in_the_White_Jade_River_near_Khotan.jpg"
 				}
 			],
-			"sources": ["chinahighlights", "intotravelchina-21d", "xhs-maps", "xhs-south10"],
+			"sources": [
+				"chinahighlights",
+				"intotravelchina-21d",
+				"xhs-maps",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -516,8 +612,11 @@
 			"lat": 41.17,
 			"lng": 80.26,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 2,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -531,7 +630,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-maps", "xhs-regions3", "xhs-south10"],
+			"sources": [
+				"xhs-maps",
+				"xhs-regions3",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -543,8 +646,11 @@
 			"lat": 41.72,
 			"lng": 82.96,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 2,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -558,7 +664,12 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["chinahighlights", "hellochinatrip", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"chinahighlights",
+				"hellochinatrip",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": []
 		},
 		{
@@ -570,9 +681,13 @@
 			"lat": 42.03,
 			"lng": 83.12,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["canyon"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"canyon"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -590,7 +705,11 @@
 					"credit": "Thinkdnt, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E7%A5%9E%E7%A7%98%E5%A4%A7%E5%B3%A1%E8%B0%B7_(2).jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": []
 		},
 		{
@@ -602,9 +721,13 @@
 			"lat": 41,
 			"lng": 84.2,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["poplar"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"poplar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -622,7 +745,9 @@
 					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Old_and_young_(Populus_diversifolia_%E8%83%A1%E6%9D%A8)_(4973519309).jpg"
 				}
 			],
-			"sources": ["xhs-itin8"],
+			"sources": [
+				"xhs-itin8"
+			],
 			"extra": []
 		},
 		{
@@ -635,8 +760,11 @@
 			"lng": 87.62,
 			"city": true,
 			"capital": "Xinjiang",
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -675,9 +803,14 @@
 			"lat": 42.95,
 			"lng": 89.19,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
-			"themes": ["ruins"],
+			"durationHours": 5,
+			"interests": [
+				"history",
+				"modern"
+			],
+			"themes": [
+				"ruins"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "east",
@@ -725,8 +858,10 @@
 			"lat": 42.93,
 			"lng": 89.6,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -740,7 +875,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": [
 				{
 					"label": {
@@ -764,8 +903,12 @@
 			"lng": 90.23,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["desert"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"desert"
+			],
 			"famous": false,
 			"evening": true,
 			"area": "east",
@@ -783,7 +926,11 @@
 					"credit": "Sami Chau, Unsplash License, https://unsplash.com/photos/a-person-standing-in-the-middle-of-a-desert-0k7RXb_8rII"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": []
 		},
 		{
@@ -795,9 +942,14 @@
 			"lat": 42.4,
 			"lng": 91,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["desert", "yardang"],
+			"durationHours": 5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"desert",
+				"yardang"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "east",
@@ -810,7 +962,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8", "xhs-maps"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -822,9 +977,13 @@
 			"lat": 42.5,
 			"lng": 93.1,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["yardang"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"yardang"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "east",
@@ -837,7 +996,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8"],
+			"sources": [
+				"xhs-itin8"
+			],
 			"extra": [
 				{
 					"label": {
@@ -860,8 +1021,11 @@
 			"lat": 42.83,
 			"lng": 93.51,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 2.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -875,7 +1039,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": [
 				{
 					"label": {
@@ -899,8 +1067,13 @@
 			"lng": 92.8,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake", "grassland"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake",
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "east",
@@ -918,7 +1091,10 @@
 					"credit": "joyboffin, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Balikun.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-maps"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -930,8 +1106,10 @@
 			"lat": 43.3,
 			"lng": 94.6,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -945,7 +1123,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8"],
+			"sources": [
+				"xhs-itin8"
+			],
 			"extra": []
 		},
 		{
@@ -958,8 +1138,13 @@
 			"lng": 81.28,
 			"city": true,
 			"durationHours": 3,
-			"interests": ["history", "modern"],
-			"themes": ["bazaar"],
+			"interests": [
+				"history",
+				"modern"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -977,7 +1162,13 @@
 					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_DSC_7817_(3716322894).jpg"
 				}
 			],
-			"sources": ["hellochinatrip", "trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"sources": [
+				"hellochinatrip",
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -989,9 +1180,13 @@
 			"lat": 44.6,
 			"lng": 81.17,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "ili",
@@ -1059,8 +1254,10 @@
 			"lat": 44.4,
 			"lng": 81.16,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
+			"durationHours": 0.5,
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1074,7 +1271,12 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"sources": [
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1086,8 +1288,11 @@
 			"lat": 43.15,
 			"lng": 81.13,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 1.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1106,7 +1311,11 @@
 					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_DSC_8179_(3813626261).jpg"
 				}
 			],
-			"sources": ["hellochinatrip", "trip-yining", "xhs-itin8"],
+			"sources": [
+				"hellochinatrip",
+				"trip-yining",
+				"xhs-itin8"
+			],
 			"extra": []
 		},
 		{
@@ -1118,9 +1327,13 @@
 			"lat": 42.6,
 			"lng": 80.8,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1138,7 +1351,10 @@
 					"credit": "Nyx Ning, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86-%E6%98%AD%E8%8B%8F-%E5%A4%8F%E5%A1%94%E5%B3%A1%E8%B0%B7_-_panoramio.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -1150,9 +1366,13 @@
 			"lat": 43,
 			"lng": 81.8,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1170,7 +1390,11 @@
 					"credit": "Akira CA, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kalajun_Grassland.jpg"
 				}
 			],
-			"sources": ["trip-yining", "xhs-itin8", "xhs-maps"],
+			"sources": [
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1182,8 +1406,11 @@
 			"lat": 43.22,
 			"lng": 81.84,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 1.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1202,7 +1429,12 @@
 					"credit": "Zongnan Bao, Unsplash License, https://unsplash.com/photos/aerial-view-of-city-buildings-during-night-time-6ITSrEbSujY"
 				}
 			],
-			"sources": ["trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"sources": [
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1214,9 +1446,13 @@
 			"lat": 43.1,
 			"lng": 82.4,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["village"],
+			"durationHours": 2.5,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"village"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1229,7 +1465,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8"],
+			"sources": [
+				"xhs-itin8"
+			],
 			"extra": []
 		},
 		{
@@ -1241,9 +1479,13 @@
 			"lat": 43.25,
 			"lng": 84.1,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"durationHours": 5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "ili",
@@ -1261,7 +1503,13 @@
 					"credit": "Yoshi Canopus, CC0, https://commons.wikimedia.org/wiki/File:Nalati_Grassland_2.jpg"
 				}
 			],
-			"sources": ["trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": [
 				{
 					"label": {
@@ -1304,9 +1552,13 @@
 			"lat": 43.75,
 			"lng": 84.05,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1324,7 +1576,11 @@
 					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Tangbula_Grassland(HDR)_(6974977536).jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1336,9 +1592,13 @@
 			"lat": 43.03,
 			"lng": 84.15,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1356,7 +1616,11 @@
 					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Bayinbuluke_China_(3715440219).jpg"
 				}
 			],
-			"sources": ["chinaxiantour-permit", "openvan-duku", "xhs-maps"],
+			"sources": [
+				"chinaxiantour-permit",
+				"openvan-duku",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1369,8 +1633,12 @@
 			"lng": 84.4,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["nature"],
-			"themes": ["road"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"road"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1430,8 +1698,11 @@
 			"lat": 44.33,
 			"lng": 84.88,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 2,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1445,7 +1716,12 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["bastille-duku", "trip-yining", "xhs-itin8", "xhs-maps"],
+			"sources": [
+				"bastille-duku",
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1457,9 +1733,13 @@
 			"lat": 43.89,
 			"lng": 88.12,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "north",
@@ -1477,7 +1757,11 @@
 					"credit": "Bernard Gagnon, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tianchi_Lake.jpg"
 				}
 			],
-			"sources": ["trip-yining", "xhs-itin8", "xhs-regions3"],
+			"sources": [
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-regions3"
+			],
 			"extra": []
 		},
 		{
@@ -1489,9 +1773,13 @@
 			"lat": 46.13,
 			"lng": 85.72,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["yardang"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"yardang"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1509,7 +1797,10 @@
 					"credit": "Hester Qiang, Unsplash License, https://unsplash.com/photos/desert-landscape-with-eroded-rock-formations-sXXYrbimFho"
 				}
 			],
-			"sources": ["xhs-maps", "xhs-regions3"],
+			"sources": [
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": []
 		},
 		{
@@ -1521,8 +1812,11 @@
 			"lat": 47.7,
 			"lng": 86.86,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 1.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1536,7 +1830,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["chinahighlights", "xhs-itin8", "xhs-maps"],
+			"sources": [
+				"chinahighlights",
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": [
 				{
 					"label": {
@@ -1559,9 +1857,13 @@
 			"lat": 47.77,
 			"lng": 86.57,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["yardang"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"yardang"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1579,7 +1881,11 @@
 					"credit": "Anh minh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Wucaitan.jpg"
 				}
 			],
-			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": []
 		},
 		{
@@ -1591,9 +1897,13 @@
 			"lat": 48.67,
 			"lng": 86.8,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["village"],
+			"durationHours": 2.5,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"village"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1606,7 +1916,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["hellochinatrip", "xhs-itin8", "xhs-maps"],
+			"sources": [
+				"hellochinatrip",
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": [
 				{
 					"label": {
@@ -1629,9 +1943,13 @@
 			"lat": 48.72,
 			"lng": 87.03,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "north",
@@ -1700,9 +2018,13 @@
 			"lat": 48.57,
 			"lng": 87.43,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["village"],
+			"durationHours": 4,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"village"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1720,7 +2042,13 @@
 					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Hemu_Country_In_The_Morning_(HDR)_(7073380821).jpg"
 				}
 			],
-			"sources": ["intotravelchina-21d", "xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-regions3"],
+			"sources": [
+				"intotravelchina-21d",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3"
+			],
 			"extra": [
 				{
 					"label": {
@@ -1774,8 +2102,12 @@
 			"lng": 87.85,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["nature"],
-			"themes": ["road"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"road"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1788,7 +2120,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"sources": [
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1800,8 +2136,11 @@
 			"lat": 47.84,
 			"lng": 88.14,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 1.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1820,7 +2159,12 @@
 					"credit": "余华峰, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%E5%85%8B%E5%85%B0%E6%B2%B3%E7%A7%8B%E6%99%AF_%E4%BD%99%E5%8D%8E%E5%B3%B0_-_panoramio_-_%E4%BD%99%E5%8D%8E%E5%B3%B0_(1).jpg"
 				}
 			],
-			"sources": ["intotravelchina-21d", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"sources": [
+				"intotravelchina-21d",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1832,9 +2176,13 @@
 			"lat": 47.2,
 			"lng": 87.4,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1852,7 +2200,9 @@
 					"credit": "HaziiDozen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E4%B9%8C%E4%BC%A6%E5%8F%A4%E6%B9%96_2012-08-20_(04).jpg"
 				}
 			],
-			"sources": ["xhs-itin8"],
+			"sources": [
+				"xhs-itin8"
+			],
 			"extra": []
 		},
 		{
@@ -1864,9 +2214,13 @@
 			"lat": 47.21,
 			"lng": 89.8,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["canyon"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"canyon"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -1884,7 +2238,11 @@
 					"credit": "ダモ リ, Unsplash License, https://unsplash.com/photos/trees-on-mountains-pdOcE5sAw6w"
 				}
 			],
-			"sources": ["chinahighlights", "xhs-itin8", "xhs-maps"],
+			"sources": [
+				"chinahighlights",
+				"xhs-itin8",
+				"xhs-maps"
+			],
 			"extra": []
 		},
 		{
@@ -1896,8 +2254,11 @@
 			"lat": 45.58,
 			"lng": 84.89,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 1.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -1911,7 +2272,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["chinahighlights", "xhs-loops9"],
+			"sources": [
+				"chinahighlights",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -1923,9 +2287,13 @@
 			"lat": 41.78,
 			"lng": 82.5,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["ruins"],
+			"durationHours": 2.5,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"ruins"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -1956,8 +2324,12 @@
 			"lng": 82.8,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -1975,7 +2347,10 @@
 					"credit": "George Lu, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Kuerdening_valley_china.jpg"
 				}
 			],
-			"sources": ["trip-yining", "xhs-loops9"],
+			"sources": [
+				"trip-yining",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -1987,9 +2362,13 @@
 			"lat": 39.25,
 			"lng": 75.55,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["bazaar"],
+			"durationHours": 2,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2019,9 +2398,13 @@
 			"lat": 39.44,
 			"lng": 76.03,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["bazaar"],
+			"durationHours": 2.5,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2039,7 +2422,9 @@
 					"credit": "Laika ac from UK, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Kashgar_Sunday_Market_(24011395046).jpg"
 				}
 			],
-			"sources": ["intotravelchina-21d"],
+			"sources": [
+				"intotravelchina-21d"
+			],
 			"extra": []
 		},
 		{
@@ -2052,8 +2437,13 @@
 			"lng": 83.6,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["nature"],
-			"themes": ["desert", "road"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"desert",
+				"road"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2071,7 +2461,10 @@
 					"credit": "Yoshi Canopus, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tarim_Desert_Highway_-_Desert_Scene,_Xinjiang,_China.jpg"
 				}
 			],
-			"sources": ["chinahighlights", "xhs-south10"],
+			"sources": [
+				"chinahighlights",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2083,9 +2476,13 @@
 			"lat": 41.85,
 			"lng": 83.05,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["ruins"],
+			"durationHours": 1.5,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"ruins"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2115,9 +2512,13 @@
 			"lat": 41.6,
 			"lng": 80.5,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["canyon"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"canyon"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2135,7 +2536,10 @@
 					"credit": "landagent, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E6%89%98%E6%9C%A8%E5%B0%94%E5%A4%A7%E5%B3%A1%E8%B0%B7_-_panoramio.jpg"
 				}
 			],
-			"sources": ["chinahighlights", "xhs-south10"],
+			"sources": [
+				"chinahighlights",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2148,8 +2552,12 @@
 			"lng": 87,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2167,7 +2575,9 @@
 					"credit": "w0zny, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bosten_lake_and_surrounding_area_IGP4179.jpg"
 				}
 			],
-			"sources": ["chinahighlights"],
+			"sources": [
+				"chinahighlights"
+			],
 			"extra": []
 		},
 		{
@@ -2179,9 +2589,13 @@
 			"lat": 44.05,
 			"lng": 80.85,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["flowers"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"flowers"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -2199,7 +2613,11 @@
 					"credit": "Squids Z, Unsplash License, https://unsplash.com/photos/a-field-of-lavender-flowers-with-mountains-in-the-background-w0cqIW68EAo"
 				}
 			],
-			"sources": ["chinahighlights", "trip-yining", "xhs-loops9"],
+			"sources": [
+				"chinahighlights",
+				"trip-yining",
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -2211,8 +2629,11 @@
 			"lat": 48.5,
 			"lng": 87.15,
 			"city": true,
-			"durationHours": 3,
-			"interests": ["history", "modern"],
+			"durationHours": 0.5,
+			"interests": [
+				"history",
+				"modern"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -2243,9 +2664,13 @@
 			"lat": 43.9,
 			"lng": 81.9,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["flowers"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"flowers"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -2275,8 +2700,10 @@
 			"lat": 42.93,
 			"lng": 89.22,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
+			"durationHours": 1,
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -2307,8 +2734,10 @@
 			"lat": 43.83,
 			"lng": 87.58,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -2340,8 +2769,12 @@
 			"lng": 82.8,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["poplar"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"poplar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2371,9 +2804,13 @@
 			"lat": 37.78,
 			"lng": 75.24,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["grassland"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"grassland"
+			],
 			"famous": false,
 			"evening": true,
 			"area": "south",
@@ -2403,9 +2840,13 @@
 			"lat": 43.92,
 			"lng": 81.32,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["bazaar"],
+			"durationHours": 2,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"bazaar"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -2423,7 +2864,9 @@
 					"credit": "HaziiDozen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E5%85%AD%E6%98%9F%E8%A1%97%E6%B8%85%E7%9C%9F%E5%AF%BA.jpg"
 				}
 			],
-			"sources": ["xhs-loops9"],
+			"sources": [
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -2435,9 +2878,13 @@
 			"lat": 39.05,
 			"lng": 74.55,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["high"],
+			"durationHours": 2,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"high"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2450,7 +2897,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-loops9", "xhs-south10"],
+			"sources": [
+				"xhs-loops9",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2462,9 +2912,13 @@
 			"lat": 37.86,
 			"lng": 75.45,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"durationHours": 1,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2477,7 +2931,11 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-loops9", "xhs-regions3", "xhs-south10"],
+			"sources": [
+				"xhs-loops9",
+				"xhs-regions3",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2490,8 +2948,12 @@
 			"lng": 75.1,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["high"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"high"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2504,7 +2966,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-loops9", "xhs-south10"],
+			"sources": [
+				"xhs-loops9",
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2517,7 +2982,10 @@
 			"lng": 78.45,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature", "show"],
+			"interests": [
+				"nature",
+				"show"
+			],
 			"themes": [],
 			"famous": false,
 			"evening": false,
@@ -2531,7 +2999,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-south10"],
+			"sources": [
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2543,9 +3013,13 @@
 			"lat": 37.07,
 			"lng": 79.83,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["history"],
-			"themes": ["ruins"],
+			"durationHours": 1.5,
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"ruins"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2558,7 +3032,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-south10"],
+			"sources": [
+				"xhs-south10"
+			],
 			"extra": []
 		},
 		{
@@ -2570,9 +3046,13 @@
 			"lat": 42.45,
 			"lng": 80.85,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["high"],
+			"durationHours": 4,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"high"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "ili",
@@ -2590,7 +3070,9 @@
 					"credit": "Fantasy Shao, Unsplash License, https://unsplash.com/photos/a-mountain-range-with-trees-in-the-foreground-8AsLWKmjksM"
 				}
 			],
-			"sources": ["xhs-loops9"],
+			"sources": [
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -2602,9 +3084,13 @@
 			"lat": 45,
 			"lng": 88.4,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["desert"],
+			"durationHours": 2.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"desert"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "north",
@@ -2617,7 +3103,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-loops9"],
+			"sources": [
+				"xhs-loops9"
+			],
 			"extra": []
 		},
 		{
@@ -2629,9 +3117,13 @@
 			"lat": 39,
 			"lng": 75.7,
 			"city": false,
-			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["desert"],
+			"durationHours": 1.5,
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"desert"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "south",
@@ -2644,7 +3136,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["xhs-loops9"],
+			"sources": [
+				"xhs-loops9"
+			],
 			"extra": []
 		}
 	],
@@ -3279,88 +3773,173 @@
 			"source": "draft",
 			"days": [
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["baisha", "karakul", "tashkurgan"]
+					"places": [
+						"baisha",
+						"karakul",
+						"tashkurgan"
+					]
 				},
 				{
-					"places": ["muztagh", "tahman", "tashkurgan"]
+					"places": [
+						"muztagh",
+						"tahman",
+						"tashkurgan"
+					]
 				},
 				{
-					"places": ["khunjerab", "panlong", "tashkurgan"]
+					"places": [
+						"khunjerab",
+						"panlong",
+						"tashkurgan"
+					]
 				},
 				{
-					"places": ["baisha", "kashgar"]
+					"places": [
+						"baisha",
+						"kashgar"
+					]
 				},
 				{
-					"places": ["simuhana"]
+					"places": [
+						"simuhana"
+					]
 				},
 				{
-					"places": ["kashgar", "kuqa"]
+					"places": [
+						"kashgar",
+						"kuqa"
+					]
 				},
 				{
-					"places": ["kuqa-canyon"]
+					"places": [
+						"kuqa-canyon"
+					]
 				},
 				{
-					"places": ["kuqa", "turpan"]
+					"places": [
+						"kuqa",
+						"turpan"
+					]
 				},
 				{
-					"places": ["turpan", "flaming"]
+					"places": [
+						"turpan",
+						"flaming"
+					]
 				},
 				{
-					"places": ["kumtag"]
+					"places": [
+						"kumtag"
+					]
 				},
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				},
 				{
-					"places": ["tianchi"]
+					"places": [
+						"tianchi"
+					]
 				},
 				{
-					"places": ["urumqi", "sayram", "guozigou", "yining"]
+					"places": [
+						"urumqi",
+						"sayram",
+						"guozigou",
+						"yining"
+					]
 				},
 				{
-					"places": ["yining", "xiata", "zhaosu"]
+					"places": [
+						"yining",
+						"xiata",
+						"zhaosu"
+					]
 				},
 				{
-					"places": ["kalajun", "tekes"]
+					"places": [
+						"kalajun",
+						"tekes"
+					]
 				},
 				{
-					"places": ["qiongkushitai", "tekes"]
+					"places": [
+						"qiongkushitai",
+						"tekes"
+					]
 				},
 				{
-					"places": ["nalati"]
+					"places": [
+						"nalati"
+					]
 				},
 				{
-					"places": ["nalati"]
+					"places": [
+						"nalati"
+					]
 				},
 				{
-					"places": ["nalati", "tangbula", "dushanzi"]
+					"places": [
+						"nalati",
+						"tangbula",
+						"dushanzi"
+					]
 				},
 				{
-					"places": ["dushanzi", "urho", "burqin", "wucaitan"]
+					"places": [
+						"dushanzi",
+						"urho",
+						"burqin",
+						"wucaitan"
+					]
 				},
 				{
-					"places": ["burqin", "baihaba"]
+					"places": [
+						"burqin",
+						"baihaba"
+					]
 				},
 				{
-					"places": ["baihaba", "kanas"]
+					"places": [
+						"baihaba",
+						"kanas"
+					]
 				},
 				{
-					"places": ["kanas", "hemu"]
+					"places": [
+						"kanas",
+						"hemu"
+					]
 				},
 				{
-					"places": ["hemu", "ahe", "altay"]
+					"places": [
+						"hemu",
+						"ahe",
+						"altay"
+					]
 				},
 				{
-					"places": ["altay", "ulungur", "urumqi"]
+					"places": [
+						"altay",
+						"ulungur",
+						"urumqi"
+					]
 				},
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				}
 			]
 		},
@@ -3369,28 +3948,55 @@
 			"source": "xhs-itin8",
 			"days": [
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["kashgar", "simuhana"]
+					"places": [
+						"kashgar",
+						"simuhana"
+					]
 				},
 				{
-					"places": ["baisha", "karakul", "muztagh", "tahman", "tashkurgan"]
+					"places": [
+						"baisha",
+						"karakul",
+						"muztagh",
+						"tahman",
+						"tashkurgan"
+					]
 				},
 				{
-					"places": ["tashkurgan", "khunjerab", "panlong", "baisha"]
+					"places": [
+						"tashkurgan",
+						"khunjerab",
+						"panlong",
+						"baisha"
+					]
 				},
 				{
-					"places": ["aoyitake", "zepu", "yarkand"]
+					"places": [
+						"aoyitake",
+						"zepu",
+						"yarkand"
+					]
 				},
 				{
-					"places": ["yarkand", "kashgar"]
+					"places": [
+						"yarkand",
+						"kashgar"
+					]
 				},
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				}
 			]
 		},
@@ -3399,28 +4005,52 @@
 			"source": "xhs-itin8",
 			"days": [
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				},
 				{
-					"places": ["urumqi", "turpan"]
+					"places": [
+						"urumqi",
+						"turpan"
+					]
 				},
 				{
-					"places": ["turpan", "flaming", "kumtag"]
+					"places": [
+						"turpan",
+						"flaming",
+						"kumtag"
+					]
 				},
 				{
-					"places": ["kumtag"]
+					"places": [
+						"kumtag"
+					]
 				},
 				{
-					"places": ["dahaidao"]
+					"places": [
+						"dahaidao"
+					]
 				},
 				{
-					"places": ["dahaidao", "hami-yardang", "hami"]
+					"places": [
+						"dahaidao",
+						"hami-yardang",
+						"hami"
+					]
 				},
 				{
-					"places": ["hami", "barkol", "yiwu"]
+					"places": [
+						"hami",
+						"barkol",
+						"yiwu"
+					]
 				},
 				{
-					"places": ["hami", "urumqi"]
+					"places": [
+						"hami",
+						"urumqi"
+					]
 				}
 			]
 		},
@@ -3429,28 +4059,55 @@
 			"source": "xhs-itin8",
 			"days": [
 				{
-					"places": ["yining"]
+					"places": [
+						"yining"
+					]
 				},
 				{
-					"places": ["yining", "xiata", "zhaosu"]
+					"places": [
+						"yining",
+						"xiata",
+						"zhaosu"
+					]
 				},
 				{
-					"places": ["zhaosu", "kalajun", "tekes"]
+					"places": [
+						"zhaosu",
+						"kalajun",
+						"tekes"
+					]
 				},
 				{
-					"places": ["tekes", "qiongkushitai"]
+					"places": [
+						"tekes",
+						"qiongkushitai"
+					]
 				},
 				{
-					"places": ["tekes", "nalati"]
+					"places": [
+						"tekes",
+						"nalati"
+					]
 				},
 				{
-					"places": ["nalati", "tangbula", "dushanzi"]
+					"places": [
+						"nalati",
+						"tangbula",
+						"dushanzi"
+					]
 				},
 				{
-					"places": ["dushanzi", "sayram", "guozigou", "yining"]
+					"places": [
+						"dushanzi",
+						"sayram",
+						"guozigou",
+						"yining"
+					]
 				},
 				{
-					"places": ["yining"]
+					"places": [
+						"yining"
+					]
 				}
 			]
 		},
@@ -3459,28 +4116,52 @@
 			"source": "xhs-itin8",
 			"days": [
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				},
 				{
-					"places": ["urumqi", "burqin"]
+					"places": [
+						"urumqi",
+						"burqin"
+					]
 				},
 				{
-					"places": ["burqin", "baihaba"]
+					"places": [
+						"burqin",
+						"baihaba"
+					]
 				},
 				{
-					"places": ["baihaba", "kanas"]
+					"places": [
+						"baihaba",
+						"kanas"
+					]
 				},
 				{
-					"places": ["kanas", "hemu"]
+					"places": [
+						"kanas",
+						"hemu"
+					]
 				},
 				{
-					"places": ["hemu", "ahe", "altay"]
+					"places": [
+						"hemu",
+						"ahe",
+						"altay"
+					]
 				},
 				{
-					"places": ["altay", "ulungur", "urumqi"]
+					"places": [
+						"altay",
+						"ulungur",
+						"urumqi"
+					]
 				},
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				}
 			]
 		},
@@ -3489,70 +4170,131 @@
 			"source": "draft",
 			"days": [
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				},
 				{
-					"places": ["urumqi", "hami"]
+					"places": [
+						"urumqi",
+						"hami"
+					]
 				},
 				{
-					"places": ["hami-yardang"]
+					"places": [
+						"hami-yardang"
+					]
 				},
 				{
-					"places": ["yiwu"]
+					"places": [
+						"yiwu"
+					]
 				},
 				{
-					"places": ["hami", "dahaidao", "turpan"]
+					"places": [
+						"hami",
+						"dahaidao",
+						"turpan"
+					]
 				},
 				{
-					"places": ["flaming"]
+					"places": [
+						"flaming"
+					]
 				},
 				{
-					"places": ["kumtag"]
+					"places": [
+						"kumtag"
+					]
 				},
 				{
-					"places": ["turpan", "urumqi"]
+					"places": [
+						"turpan",
+						"urumqi"
+					]
 				},
 				{
-					"places": ["tianchi"]
+					"places": [
+						"tianchi"
+					]
 				},
 				{
-					"places": ["sayram"]
+					"places": [
+						"sayram"
+					]
 				},
 				{
-					"places": ["ulungur"]
+					"places": [
+						"ulungur"
+					]
 				},
 				{
-					"places": ["urumqi", "yining"]
+					"places": [
+						"urumqi",
+						"yining"
+					]
 				},
 				{
-					"places": ["xiata"]
+					"places": [
+						"xiata"
+					]
 				},
 				{
-					"places": ["guozigou"]
+					"places": [
+						"guozigou"
+					]
 				},
 				{
-					"places": ["yining", "xiata", "zhaosu"]
+					"places": [
+						"yining",
+						"xiata",
+						"zhaosu"
+					]
 				},
 				{
-					"places": ["kalajun", "tekes"]
+					"places": [
+						"kalajun",
+						"tekes"
+					]
 				},
 				{
-					"places": ["nalati"]
+					"places": [
+						"nalati"
+					]
 				},
 				{
-					"places": ["nalati", "tangbula", "dushanzi"]
+					"places": [
+						"nalati",
+						"tangbula",
+						"dushanzi"
+					]
 				},
 				{
-					"places": ["dushanzi", "urho", "burqin"]
+					"places": [
+						"dushanzi",
+						"urho",
+						"burqin"
+					]
 				},
 				{
-					"places": ["baihaba", "kanas"]
+					"places": [
+						"baihaba",
+						"kanas"
+					]
 				},
 				{
-					"places": ["hemu", "ahe", "altay"]
+					"places": [
+						"hemu",
+						"ahe",
+						"altay"
+					]
 				},
 				{
-					"places": ["altay", "ulungur", "urumqi"]
+					"places": [
+						"altay",
+						"ulungur",
+						"urumqi"
+					]
 				}
 			]
 		},
@@ -3561,70 +4303,124 @@
 			"source": "owner",
 			"days": [
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				},
 				{
-					"places": ["urumqi", "tianchi"]
+					"places": [
+						"urumqi",
+						"tianchi"
+					]
 				},
 				{
-					"places": ["urho", "karamay"]
+					"places": [
+						"urho",
+						"karamay"
+					]
 				},
 				{
-					"places": ["burqin"]
+					"places": [
+						"burqin"
+					]
 				},
 				{
-					"places": ["kanas"]
+					"places": [
+						"kanas"
+					]
 				},
 				{
-					"places": ["hemu"]
+					"places": [
+						"hemu"
+					]
 				},
 				{
-					"places": ["keketuohai"]
+					"places": [
+						"keketuohai"
+					]
 				},
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				},
 				{
-					"places": ["sayram"]
+					"places": [
+						"sayram"
+					]
 				},
 				{
-					"places": ["yining"]
+					"places": [
+						"yining"
+					]
 				},
 				{
-					"places": ["kalajun", "nalati"]
+					"places": [
+						"kalajun",
+						"nalati"
+					]
 				},
 				{
-					"places": ["bayanbulak"]
+					"places": [
+						"bayanbulak"
+					]
 				},
 				{
-					"places": ["kuqa-canyon", "kuqa"]
+					"places": [
+						"kuqa-canyon",
+						"kuqa"
+					]
 				},
 				{
-					"places": ["kizil", "kuqa"]
+					"places": [
+						"kizil",
+						"kuqa"
+					]
 				},
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["baisha", "karakul", "tashkurgan"]
+					"places": [
+						"baisha",
+						"karakul",
+						"tashkurgan"
+					]
 				},
 				{
-					"places": ["khunjerab", "tashkurgan"]
+					"places": [
+						"khunjerab",
+						"tashkurgan"
+					]
 				},
 				{
-					"places": ["kashgar"]
+					"places": [
+						"kashgar"
+					]
 				},
 				{
-					"places": ["urumqi", "turpan"]
+					"places": [
+						"urumqi",
+						"turpan"
+					]
 				},
 				{
-					"places": ["turpan", "flaming"]
+					"places": [
+						"turpan",
+						"flaming"
+					]
 				},
 				{
-					"places": ["urumqi"]
+					"places": [
+						"urumqi"
+					]
 				}
 			]
 		}
@@ -3633,7 +4429,9 @@
 		"kashgar-market": [
 			{
 				"kind": "best",
-				"weekdays": [0],
+				"weekdays": [
+					0
+				],
 				"text": {
 					"en": "Sunday livestock market",
 					"local": ""
@@ -3641,7 +4439,14 @@
 			},
 			{
 				"kind": "degraded",
-				"weekdays": [1, 2, 3, 4, 5, 6],
+				"weekdays": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				],
 				"text": {
 					"en": "No livestock market: it is on Sundays only.",
 					"local": ""
@@ -3651,7 +4456,9 @@
 		"upal": [
 			{
 				"kind": "best",
-				"weekdays": [1],
+				"weekdays": [
+					1
+				],
 				"text": {
 					"en": "Monday market",
 					"local": ""
@@ -3659,7 +4466,14 @@
 			},
 			{
 				"kind": "degraded",
-				"weekdays": [0, 2, 3, 4, 5, 6],
+				"weekdays": [
+					0,
+					2,
+					3,
+					4,
+					5,
+					6
+				],
 				"text": {
 					"en": "No Upal market: it is on Mondays only.",
 					"local": ""
@@ -3669,7 +4483,9 @@
 		"hotan": [
 			{
 				"kind": "best",
-				"weekdays": [0],
+				"weekdays": [
+					0
+				],
 				"text": {
 					"en": "Sunday bazaar",
 					"local": ""
@@ -3677,7 +4493,14 @@
 			},
 			{
 				"kind": "degraded",
-				"weekdays": [1, 2, 3, 4, 5, 6],
+				"weekdays": [
+					1,
+					2,
+					3,
+					4,
+					5,
+					6
+				],
 				"text": {
 					"en": "No Sunday bazaar; the town and workshops are open.",
 					"local": ""
@@ -4215,7 +5038,11 @@
 		}
 	],
 	"tree": {
-		"gates": ["kashgar", "urumqi", "yining"],
+		"gates": [
+			"kashgar",
+			"urumqi",
+			"yining"
+		],
 		"hubs": [
 			"kashgar",
 			"tashkurgan",
@@ -4237,137 +5064,187 @@
 				"places": []
 			},
 			{
-				"key": "stay.kashgar.2",
+				"key": "stay.kashgar.3",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
-				"nights": 2,
-				"places": ["simuhana"]
+				"nights": 3,
+				"places": [
+					"simuhana"
+				]
 			},
 			{
 				"key": "stay.tashkurgan.1",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 1,
-				"places": ["tahman"]
+				"places": [
+					"tahman"
+				]
 			},
 			{
 				"key": "stay.tashkurgan.2",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 2,
-				"places": ["tahman", "muztagh", "panlong"]
+				"places": [
+					"tahman",
+					"muztagh",
+					"panlong"
+				]
 			},
 			{
 				"key": "stay.tashkurgan.3",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 3,
-				"places": ["tahman", "muztagh", "panlong", "baisha"]
-			},
-			{
-				"key": "stay.tashkurgan.4",
-				"textKey": "stay.tashkurgan",
-				"hub": "tashkurgan",
-				"nights": 4,
-				"places": ["tahman", "muztagh", "panlong", "baisha", "khunjerab"]
+				"places": [
+					"tahman",
+					"muztagh",
+					"panlong",
+					"baisha",
+					"khunjerab"
+				]
 			},
 			{
 				"key": "stay.kuqa.1",
 				"textKey": "stay.kuqa",
 				"hub": "kuqa",
 				"nights": 1,
-				"places": ["kizil"]
+				"places": [
+					"kizil"
+				]
 			},
 			{
 				"key": "stay.kuqa.2",
 				"textKey": "stay.kuqa",
 				"hub": "kuqa",
 				"nights": 2,
-				"places": ["kizil", "kuqa-canyon"]
+				"places": [
+					"kizil",
+					"kuqa-canyon"
+				]
 			},
 			{
 				"key": "stay.urumqi.1",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
 				"nights": 1,
-				"places": ["tianchi"]
+				"places": []
 			},
 			{
-				"key": "stay.urumqi.3",
+				"key": "stay.urumqi.2",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 3,
-				"places": ["tianchi", "ulungur"]
+				"nights": 2,
+				"places": [
+					"tianchi"
+				]
 			},
 			{
-				"key": "stay.urumqi.6",
+				"key": "stay.urumqi.4",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 6,
-				"places": ["tianchi", "ulungur", "sayram"]
+				"nights": 4,
+				"places": [
+					"tianchi",
+					"ulungur"
+				]
+			},
+			{
+				"key": "stay.urumqi.7",
+				"textKey": "stay.urumqi",
+				"hub": "urumqi",
+				"nights": 7,
+				"places": [
+					"tianchi",
+					"ulungur",
+					"sayram"
+				]
 			},
 			{
 				"key": "stay.turpan.1",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 1,
-				"places": ["flaming"]
+				"places": []
 			},
 			{
 				"key": "stay.turpan.2",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 2,
-				"places": ["flaming", "kumtag"]
+				"places": [
+					"flaming",
+					"kumtag"
+				]
 			},
 			{
 				"key": "stay.hami.1",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 1,
-				"places": ["hami-yardang"]
+				"places": [
+					"hami-yardang"
+				]
 			},
 			{
 				"key": "stay.hami.2",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 2,
-				"places": ["hami-yardang", "yiwu"]
+				"places": [
+					"hami-yardang",
+					"yiwu"
+				]
 			},
 			{
 				"key": "stay.hami.3",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 3,
-				"places": ["hami-yardang", "yiwu", "barkol"]
+				"places": [
+					"hami-yardang",
+					"yiwu",
+					"barkol"
+				]
 			},
 			{
 				"key": "stay.yining.1",
 				"textKey": "stay.yining",
 				"hub": "yining",
 				"nights": 1,
-				"places": ["guozigou"]
+				"places": [
+					"guozigou"
+				]
 			},
 			{
-				"key": "stay.yining.2",
+				"key": "stay.yining.3",
 				"textKey": "stay.yining",
 				"hub": "yining",
-				"nights": 2,
-				"places": ["guozigou", "xiata"]
+				"nights": 3,
+				"places": [
+					"guozigou",
+					"xiata"
+				]
 			},
 			{
 				"key": "stay.tekes.1",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
 				"nights": 1,
-				"places": ["qiongkushitai"]
+				"places": [
+					"qiongkushitai"
+				]
 			},
 			{
-				"key": "stay.tekes.2",
+				"key": "stay.tekes.3",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
-				"nights": 2,
-				"places": ["qiongkushitai", "nalati"]
+				"nights": 3,
+				"places": [
+					"qiongkushitai",
+					"nalati"
+				]
 			},
 			{
 				"key": "stay.dushanzi.1",
@@ -4381,14 +5258,19 @@
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 1,
-				"places": ["wucaitan"]
+				"places": [
+					"wucaitan"
+				]
 			},
 			{
 				"key": "stay.burqin.2",
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 2,
-				"places": ["wucaitan", "baihaba"]
+				"places": [
+					"wucaitan",
+					"baihaba"
+				]
 			}
 		],
 		"ways": [
@@ -4396,7 +5278,10 @@
 				"key": "way.kashgar.tashkurgan.draft28",
 				"from": "kashgar",
 				"to": "tashkurgan",
-				"places": ["baisha", "karakul"]
+				"places": [
+					"baisha",
+					"karakul"
+				]
 			},
 			{
 				"key": "way.kashgar.kuqa.draft28",
@@ -4408,19 +5293,28 @@
 				"key": "way.kashgar.tashkurgan.south8",
 				"from": "kashgar",
 				"to": "tashkurgan",
-				"places": ["baisha", "karakul", "muztagh", "tahman"]
+				"places": [
+					"baisha",
+					"karakul",
+					"muztagh",
+					"tahman"
+				]
 			},
 			{
 				"key": "way.kashgar.turpan.own22",
 				"from": "kashgar",
 				"to": "turpan",
-				"places": ["urumqi"]
+				"places": [
+					"urumqi"
+				]
 			},
 			{
 				"key": "way.tashkurgan.kashgar.draft28",
 				"from": "tashkurgan",
 				"to": "kashgar",
-				"places": ["baisha"]
+				"places": [
+					"baisha"
+				]
 			},
 			{
 				"key": "way.tashkurgan.kashgar.own22",
@@ -4432,13 +5326,19 @@
 				"key": "way.tashkurgan.kashgar.south8",
 				"from": "tashkurgan",
 				"to": "kashgar",
-				"places": ["aoyitake", "zepu", "yarkand"]
+				"places": [
+					"aoyitake",
+					"zepu",
+					"yarkand"
+				]
 			},
 			{
 				"key": "way.tashkurgan.kashgar.south8.aoyitake",
 				"from": "tashkurgan",
 				"to": "kashgar",
-				"places": ["aoyitake"]
+				"places": [
+					"aoyitake"
+				]
 			},
 			{
 				"key": "way.kuqa.kashgar.own22",
@@ -4462,7 +5362,10 @@
 				"key": "way.urumqi.burqin.own22",
 				"from": "urumqi",
 				"to": "burqin",
-				"places": ["urho", "karamay"]
+				"places": [
+					"urho",
+					"karamay"
+				]
 			},
 			{
 				"key": "way.urumqi.hami.draft22",
@@ -4486,13 +5389,18 @@
 				"key": "way.urumqi.yining.draft28",
 				"from": "urumqi",
 				"to": "yining",
-				"places": ["sayram", "guozigou"]
+				"places": [
+					"sayram",
+					"guozigou"
+				]
 			},
 			{
 				"key": "way.urumqi.yining.own22",
 				"from": "urumqi",
 				"to": "yining",
-				"places": ["sayram"]
+				"places": [
+					"sayram"
+				]
 			},
 			{
 				"key": "way.turpan.urumqi.draft22",
@@ -4504,25 +5412,36 @@
 				"key": "way.turpan.hami.east8",
 				"from": "turpan",
 				"to": "hami",
-				"places": ["kumtag", "dahaidao", "hami-yardang"]
+				"places": [
+					"kumtag",
+					"dahaidao",
+					"hami-yardang"
+				]
 			},
 			{
 				"key": "way.turpan.urumqi.draft28",
 				"from": "turpan",
 				"to": "urumqi",
-				"places": ["kumtag"]
+				"places": [
+					"kumtag"
+				]
 			},
 			{
 				"key": "way.turpan.hami.east8.dahaidao",
 				"from": "turpan",
 				"to": "hami",
-				"places": ["kumtag", "dahaidao"]
+				"places": [
+					"kumtag",
+					"dahaidao"
+				]
 			},
 			{
 				"key": "way.hami.turpan.draft22",
 				"from": "hami",
 				"to": "turpan",
-				"places": ["dahaidao"]
+				"places": [
+					"dahaidao"
+				]
 			},
 			{
 				"key": "way.hami.urumqi.east8",
@@ -4534,79 +5453,128 @@
 				"key": "way.yining.tekes.draft28",
 				"from": "yining",
 				"to": "tekes",
-				"places": ["xiata", "zhaosu", "kalajun"]
+				"places": [
+					"xiata",
+					"zhaosu",
+					"kalajun"
+				]
 			},
 			{
 				"key": "way.yining.kuqa.own22",
 				"from": "yining",
 				"to": "kuqa",
-				"places": ["kalajun", "nalati", "bayanbulak", "kuqa-canyon"]
+				"places": [
+					"kalajun",
+					"nalati",
+					"bayanbulak",
+					"kuqa-canyon"
+				]
 			},
 			{
 				"key": "way.yining.kuqa.own22.bayanbulak",
 				"from": "yining",
 				"to": "kuqa",
-				"places": ["kalajun", "nalati", "bayanbulak"]
+				"places": [
+					"kalajun",
+					"nalati",
+					"bayanbulak"
+				]
 			},
 			{
 				"key": "way.yining.kuqa.own22.kalajun",
 				"from": "yining",
 				"to": "kuqa",
-				"places": ["kalajun"]
+				"places": [
+					"kalajun"
+				]
 			},
 			{
 				"key": "way.tekes.dushanzi.draft28",
 				"from": "tekes",
 				"to": "dushanzi",
-				"places": ["nalati", "tangbula"]
+				"places": [
+					"nalati",
+					"tangbula"
+				]
 			},
 			{
 				"key": "way.tekes.dushanzi.draft28.nalati",
 				"from": "tekes",
 				"to": "dushanzi",
-				"places": ["nalati"]
+				"places": [
+					"nalati"
+				]
 			},
 			{
 				"key": "way.dushanzi.burqin.draft28",
 				"from": "dushanzi",
 				"to": "burqin",
-				"places": ["urho"]
+				"places": [
+					"urho"
+				]
 			},
 			{
 				"key": "way.dushanzi.yining.ili8",
 				"from": "dushanzi",
 				"to": "yining",
-				"places": ["sayram", "guozigou"]
+				"places": [
+					"sayram",
+					"guozigou"
+				]
 			},
 			{
 				"key": "way.dushanzi.yining.ili8.sayram",
 				"from": "dushanzi",
 				"to": "yining",
-				"places": ["sayram"]
+				"places": [
+					"sayram"
+				]
 			},
 			{
 				"key": "way.burqin.urumqi.draft28",
 				"from": "burqin",
 				"to": "urumqi",
-				"places": ["baihaba", "kanas", "hemu", "ahe", "altay", "ulungur"]
+				"places": [
+					"baihaba",
+					"kanas",
+					"hemu",
+					"ahe",
+					"altay",
+					"ulungur"
+				]
 			},
 			{
 				"key": "way.burqin.urumqi.own22",
 				"from": "burqin",
 				"to": "urumqi",
-				"places": ["kanas", "hemu", "keketuohai"]
+				"places": [
+					"kanas",
+					"hemu",
+					"keketuohai"
+				]
 			},
 			{
 				"key": "way.burqin.urumqi.draft28.ahe",
 				"from": "burqin",
 				"to": "urumqi",
-				"places": ["baihaba", "kanas", "hemu", "ahe"]
+				"places": [
+					"baihaba",
+					"kanas",
+					"hemu",
+					"ahe"
+				]
 			},
 			{
 				"key": "way.burqin.urumqi.draft28.altay",
 				"from": "burqin",
 				"to": "urumqi",
-				"places": ["baihaba", "kanas", "hemu", "ahe", "altay"]
+				"places": [
+					"baihaba",
+					"kanas",
+					"hemu",
+					"ahe",
+					"altay"
+				]
 			}
 		],
 		"decisions": [
@@ -4614,7 +5582,10 @@
 				"key": "decide.stay.kashgar",
 				"kind": "stay",
 				"hub": "kashgar",
-				"options": ["stay.kashgar.1", "stay.kashgar.2"]
+				"options": [
+					"stay.kashgar.1",
+					"stay.kashgar.3"
+				]
 			},
 			{
 				"key": "decide.way.kashgar",
@@ -4634,8 +5605,7 @@
 				"options": [
 					"stay.tashkurgan.1",
 					"stay.tashkurgan.2",
-					"stay.tashkurgan.3",
-					"stay.tashkurgan.4"
+					"stay.tashkurgan.3"
 				]
 			},
 			{
@@ -4653,19 +5623,30 @@
 				"key": "decide.stay.kuqa",
 				"kind": "stay",
 				"hub": "kuqa",
-				"options": ["stay.kuqa.1", "stay.kuqa.2"]
+				"options": [
+					"stay.kuqa.1",
+					"stay.kuqa.2"
+				]
 			},
 			{
 				"key": "decide.way.kuqa",
 				"kind": "way",
 				"hub": "kuqa",
-				"options": ["way.kuqa.kashgar.own22", "way.kuqa.turpan.draft28"]
+				"options": [
+					"way.kuqa.kashgar.own22",
+					"way.kuqa.turpan.draft28"
+				]
 			},
 			{
 				"key": "decide.stay.urumqi",
 				"kind": "stay",
 				"hub": "urumqi",
-				"options": ["stay.urumqi.1", "stay.urumqi.3", "stay.urumqi.6"]
+				"options": [
+					"stay.urumqi.1",
+					"stay.urumqi.2",
+					"stay.urumqi.4",
+					"stay.urumqi.7"
+				]
 			},
 			{
 				"key": "decide.way.urumqi",
@@ -4685,7 +5666,10 @@
 				"key": "decide.stay.turpan",
 				"kind": "stay",
 				"hub": "turpan",
-				"options": ["stay.turpan.1", "stay.turpan.2"]
+				"options": [
+					"stay.turpan.1",
+					"stay.turpan.2"
+				]
 			},
 			{
 				"key": "decide.way.turpan",
@@ -4702,19 +5686,29 @@
 				"key": "decide.stay.hami",
 				"kind": "stay",
 				"hub": "hami",
-				"options": ["stay.hami.1", "stay.hami.2", "stay.hami.3"]
+				"options": [
+					"stay.hami.1",
+					"stay.hami.2",
+					"stay.hami.3"
+				]
 			},
 			{
 				"key": "decide.way.hami",
 				"kind": "way",
 				"hub": "hami",
-				"options": ["way.hami.turpan.draft22", "way.hami.urumqi.east8"]
+				"options": [
+					"way.hami.turpan.draft22",
+					"way.hami.urumqi.east8"
+				]
 			},
 			{
 				"key": "decide.stay.yining",
 				"kind": "stay",
 				"hub": "yining",
-				"options": ["stay.yining.1", "stay.yining.2"]
+				"options": [
+					"stay.yining.1",
+					"stay.yining.3"
+				]
 			},
 			{
 				"key": "decide.way.yining",
@@ -4731,19 +5725,27 @@
 				"key": "decide.stay.tekes",
 				"kind": "stay",
 				"hub": "tekes",
-				"options": ["stay.tekes.1", "stay.tekes.2"]
+				"options": [
+					"stay.tekes.1",
+					"stay.tekes.3"
+				]
 			},
 			{
 				"key": "decide.way.tekes",
 				"kind": "way",
 				"hub": "tekes",
-				"options": ["way.tekes.dushanzi.draft28", "way.tekes.dushanzi.draft28.nalati"]
+				"options": [
+					"way.tekes.dushanzi.draft28",
+					"way.tekes.dushanzi.draft28.nalati"
+				]
 			},
 			{
 				"key": "decide.stay.dushanzi",
 				"kind": "stay",
 				"hub": "dushanzi",
-				"options": ["stay.dushanzi.1"]
+				"options": [
+					"stay.dushanzi.1"
+				]
 			},
 			{
 				"key": "decide.way.dushanzi",
@@ -4759,7 +5761,10 @@
 				"key": "decide.stay.burqin",
 				"kind": "stay",
 				"hub": "burqin",
-				"options": ["stay.burqin.1", "stay.burqin.2"]
+				"options": [
+					"stay.burqin.1",
+					"stay.burqin.2"
+				]
 			},
 			{
 				"key": "decide.way.burqin",

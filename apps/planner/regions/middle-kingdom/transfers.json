@@ -435,13 +435,6 @@
 	},
 	{
 		"from": "zhangjiajie",
-		"to": "zhangjiajie-forest-park",
-		"mode": "car",
-		"hours": 1.0,
-		"source": "not checked"
-	},
-	{
-		"from": "zhangjiajie",
 		"to": "bailong-elevator",
 		"mode": "car",
 		"hours": 1.0,

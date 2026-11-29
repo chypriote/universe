@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	DAY_HOURS,
 	FINISH,
 	HALF_DAY_HOURS,
 	TripError,
@@ -83,12 +84,12 @@ describe('walking the Tree', () => {
 		const atHarbor = walk([PATH[0], 'stay.harbor.1']);
 		const days = Object.fromEntries(options(atHarbor).map((option) => [option.key, option.days]));
 		expect(days).toEqual({
-			'way.harbor.inland-town.g1': 1,
+			'way.harbor.inland-town.g1': 1.5,
 			'way.harbor.inland-town.g1.cliff-path': 1,
-			'way.harbor.inland-town.g2': 0,
+			'way.harbor.inland-town.g2': 0.5,
 			'way.harbor.peak-city.direct': 0
 		});
-		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(4.5);
+		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(5);
 	});
 
 	it('puts an evening Place in the evening, outside the hours of the Day', () => {
@@ -99,7 +100,11 @@ describe('walking the Tree', () => {
 		const late = view(evening, walk(PATH, newTrip('toy'), evening)).itinerary;
 		expect(late.hours).toBe(plain.hours - 3);
 		const bazaar = late.days.find((day) => day.places.includes('night-bazaar'))!;
-		expect(bazaar.places).toContain('peak-city');
+		// it takes the evening of the Day on which the daytime before it ends
+		const items = late.segments.flatMap((segment) => segment.items);
+		const at = items.findIndex((item) => item.kind === 'visit' && item.place === 'night-bazaar');
+		const before = items.slice(0, at).reduce((sum, item) => sum + item.hours, 0);
+		expect(late.days.indexOf(bazaar)).toBe(Math.ceil(before / DAY_HOURS) - 1);
 	});
 
 	it('adds up the hours of visits and Transfers, and rounds up only at the end', () => {

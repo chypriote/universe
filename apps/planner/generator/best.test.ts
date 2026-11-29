@@ -64,7 +64,7 @@ describe('bestRoutes', () => {
 		const place = high.itinerary.places.find(
 			(id) => !region.places.find((p) => p.id === id)!.city
 		)!;
-		const from: Trip = { ...high.trip, answers: [], later: [], ratings: { [place]: 1 } };
+		const from: Trip = { ...high.trip, answers: [], later: [], ratings: { [place]: 5 } };
 		const changed = bestRoutes(region, { cap: 300, from })[0];
 		expect(changed.score).not.toBe(
 			bestRoutes(region, { cap: 300, from: { ...from, ratings: {} } })[0].score

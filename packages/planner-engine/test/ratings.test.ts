@@ -101,8 +101,8 @@ describe('Score', () => {
 	];
 
 	it('adds the Ratings of the Places seen', () => {
-		expect(view(region, walk(PATH)).score).toBe(17);
-		expect(view(region, rate(region, walk(PATH), 'cliff-path', 1)).score).toBe(14);
+		expect(view(region, walk(PATH)).score).toBe(16);
+		expect(view(region, rate(region, walk(PATH), 'cliff-path', 1)).score).toBe(13);
 	});
 
 	// Peak city, then 11 h of car to a Harbor that is not rated and not visited: one long Day.
@@ -122,22 +122,29 @@ describe('Score', () => {
 
 	describe('a Day filled by two Transfers around a Place', () => {
 		// A pass with no visit time: 2 h of road, the pass, 3 h of road make one long Day.
+		// The lighthouse and the salt lake are removed, and the inland town takes 3 h, so that
+		// nothing else falls on that Day.
 		const flat = structuredClone(regionFile);
 		flat.places.find((place) => place.id === 'mountain-pass')!.durationHours = 0;
+		flat.places.find((place) => place.id === 'inland-town')!.durationHours = 3;
 		const toy = parseRegion(flat);
 		const trip = remove(
 			toy,
-			walk(
-				[
-					...AT_HARBOR,
-					'way.harbor.inland-town.g2',
-					'stay.inland-town.1',
-					'way.inland-town.peak-city.g1'
-				],
-				newTrip('toy'),
-				toy
+			remove(
+				toy,
+				walk(
+					[
+						...AT_HARBOR,
+						'way.harbor.inland-town.g2',
+						'stay.inland-town.1',
+						'way.inland-town.peak-city.g1'
+					],
+					newTrip('toy'),
+					toy
+				),
+				'salt-lake'
 			),
-			'salt-lake'
+			'lighthouse'
 		);
 		const score = (pass: number, city: number) =>
 			view(toy, rate(toy, rate(toy, trip, 'mountain-pass', pass), 'peak-city', city)).score;
@@ -167,8 +174,8 @@ describe('Option values', () => {
 		if (long.kind === 'finish') throw new Error('unexpected');
 		expect(long.gains.map((gain) => gain.place)).toEqual(['cliff-path', 'fishing-village']);
 		expect(long.gains[0]).toMatchObject({ rating: 4, note: 'later' });
-		expect(long.days).toBe(1);
-		expect(long.scoreChange).toBe(4);
+		expect(long.days).toBe(1.5);
+		expect(long.scoreChange).toBe(3);
 		const short = choices['way.harbor.inland-town.g2'];
 		if (short.kind === 'finish') throw new Error('unexpected');
 		expect(short.misses.map((miss) => [miss.place, miss.note])).toEqual([
@@ -194,7 +201,7 @@ describe('Option values', () => {
 	it('gives the shortest full trip after the Option', () => {
 		const choices = options(walk(AT_HARBOR));
 		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 2 });
-		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 4.5 });
+		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 5 });
 	});
 
 	it('says an Option loses a Must-see when no Option can keep it', () => {

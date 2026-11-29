@@ -10,7 +10,14 @@ export { LONG_DAY_COST, scoreOf } from './score';
 export type { Gain, Miss, Note, OptionView } from './options';
 export { FINISH, offered } from './state';
 export { bestTransfer, transferOrEstimate, type Leg } from './transfers';
-export { DAY_HOURS, EVENING_HOURS, HALF_DAY_HOURS, halfDaysOf } from './time';
+export {
+	BREAK_HOURS,
+	DAY_HOURS,
+	DAYTIME_HOURS,
+	EVENING_HOURS,
+	HALF_DAY_HOURS,
+	halfDaysOf
+} from './time';
 export { daysOf, itineraryOf } from './itinerary';
 export type { DayPlan, Item, Itinerary, Segment } from './itinerary';
 export { GATES_SEPARATOR, TRIP_FORMAT, TripError, gatesKey, newTrip, serialize } from './trip';
