@@ -38,8 +38,10 @@ export function ItineraryView(props: {
 	view: View;
 	lang: Lang;
 	run: (change: (trip: Trip) => Trip) => void;
+	/** Show a Fix's route on the map before the Visitor uses it. */
+	onPreview?: (fix: Fix | null) => void;
 }) {
-	const { region, trip, view, lang, run } = props;
+	const { region, trip, view, lang, run, onPreview } = props;
 	const { itinerary } = view;
 	const name = (id: string) => nameOf(region, id, lang);
 	const length = trip.configuration.tripLength;
@@ -135,7 +137,18 @@ export function ItineraryView(props: {
 								{fix.gained.length > 0 && `, gains ${fix.gained.map(name).join(', ')}`}
 								{fix.lost.length > 0 && `, loses ${fix.lost.map(name).join(', ')}`}
 								{fix.changed > 0 && `, ${plural(fix.changed, 'Decision')} changed`}{' '}
-								<button type="button" onClick={() => run((t) => applyFix(region, t, fix))}>
+								{onPreview && (
+									<button type="button" onClick={() => onPreview(fix)}>
+										Show on map
+									</button>
+								)}{' '}
+								<button
+									type="button"
+									onClick={() => {
+										onPreview?.(null);
+										run((t) => applyFix(region, t, fix));
+									}}
+								>
 									Use
 								</button>
 							</li>
