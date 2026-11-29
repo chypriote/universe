@@ -1,5 +1,5 @@
 import { bestTransfer, transferOrEstimate, type Leg } from './transfers';
-import { DAY_HOURS, EVENING_HOURS, halfDaysOf, HUB_VISIT_MAX_HOURS } from './time';
+import { DAY_HOURS, EVENING_HOURS, halfDaysOf, HUB_VISIT_MAX_HOURS, LONG_DAY_HOURS } from './time';
 import { addDays } from './timing';
 import type { Place, Region, Transfer } from './schema';
 import { GATES_SEPARATOR, type Trip } from './trip';
@@ -29,6 +29,8 @@ export type Itinerary = {
 	segments: Segment[];
 	/** Daytime hours of visits and Transfers; an evening visit is not in them. */
 	hours: number;
+	/** Daytime hours of the last Day so far. */
+	lastDayHours: number;
 	/** Length in Half days, the hours rounded up once; the Visitor sees `halfDays / 2` Days. */
 	halfDays: number;
 	days: DayPlan[];
@@ -86,6 +88,80 @@ export function stayRoute(
 	return items;
 }
 
+type Line = {
+	/** Where each item starts on the line of daytime hours, and how long it counts. */
+	starts: number[];
+	lengths: number[];
+	/** The Day each item is in, from 0. */
+	dayOf: number[];
+	/** Where each Day but the last ends on the line. */
+	ends: number[];
+	hours: number;
+	lastDayHours: number;
+	halfDays: number;
+};
+
+/**
+ * Cut a route into Days. A Day holds `DAY_HOURS`; an item can run on into the next Day. When the
+ * route arrives where it may sleep within `LONG_DAY_HOURS`, the Day runs on to that arrival, ends
+ * there, and counts as a full Day. One evening Place per Day counts no daytime hours.
+ */
+function dayLine(
+	items: Item[],
+	stop: (index: number) => boolean,
+	evening: (index: number) => boolean
+): Line {
+	const starts: number[] = [];
+	const lengths: number[] = [];
+	const dayOf: number[] = [];
+	const ends: number[] = [];
+	const evenings = new Set<number>();
+	const eveningFits = (i: number, day: number, used: Set<number>) =>
+		evening(i) && items[i].hours <= EVENING_HOURS + EPSILON && !used.has(day);
+	let start = 0;
+	let end = DAY_HOURS;
+	let long = false;
+	let hours = 0;
+	const nextDay = () => {
+		ends.push(end);
+		start = end;
+		end = start + DAY_HOURS;
+		long = false;
+	};
+	items.forEach((item, i) => {
+		while (hours > end + EPSILON) nextDay();
+		// An evening Place takes the evening of the Day on which the daytime before it ends.
+		const length = eveningFits(i, ends.length, evenings) ? 0 : item.hours;
+		if (length > 0 && hours >= end - EPSILON) nextDay();
+		if (length > 0 && !long && hours + length >= end - EPSILON) {
+			const used = new Set(evenings);
+			let at = hours;
+			for (let j = i; j < items.length; j++) {
+				const fits = j > i && eveningFits(j, ends.length, used);
+				if (fits) used.add(ends.length);
+				at += fits ? 0 : items[j].hours;
+				if (at > start + LONG_DAY_HOURS + EPSILON) break;
+				if (stop(j) && at >= end - EPSILON) {
+					end = at;
+					long = true;
+					break;
+				}
+			}
+		}
+		if (length === 0) evenings.add(ends.length);
+		starts.push(hours);
+		lengths.push(length);
+		dayOf.push(ends.length);
+		hours += length;
+	});
+	const lastDayHours = hours - start;
+	const last = long ? 2 : halfDaysOf(lastDayHours);
+	return { starts, lengths, dayOf, ends, hours, lastDayHours, halfDays: 2 * ends.length + last };
+}
+
+const arrives = (item: Item, hubs: (place: string) => boolean) =>
+	item.kind === 'transfer' && hubs(item.to);
+
 /** Nights of a Stay: its Days, at least one. */
 export function stayNights(
 	spots: Spot[],
@@ -93,11 +169,13 @@ export function stayNights(
 	hub: string,
 	ids: string[]
 ): number {
-	const hours = stayRoute(spots, transfers, hub, ids, true).reduce(
-		(sum, item) => sum + item.hours,
-		0
+	const items = stayRoute(spots, transfers, hub, ids, true);
+	const line = dayLine(
+		items,
+		(i) => arrives(items[i], (place) => place === hub),
+		() => false
 	);
-	return Math.max(1, Math.ceil(halfDaysOf(hours) / 2));
+	return Math.max(1, Math.ceil(line.halfDays / 2));
 }
 
 function stayItems(
@@ -170,23 +248,23 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	}
 	const items = segments.flatMap((segment) => segment.items);
 	const owners = segments.flatMap((segment) => segment.items.map(() => segment));
-	const starts: number[] = [];
-	const lengths: number[] = [];
-	const evenings = new Set<number>();
-	let hours = 0;
-	for (const item of items) {
-		const night = Math.max(0, Math.floor((hours - EPSILON) / DAY_HOURS));
-		const evening =
-			item.kind === 'visit' &&
-			index.place(item.place).evening &&
-			item.hours <= EVENING_HOURS + EPSILON &&
-			!evenings.has(night);
-		if (evening) evenings.add(night);
-		starts.push(hours);
-		lengths.push(evening ? 0 : item.hours);
-		hours += lengths.at(-1)!;
-	}
-	const halfDays = halfDaysOf(hours);
+	// A Way's long Day ends at a Hub, or at a Night stop: a Place where a Route guide Day ends.
+	const stops = new Set([
+		...region.tree.hubs,
+		...region.guides.flatMap((guide) => guide.days.map((day) => day.places.at(-1)!))
+	]);
+	const line = dayLine(
+		items,
+		(i) =>
+			arrives(items[i], (place) =>
+				owners[i].kind === 'stay' ? place === owners[i].hub : stops.has(place)
+			),
+		(i) => {
+			const item = items[i];
+			return item.kind === 'visit' && index.place(item.place).evening;
+		}
+	);
+	const { starts, lengths, halfDays } = line;
 
 	const start = trip.answers[0]?.split(GATES_SEPARATOR)[0] ?? '';
 	const days: DayPlan[] = Array.from({ length: Math.ceil(halfDays / 2) }, (_, n) => ({
@@ -200,9 +278,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	let at = start;
 	items.forEach((item, i) => {
 		if (days.length === 0) return;
-		// An item with no length belongs to the Day it follows.
-		const slot = lengths[i] === 0 ? starts[i] - EPSILON : starts[i] + EPSILON;
-		const day = days[Math.max(0, Math.min(Math.floor(slot / DAY_HOURS), days.length - 1))];
+		const day = days[Math.min(line.dayOf[i], days.length - 1)];
 		day.items.push(item);
 		if (item.kind === 'visit') day.places.push(item.place);
 		// A Day trip comes back to its Hub for the night; a Way may stop for it at a Place.
@@ -210,8 +286,17 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 		ends.push({ slot: starts[i] + lengths[i], at });
 	});
 	for (const day of days) {
-		const done = ends.filter((e) => e.slot <= day.number * DAY_HOURS + EPSILON).at(-1);
+		const until = line.ends[day.number - 1] ?? Infinity;
+		const done = ends.filter((e) => e.slot <= until + EPSILON).at(-1);
 		day.sleeps = done?.at ?? start;
 	}
-	return { segments, hours, halfDays, days, places: [...seen], hub };
+	return {
+		segments,
+		hours: line.hours,
+		lastDayHours: line.lastDayHours,
+		halfDays,
+		days,
+		places: [...seen],
+		hub
+	};
 }

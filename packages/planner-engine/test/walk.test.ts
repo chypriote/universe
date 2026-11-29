@@ -95,7 +95,7 @@ describe('walking the Tree', () => {
 			'way.harbor.inland-town.direct': 0.5,
 			'way.harbor.peak-city.direct': 0.5
 		});
-		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(4.5);
+		expect(view(region, walk(PATH)).itinerary.halfDays / 2).toBe(4);
 	});
 
 	it('puts an evening Place in the evening, outside the hours of the Day', () => {
@@ -145,7 +145,8 @@ describe('where a Day sleeps', () => {
 		const { days } = view(region, walk(long)).itinerary;
 		const dayTrips = ['lighthouse', 'salt-lake', 'canyon', 'night-bazaar', 'glass-temple'];
 		expect(days.map((day) => day.sleeps).filter((at) => dayTrips.includes(at))).toEqual([]);
-		expect(days[0].sleeps).toBe('cliff-path');
+		// Day 1 runs on to the Fishing village, a Night stop
+		expect(days[0].sleeps).toBe('fishing-village');
 	});
 });
 

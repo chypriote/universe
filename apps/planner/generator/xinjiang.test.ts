@@ -68,22 +68,22 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['draft28', 24, 67],
-		['draft28', 24, 67],
-		['south8', 7.5, 22],
-		['east8', 6.5, 12],
-		['ili8', 9.5, 25],
-		['north8', 6.5, 19],
-		['draft22', 23.5, 48],
-		['own22', 21, 51],
-		['silkroad12', 9, 10],
-		['aksu12', 9, 8],
-		['duku4', 5.5, 19],
-		['ili5', 8.5, 29],
-		['yining2', 3, 10],
-		['museum6', 8, 13],
-		['altay4', 6, 11],
-		['pamir4', 6, 17]
+		['draft28', 23, 67],
+		['draft28', 23, 67],
+		['south8', 7, 23],
+		['east8', 6, 10],
+		['ili8', 9, 24],
+		['north8', 6, 21],
+		['draft22', 24, 45],
+		['own22', 21, 61],
+		['silkroad12', 9.5, 16],
+		['aksu12', 10, 14],
+		['duku4', 5.5, 20],
+		['ili5', 8, 29],
+		['yining2', 3, 12],
+		['museum6', 8, 18],
+		['altay4', 6.5, 12],
+		['pamir4', 5, 20]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
 		expect(done.complete).toBe(true);
@@ -177,8 +177,8 @@ describe('walking the Xinjiang Tree', () => {
 			gatesKey('urumqi', 'kashgar'),
 			'stay.urumqi.sayram',
 			'way.urumqi.turpan.direct',
-			'stay.turpan.flaming',
-			'way.turpan.urumqi.kumtag'
+			'stay.turpan.kumtag',
+			'way.turpan.urumqi.direct'
 		]);
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
@@ -217,7 +217,7 @@ describe('walking the Xinjiang Tree', () => {
 			'way.urumqi.yining.direct',
 			'stay.yining.xiata',
 			'way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon',
-			'stay.kuqa.kuqa-canyon'
+			'stay.kuqa.kizil'
 		]);
 		const started = Date.now();
 		const decision = view(region, trip).decision;
@@ -232,7 +232,7 @@ describe('walking the Xinjiang Tree', () => {
 			gatesKey('kashgar', 'kashgar'),
 			'stay.kashgar.kashgar-market',
 			'way.kashgar.kuqa.direct',
-			'stay.kuqa.kuqa-canyon',
+			'stay.kuqa.kizil',
 			'way.kuqa.kashgar.direct',
 			'stay.kashgar.simuhana'
 		]);

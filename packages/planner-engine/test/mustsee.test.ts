@@ -83,18 +83,18 @@ describe('Must-sees in Fixes', () => {
 	});
 
 	it('says which Fix skips a Must-see, and records it in the Saved trip', () => {
-		const trip = configure(region, walk(SHORT, mustSee('lighthouse')), {
-			tripLength: { min: 1, max: 4 }
+		const trip = configure(region, walk(SHORT, mustSee('salt-lake')), {
+			tripLength: { min: 1, max: 3 }
 		});
-		const fix = fixes(region, trip).find((f) => f.kind === 'remove' && f.place === 'lighthouse');
-		expect(fix?.skipsMustSee).toEqual(['lighthouse']);
+		const fix = fixes(region, trip).find((f) => f.kind === 'remove' && f.place === 'salt-lake');
+		expect(fix?.skipsMustSee).toEqual(['salt-lake']);
 		const applied = applyFix(region, trip, fix!);
-		expect(applied.skipped).toEqual({ lighthouse: 'remove' });
+		expect(applied.skipped).toEqual({ 'salt-lake': 'remove' });
 		expect(view(region, applied).warnings).toContainEqual({
 			kind: 'must-see',
-			place: 'lighthouse',
+			place: 'salt-lake',
 			fix: 'remove'
 		});
-		expect(parseTrip(region, serialize(applied)).trip.skipped).toEqual({ lighthouse: 'remove' });
+		expect(parseTrip(region, serialize(applied)).trip.skipped).toEqual({ 'salt-lake': 'remove' });
 	});
 });

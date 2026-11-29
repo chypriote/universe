@@ -56,11 +56,11 @@ describe('Removed Places', () => {
 
 	it('recounts Days, and putting the Place back restores them', () => {
 		const trip = walk(SHORT);
-		expect(days(trip)).toBe(4.5);
-		const without = remove(region, trip, 'lighthouse');
-		expect(days(without)).toBe(4);
-		expect(view(region, without).itinerary.places).not.toContain('lighthouse');
-		expect(days(putBack(region, without, 'lighthouse'))).toBe(4.5);
+		expect(days(trip)).toBe(4);
+		const without = remove(region, trip, 'salt-lake');
+		expect(days(without)).toBe(3);
+		expect(view(region, without).itinerary.places).not.toContain('salt-lake');
+		expect(days(putBack(region, without, 'salt-lake'))).toBe(4);
 	});
 
 	it('frees a Day trip with a Stay, and only the visit with a Way', () => {
@@ -89,7 +89,7 @@ describe('Removed Places', () => {
 describe('Fixes', () => {
 	it('adds a missed rated Place by changing the latest Decision that brings it', () => {
 		const trip = configure(region, rate(region, walk(SHORT), 'canyon', 4), {
-			tripLength: { min: 4, max: 5 }
+			tripLength: { min: 4, max: 4.5 }
 		});
 		const [fix, ...rest] = fixes(region, trip);
 		expect(rest).toEqual([]);
@@ -102,8 +102,8 @@ describe('Fixes', () => {
 		});
 		expect(fix.gained).toEqual(['canyon']);
 		expect(fix.answers).toContain('stay.inland-town.canyon');
-		expect(fix.before.halfDays).toBe(9);
-		expect(fix.after.halfDays).toBe(11);
+		expect(fix.before.halfDays).toBe(8);
+		expect(fix.after.halfDays).toBe(10);
 	});
 
 	it('adds a missed rated Place that needs another Way and the longer Stay after it', () => {

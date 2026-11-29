@@ -2,7 +2,7 @@ import { daysOf, itineraryOf, type Itinerary } from './itinerary';
 import { ratingOf } from './rating';
 import { scoreOf } from './score';
 import { flagsOf } from './timing';
-import { HALF_DAY_HOURS } from './time';
+import { LONG_DAY_HOURS } from './time';
 import { transferOrEstimate } from './transfers';
 import type { Region, Way } from './schema';
 import { FINISH, laterPlaces, offered, stageOf, stateOf } from './state';
@@ -54,7 +54,10 @@ export function push(trip: Trip, key: string): Trip {
 
 const exitCache = new WeakMap<Region, Map<string, Map<string, number>>>();
 
-/** For each Hub, the fewest Half days of Transfers on any chain of Ways to the exit Gate. */
+/**
+ * For each Hub, the fewest Half days of Transfers on any chain of Ways to the exit Gate, counted
+ * as if every Day were a long Day, so that it never overestimates.
+ */
 function halfDaysToExit(region: Region, exit: string): Map<string, number> {
 	const byExit = exitCache.get(region) ?? new Map<string, Map<string, number>>();
 	exitCache.set(region, byExit);
@@ -68,7 +71,7 @@ function halfDaysToExit(region: Region, exit: string): Map<string, number> {
 					: sum +
 						(transferOrEstimate(region.transfers, region.places, chain[at - 1], place)?.hours ??
 							0) /
-							HALF_DAY_HOURS,
+							(LONG_DAY_HOURS / 2),
 			0
 		);
 	const found = new Map([[exit, 0]]);
@@ -135,7 +138,7 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 		const at = [
 			stage,
 			state.hub,
-			(itinerary.hours % HALF_DAY_HOURS).toFixed(2),
+			itinerary.lastDayHours.toFixed(2),
 			[...state.usedWays].sort(),
 			[...state.usedStays].sort(),
 			[...state.stayedHubs].sort(),

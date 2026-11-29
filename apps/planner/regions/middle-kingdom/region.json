@@ -3213,22 +3213,10 @@
 				]
 			},
 			{
-				"key": "stay.beijing.summer-palace",
-				"textKey": "stay.beijing",
-				"hub": "beijing",
-				"nights": 2,
-				"places": [
-					"forbidden-city",
-					"jingshan-park",
-					"tiananmen-square",
-					"summer-palace"
-				]
-			},
-			{
 				"key": "stay.beijing.mutianyu",
 				"textKey": "stay.beijing",
 				"hub": "beijing",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"forbidden-city",
 					"jingshan-park",
@@ -3267,7 +3255,7 @@
 				]
 			},
 			{
-				"key": "stay.chengdu.jiuyan-bridge",
+				"key": "stay.chengdu.peoples-park",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 1,
@@ -3277,11 +3265,13 @@
 					"daci-temple",
 					"du-fu-cottage",
 					"huanhuaxi-park",
-					"jiuyan-bridge"
+					"jiuyan-bridge",
+					"kuanzhai-alley",
+					"peoples-park"
 				]
 			},
 			{
-				"key": "stay.chengdu.wenshu-monastery",
+				"key": "stay.chengdu.wuhou",
 				"textKey": "stay.chengdu",
 				"hub": "chengdu",
 				"nights": 2,
@@ -3298,7 +3288,8 @@
 					"skp",
 					"tianfu-square",
 					"wanping-jie",
-					"wenshu-monastery"
+					"wenshu-monastery",
+					"wuhou"
 				]
 			},
 			{
@@ -3332,7 +3323,7 @@
 				"places": []
 			},
 			{
-				"key": "stay.chongqing.jiefangbei",
+				"key": "stay.chongqing.liziba",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 1,
@@ -3341,11 +3332,12 @@
 					"bayi-square-chongqing",
 					"eling-park",
 					"hongyadong",
-					"jiefangbei"
+					"jiefangbei",
+					"liziba"
 				]
 			},
 			{
-				"key": "stay.chongqing.xiahaoli",
+				"key": "stay.chongqing.ciqikou",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 2,
@@ -3358,11 +3350,12 @@
 					"liziba",
 					"shibati",
 					"testbed-2",
-					"xiahaoli"
+					"xiahaoli",
+					"ciqikou"
 				]
 			},
 			{
-				"key": "stay.chongqing.ciqikou",
+				"key": "stay.chongqing.longshui-gorge",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 3,
@@ -3376,7 +3369,8 @@
 					"shibati",
 					"testbed-2",
 					"xiahaoli",
-					"ciqikou"
+					"ciqikou",
+					"longshui-gorge"
 				]
 			},
 			{
@@ -3400,16 +3394,17 @@
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.tianmen-mountain",
+				"key": "stay.zhangjiajie.bailong-elevator",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 1,
 				"places": [
-					"tianmen-mountain"
+					"tianmen-mountain",
+					"bailong-elevator"
 				]
 			},
 			{
-				"key": "stay.zhangjiajie.zhangjiajie-glass-bridge",
+				"key": "stay.zhangjiajie.baofeng-lake",
 				"textKey": "stay.zhangjiajie",
 				"hub": "zhangjiajie",
 				"nights": 2,
@@ -3417,7 +3412,8 @@
 					"tianmen-mountain",
 					"bailong-elevator",
 					"shili-gallery",
-					"zhangjiajie-glass-bridge"
+					"zhangjiajie-glass-bridge",
+					"baofeng-lake"
 				]
 			},
 			{
@@ -3610,7 +3606,6 @@
 				"hub": "beijing",
 				"options": [
 					"stay.beijing.tiananmen-square",
-					"stay.beijing.summer-palace",
 					"stay.beijing.mutianyu"
 				]
 			},
@@ -3647,8 +3642,8 @@
 				"kind": "stay",
 				"hub": "chengdu",
 				"options": [
-					"stay.chengdu.jiuyan-bridge",
-					"stay.chengdu.wenshu-monastery",
+					"stay.chengdu.peoples-park",
+					"stay.chengdu.wuhou",
 					"stay.chengdu.panda-base"
 				]
 			},
@@ -3684,9 +3679,9 @@
 				"kind": "stay",
 				"hub": "chongqing",
 				"options": [
-					"stay.chongqing.jiefangbei",
-					"stay.chongqing.xiahaoli",
+					"stay.chongqing.liziba",
 					"stay.chongqing.ciqikou",
+					"stay.chongqing.longshui-gorge",
 					"stay.chongqing.three-natural-bridges"
 				]
 			},
@@ -3704,8 +3699,8 @@
 				"kind": "stay",
 				"hub": "zhangjiajie",
 				"options": [
-					"stay.zhangjiajie.tianmen-mountain",
-					"stay.zhangjiajie.zhangjiajie-glass-bridge",
+					"stay.zhangjiajie.bailong-elevator",
+					"stay.zhangjiajie.baofeng-lake",
 					"stay.zhangjiajie.yuanjiajie"
 				]
 			},

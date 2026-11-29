@@ -7,6 +7,8 @@ export const BREAK_HOURS = 1.5;
 /** Visits and Transfers fill the rest of the daytime, in route order. */
 export const DAY_HOURS = DAYTIME_HOURS - BREAK_HOURS;
 export const HALF_DAY_HOURS = DAY_HOURS / 2;
+/** A Day that arrives at a Hub may run this long, and then counts as a full Day. */
+export const LONG_DAY_HOURS = 10.5;
 /** After the daytime, 19:00 to 22:00 holds one evening Place. */
 export const EVENING_HOURS = 3;
 

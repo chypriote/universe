@@ -1259,7 +1259,7 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.yangguan",
+				"key": "stay.dunhuang.yumenguan",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 2,
@@ -1268,7 +1268,8 @@
 					"mingsha",
 					"silk-road-heritage-city",
 					"mogao",
-					"yangguan"
+					"yangguan",
+					"yumenguan"
 				]
 			},
 			{
@@ -1398,7 +1399,7 @@
 				"hub": "dunhuang",
 				"options": [
 					"stay.dunhuang.silk-road-heritage-city",
-					"stay.dunhuang.yangguan",
+					"stay.dunhuang.yumenguan",
 					"stay.dunhuang.dunhuang-yadan"
 				]
 			},
