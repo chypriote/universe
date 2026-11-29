@@ -31,10 +31,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<ShareMeta
-	title="Aviary"
-	description="Private app. Log in to continue."
-/>
+<ShareMeta title="Aviary" description="Private app. Log in to continue." />
 
 <SkipLink />
 

@@ -13,11 +13,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<ShareMeta
-	title="Vinyles"
-	description="Nico's vinyl collection and wishlist."
-	image="/og.png"
-/>
+<ShareMeta title="Vinyles" description="Nico's vinyl collection and wishlist." image="/og.png" />
 
 <SkipLink />
 
