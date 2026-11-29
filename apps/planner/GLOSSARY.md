@@ -9,7 +9,7 @@ Anyone with the link. No account. Their Saved trip stays in their browser.
 _Avoid_: User, traveller
 
 **Owner**:
-Nico, who reviews and edits a Region's texts and Tree in the admin panel. Same word and same login as in the other apps.
+Nico, who writes and edits a Region's texts and photos in the admin panel. Same word and same login as in the other apps.
 
 ## Regions and Places
 
@@ -84,7 +84,7 @@ One answer to a Decision. It adds Half days and Places, and shows what it gains 
 _Avoid_: Choice, branch
 
 **Tree**:
-All Decisions of a Region. The generator builds it from the Route guides and Places; nobody draws it by hand. The Owner sees its Hubs and Ways as a graph in the admin panel.
+All Decisions of a Region. The generator builds it from the Route guides and Places; nobody draws it by hand. The Owner sees its Hubs and Ways as a graph in the admin panel, and cannot change it there.
 
 **Hub**:
 A City where the Tree asks Decisions. The generator finds Hubs itself: the start or end of a Route guide, a City where a Route guide sleeps two nights in a row, a City where Route guides split or join, or a Capital. There is no Hub switch.
@@ -162,3 +162,15 @@ Where a Place or Route guide came from, with its credit.
 **Route guide**:
 A recommended trip from one Source, listing Places and Cities in order. The Owner's research uses it to build a Region's Tree. It is not a Zhongguo Guide.
 _Avoid_: Guide, recommendation
+
+## Texts
+
+**Key**:
+The machine name of what a text is about, for example a Hub's Stay or a Way. The generator makes Keys and no text. A Key is built from Place ids, so it stays the same when the generator runs again.
+
+**Local language**:
+The one language a Region adds to English, for example Chinese for Xinjiang. Every text has an English field and a local field.
+
+**Draft**:
+A text that has not been written yet: the planner shows its English default, and the local field is empty. A text is written when both languages are written.
+_Avoid_: Placeholder
