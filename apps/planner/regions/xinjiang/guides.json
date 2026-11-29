@@ -1,0 +1,122 @@
+[
+	{
+		"id": "south8",
+		"source": "xhs-itin8",
+		"days": [
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar", "simuhana"]
+			},
+			{
+				"places": ["baisha", "karakul", "muztagh", "tahman", "tashkurgan"]
+			},
+			{
+				"places": ["tashkurgan", "khunjerab", "panlong", "baisha"]
+			},
+			{
+				"places": ["aoyitake", "zepu", "yarkand"]
+			},
+			{
+				"places": ["yarkand", "kashgar"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar"]
+			}
+		]
+	},
+	{
+		"id": "east8",
+		"source": "xhs-itin8",
+		"days": [
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["urumqi", "turpan"]
+			},
+			{
+				"places": ["turpan", "flaming", "kumtag"]
+			},
+			{
+				"places": ["kumtag"]
+			},
+			{
+				"places": ["dahaidao"]
+			},
+			{
+				"places": ["dahaidao", "hami-yardang", "hami"]
+			},
+			{
+				"places": ["hami", "barkol", "yiwu"]
+			},
+			{
+				"places": ["hami", "urumqi"]
+			}
+		]
+	},
+	{
+		"id": "ili8",
+		"source": "xhs-itin8",
+		"days": [
+			{
+				"places": ["yining"]
+			},
+			{
+				"places": ["yining", "xiata", "zhaosu"]
+			},
+			{
+				"places": ["zhaosu", "kalajun", "tekes"]
+			},
+			{
+				"places": ["tekes", "qiongkushitai"]
+			},
+			{
+				"places": ["tekes", "nalati"]
+			},
+			{
+				"places": ["nalati", "tangbula", "dushanzi"]
+			},
+			{
+				"places": ["dushanzi", "sayram", "guozigou", "yining"]
+			},
+			{
+				"places": ["yining"]
+			}
+		]
+	},
+	{
+		"id": "north8",
+		"source": "xhs-itin8",
+		"days": [
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["urumqi", "burqin"]
+			},
+			{
+				"places": ["burqin", "baihaba"]
+			},
+			{
+				"places": ["baihaba", "kanas"]
+			},
+			{
+				"places": ["kanas", "hemu"]
+			},
+			{
+				"places": ["hemu", "ahe", "altay"]
+			},
+			{
+				"places": ["altay", "ulungur", "urumqi"]
+			},
+			{
+				"places": ["urumqi"]
+			}
+		]
+	}
+]

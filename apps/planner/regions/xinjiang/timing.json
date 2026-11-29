@@ -1,0 +1,478 @@
+{
+	"kashgar-market": [
+		{
+			"kind": "best",
+			"weekdays": [0],
+			"text": {
+				"en": "Sunday livestock market",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"weekdays": [1, 2, 3, 4, 5, 6],
+			"text": {
+				"en": "No livestock market: it is on Sundays only.",
+				"local": ""
+			}
+		}
+	],
+	"upal": [
+		{
+			"kind": "best",
+			"weekdays": [1],
+			"text": {
+				"en": "Monday market",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"weekdays": [0, 2, 3, 4, 5, 6],
+			"text": {
+				"en": "No Upal market: it is on Mondays only.",
+				"local": ""
+			}
+		}
+	],
+	"hotan": [
+		{
+			"kind": "best",
+			"weekdays": [0],
+			"text": {
+				"en": "Sunday bazaar",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"weekdays": [1, 2, 3, 4, 5, 6],
+			"text": {
+				"en": "No Sunday bazaar; the town and workshops are open.",
+				"local": ""
+			}
+		},
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "06-05"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "06-06",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible (rough guide).",
+				"local": ""
+			}
+		}
+	],
+	"manjiang": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "05-20",
+				"to": "06-05"
+			},
+			"text": {
+				"en": "Red poppies in late May",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "06-06",
+				"to": "05-19"
+			},
+			"text": {
+				"en": "Red flowers not at their peak.",
+				"local": ""
+			}
+		}
+	],
+	"huocheng": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-10",
+				"to": "07-15"
+			},
+			"text": {
+				"en": "Lavender in bloom",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "07-16",
+				"to": "06-09"
+			},
+			"text": {
+				"en": "Lavender not in bloom yet (bloom is mid-June): green fields.",
+				"local": ""
+			}
+		}
+	],
+	"turpan": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "05-25"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "05-26",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": ""
+			}
+		}
+	],
+	"flaming": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "05-25"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "05-26",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": ""
+			}
+		}
+	],
+	"emin": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "05-25"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "05-26",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": ""
+			}
+		}
+	],
+	"kumtag": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "05-25"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "05-26",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+				"local": ""
+			}
+		}
+	],
+	"kashgar": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "06-05"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "06-06",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible (rough guide).",
+				"local": ""
+			}
+		}
+	],
+	"yarkand": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "06-05"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "06-06",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible (rough guide).",
+				"local": ""
+			}
+		}
+	],
+	"taklamakan": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "01-01",
+				"to": "06-05"
+			},
+			"text": {
+				"en": "Before the worst heat",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "06-06",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Hot: 35 °C or more is possible (rough guide).",
+				"local": ""
+			}
+		}
+	],
+	"hemu": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-01",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Season starts in June",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "01-01",
+				"to": "05-31"
+			},
+			"text": {
+				"en": "Early season: trees may be bare, nights cold.",
+				"local": ""
+			}
+		}
+	],
+	"kanas": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-01",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Season starts in June",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "01-01",
+				"to": "05-31"
+			},
+			"text": {
+				"en": "Early season: trees may be bare, nights cold.",
+				"local": ""
+			}
+		}
+	],
+	"baihaba": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-01",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Season starts in June",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "01-01",
+				"to": "05-31"
+			},
+			"text": {
+				"en": "Early season: trees may be bare, nights cold.",
+				"local": ""
+			}
+		}
+	],
+	"duku": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-02",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Duku Highway open",
+				"local": ""
+			}
+		},
+		{
+			"kind": "closed",
+			"range": {
+				"from": "01-01",
+				"to": "06-01"
+			}
+		}
+	],
+	"bayanbulak": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-02",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Duku Highway open",
+				"local": ""
+			}
+		},
+		{
+			"kind": "closed",
+			"range": {
+				"from": "01-01",
+				"to": "06-01"
+			}
+		}
+	],
+	"zhaosu": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "05-25",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Yi-Zhao road open",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "01-01",
+				"to": "05-24"
+			},
+			"text": {
+				"en": "The Yi-Zhao road may still be closed.",
+				"local": ""
+			}
+		}
+	],
+	"xiata": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "05-25",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Yi-Zhao road open",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "01-01",
+				"to": "05-24"
+			},
+			"text": {
+				"en": "The Yi-Zhao road may still be closed.",
+				"local": ""
+			}
+		}
+	],
+	"muzart": [
+		{
+			"kind": "best",
+			"range": {
+				"from": "06-01",
+				"to": "12-31"
+			},
+			"text": {
+				"en": "Glacier road open",
+				"local": ""
+			}
+		},
+		{
+			"kind": "degraded",
+			"range": {
+				"from": "01-01",
+				"to": "05-31"
+			},
+			"text": {
+				"en": "The glacier road may still be snowed in (not checked).",
+				"local": ""
+			}
+		}
+	]
+}

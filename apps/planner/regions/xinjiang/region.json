@@ -1,0 +1,4006 @@
+{
+	"id": "xinjiang",
+	"name": {
+		"en": "Xinjiang",
+		"local": "新疆"
+	},
+	"localLanguage": "zh",
+	"extra": [],
+	"areas": [
+		{
+			"id": "south",
+			"name": {
+				"en": "South",
+				"local": "南疆"
+			},
+			"color": "#c2562f",
+			"character": {
+				"en": "Old towns, oases, Pamir plateau",
+				"local": ""
+			},
+			"note": {
+				"en": "First leg. Pamir roads are high (Khunjerab pass is near 4,700 m). Check border permits for Tashkurgan.",
+				"local": ""
+			},
+			"extra": []
+		},
+		{
+			"id": "east",
+			"name": {
+				"en": "East",
+				"local": "东疆"
+			},
+			"color": "#b8862b",
+			"character": {
+				"en": "Desert, Gobi, yardang",
+				"local": ""
+			},
+			"note": {
+				"en": "Link between South and North via Urumqi. Turpan can be hot by late May: keep it short.",
+				"local": ""
+			},
+			"extra": []
+		},
+		{
+			"id": "ili",
+			"name": {
+				"en": "Ili Valley",
+				"local": "伊犁"
+			},
+			"color": "#3f8a4f",
+			"character": {
+				"en": "Grassland, valleys, flowers",
+				"local": ""
+			},
+			"note": {
+				"en": "Grassland and flowers. Good fit for late May.",
+				"local": ""
+			},
+			"extra": []
+		},
+		{
+			"id": "north",
+			"name": {
+				"en": "North / Altay",
+				"local": "北疆"
+			},
+			"color": "#2f6f9f",
+			"character": {
+				"en": "Lakes, forest, log cabins",
+				"local": ""
+			},
+			"note": {
+				"en": "Last leg, in early June. Hemu's best season starts in June (illustrated maps). Nights are cold.",
+				"local": ""
+			},
+			"extra": []
+		}
+	],
+	"places": [
+		{
+			"id": "kashgar",
+			"name": {
+				"en": "Kashgar",
+				"local": "喀什"
+			},
+			"lat": 39.47,
+			"lng": 75.99,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern", "show"],
+			"themes": ["bazaar"],
+			"famous": true,
+			"area": "south",
+			"summary": {
+				"en": "Main city of the South. Old town 喀什古城, night markets, start of the Pamir road.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Old town options from the South 8-day route: photo shoot, the \"Meet Kashgar\" show 遇见喀什演出, or a guided old-town tour.\nLocal advice: the Pamir road from Kashgar has very strict checkpoints. Plan a good half day for formalities and passport checks.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kashgar.jpg",
+					"credit": "ダモ リ, Unsplash License, https://unsplash.com/photos/a-large-building-with-a-tall-tower-with-a-clock-on-its-side-PCxwrVxqynI"
+				}
+			],
+			"sources": [
+				"chinahighlights",
+				"hellochinatrip",
+				"intotravelchina-21d",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3",
+				"xhs-south10"
+			],
+			"extra": []
+		},
+		{
+			"id": "simuhana",
+			"name": {
+				"en": "Simuhana and China's westernmost point",
+				"local": "斯姆哈纳村 · 中国西极"
+			},
+			"lat": 39.55,
+			"lng": 73.95,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Day trip west of Kashgar, with the Irkeshtam border port 伊尔克什坦口岸 and the meeting point of the Tianshan and Kunlun ranges.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/simuhana.jpg",
+					"credit": "Radosław Botev, CC BY 3.0 pl, https://commons.wikimedia.org/wiki/File:Xinjiang_Wuqia_County_(5).jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "aoyitake",
+			"name": {
+				"en": "Aoyitake red canyon",
+				"local": "奥依塔克红山谷"
+			},
+			"lat": 39.05,
+			"lng": 75.45,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Red canyon with valley barbecue and apple picking, on the South 8-day route.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/aoyitake.jpg",
+					"credit": "rheins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E5%B1%B1%E5%B2%A9_-_Red_Mountains_-_2015.04_-_panoramio.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "baisha",
+			"name": {
+				"en": "Baisha Lake",
+				"local": "白沙湖"
+			},
+			"lat": 38.67,
+			"lng": 75.06,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Lake with white sand dunes on the Karakoram road. Sunset and stars.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/baisha.jpg",
+					"credit": "rheins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E5%B8%83%E4%BC%A6%E5%8F%A3%E6%B0%B4%E5%BA%93(%E7%99%BD%E6%B2%99%E6%B9%96)_-_Bulungkol_Reservoir_(White_Sand_Lake)_-_2015.04_-_panoramio.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-regions3", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "karakul",
+			"name": {
+				"en": "Karakul Lake",
+				"local": "喀拉库勒湖 (喀湖)"
+			},
+			"lat": 38.43,
+			"lng": 75.05,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Lake at the foot of Muztagh Ata.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/karakul.jpg",
+					"credit": "Yoshi Canopus, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Karakul_Lake_-_Muztag_Ata,_China.jpg"
+				}
+			],
+			"sources": ["chinaxiantour-permit", "xhs-itin8", "xhs-loops9", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "muztagh",
+			"name": {
+				"en": "Muztagh Ata glacier park",
+				"local": "慕士塔格峰 · 冰川公园"
+			},
+			"lat": 38.28,
+			"lng": 75.12,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["high"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "\"Father of glaciers\" peak and glacier park.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/muztagh.jpg",
+					"credit": "jony Y, Unsplash License, https://unsplash.com/photos/snow-capped-mountain-illuminated-by-sunset-with-road-M167xYZzqVk"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "tahman",
+			"name": {
+				"en": "Tahman wetland",
+				"local": "塔合曼湿地"
+			},
+			"lat": 37.98,
+			"lng": 75.25,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Wetland on the way to Tashkurgan, near the tree-hole road 树洞公路.",
+				"local": ""
+			},
+			"tips": {
+				"en": "The South route suggests a visit to a Tajik family here.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tahman.jpg",
+					"credit": "rheins, CC BY 3.0, https://commons.wikimedia.org/wiki/File:%E9%AB%98%E5%8E%9F%E6%B9%BF%E5%9C%B0_-_Alpine_Wetlands_-_2015.04_-_panoramio.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "tashkurgan",
+			"name": {
+				"en": "Tashkurgan",
+				"local": "塔什库尔干 (塔县)"
+			},
+			"lat": 37.77,
+			"lng": 75.23,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Tajik town on the Pamir. Base for Khunjerab, Panlong road and the Wakhan corridor 瓦罕走廊.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Local advice: the Pamir road from Kashgar has very strict checkpoints. Plan a good half day for formalities and passport checks.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tashkurgan.jpg",
+					"credit": "David Stanley from Nanaimo, Canada, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Tashkurgan_Stone_Fort_(41730264102).jpg"
+				}
+			],
+			"sources": [
+				"chinaxiantour-permit",
+				"hellochinatrip",
+				"intotravelchina-21d",
+				"wtp-tashkurgan",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3",
+				"xhs-south10"
+			],
+			"extra": []
+		},
+		{
+			"id": "panlong",
+			"name": {
+				"en": "Panlong ancient road",
+				"local": "盘龙古道"
+			},
+			"lat": 37.43,
+			"lng": 75.6,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["road"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Mountain road with many hairpin bends. Bandier Lake 班迪尔湖 and the \"Eye of the Pamir\" 帕米尔之眼 are on the same day.",
+				"local": ""
+			},
+			"tips": {
+				"en": "The 3-routes map also names the Eye of the Pamir 帕米尔之眼 on this road.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/panlong.jpg",
+					"credit": "Yang🙋‍♂️🙏❤️ Song, Unsplash License, https://unsplash.com/photos/an-aerial-view-of-a-winding-road-in-the-mountains-RFMkXd3BjUI"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9", "xhs-regions3", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "khunjerab",
+			"name": {
+				"en": "Khunjerab pass",
+				"local": "红其拉甫国门"
+			},
+			"lat": 36.85,
+			"lng": 75.43,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["high"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Border gate with Pakistan on the Karakoram Highway.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Local advice: the Pamir road from Kashgar has very strict checkpoints. Plan a good half day for formalities and passport checks.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/khunjerab.jpg",
+					"credit": "Ahmed Raza, Unsplash License, https://unsplash.com/photos/white-van-on-road-near-brown-mountain-during-daytime-x4gP--e-8RY"
+				}
+			],
+			"sources": ["chinaxiantour-permit", "wtp-tashkurgan", "xhs-itin8", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "yarkand",
+			"name": {
+				"en": "Yarkand",
+				"local": "莎车"
+			},
+			"lat": 38.41,
+			"lng": 77.24,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": ["bazaar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Old teahouse and night market 老茶馆 + 老夜市, intangible heritage park 非遗博览园.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/yarkand.jpg",
+					"credit": "Colegota, CC BY-SA 2.5 es, https://commons.wikimedia.org/wiki/File:Yarkand-puerta-antigua-ciudadela-d01.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "zepu",
+			"name": {
+				"en": "Zepu golden poplars",
+				"local": "泽普金胡杨"
+			},
+			"lat": 38.05,
+			"lng": 77.05,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["poplar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Desert poplar forest near Yarkand.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8"],
+			"extra": []
+		},
+		{
+			"id": "hotan",
+			"name": {
+				"en": "Hotan",
+				"local": "和田"
+			},
+			"lat": 37.11,
+			"lng": 79.92,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": ["bazaar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Oasis city on the south edge of the Taklamakan. Listed on the overview map only.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/hotan.jpg",
+					"credit": "John Hill, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Collecting_jade_in_the_White_Jade_River_near_Khotan.jpg"
+				}
+			],
+			"sources": ["chinahighlights", "intotravelchina-21d", "xhs-maps", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "aksu",
+			"name": {
+				"en": "Aksu",
+				"local": "阿克苏"
+			},
+			"lat": 41.17,
+			"lng": 80.26,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Oasis city between Kashgar and Kuqa.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-maps", "xhs-regions3", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "kuqa",
+			"name": {
+				"en": "Kuqa",
+				"local": "库车"
+			},
+			"lat": 41.72,
+			"lng": 82.96,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "South end of the Duku Highway. Base for the Kuqa Grand Canyon.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["chinahighlights", "hellochinatrip", "xhs-maps", "xhs-regions3"],
+			"extra": []
+		},
+		{
+			"id": "kuqa-canyon",
+			"name": {
+				"en": "Kuqa Grand Canyon",
+				"local": "库车大峡谷"
+			},
+			"lat": 42.03,
+			"lng": 83.12,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Red-rock canyon near the south end of the Duku Highway.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kuqa-canyon.jpg",
+					"credit": "Thinkdnt, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E7%A5%9E%E7%A7%98%E5%A4%A7%E5%B3%A1%E8%B0%B7_(2).jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"extra": []
+		},
+		{
+			"id": "tarim-poplar",
+			"name": {
+				"en": "Tarim poplar forest",
+				"local": "塔里木胡杨林"
+			},
+			"lat": 41,
+			"lng": 84.2,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["poplar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Desert poplar forest along the Tarim river.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tarim-poplar.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Old_and_young_(Populus_diversifolia_%E8%83%A1%E6%9D%A8)_(4973519309).jpg"
+				}
+			],
+			"sources": ["xhs-itin8"],
+			"extra": []
+		},
+		{
+			"id": "urumqi",
+			"name": {
+				"en": "Urumqi",
+				"local": "乌鲁木齐"
+			},
+			"lat": 43.83,
+			"lng": 87.62,
+			"city": true,
+			"capital": "Xinjiang",
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Hub of the trip. Xinjiang Museum, International Grand Bazaar 国际大巴扎, Hongshan park.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Food from the East route: hand-pulled rice 手抓饭, clay-pot meat 缸子肉, baked buns 烤包子.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/urumqi.jpg",
+					"credit": "29cm from Hong Kong, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Urumqi_s_bazzar.jpg"
+				}
+			],
+			"sources": [
+				"chinahighlights",
+				"hellochinatrip",
+				"intotravelchina-21d",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3"
+			],
+			"extra": []
+		},
+		{
+			"id": "turpan",
+			"name": {
+				"en": "Turpan",
+				"local": "吐鲁番"
+			},
+			"lat": 42.95,
+			"lng": 89.19,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": ["ruins"],
+			"famous": true,
+			"area": "east",
+			"summary": {
+				"en": "Oasis town. Jiaohe ruins 交河故城, Karez wells 坎儿井, Grape Valley 葡萄沟.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/turpan.jpg",
+					"credit": "Hiroooooo, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Jiaohe_City(Yarkhoto),Turpan,Xinjiang_HY2.jpg"
+				}
+			],
+			"sources": [
+				"chinahighlights",
+				"hellochinatrip",
+				"intotravelchina-21d",
+				"xhs-itin8",
+				"xhs-maps",
+				"xhs-regions3"
+			],
+			"extra": [
+				{
+					"label": {
+						"en": "Drive",
+						"local": ""
+					},
+					"text": {
+						"en": "Urumqi to Turpan via Jiaohe and Karez: 210 km, 3 h (East 8-day route)",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "flaming",
+			"name": {
+				"en": "Flaming Mountains",
+				"local": "火焰山"
+			},
+			"lat": 42.93,
+			"lng": 89.6,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Red sandstone hills east of Turpan. Tuyugou Mazar village 吐峪沟麻扎村 is on the same day.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"extra": [
+				{
+					"label": {
+						"en": "Drive",
+						"local": ""
+					},
+					"text": {
+						"en": "Turpan to Shanshan via these sights: 110 km, 2 h (East 8-day route)",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "kumtag",
+			"name": {
+				"en": "Kumtag Desert",
+				"local": "库木塔格沙漠"
+			},
+			"lat": 42.82,
+			"lng": 90.23,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["desert"],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Dunes next to Shanshan 鄯善 town. Sunrise, sand sliding, camel ride, sunset.",
+				"local": ""
+			},
+			"tips": {
+				"en": "The East route spends a full day here.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kumtag.jpg",
+					"credit": "Sami Chau, Unsplash License, https://unsplash.com/photos/a-person-standing-in-the-middle-of-a-desert-0k7RXb_8rII"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"extra": []
+		},
+		{
+			"id": "dahaidao",
+			"name": {
+				"en": "Dahaidao no-man's land",
+				"local": "大海道"
+			},
+			"lat": 42.4,
+			"lng": 91,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["desert", "yardang"],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Gobi and yardang area, the \"Mars base\". Yilong canyon 翼龙峡谷, Esgehxiaer castle 艾斯开霞尔古堡, Shenxiandong yardangs 神仙洞雅丹群.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "hami-yardang",
+			"name": {
+				"en": "Hami Ghost City (Wubao yardang)",
+				"local": "哈密魔鬼城 (五堡雅丹)"
+			},
+			"lat": 42.5,
+			"lng": 93.1,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["yardang"],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Yardang landforms. Gobi sunrise.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8"],
+			"extra": [
+				{
+					"label": {
+						"en": "Drive",
+						"local": ""
+					},
+					"text": {
+						"en": "Dahaidao to Hami via the yardangs: 170 km, 3 h (East 8-day route)",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "hami",
+			"name": {
+				"en": "Hami",
+				"local": "哈密"
+			},
+			"lat": 42.83,
+			"lng": 93.51,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Hui king's palace 回王府, Hami Museum.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"extra": [
+				{
+					"label": {
+						"en": "Drive",
+						"local": ""
+					},
+					"text": {
+						"en": "Hami to Urumqi: 380 km, 4.5 h (East 8-day route)",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "barkol",
+			"name": {
+				"en": "Barkol grassland and lake",
+				"local": "巴里坤草原 · 巴里坤湖"
+			},
+			"lat": 43.62,
+			"lng": 92.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake", "grassland"],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Grassland and lake north of Hami.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/barkol.jpg",
+					"credit": "joyboffin, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Balikun.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "yiwu",
+			"name": {
+				"en": "Yiwu poplar forest",
+				"local": "伊吾胡杨林"
+			},
+			"lat": 43.3,
+			"lng": 94.6,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Desert poplar forest on the Hami loop.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8"],
+			"extra": []
+		},
+		{
+			"id": "yining",
+			"name": {
+				"en": "Yining",
+				"local": "伊宁"
+			},
+			"lat": 43.91,
+			"lng": 81.28,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": ["bazaar"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Main city of Ili. Liuxing street 六星街 for photos. Start and end of the Ili 8-day route.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/yining.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_DSC_7817_(3716322894).jpg"
+				}
+			],
+			"sources": ["hellochinatrip", "trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "sayram",
+			"name": {
+				"en": "Sayram Lake",
+				"local": "赛里木湖"
+			},
+			"lat": 44.6,
+			"lng": 81.17,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"area": "ili",
+			"summary": {
+				"en": "Large alpine lake. Drive the loop counter-clockwise: in by the East gate, out by the South gate.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Gates: North (to Wenquan, 59 km), East (to Bole, 92 km), South (exit only, to Guozigou).\nLoop stops: Moon Bay, Santai grassland, Kehan Bay, Swan area, Xihai grassland, lighthouse, the S-bend, Songshutou.\nLocal advice: Urumqi to Yining via Sayram Lake and Guozigou Bridge fits in one day.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/sayram.jpg",
+					"credit": "Sammy Wong, Unsplash License, https://unsplash.com/photos/person-in-black-jacket-standing-on-brown-wooden-dock-during-daytime-6gxH7PM7-QM"
+				}
+			],
+			"sources": [
+				"hellochinatrip",
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3"
+			],
+			"extra": [
+				{
+					"label": {
+						"en": "Ticket",
+						"local": ""
+					},
+					"text": {
+						"en": "Ticket 70 CNY; shuttle bus 75 CNY; self-drive 143 CNY (24 h) or 190 CNY (48 h)",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Opening hours",
+						"local": ""
+					},
+					"text": {
+						"en": "08:00–23:00. Book on the 一部手机游赛湖 mini-program",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Light",
+						"local": ""
+					},
+					"text": {
+						"en": "Sunrise in summer 06:00–06:30, sunset 21:30–22:00",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "guozigou",
+			"name": {
+				"en": "Guozigou Bridge",
+				"local": "果子沟大桥"
+			},
+			"lat": 44.4,
+			"lng": 81.16,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Big bridge on the road from Sayram Lake down to Yining.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "zhaosu",
+			"name": {
+				"en": "Zhaosu",
+				"local": "昭苏"
+			},
+			"lat": 43.15,
+			"lng": 81.13,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Town reached by the Yi-Zhao road 伊昭公路. Base for Xiata.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/zhaosu.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_DSC_8179_(3813626261).jpg"
+				}
+			],
+			"sources": ["hellochinatrip", "trip-yining", "xhs-itin8"],
+			"extra": []
+		},
+		{
+			"id": "xiata",
+			"name": {
+				"en": "Xiata ancient trail",
+				"local": "夏塔古道"
+			},
+			"lat": 42.6,
+			"lng": 80.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Valley and old trail into the Tianshan, south of Zhaosu.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/xiata.jpg",
+					"credit": "Nyx Ning, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%E6%96%B0%E7%96%86-%E6%98%AD%E8%8B%8F-%E5%A4%8F%E5%A1%94%E5%B3%A1%E8%B0%B7_-_panoramio.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "kalajun",
+			"name": {
+				"en": "Kalajun grassland",
+				"local": "喀拉峻"
+			},
+			"lat": 43,
+			"lng": 81.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "High grassland. The Ili route drives through it.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kalajun.jpg",
+					"credit": "Akira CA, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kalajun_Grassland.jpg"
+				}
+			],
+			"sources": ["trip-yining", "xhs-itin8", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "tekes",
+			"name": {
+				"en": "Tekes",
+				"local": "特克斯"
+			},
+			"lat": 43.22,
+			"lng": 81.84,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "\"Bagua city\" with an eight-sided street plan. Base for Kalajun and Qiongkushitai.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tekes.jpg",
+					"credit": "Zongnan Bao, Unsplash License, https://unsplash.com/photos/aerial-view-of-city-buildings-during-night-time-6ITSrEbSujY"
+				}
+			],
+			"sources": ["trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "qiongkushitai",
+			"name": {
+				"en": "Qiongkushitai village",
+				"local": "琼库什台"
+			},
+			"lat": 43.1,
+			"lng": 82.4,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Kazakh village with log houses in a mountain valley.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8"],
+			"extra": []
+		},
+		{
+			"id": "nalati",
+			"name": {
+				"en": "Nalati grassland",
+				"local": "那拉提草原"
+			},
+			"lat": 43.25,
+			"lng": 84.1,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": true,
+			"area": "ili",
+			"summary": {
+				"en": "Grassland on the Duku Highway. Sky grassland 空中草原, River valley grassland 河谷草原, Tianshentai 天神台.",
+				"local": ""
+			},
+			"tips": {
+				"en": "All routes start at the West gate visitor centre.\nTianshentai and Woertatuo valley: shuttle only, no self-drive.\nHigh altitude: sun protection and warm clothes.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/nalati.jpg",
+					"credit": "Yoshi Canopus, CC0, https://commons.wikimedia.org/wiki/File:Nalati_Grassland_2.jpg"
+				}
+			],
+			"sources": ["trip-yining", "xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-regions3"],
+			"extra": [
+				{
+					"label": {
+						"en": "Ticket",
+						"local": ""
+					},
+					"text": {
+						"en": "Ticket 95 CNY (48 h). Self-drive 200 CNY per person-entry (48 h, book ahead, 200 per day limit)",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Opening hours",
+						"local": ""
+					},
+					"text": {
+						"en": "08:00–19:00. Tickets on the 智游那拉提 mini-program",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Shuttle",
+						"local": ""
+					},
+					"text": {
+						"en": "Sky grassland 40 CNY; River valley 24 CNY; Tianshentai 60 CNY",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "tangbula",
+			"name": {
+				"en": "Tangbula grassland",
+				"local": "唐布拉"
+			},
+			"lat": 43.75,
+			"lng": 84.05,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "\"100-li gallery\" valley on the Duku Highway north section.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Food, hotel and fuel services here (Duku map).",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tangbula.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Tangbula_Grassland(HDR)_(6974977536).jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "bayanbulak",
+			"name": {
+				"en": "Bayanbulak grassland",
+				"local": "巴音布鲁克"
+			},
+			"lat": 43.03,
+			"lng": 84.15,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Swan lake and the \"nine bends, eighteen turns\" river, on the Duku Highway south section.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/bayanbulak.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Bayinbuluke_China_(3715440219).jpg"
+				}
+			],
+			"sources": ["chinaxiantour-permit", "openvan-duku", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "duku",
+			"name": {
+				"en": "Duku Highway",
+				"local": "独库公路"
+			},
+			"lat": 43.73,
+			"lng": 84.4,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["nature"],
+			"themes": ["road"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Mountain road from Dushanzi 独山子 (north) to Kuqa 库车 (south), about 565 km. Passes up to 3,400 m.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Services (food, hotel, EV charging, fuel) at the start stele, Tangbula and the end stele. Fuel also near Tielimaiti.\nPut it late in the trip, with a backup road.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/duku.jpg",
+					"credit": "Tigerzeng, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:G217_Duku.jpg"
+				}
+			],
+			"sources": [
+				"bastille-duku",
+				"chinaxiantour-permit",
+				"hellochinatrip",
+				"openvan-duku",
+				"trip-yining",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps"
+			],
+			"extra": [
+				{
+					"label": {
+						"en": "Sections",
+						"local": ""
+					},
+					"text": {
+						"en": "North 230 km (about 6 h), middle 65 km (about 1.5 h), south 270 km (about 6 h)",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Season",
+						"local": ""
+					},
+					"text": {
+						"en": "Usually opens around early June; closes in autumn. Check the opening date (not from the sources)",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "dushanzi",
+			"name": {
+				"en": "Dushanzi / Kuitun",
+				"local": "独山子 · 奎屯"
+			},
+			"lat": 44.33,
+			"lng": 84.88,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "North end of the Duku Highway. Dushanzi Grand Canyon. Overnight stop on the Ili route.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["bastille-duku", "trip-yining", "xhs-itin8", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "tianchi",
+			"name": {
+				"en": "Tianshan Tianchi lake",
+				"local": "天山天池"
+			},
+			"lat": 43.89,
+			"lng": 88.12,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"area": "north",
+			"summary": {
+				"en": "Mountain lake near Urumqi. Easy day trip from the city.",
+				"local": ""
+			},
+			"tips": {
+				"en": "The 4-region post puts it in the North; the 3-region map puts it in the East.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tianchi.jpg",
+					"credit": "Bernard Gagnon, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tianchi_Lake.jpg"
+				}
+			],
+			"sources": ["trip-yining", "xhs-itin8", "xhs-regions3"],
+			"extra": []
+		},
+		{
+			"id": "urho",
+			"name": {
+				"en": "Urho Ghost City",
+				"local": "乌尔禾魔鬼城"
+			},
+			"lat": 46.13,
+			"lng": 85.72,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["yardang"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Wind-eroded yardang landscape between Kuitun and Burqin.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/urho.jpg",
+					"credit": "Hester Qiang, Unsplash License, https://unsplash.com/photos/desert-landscape-with-eroded-rock-formations-sXXYrbimFho"
+				}
+			],
+			"sources": ["xhs-maps", "xhs-regions3"],
+			"extra": []
+		},
+		{
+			"id": "burqin",
+			"name": {
+				"en": "Burqin",
+				"local": "布尔津"
+			},
+			"lat": 47.7,
+			"lng": 86.86,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "\"Fairy-tale town\". Gateway to Kanas, Hemu and Baihaba.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["chinahighlights", "xhs-itin8", "xhs-maps"],
+			"extra": [
+				{
+					"label": {
+						"en": "Bus",
+						"local": ""
+					},
+					"text": {
+						"en": "Direct bus Burqin to Hemu, about 4 h",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "wucaitan",
+			"name": {
+				"en": "Wucaitan",
+				"local": "五彩滩"
+			},
+			"lat": 47.77,
+			"lng": 86.57,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["yardang"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Colourful eroded banks on the Irtysh river, west of Burqin.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/wucaitan.jpg",
+					"credit": "Anh minh, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Wucaitan.jpg"
+				}
+			],
+			"sources": ["xhs-itin8", "xhs-maps", "xhs-regions3"],
+			"extra": []
+		},
+		{
+			"id": "baihaba",
+			"name": {
+				"en": "Baihaba",
+				"local": "白哈巴"
+			},
+			"lat": 48.67,
+			"lng": 86.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Border village of log cabins. The North route sleeps in a \"big window\" cabin.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Side loop with Naren pasture 那仁牧场 and Kanas.\nAbout 2.5 h from Kanas.",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["hellochinatrip", "xhs-itin8", "xhs-maps"],
+			"extra": [
+				{
+					"label": {
+						"en": "Ticket",
+						"local": ""
+					},
+					"text": {
+						"en": "175 CNY entry + shuttle (Kanas map)",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "kanas",
+			"name": {
+				"en": "Kanas Lake",
+				"local": "喀纳斯湖"
+			},
+			"lat": 48.72,
+			"lng": 87.03,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"area": "north",
+			"summary": {
+				"en": "Mountain lake in the taiga. Fish-viewing pavilion 观鱼台 (1068 steps) and three bays: Shenxian 神仙湾, Moon 月亮湾, Wolong 卧龙湾.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Jiadengyu entry 270 CNY. Hemu and Baihaba are each about 2.5 h away.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kanas.jpg",
+					"credit": "Yang🙋‍♂️🙏❤️ Song, Unsplash License, https://unsplash.com/photos/an-aerial-view-of-a-lake-surrounded-by-mountains-kk7tnPkQzDA"
+				}
+			],
+			"sources": [
+				"chinahighlights",
+				"hellochinatrip",
+				"intotravelchina-21d",
+				"xhs-itin8",
+				"xhs-loops9",
+				"xhs-maps",
+				"xhs-regions3"
+			],
+			"extra": [
+				{
+					"label": {
+						"en": "Ticket",
+						"local": ""
+					},
+					"text": {
+						"en": "Kanas 230 CNY (entry + shuttle). All-area pass 275 CNY, 2 days (shuttle, boat, cable car). Self-drive 230 CNY per car (7 seats or less)",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Opening hours",
+						"local": ""
+					},
+					"text": {
+						"en": "08:00–20:00 (May–Oct); 09:00–19:00 (Nov–Apr). Check the daily notice",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "How to get there",
+						"local": ""
+					},
+					"text": {
+						"en": "Fly to Altay Xuedu airport, then about 3.5 h by road; or drive from Urumqi, about 10 h",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "hemu",
+			"name": {
+				"en": "Hemu Village",
+				"local": "禾木村"
+			},
+			"lat": 48.57,
+			"lng": 87.43,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Tuvan log village in a river valley. Viewing platform, Hemu River bridge, birch forest, Meili peak 美丽峰.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Shuttle bus is required.\nSleep in the new village (best facilities, expensive), the old village (mid-price), or Kanas / Burqin (cheaper).\nCold nights, strong UV, weak phone signal.",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/hemu.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Hemu_Country_In_The_Morning_(HDR)_(7073380821).jpg"
+				}
+			],
+			"sources": ["intotravelchina-21d", "xhs-itin8", "xhs-loops9", "xhs-maps", "xhs-regions3"],
+			"extra": [
+				{
+					"label": {
+						"en": "Ticket",
+						"local": ""
+					},
+					"text": {
+						"en": "102 CNY peak (with shuttle bus), 50 CNY off-season",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Opening hours",
+						"local": ""
+					},
+					"text": {
+						"en": "08:00–20:00",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "Season",
+						"local": ""
+					},
+					"text": {
+						"en": "June–October (autumn is best). Stay 1–2 days",
+						"local": ""
+					}
+				},
+				{
+					"label": {
+						"en": "How to get there",
+						"local": ""
+					},
+					"text": {
+						"en": "Fly to Altay, then about 3.5 h; or drive from Urumqi, about 860 km, 11 h",
+						"local": ""
+					}
+				}
+			]
+		},
+		{
+			"id": "ahe",
+			"name": {
+				"en": "A-He Highway",
+				"local": "阿禾公路"
+			},
+			"lat": 48.2,
+			"lng": 87.85,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["nature"],
+			"themes": ["road"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Scenic road from Hemu to Altay city. Tuoleihaite grassland, Tongba forest 通巴森林, Yeka gorge 野卡峡, Wuxilike wetland 乌西里克.",
+				"local": ""
+			},
+			"tips": {
+				"en": "The Tie-Jia road 铁贾公路 links Tiereketi to Jiadengyu.\nSunset on Jiangjun mountain 将军山 at the Altay end (North 8-day route).",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "altay",
+			"name": {
+				"en": "Altay city",
+				"local": "阿勒泰市"
+			},
+			"lat": 47.84,
+			"lng": 88.14,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "End of the A-He Highway. Has an airport (Altay Xuedu).",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/altay.jpg",
+					"credit": "余华峰, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%E5%85%8B%E5%85%B0%E6%B2%B3%E7%A7%8B%E6%99%AF_%E4%BD%99%E5%8D%8E%E5%B3%B0_-_panoramio_-_%E4%BD%99%E5%8D%8E%E5%B3%B0_(1).jpg"
+				}
+			],
+			"sources": ["intotravelchina-21d", "xhs-itin8", "xhs-loops9", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "ulungur",
+			"name": {
+				"en": "Ulungur Lake and the Ghost City on the water",
+				"local": "乌伦古湖 · 海上魔鬼城"
+			},
+			"lat": 47.2,
+			"lng": 87.4,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Large lake with eroded cliffs, on the way back from Altay to Urumqi.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/ulungur.jpg",
+					"credit": "HaziiDozen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E4%B9%8C%E4%BC%A6%E5%8F%A4%E6%B9%96_2012-08-20_(04).jpg"
+				}
+			],
+			"sources": ["xhs-itin8"],
+			"extra": []
+		},
+		{
+			"id": "keketuohai",
+			"name": {
+				"en": "Keketuohai",
+				"local": "可可托海"
+			},
+			"lat": 47.21,
+			"lng": 89.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Granite valley east of Altay.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/keketuohai.jpg",
+					"credit": "ダモ リ, Unsplash License, https://unsplash.com/photos/trees-on-mountains-pdOcE5sAw6w"
+				}
+			],
+			"sources": ["chinahighlights", "xhs-itin8", "xhs-maps"],
+			"extra": []
+		},
+		{
+			"id": "karamay",
+			"name": {
+				"en": "Karamay",
+				"local": "克拉玛依"
+			},
+			"lat": 45.58,
+			"lng": 84.89,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Oil city south of Urho Ghost City.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["chinahighlights", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "kizil",
+			"name": {
+				"en": "Kizil Caves",
+				"local": "克孜尔千佛洞"
+			},
+			"lat": 41.78,
+			"lng": 82.5,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["ruins"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Buddhist cave temples west of Kuqa.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kizil.jpg",
+					"credit": "Hiroki Ogawa, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Kizil_sky.jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "kurdening",
+			"name": {
+				"en": "Kurdening",
+				"local": "库尔德宁"
+			},
+			"lat": 43.2,
+			"lng": 82.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Spruce forest and grassland valley in Gongliu county 巩留县, between Tekes and Nalati. The Ili loop map pairs it with Qiaxi grassland 恰西.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kurdening.jpg",
+					"credit": "George Lu, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Kuerdening_valley_china.jpg"
+				}
+			],
+			"sources": ["trip-yining", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "upal",
+			"name": {
+				"en": "Upal Monday bazaar",
+				"local": "乌帕尔巴扎"
+			},
+			"lat": 39.25,
+			"lng": 75.55,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["bazaar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Weekly Monday market in Upal 乌帕尔, on the Karakoram road about 50 km south-west of Kashgar.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/upal.jpg",
+					"credit": "Hiroki Ogawa, CC BY 3.0, https://commons.wikimedia.org/wiki/File:7,719m_Kongur_Tagh_Karakoram_Highway_Kashgar_Xinjiang_China_%E6%96%B0%E7%96%86_%E5%96%80%E4%BB%80_%E5%96%80%E5%96%87%E6%98%86%E4%BB%91%E5%85%AC%E8%B7%AF_%E5%85%AC%E6%A0%BC%E5%B0%94%E5%B3%B0_-_panoramio_(3).jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "kashgar-market",
+			"name": {
+				"en": "Kashgar Sunday livestock market",
+				"local": "喀什牲畜大巴扎"
+			},
+			"lat": 39.44,
+			"lng": 76.03,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["bazaar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Weekly animal market on the edge of Kashgar: sheep, cattle, horses and camels. Main day is Sunday.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/kashgar-market.jpg",
+					"credit": "Laika ac from UK, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Kashgar_Sunday_Market_(24011395046).jpg"
+				}
+			],
+			"sources": ["intotravelchina-21d"],
+			"extra": []
+		},
+		{
+			"id": "taklamakan",
+			"name": {
+				"en": "Tarim Desert Highway",
+				"local": "塔里木沙漠公路"
+			},
+			"lat": 39,
+			"lng": 83.6,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["nature"],
+			"themes": ["desert", "road"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Road across the Taklamakan desert, Luntai 轮台 (north) to Minfeng 民丰 (south), about 520 km. A full day of dunes and poplar forest.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/taklamakan.jpg",
+					"credit": "Yoshi Canopus, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Tarim_Desert_Highway_-_Desert_Scene,_Xinjiang,_China.jpg"
+				}
+			],
+			"sources": ["chinahighlights", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "subash",
+			"name": {
+				"en": "Subash Buddhist ruins",
+				"local": "苏巴什佛寺遗址"
+			},
+			"lat": 41.85,
+			"lng": 83.05,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["ruins"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Ruins of a large Buddhist temple site on both banks of the Kuqa river, about 20 km north of Kuqa.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/subash.jpg",
+					"credit": "Scott Newman, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Kuche_-_Kuqa_Subashi_Ruins.jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "tomur",
+			"name": {
+				"en": "Tomur Grand Canyon",
+				"local": "天山托木尔大峡谷"
+			},
+			"lat": 41.6,
+			"lng": 80.5,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Red-rock canyon in Wensu county 温宿县, north of Aksu, below the Tomur peak of the Tianshan.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/tomur.jpg",
+					"credit": "landagent, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E5%B1%B1%E6%89%98%E6%9C%A8%E5%B0%94%E5%A4%A7%E5%B3%A1%E8%B0%B7_-_panoramio.jpg"
+				}
+			],
+			"sources": ["chinahighlights", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "bosten",
+			"name": {
+				"en": "Bosten Lake",
+				"local": "博斯腾湖"
+			},
+			"lat": 41.95,
+			"lng": 87,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Large freshwater lake with reed wetlands, east of Korla 库尔勒. Korla is on the Kuqa–Turpan train line.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/bosten.jpg",
+					"credit": "w0zny, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bosten_lake_and_surrounding_area_IGP4179.jpg"
+				}
+			],
+			"sources": ["chinahighlights"],
+			"extra": []
+		},
+		{
+			"id": "huocheng",
+			"name": {
+				"en": "Huocheng lavender fields",
+				"local": "霍城薰衣草"
+			},
+			"lat": 44.05,
+			"lng": 80.85,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["flowers"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Lavender farms west of Yining, on the way to Sayram Lake and Guozigou. Bloom is about mid-June to mid-July (not from the sources).",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/huocheng.jpg",
+					"credit": "Squids Z, Unsplash License, https://unsplash.com/photos/a-field-of-lavender-flowers-with-mountains-in-the-background-w0cqIW68EAo"
+				}
+			],
+			"sources": ["chinahighlights", "trip-yining", "xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "jiadengyu",
+			"name": {
+				"en": "Jiadengyu",
+				"local": "贾登峪"
+			},
+			"lat": 48.5,
+			"lng": 87.15,
+			"city": true,
+			"durationHours": 3,
+			"interests": ["history", "modern"],
+			"themes": [],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Gateway village with hotels and guesthouses outside the Kanas scenic area, at the shuttle-bus junction for Kanas and Hemu.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/jiadengyu.jpg",
+					"credit": "Yang🙋‍♂️🙏❤️ Song, Unsplash License, https://unsplash.com/photos/a-car-driving-down-a-road-surrounded-by-trees-r0qCOLWFsIU"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "manjiang",
+			"name": {
+				"en": "Manjiang valley red flowers",
+				"local": "满江河谷红花"
+			},
+			"lat": 43.9,
+			"lng": 81.9,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["flowers"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Valley of wild red flowers in the Ili area, named in Trip.com traveller posts. Exact place and Chinese name not checked; the pin is a guess near Yining.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/manjiang.jpg",
+					"credit": "George Chernilevsky, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_field_2026_G1.jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "emin",
+			"name": {
+				"en": "Emin Minaret",
+				"local": "苏公塔"
+			},
+			"lat": 42.93,
+			"lng": 89.22,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "18th-century mud-brick minaret at the edge of Turpan, next to vineyards.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/emin.jpg",
+					"credit": "Colegota, CC BY-SA 2.5 es, https://commons.wikimedia.org/wiki/File:Turpan-minarete-emir-d07.jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "xj-museum",
+			"name": {
+				"en": "Xinjiang Regional Museum",
+				"local": "新疆维吾尔自治区博物馆"
+			},
+			"lat": 43.83,
+			"lng": 87.58,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": [],
+			"famous": false,
+			"area": "east",
+			"summary": {
+				"en": "Main museum in Urumqi, with the Loulan and Tarim basin mummies and Silk Road finds.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/xj-museum.jpg",
+					"credit": "Baomi, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Xinjiang_museum_2015.jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "shaya",
+			"name": {
+				"en": "Shaya Tarim poplar forest",
+				"local": "沙雅塔里木胡杨林"
+			},
+			"lat": 40.9,
+			"lng": 82.8,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["poplar"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Large desert-poplar forest on the Tarim river south of Shaya 沙雅, about 2 h from Kuqa. On the China Highlights South loop.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/shaya.jpg",
+					"credit": "lwtt93 from Shanghai, China, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Xinjiang_Diversifolious_Poplar((HDR)2)_(7070314723).jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "golden-grassland",
+			"name": {
+				"en": "Stone City and Golden Grassland",
+				"local": "石头城 · 金草滩"
+			},
+			"lat": 37.78,
+			"lng": 75.24,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["grassland"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Ruined fort above wetland meadows at the edge of Tashkurgan town. Walk from town, best at sunset.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/golden-grassland.jpg",
+					"credit": "Preston Rhea, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Tashkurgan_River_Delta_Meadow.jpg"
+				}
+			],
+			"sources": [],
+			"extra": []
+		},
+		{
+			"id": "liuxing",
+			"name": {
+				"en": "Liuxing Street",
+				"local": "六星街"
+			},
+			"lat": 43.92,
+			"lng": 81.32,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["bazaar"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Old quarter of Yining laid out as a six-pointed star, with painted houses, cafés and music.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/liuxing.jpg",
+					"credit": "HaziiDozen, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%E5%85%AD%E6%98%9F%E8%A1%97%E6%B8%85%E7%9C%9F%E5%AF%BA.jpg"
+				}
+			],
+			"sources": ["xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "muji",
+			"name": {
+				"en": "Muji volcano crater",
+				"local": "木吉火山口"
+			},
+			"lat": 39.05,
+			"lng": 74.55,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["high"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Volcano craters on the high Muji plain near the Kyrgyz border. Side trip from Baisha Lake, or between the Wakhan corridor and Aoyitake on the loop maps.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Border area: check the pass before you go.",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-loops9", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "bandier",
+			"name": {
+				"en": "Bandier blue lake",
+				"local": "班迪尔蓝湖"
+			},
+			"lat": 37.86,
+			"lng": 75.45,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Blue reservoir lake on the Panlong road loop from Tashkurgan.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-loops9", "xhs-regions3", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "wakhan",
+			"name": {
+				"en": "Wakhan corridor (Chinese end)",
+				"local": "瓦罕走廊"
+			},
+			"lat": 37.25,
+			"lng": 75.1,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["high"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Valley that leads to the Afghan Wakhan, south of Tashkurgan. Part of the Tashkurgan loop day with Panlong road and Bandier lake.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Strict border area: pass needed, access can change.",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-loops9", "xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "aheqi",
+			"name": {
+				"en": "Aheqi, home of falconry",
+				"local": "阿合奇猎鹰之乡"
+			},
+			"lat": 40.94,
+			"lng": 78.45,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature", "show"],
+			"themes": [],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Kyrgyz county north-west of Aksu, known for eagle hunting.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Drive time from Aksu is about 3 h each way (not checked).",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "yotkan",
+			"name": {
+				"en": "Yotkan old city",
+				"local": "约特干故城"
+			},
+			"lat": 37.07,
+			"lng": 79.83,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["history"],
+			"themes": ["ruins"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Site of the old Khotan kingdom capital, near Hotan.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-south10"],
+			"extra": []
+		},
+		{
+			"id": "muzart",
+			"name": {
+				"en": "Muzart glacier",
+				"local": "木扎尔特冰川"
+			},
+			"lat": 42.45,
+			"lng": 80.85,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["high"],
+			"famous": false,
+			"area": "ili",
+			"summary": {
+				"en": "Glacier at the end of the Xiata valley road, south of Zhaosu.",
+				"local": ""
+			},
+			"tips": {
+				"en": "Border-area pass needed for the Zhaosu belt (see online guides).",
+				"local": ""
+			},
+			"photos": [
+				{
+					"url": "/regions/xinjiang/photos/muzart.jpg",
+					"credit": "Fantasy Shao, Unsplash License, https://unsplash.com/photos/a-mountain-range-with-trees-in-the-foreground-8AsLWKmjksM"
+				}
+			],
+			"sources": ["xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "kelameili",
+			"name": {
+				"en": "Kelameili desert",
+				"local": "克拉美丽沙漠"
+			},
+			"lat": 45,
+			"lng": 88.4,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["desert"],
+			"famous": false,
+			"area": "north",
+			"summary": {
+				"en": "Desert park on the S21 desert highway between Urumqi and Altay.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-loops9"],
+			"extra": []
+		},
+		{
+			"id": "n39",
+			"name": {
+				"en": "N39 desert",
+				"local": "N39沙漠"
+			},
+			"lat": 39,
+			"lng": 75.7,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["desert"],
+			"famous": false,
+			"area": "south",
+			"summary": {
+				"en": "Desert stop between Aoyitake and Kashgar on the South loop map. Location approximate.",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["xhs-loops9"],
+			"extra": []
+		}
+	],
+	"transfers": [
+		{
+			"from": "ahe",
+			"to": "altay",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "ahe",
+			"to": "hemu",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "altay",
+			"to": "hemu",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "altay",
+			"to": "ulungur",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "altay",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 9.5,
+			"source": "not checked"
+		},
+		{
+			"from": "aoyitake",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 3,
+			"source": "not checked"
+		},
+		{
+			"from": "aoyitake",
+			"to": "yarkand",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "not checked"
+		},
+		{
+			"from": "aoyitake",
+			"to": "zepu",
+			"mode": "car",
+			"hours": 4,
+			"source": "not checked"
+		},
+		{
+			"from": "baihaba",
+			"to": "burqin",
+			"mode": "car",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "baihaba",
+			"to": "kanas",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "baisha",
+			"to": "karakul",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "baisha",
+			"to": "kashgar",
+			"mode": "car",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "baisha",
+			"to": "panlong",
+			"mode": "car",
+			"hours": 3,
+			"source": "not checked"
+		},
+		{
+			"from": "baisha",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "barkol",
+			"to": "hami",
+			"mode": "car",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "barkol",
+			"to": "yiwu",
+			"mode": "car",
+			"hours": 3,
+			"source": "not checked"
+		},
+		{
+			"from": "burqin",
+			"to": "hemu",
+			"mode": "car",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "burqin",
+			"to": "kanas",
+			"mode": "car",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "burqin",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 9.5,
+			"source": "not checked"
+		},
+		{
+			"from": "dahaidao",
+			"to": "hami",
+			"mode": "car",
+			"hours": 4.5,
+			"source": "not checked"
+		},
+		{
+			"from": "dahaidao",
+			"to": "hami-yardang",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "not checked"
+		},
+		{
+			"from": "dahaidao",
+			"to": "turpan",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "not checked"
+		},
+		{
+			"from": "dushanzi",
+			"to": "nalati",
+			"mode": "car",
+			"hours": 3,
+			"source": "not checked"
+		},
+		{
+			"from": "dushanzi",
+			"to": "sayram",
+			"mode": "car",
+			"hours": 6.5,
+			"source": "not checked"
+		},
+		{
+			"from": "dushanzi",
+			"to": "tangbula",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "dushanzi",
+			"to": "yining",
+			"mode": "car",
+			"hours": 6.5,
+			"source": "not checked"
+		},
+		{
+			"from": "flaming",
+			"to": "kumtag",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "flaming",
+			"to": "turpan",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "guozigou",
+			"to": "sayram",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "guozigou",
+			"to": "yining",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "hami",
+			"to": "hami-yardang",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "hami",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 10.5,
+			"source": "not checked"
+		},
+		{
+			"from": "hami",
+			"to": "urumqi",
+			"mode": "train",
+			"hours": 7,
+			"source": "not checked"
+		},
+		{
+			"from": "hami",
+			"to": "yiwu",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "hemu",
+			"to": "kanas",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "kalajun",
+			"to": "tekes",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "kalajun",
+			"to": "zhaosu",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "karakul",
+			"to": "muztagh",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "karakul",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "not checked"
+		},
+		{
+			"from": "kashgar",
+			"to": "simuhana",
+			"mode": "car",
+			"hours": 4,
+			"source": "not checked"
+		},
+		{
+			"from": "kashgar",
+			"to": "yarkand",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "not checked"
+		},
+		{
+			"from": "khunjerab",
+			"to": "panlong",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "not checked"
+		},
+		{
+			"from": "khunjerab",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "kumtag",
+			"to": "turpan",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "muztagh",
+			"to": "tahman",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "muztagh",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "nalati",
+			"to": "tangbula",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "nalati",
+			"to": "tekes",
+			"mode": "car",
+			"hours": 4,
+			"source": "not checked"
+		},
+		{
+			"from": "panlong",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "qiongkushitai",
+			"to": "tekes",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "sayram",
+			"to": "yining",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "not checked"
+		},
+		{
+			"from": "tahman",
+			"to": "tashkurgan",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "not checked"
+		},
+		{
+			"from": "tekes",
+			"to": "zhaosu",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "not checked"
+		},
+		{
+			"from": "turpan",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "not checked"
+		},
+		{
+			"from": "turpan",
+			"to": "urumqi",
+			"mode": "train",
+			"hours": 2.5,
+			"source": "not checked"
+		},
+		{
+			"from": "ulungur",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 8,
+			"source": "not checked"
+		},
+		{
+			"from": "xiata",
+			"to": "yining",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "not checked"
+		},
+		{
+			"from": "xiata",
+			"to": "zhaosu",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "not checked"
+		},
+		{
+			"from": "yarkand",
+			"to": "zepu",
+			"mode": "car",
+			"hours": 1,
+			"source": "not checked"
+		},
+		{
+			"from": "yining",
+			"to": "zhaosu",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "altay",
+			"to": "urumqi",
+			"mode": "plane",
+			"hours": 2,
+			"source": "not checked"
+		}
+	],
+	"guides": [
+		{
+			"id": "south8",
+			"source": "xhs-itin8",
+			"days": [
+				{
+					"places": ["kashgar"]
+				},
+				{
+					"places": ["kashgar", "simuhana"]
+				},
+				{
+					"places": ["baisha", "karakul", "muztagh", "tahman", "tashkurgan"]
+				},
+				{
+					"places": ["tashkurgan", "khunjerab", "panlong", "baisha"]
+				},
+				{
+					"places": ["aoyitake", "zepu", "yarkand"]
+				},
+				{
+					"places": ["yarkand", "kashgar"]
+				},
+				{
+					"places": ["kashgar"]
+				},
+				{
+					"places": ["kashgar"]
+				}
+			]
+		},
+		{
+			"id": "east8",
+			"source": "xhs-itin8",
+			"days": [
+				{
+					"places": ["urumqi"]
+				},
+				{
+					"places": ["urumqi", "turpan"]
+				},
+				{
+					"places": ["turpan", "flaming", "kumtag"]
+				},
+				{
+					"places": ["kumtag"]
+				},
+				{
+					"places": ["dahaidao"]
+				},
+				{
+					"places": ["dahaidao", "hami-yardang", "hami"]
+				},
+				{
+					"places": ["hami", "barkol", "yiwu"]
+				},
+				{
+					"places": ["hami", "urumqi"]
+				}
+			]
+		},
+		{
+			"id": "ili8",
+			"source": "xhs-itin8",
+			"days": [
+				{
+					"places": ["yining"]
+				},
+				{
+					"places": ["yining", "xiata", "zhaosu"]
+				},
+				{
+					"places": ["zhaosu", "kalajun", "tekes"]
+				},
+				{
+					"places": ["tekes", "qiongkushitai"]
+				},
+				{
+					"places": ["tekes", "nalati"]
+				},
+				{
+					"places": ["nalati", "tangbula", "dushanzi"]
+				},
+				{
+					"places": ["dushanzi", "sayram", "guozigou", "yining"]
+				},
+				{
+					"places": ["yining"]
+				}
+			]
+		},
+		{
+			"id": "north8",
+			"source": "xhs-itin8",
+			"days": [
+				{
+					"places": ["urumqi"]
+				},
+				{
+					"places": ["urumqi", "burqin"]
+				},
+				{
+					"places": ["burqin", "baihaba"]
+				},
+				{
+					"places": ["baihaba", "kanas"]
+				},
+				{
+					"places": ["kanas", "hemu"]
+				},
+				{
+					"places": ["hemu", "ahe", "altay"]
+				},
+				{
+					"places": ["altay", "ulungur", "urumqi"]
+				},
+				{
+					"places": ["urumqi"]
+				}
+			]
+		}
+	],
+	"timing": {
+		"kashgar-market": [
+			{
+				"kind": "best",
+				"weekdays": [0],
+				"text": {
+					"en": "Sunday livestock market",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"weekdays": [1, 2, 3, 4, 5, 6],
+				"text": {
+					"en": "No livestock market: it is on Sundays only.",
+					"local": ""
+				}
+			}
+		],
+		"upal": [
+			{
+				"kind": "best",
+				"weekdays": [1],
+				"text": {
+					"en": "Monday market",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"weekdays": [0, 2, 3, 4, 5, 6],
+				"text": {
+					"en": "No Upal market: it is on Mondays only.",
+					"local": ""
+				}
+			}
+		],
+		"hotan": [
+			{
+				"kind": "best",
+				"weekdays": [0],
+				"text": {
+					"en": "Sunday bazaar",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"weekdays": [1, 2, 3, 4, 5, 6],
+				"text": {
+					"en": "No Sunday bazaar; the town and workshops are open.",
+					"local": ""
+				}
+			},
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "06-05"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "06-06",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible (rough guide).",
+					"local": ""
+				}
+			}
+		],
+		"manjiang": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "05-20",
+					"to": "06-05"
+				},
+				"text": {
+					"en": "Red poppies in late May",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "06-06",
+					"to": "05-19"
+				},
+				"text": {
+					"en": "Red flowers not at their peak.",
+					"local": ""
+				}
+			}
+		],
+		"huocheng": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-10",
+					"to": "07-15"
+				},
+				"text": {
+					"en": "Lavender in bloom",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "07-16",
+					"to": "06-09"
+				},
+				"text": {
+					"en": "Lavender not in bloom yet (bloom is mid-June): green fields.",
+					"local": ""
+				}
+			}
+		],
+		"turpan": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "05-25"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "05-26",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+					"local": ""
+				}
+			}
+		],
+		"flaming": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "05-25"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "05-26",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+					"local": ""
+				}
+			}
+		],
+		"emin": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "05-25"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "05-26",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+					"local": ""
+				}
+			}
+		],
+		"kumtag": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "05-25"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "05-26",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible. Go early in the morning.",
+					"local": ""
+				}
+			}
+		],
+		"kashgar": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "06-05"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "06-06",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible (rough guide).",
+					"local": ""
+				}
+			}
+		],
+		"yarkand": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "06-05"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "06-06",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible (rough guide).",
+					"local": ""
+				}
+			}
+		],
+		"taklamakan": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "01-01",
+					"to": "06-05"
+				},
+				"text": {
+					"en": "Before the worst heat",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "06-06",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Hot: 35 °C or more is possible (rough guide).",
+					"local": ""
+				}
+			}
+		],
+		"hemu": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-01",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Season starts in June",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "01-01",
+					"to": "05-31"
+				},
+				"text": {
+					"en": "Early season: trees may be bare, nights cold.",
+					"local": ""
+				}
+			}
+		],
+		"kanas": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-01",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Season starts in June",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "01-01",
+					"to": "05-31"
+				},
+				"text": {
+					"en": "Early season: trees may be bare, nights cold.",
+					"local": ""
+				}
+			}
+		],
+		"baihaba": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-01",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Season starts in June",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "01-01",
+					"to": "05-31"
+				},
+				"text": {
+					"en": "Early season: trees may be bare, nights cold.",
+					"local": ""
+				}
+			}
+		],
+		"duku": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-02",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Duku Highway open",
+					"local": ""
+				}
+			},
+			{
+				"kind": "closed",
+				"range": {
+					"from": "01-01",
+					"to": "06-01"
+				}
+			}
+		],
+		"bayanbulak": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-02",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Duku Highway open",
+					"local": ""
+				}
+			},
+			{
+				"kind": "closed",
+				"range": {
+					"from": "01-01",
+					"to": "06-01"
+				}
+			}
+		],
+		"zhaosu": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "05-25",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Yi-Zhao road open",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "01-01",
+					"to": "05-24"
+				},
+				"text": {
+					"en": "The Yi-Zhao road may still be closed.",
+					"local": ""
+				}
+			}
+		],
+		"xiata": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "05-25",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Yi-Zhao road open",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "01-01",
+					"to": "05-24"
+				},
+				"text": {
+					"en": "The Yi-Zhao road may still be closed.",
+					"local": ""
+				}
+			}
+		],
+		"muzart": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-01",
+					"to": "12-31"
+				},
+				"text": {
+					"en": "Glacier road open",
+					"local": ""
+				}
+			},
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "01-01",
+					"to": "05-31"
+				},
+				"text": {
+					"en": "The glacier road may still be snowed in (not checked).",
+					"local": ""
+				}
+			}
+		]
+	},
+	"sources": [
+		{
+			"id": "xhs-maps",
+			"title": "Xinjiang illustrated maps",
+			"site": "Xiaohongshu",
+			"url": "http://xhslink.com/o/3OcrbLiROTO",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "xhs-regions3",
+			"title": "Xinjiang in 3 regions",
+			"site": "Xiaohongshu",
+			"url": "https://www.xiaohongshu.com",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "xhs-itin8",
+			"title": "4 regions and 8-day itineraries",
+			"site": "Xiaohongshu",
+			"url": "https://www.xiaohongshu.com",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "xhs-south10",
+			"title": "South 10-day loop from Kashgar",
+			"site": "Xiaohongshu",
+			"url": "https://www.xiaohongshu.com",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "xhs-loops9",
+			"title": "Xinjiang loop maps (pages 2, 4, 5 of 9)",
+			"site": "Xiaohongshu",
+			"url": "https://www.xiaohongshu.com",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "chinahighlights",
+			"title": "Xinjiang Itineraries: 4 Top Choices",
+			"site": "China Highlights",
+			"url": "https://www.chinahighlights.com/xinjiang/itinerary-suggestion.htm",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "intotravelchina-21d",
+			"title": "A 21-Day Xinjiang Odyssey",
+			"site": "IntoTravelChina",
+			"url": "https://intotravelchina.com/articles/xinjiangtravelguide/1756377150133736447.html",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "trip-yining",
+			"title": "Yining travel guide (traveller posts, Nov 2026)",
+			"site": "Trip.com",
+			"url": "https://uk.trip.com/moments/yining-2058/",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "hellochinatrip",
+			"title": "Xinjiang for foreign travellers: permits, open areas, routes (Sept 2026)",
+			"site": "HelloChinaTrip",
+			"url": "https://hellochinatrip.com/?p=50115",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "chinaxiantour-permit",
+			"title": "Xinjiang travel permit (Jan 2026)",
+			"site": "China Xian Tour",
+			"url": "https://www.chinaxiantour.com/xinjiang-travel-guide/xinjiang-travel-permit",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "wtp-tashkurgan",
+			"title": "Travel guide for Tashkurgan",
+			"site": "World Travel Package",
+			"url": "https://wtp.travel/travel-guides/china/tashkurgan/",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "openvan-duku",
+			"title": "Duku Highway reopens after winter closure (June 2026)",
+			"site": "OpenVan.camp",
+			"url": "https://openvan.camp/en/news/lifestyle/duku-highway-reopens-after-winter-closure-road",
+			"date": "2026-11-28"
+		},
+		{
+			"id": "bastille-duku",
+			"title": "Duku Highway north section: reservation-based traffic (June 2026)",
+			"site": "Bastille Post / CCTV+",
+			"url": "https://www.bastillepost.com/global/article/5963126-duke-highway-in-xinjiang-starts-reservation-based-traffic-control-in-its-north-section",
+			"date": "2026-11-28"
+		}
+	],
+	"tree": {
+		"gates": ["kashgar", "urumqi", "yining"],
+		"hubs": ["kashgar", "tashkurgan", "urumqi", "turpan", "hami", "yining", "tekes", "burqin"],
+		"stays": [
+			{
+				"key": "stay.kashgar.1",
+				"textKey": "stay.kashgar",
+				"hub": "kashgar",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.kashgar.2",
+				"textKey": "stay.kashgar",
+				"hub": "kashgar",
+				"nights": 2,
+				"places": ["simuhana"]
+			},
+			{
+				"key": "stay.tashkurgan.1",
+				"textKey": "stay.tashkurgan",
+				"hub": "tashkurgan",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.tashkurgan.2",
+				"textKey": "stay.tashkurgan",
+				"hub": "tashkurgan",
+				"nights": 2,
+				"places": ["baisha"]
+			},
+			{
+				"key": "stay.tashkurgan.4",
+				"textKey": "stay.tashkurgan",
+				"hub": "tashkurgan",
+				"nights": 4,
+				"places": ["baisha", "khunjerab", "panlong"]
+			},
+			{
+				"key": "stay.urumqi.1",
+				"textKey": "stay.urumqi",
+				"hub": "urumqi",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.turpan.1",
+				"textKey": "stay.turpan",
+				"hub": "turpan",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.turpan.2",
+				"textKey": "stay.turpan",
+				"hub": "turpan",
+				"nights": 2,
+				"places": ["dahaidao"]
+			},
+			{
+				"key": "stay.turpan.3",
+				"textKey": "stay.turpan",
+				"hub": "turpan",
+				"nights": 3,
+				"places": ["dahaidao", "flaming"]
+			},
+			{
+				"key": "stay.turpan.4",
+				"textKey": "stay.turpan",
+				"hub": "turpan",
+				"nights": 4,
+				"places": ["dahaidao", "flaming", "kumtag"]
+			},
+			{
+				"key": "stay.hami.1",
+				"textKey": "stay.hami",
+				"hub": "hami",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.hami.2",
+				"textKey": "stay.hami",
+				"hub": "hami",
+				"nights": 2,
+				"places": ["barkol"]
+			},
+			{
+				"key": "stay.hami.4",
+				"textKey": "stay.hami",
+				"hub": "hami",
+				"nights": 4,
+				"places": ["barkol", "yiwu"]
+			},
+			{
+				"key": "stay.yining.1",
+				"textKey": "stay.yining",
+				"hub": "yining",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.tekes.1",
+				"textKey": "stay.tekes",
+				"hub": "tekes",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.tekes.2",
+				"textKey": "stay.tekes",
+				"hub": "tekes",
+				"nights": 2,
+				"places": ["nalati"]
+			},
+			{
+				"key": "stay.tekes.3",
+				"textKey": "stay.tekes",
+				"hub": "tekes",
+				"nights": 3,
+				"places": ["nalati", "qiongkushitai"]
+			},
+			{
+				"key": "stay.burqin.1",
+				"textKey": "stay.burqin",
+				"hub": "burqin",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.burqin.2",
+				"textKey": "stay.burqin",
+				"hub": "burqin",
+				"nights": 2,
+				"places": ["baihaba"]
+			},
+			{
+				"key": "stay.burqin.4",
+				"textKey": "stay.burqin",
+				"hub": "burqin",
+				"nights": 4,
+				"places": ["baihaba", "hemu"]
+			},
+			{
+				"key": "stay.burqin.5",
+				"textKey": "stay.burqin",
+				"hub": "burqin",
+				"nights": 5,
+				"places": ["baihaba", "hemu", "kanas"]
+			}
+		],
+		"ways": [
+			{
+				"key": "way.kashgar.tashkurgan.south8",
+				"from": "kashgar",
+				"to": "tashkurgan",
+				"places": ["baisha", "karakul", "muztagh", "tahman"]
+			},
+			{
+				"key": "way.tashkurgan.kashgar.south8",
+				"from": "tashkurgan",
+				"to": "kashgar",
+				"places": ["aoyitake", "zepu", "yarkand"]
+			},
+			{
+				"key": "way.urumqi.turpan.east8",
+				"from": "urumqi",
+				"to": "turpan",
+				"places": []
+			},
+			{
+				"key": "way.turpan.hami.east8",
+				"from": "turpan",
+				"to": "hami",
+				"places": ["dahaidao", "hami-yardang"]
+			},
+			{
+				"key": "way.hami.urumqi.east8",
+				"from": "hami",
+				"to": "urumqi",
+				"places": []
+			},
+			{
+				"key": "way.yining.tekes.ili8",
+				"from": "yining",
+				"to": "tekes",
+				"places": ["xiata", "zhaosu", "kalajun"]
+			},
+			{
+				"key": "way.tekes.yining.ili8",
+				"from": "tekes",
+				"to": "yining",
+				"places": ["nalati", "tangbula", "dushanzi", "sayram", "guozigou"]
+			},
+			{
+				"key": "way.urumqi.burqin.north8",
+				"from": "urumqi",
+				"to": "burqin",
+				"places": []
+			},
+			{
+				"key": "way.burqin.urumqi.north8",
+				"from": "burqin",
+				"to": "urumqi",
+				"places": ["hemu", "ahe", "altay", "ulungur"]
+			}
+		],
+		"decisions": [
+			{
+				"key": "decide.stay.kashgar",
+				"kind": "stay",
+				"hub": "kashgar",
+				"options": ["stay.kashgar.1", "stay.kashgar.2"]
+			},
+			{
+				"key": "decide.way.kashgar",
+				"kind": "way",
+				"hub": "kashgar",
+				"options": ["way.kashgar.tashkurgan.south8"]
+			},
+			{
+				"key": "decide.stay.tashkurgan",
+				"kind": "stay",
+				"hub": "tashkurgan",
+				"options": ["stay.tashkurgan.1", "stay.tashkurgan.2", "stay.tashkurgan.4"]
+			},
+			{
+				"key": "decide.way.tashkurgan",
+				"kind": "way",
+				"hub": "tashkurgan",
+				"options": ["way.tashkurgan.kashgar.south8"]
+			},
+			{
+				"key": "decide.stay.urumqi",
+				"kind": "stay",
+				"hub": "urumqi",
+				"options": ["stay.urumqi.1"]
+			},
+			{
+				"key": "decide.way.urumqi",
+				"kind": "way",
+				"hub": "urumqi",
+				"options": ["way.urumqi.turpan.east8", "way.urumqi.burqin.north8"]
+			},
+			{
+				"key": "decide.stay.turpan",
+				"kind": "stay",
+				"hub": "turpan",
+				"options": ["stay.turpan.1", "stay.turpan.2", "stay.turpan.3", "stay.turpan.4"]
+			},
+			{
+				"key": "decide.way.turpan",
+				"kind": "way",
+				"hub": "turpan",
+				"options": ["way.turpan.hami.east8"]
+			},
+			{
+				"key": "decide.stay.hami",
+				"kind": "stay",
+				"hub": "hami",
+				"options": ["stay.hami.1", "stay.hami.2", "stay.hami.4"]
+			},
+			{
+				"key": "decide.way.hami",
+				"kind": "way",
+				"hub": "hami",
+				"options": ["way.hami.urumqi.east8"]
+			},
+			{
+				"key": "decide.stay.yining",
+				"kind": "stay",
+				"hub": "yining",
+				"options": ["stay.yining.1"]
+			},
+			{
+				"key": "decide.way.yining",
+				"kind": "way",
+				"hub": "yining",
+				"options": ["way.yining.tekes.ili8"]
+			},
+			{
+				"key": "decide.stay.tekes",
+				"kind": "stay",
+				"hub": "tekes",
+				"options": ["stay.tekes.1", "stay.tekes.2", "stay.tekes.3"]
+			},
+			{
+				"key": "decide.way.tekes",
+				"kind": "way",
+				"hub": "tekes",
+				"options": ["way.tekes.yining.ili8"]
+			},
+			{
+				"key": "decide.stay.burqin",
+				"kind": "stay",
+				"hub": "burqin",
+				"options": ["stay.burqin.1", "stay.burqin.2", "stay.burqin.4", "stay.burqin.5"]
+			},
+			{
+				"key": "decide.way.burqin",
+				"kind": "way",
+				"hub": "burqin",
+				"options": ["way.burqin.urumqi.north8"]
+			}
+		]
+	},
+	"texts": {}
+}
