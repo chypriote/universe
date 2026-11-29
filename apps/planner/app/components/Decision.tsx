@@ -1,17 +1,26 @@
-import type { DecisionView, Itinerary, OptionView, Region, Trip } from '@universe/planner-engine';
+import type {
+	DecisionView,
+	Itinerary,
+	Note as NoteType,
+	OptionView,
+	Region,
+	Trip
+} from '@universe/planner-engine';
 import { optionShape } from '../lib/route';
 import { nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
 import { OptionsMap, optionLetter } from './OptionsMap';
 import { Photo } from './Photo';
 import { RatingStar } from './RatingStar';
+import { InfoIcon, WarnIcon } from './Tip';
 
-const NOTE = {
-	later: '',
-	'similar-later': 'similar later',
-	seen: 'seen',
-	'last-chance': 'last chance'
-};
+/** A Place note as an icon: information you may skip, or a warning. */
+function Note({ note }: { note: NoteType }) {
+	if (note === 'last-chance') return <WarnIcon label="Last chance to see it" />;
+	if (note === 'similar-later') return <InfoIcon label="A similar Place comes later" />;
+	if (note === 'seen') return <InfoIcon label="Already seen" />;
+	return null;
+}
 const FLAG = { degraded: 'Degraded', closed: 'Closed' };
 
 export function Decision(props: {
@@ -112,7 +121,7 @@ function Option(props: {
 								<li key={gain.place}>
 									{place(gain.place)}
 									{gain.rating !== undefined && <RatingStar rating={gain.rating} />}{' '}
-									{NOTE[gain.note] && <span className="tag">{NOTE[gain.note]}</span>}{' '}
+									<Note note={gain.note} />{' '}
 									{gain.flag && <span className="tag">{FLAG[gain.flag]}</span>}
 								</li>
 							))}
@@ -127,7 +136,7 @@ function Option(props: {
 									{place(miss.place)}
 									{miss.rating !== undefined && <RatingStar rating={miss.rating} />}{' '}
 									{miss.mustSee && <span className="tag tag-bad">Must see</span>}{' '}
-									{NOTE[miss.note] && <span className="tag">{NOTE[miss.note]}</span>}
+									<Note note={miss.note} />
 								</li>
 							))}
 						</ul>
