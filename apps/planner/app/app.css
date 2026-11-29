@@ -376,10 +376,30 @@ select {
 	padding: 0;
 }
 
-.steps li {
+.steps li,
+.steps button {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+}
+
+.steps button {
+	border: 0;
+	padding: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+.steps button:hover {
+	color: var(--ink);
+}
+
+.steps .done i {
+	background: var(--pine);
+	border-color: var(--pine);
+	color: var(--surface);
 }
 
 .steps li + li::before {
@@ -879,8 +899,21 @@ select {
 }
 
 .gates legend {
-	padding: 0 0 8px;
-	font-weight: 700;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 0 10px;
+	font: 600 24px var(--font-title);
+}
+
+.gates legend svg {
+	width: 28px;
+	height: 28px;
+	fill: none;
+	stroke: var(--pine);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
 
 .gate-cards {

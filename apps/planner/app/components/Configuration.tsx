@@ -39,18 +39,34 @@ const LENGTHS = [1, 2, 3, 4].map((weeks) => ({
 	max: weeks * 7 + 2
 }));
 
-export function Steps({ current }: { current: Step }) {
+/** The steps of the Configuration. A step before the current one is done; each one is a link. */
+export function Steps({ current, go }: { current: Step; go: (step: Step) => void }) {
+	const at = STEPS.findIndex(([step]) => step === current);
 	return (
 		<ol className="steps">
 			{STEPS.map(([step, label], index) => (
-				<li key={step} aria-current={step === current ? 'step' : undefined}>
-					<i>{index + 1}</i>
-					{label}
+				<li key={step}>
+					<button
+						type="button"
+						className={index < at ? 'done' : undefined}
+						aria-current={step === current ? 'step' : undefined}
+						onClick={() => go(step)}
+					>
+						<i>{index + 1}</i>
+						{label}
+					</button>
 				</li>
 			))}
 		</ol>
 	);
 }
+
+/** Lucide icons (ISC): a plane that lands, a plane that takes off. */
+const PLANE = {
+	arrival:
+		'M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z',
+	exit: 'M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z'
+};
 
 type Props = {
 	region: Region;
@@ -72,7 +88,7 @@ export function TripQuestions({ trip, onChange, go }: Props) {
 	};
 	return (
 		<>
-			<Steps current="trip" />
+			<Steps current="trip" go={go} />
 			<div>
 				<h1>Your trip</h1>
 				<p className="muted">You can change the answers at any time.</p>
@@ -204,7 +220,7 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 	const other = lang === 'en' ? 'local' : 'en';
 	return (
 		<>
-			<Steps current="sights" />
+			<Steps current="sights" go={go} />
 			<div className="row">
 				<div className="grow">
 					<h1>Famous sights of {pick(region.name, lang)}</h1>
@@ -293,7 +309,7 @@ export function RatePlaces(props: {
 	const rated = ratingOf(region, trip, place.id);
 	return (
 		<>
-			<Steps current="rate" />
+			<Steps current="rate" go={go} />
 			<div className="row">
 				<div className="grow">
 					<h1>Rate the Places</h1>
@@ -360,7 +376,7 @@ export function RatePlaces(props: {
 /** One question of step 4: a photo card per Place, of which one is chosen. */
 function GateCards(props: {
 	title: string;
-	name: string;
+	name: 'arrival' | 'exit';
 	region: Region;
 	lang: Lang;
 	ids: string[];
@@ -371,7 +387,13 @@ function GateCards(props: {
 	const other = lang === 'en' ? 'local' : 'en';
 	return (
 		<fieldset className="gates">
-			<legend>{title}</legend>
+			<legend>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M2 22h20" />
+					<path d={PLANE[name]} />
+				</svg>
+				{title}
+			</legend>
 			<div className="gate-cards">
 				{ids.map((id) => (
 					<label key={id} className="card gate">
@@ -402,10 +424,10 @@ export function Gates(props: {
 	arrivals: string[];
 	exits: Record<string, string[]>;
 	previous?: string;
-	onBack: () => void;
+	go: (step: Step) => void;
 	onPick: (arrival: string, exit: string) => void;
 }) {
-	const { region, lang, arrivals, exits, previous, onBack, onPick } = props;
+	const { region, lang, arrivals, exits, previous, go, onPick } = props;
 	const [saved] = (previous ?? '').split('>');
 	const [arrival, setArrival] = useState(saved || arrivals[0]);
 	const options = exits[arrival] ?? [];
@@ -413,7 +435,7 @@ export function Gates(props: {
 	const chosen = options.includes(exit) ? exit : options[0];
 	return (
 		<>
-			<Steps current="plan" />
+			<Steps current="plan" go={go} />
 			<h1>Arrival and exit</h1>
 			<GateCards
 				title="Arrive in"
@@ -435,7 +457,7 @@ export function Gates(props: {
 			/>
 			<div className="row">
 				<span className="grow" />
-				<button type="button" className="btn" onClick={onBack}>
+				<button type="button" className="btn" onClick={() => go('rate')}>
 					Back
 				</button>
 				<button

@@ -206,7 +206,7 @@ function Planner({ region }: { region: Region }) {
 							arrivals={decision.arrivals}
 							exits={decision.exits}
 							previous={decision.previous}
-							onBack={() => go('rate')}
+							go={go}
 							onPick={(arrival, exit) => run((t) => answer(region, t, gatesKey(arrival, exit)))}
 						/>
 					)}
