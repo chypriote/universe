@@ -1,15 +1,17 @@
 import { Frame } from '../components/Frame';
 import { regionIds } from '../lib/regions';
+import { shareMeta } from '../lib/share';
+import type { Route } from './+types/home';
 
-export function meta() {
-	return [{ title: 'Planner' }];
+export function meta({ loaderData }: Route.MetaArgs) {
+	return shareMeta({ title: 'Planner', origin: loaderData.origin, path: '/' });
 }
 
-export function loader() {
-	return { regions: regionIds() };
+export function loader({ request }: Route.LoaderArgs) {
+	return { regions: regionIds(), origin: new URL(request.url).origin };
 }
 
-export default function Home({ loaderData }: { loaderData: { regions: string[] } }) {
+export default function Home({ loaderData }: Route.ComponentProps) {
 	return (
 		<Frame narrow>
 			<h1>Where do you go?</h1>
