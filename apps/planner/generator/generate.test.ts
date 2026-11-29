@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { toyResearch } from '../../../packages/planner-engine/test/toy';
-import { generate, pathOf } from './generate';
+import { estimatedLegs, generate, pathOf } from './generate';
 
 const toy = generate(toyResearch);
 
@@ -154,6 +154,13 @@ describe('a Way that passes a Place twice', () => {
 		],
 		sources: [source]
 	};
+
+	it('lists the legs of the Tree that have no Transfer row', () => {
+		const legs = estimatedLegs(generate(research)).map((leg) => `${leg.from}>${leg.to}`);
+		expect(legs).toContain('mid>zz');
+		expect(legs).toContain('xx>zz');
+		expect(legs).not.toContain('mid>xx');
+	});
 
 	it('gives each shortened Way its own Key', () => {
 		const keys = generate(research).tree.ways.map((way) => way.key);
