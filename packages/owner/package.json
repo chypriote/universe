@@ -7,7 +7,8 @@
 		"./auth": "./src/auth.ts",
 		"./session": "./src/session.ts",
 		"./cookie": "./src/sveltekit/cookie.ts",
-		"./astro": "./src/astro/cookie.ts"
+		"./astro": "./src/astro/cookie.ts",
+		"./web": "./src/web/cookie.ts"
 	},
 	"scripts": {
 		"check": "tsc -p tsconfig.json",

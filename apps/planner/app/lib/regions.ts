@@ -22,6 +22,10 @@ const source: Source = {
 
 export const regionIds = (from: Source = source) => Object.keys(from.regions);
 
+export async function readEdits(files: Pick<R2Bucket, 'get'>, id: string): Promise<Edits> {
+	return (await (await files.get(`edits/${id}.json`))?.json<Edits>()) ?? {};
+}
+
 /** One public Region: the repo file, its written texts, then the Owner's edits from R2. */
 export async function loadRegion(
 	id: string,
@@ -30,6 +34,5 @@ export async function loadRegion(
 ): Promise<Region | null> {
 	const region = from.regions[id];
 	if (!region) return null;
-	const edits = (await (await files.get(`edits/${id}.json`))?.json<Edits>()) ?? {};
-	return mergeRegion(region, from.texts[id] ?? {}, edits);
+	return mergeRegion(region, from.texts[id] ?? {}, await readEdits(files, id));
 }

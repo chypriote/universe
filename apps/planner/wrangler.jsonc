@@ -8,5 +8,6 @@
 	"assets": { "html_handling": "drop-trailing-slash" },
 	"vars": { "OWNER_COOKIE_DOMAIN": "nicolastemeni.workers.dev" },
 	// The Owner's edits (edits/<region>.json) and uploaded photos (ADR 0001). No database.
-	"r2_buckets": [{ "binding": "FILES", "bucket_name": "planner-files" }]
+	"r2_buckets": [{ "binding": "FILES", "bucket_name": "planner-files" }],
+	"secrets": { "required": ["OWNER_PASSWORD", "JWT_SECRET"] }
 }
