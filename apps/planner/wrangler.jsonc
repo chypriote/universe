@@ -1,0 +1,12 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "planner",
+	"account_id": "b5799f995ae02a61a7ed04892dfb5e74",
+	"compatibility_date": "2026-11-01",
+	"preview_urls": false,
+	"main": "./workers/app.ts",
+	"assets": { "html_handling": "drop-trailing-slash" },
+	"vars": { "OWNER_COOKIE_DOMAIN": "nicolastemeni.workers.dev" },
+	// The Owner's edits (edits/<region>.json) and uploaded photos (ADR 0001). No database.
+	"r2_buckets": [{ "binding": "FILES", "bucket_name": "planner-files" }]
+}

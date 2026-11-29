@@ -2,15 +2,25 @@
 	"compilerOptions": {
 		"strict": true,
 		"target": "ES2022",
-		"lib": ["ES2022"],
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
 		"module": "ESNext",
 		"moduleResolution": "bundler",
+		"jsx": "react-jsx",
 		"verbatimModuleSyntax": true,
 		"isolatedModules": true,
 		"skipLibCheck": true,
 		"noEmit": true,
-		"types": ["node"],
-		"resolveJsonModule": true
+		"resolveJsonModule": true,
+		"types": ["node", "vite/client"],
+		"rootDirs": [".", "./.react-router/types"]
 	},
-	"include": ["generator"]
+	"include": [
+		"generator",
+		"app",
+		"workers",
+		"test",
+		"*.ts",
+		"worker-configuration.d.ts",
+		".react-router/types/**/*"
+	]
 }

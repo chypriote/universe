@@ -1,0 +1,35 @@
+import type { Region, Text } from '@universe/planner-engine';
+import { mergeRegion, type Edits } from './merge';
+
+type Source = { regions: Record<string, Region>; texts: Record<string, Record<string, Text>> };
+
+const idOf = (path: string) => path.split('/').at(-2)!;
+const byRegion = <T>(files: Record<string, { default: T }>) =>
+	Object.fromEntries(Object.entries(files).map(([path, file]) => [idOf(path), file.default]));
+
+/** The Regions in the repo, and the engine's toy Region for tests and local work. */
+const source: Source = {
+	regions: byRegion<Region>({
+		...import.meta.glob('../../regions/*/region.json', { eager: true }),
+		...import.meta.glob('../../../../packages/planner-engine/test/toy/region.json', {
+			eager: true
+		})
+	}),
+	texts: byRegion<Record<string, Text>>(
+		import.meta.glob('../../regions/*/texts.json', { eager: true })
+	)
+};
+
+export const regionIds = (from: Source = source) => Object.keys(from.regions);
+
+/** One public Region: the repo file, its written texts, then the Owner's edits from R2. */
+export async function loadRegion(
+	id: string,
+	files: Pick<R2Bucket, 'get'>,
+	from: Source = source
+): Promise<Region | null> {
+	const region = from.regions[id];
+	if (!region) return null;
+	const edits = (await (await files.get(`edits/${id}.json`))?.json<Edits>()) ?? {};
+	return mergeRegion(region, from.texts[id] ?? {}, edits);
+}
