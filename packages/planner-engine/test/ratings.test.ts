@@ -122,9 +122,11 @@ describe('Score', () => {
 
 	describe('a Day filled by two Transfers around a Place', () => {
 		// A pass with no visit time: 2 h of road, the pass, 3 h of road make one long Day.
-		// The lighthouse and the salt lake are removed so that nothing else falls on that Day.
+		// The lighthouse and the salt lake are removed, and the inland town takes 3 h, so that
+		// nothing else falls on that Day.
 		const flat = structuredClone(regionFile);
 		flat.places.find((place) => place.id === 'mountain-pass')!.durationHours = 0;
+		flat.places.find((place) => place.id === 'inland-town')!.durationHours = 3;
 		const toy = parseRegion(flat);
 		const trip = remove(
 			toy,
@@ -198,8 +200,8 @@ describe('Option values', () => {
 
 	it('gives the shortest full trip after the Option', () => {
 		const choices = options(walk(AT_HARBOR));
-		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 2.5 });
-		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 5.5 });
+		expect(choices['way.harbor.peak-city.direct']).toMatchObject({ shortestTrip: 2 });
+		expect(choices['way.harbor.inland-town.g1']).toMatchObject({ shortestTrip: 5 });
 	});
 
 	it('says an Option loses a Must-see when no Option can keep it', () => {

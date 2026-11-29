@@ -41,11 +41,11 @@ function walkGuide(id: string, regionId: string) {
 	);
 }
 
-// Each Region holds one real trip from Zhongguo. The hours of its Places are estimates. The real
-// trips had longer Days than the 7.5 h that a Day fills, so the engine counts more Days.
+// Each Region holds one real trip from Zhongguo, with estimated visit hours. The Days the engine
+// counts can differ from the real trip: Hexi had long driving Days.
 describe.each([
-	['hexi', 'zhongguo-hexi-trip', 10, 13, 84],
-	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 32.5, 247]
+	['hexi', 'zhongguo-hexi-trip', 10, 12, 84],
+	['middle-kingdom', 'zhongguo-middle-kingdom-trip', 26, 26, 249]
 ])('the %s Region', (regionId, guideId, days, counted, score) => {
 	const { built, region } = load(regionId);
 	const guide = region.guides.find((g) => g.id === guideId)!;

@@ -18,7 +18,7 @@
 			"lng": 101.78,
 			"city": true,
 			"capital": "Qinghai",
-			"durationHours": 1,
+			"durationHours": 2,
 			"interests": [
 				"history",
 				"modern"
@@ -113,7 +113,7 @@
 			"lat": 36.7,
 			"lng": 99.08,
 			"city": true,
-			"durationHours": 1,
+			"durationHours": 2,
 			"interests": [
 				"nature"
 			],
@@ -146,7 +146,7 @@
 			"lat": 36.8,
 			"lng": 95.4,
 			"city": true,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": [
 				"nature"
 			],
@@ -178,7 +178,7 @@
 			"lat": 36.9,
 			"lng": 95.3,
 			"city": false,
-			"durationHours": 1,
+			"durationHours": 1.5,
 			"interests": [
 				"nature"
 			],
@@ -208,7 +208,7 @@
 			"lat": 38.2,
 			"lng": 91.8,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"nature"
 			],
@@ -240,7 +240,7 @@
 			"lat": 38.7,
 			"lng": 92.5,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"nature"
 			],
@@ -301,7 +301,7 @@
 			"lat": 40.04,
 			"lng": 94.81,
 			"city": false,
-			"durationHours": 3.5,
+			"durationHours": 4,
 			"interests": [
 				"history"
 			],
@@ -333,7 +333,7 @@
 			"lat": 40.09,
 			"lng": 94.67,
 			"city": false,
-			"durationHours": 2.5,
+			"durationHours": 3,
 			"interests": [
 				"nature"
 			],
@@ -492,7 +492,7 @@
 			"lat": 40.3,
 			"lng": 93.2,
 			"city": false,
-			"durationHours": 2,
+			"durationHours": 2.5,
 			"interests": [
 				"nature"
 			],
@@ -557,7 +557,7 @@
 			"lat": 39.06,
 			"lng": 95.9,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"history"
 			],
@@ -589,7 +589,7 @@
 			"lat": 39.8,
 			"lng": 98.2,
 			"city": true,
-			"durationHours": 1,
+			"durationHours": 2.5,
 			"interests": [
 				"history"
 			],
@@ -684,7 +684,7 @@
 			"lat": 38.96,
 			"lng": 100.1,
 			"city": false,
-			"durationHours": 2.5,
+			"durationHours": 3,
 			"interests": [
 				"nature"
 			],
@@ -717,7 +717,7 @@
 			"lat": 38.45,
 			"lng": 100,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"history"
 			],
@@ -781,7 +781,7 @@
 			"lat": 36.62,
 			"lng": 101.79,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 1,
 			"interests": [
 				"history"
 			],
@@ -845,7 +845,7 @@
 			"lat": 36.6,
 			"lng": 101.72,
 			"city": false,
-			"durationHours": 1.5,
+			"durationHours": 2,
 			"interests": [
 				"nature"
 			],

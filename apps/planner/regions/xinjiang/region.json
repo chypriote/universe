@@ -5064,10 +5064,10 @@
 				"places": []
 			},
 			{
-				"key": "stay.kashgar.3",
+				"key": "stay.kashgar.2",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"simuhana"
 				]
@@ -5078,7 +5078,8 @@
 				"hub": "tashkurgan",
 				"nights": 1,
 				"places": [
-					"tahman"
+					"tahman",
+					"muztagh"
 				]
 			},
 			{
@@ -5097,18 +5098,6 @@
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 3,
-				"places": [
-					"tahman",
-					"muztagh",
-					"panlong",
-					"baisha"
-				]
-			},
-			{
-				"key": "stay.tashkurgan.4",
-				"textKey": "stay.tashkurgan",
-				"hub": "tashkurgan",
-				"nights": 4,
 				"places": [
 					"tahman",
 					"muztagh",
@@ -5163,10 +5152,10 @@
 				]
 			},
 			{
-				"key": "stay.urumqi.8",
+				"key": "stay.urumqi.7",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 8,
+				"nights": 7,
 				"places": [
 					"tianchi",
 					"ulungur",
@@ -5178,22 +5167,15 @@
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 1,
-				"places": []
+				"places": [
+					"flaming"
+				]
 			},
 			{
 				"key": "stay.turpan.2",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 2,
-				"places": [
-					"flaming"
-				]
-			},
-			{
-				"key": "stay.turpan.3",
-				"textKey": "stay.turpan",
-				"hub": "turpan",
-				"nights": 3,
 				"places": [
 					"flaming",
 					"kumtag"
@@ -5239,10 +5221,10 @@
 				]
 			},
 			{
-				"key": "stay.yining.3",
+				"key": "stay.yining.2",
 				"textKey": "stay.yining",
 				"hub": "yining",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"guozigou",
 					"xiata"
@@ -5605,7 +5587,7 @@
 				"hub": "kashgar",
 				"options": [
 					"stay.kashgar.1",
-					"stay.kashgar.3"
+					"stay.kashgar.2"
 				]
 			},
 			{
@@ -5626,8 +5608,7 @@
 				"options": [
 					"stay.tashkurgan.1",
 					"stay.tashkurgan.2",
-					"stay.tashkurgan.3",
-					"stay.tashkurgan.4"
+					"stay.tashkurgan.3"
 				]
 			},
 			{
@@ -5667,7 +5648,7 @@
 					"stay.urumqi.1",
 					"stay.urumqi.2",
 					"stay.urumqi.4",
-					"stay.urumqi.8"
+					"stay.urumqi.7"
 				]
 			},
 			{
@@ -5690,8 +5671,7 @@
 				"hub": "turpan",
 				"options": [
 					"stay.turpan.1",
-					"stay.turpan.2",
-					"stay.turpan.3"
+					"stay.turpan.2"
 				]
 			},
 			{
@@ -5730,7 +5710,7 @@
 				"hub": "yining",
 				"options": [
 					"stay.yining.1",
-					"stay.yining.3"
+					"stay.yining.2"
 				]
 			},
 			{
