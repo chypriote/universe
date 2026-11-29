@@ -83,8 +83,12 @@
 			"capital": "Toyland",
 			"gate": true,
 			"durationHours": 3,
-			"interests": ["modern"],
-			"themes": ["shopping"],
+			"interests": [
+				"modern"
+			],
+			"themes": [
+				"shopping"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "coast",
@@ -97,7 +101,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas"],
+			"sources": [
+				"toy-atlas"
+			],
 			"extra": []
 		},
 		{
@@ -110,8 +116,12 @@
 			"lng": 20.1,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["tower"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"tower"
+			],
 			"famous": true,
 			"evening": false,
 			"rating": 3,
@@ -125,7 +135,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas", "toy-diary"],
+			"sources": [
+				"toy-atlas",
+				"toy-diary"
+			],
 			"extra": []
 		},
 		{
@@ -138,8 +151,12 @@
 			"lng": 20.5,
 			"city": false,
 			"durationHours": 4,
-			"interests": ["nature"],
-			"themes": ["coast"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"coast"
+			],
 			"famous": false,
 			"evening": false,
 			"rating": 4,
@@ -153,7 +170,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas"],
+			"sources": [
+				"toy-atlas"
+			],
 			"extra": []
 		},
 		{
@@ -166,8 +185,12 @@
 			"lng": 20.9,
 			"city": true,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["village"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"village"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "coast",
@@ -180,7 +203,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas"],
+			"sources": [
+				"toy-atlas"
+			],
 			"extra": []
 		},
 		{
@@ -193,8 +218,12 @@
 			"lng": 21.6,
 			"city": true,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["village"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"village"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "inland",
@@ -207,7 +236,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas", "toy-diary"],
+			"sources": [
+				"toy-atlas",
+				"toy-diary"
+			],
 			"extra": []
 		},
 		{
@@ -220,8 +252,12 @@
 			"lng": 21.9,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["nature"],
-			"themes": ["lake"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"lake"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "inland",
@@ -234,7 +270,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas"],
+			"sources": [
+				"toy-atlas"
+			],
 			"extra": []
 		},
 		{
@@ -247,8 +285,12 @@
 			"lng": 21.2,
 			"city": false,
 			"durationHours": 5,
-			"interests": ["nature"],
-			"themes": ["canyon"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"canyon"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "inland",
@@ -261,7 +303,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-diary"],
+			"sources": [
+				"toy-diary"
+			],
 			"extra": []
 		},
 		{
@@ -274,8 +318,12 @@
 			"lng": 22.2,
 			"city": false,
 			"durationHours": 1,
-			"interests": ["nature"],
-			"themes": ["mountain"],
+			"interests": [
+				"nature"
+			],
+			"themes": [
+				"mountain"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "highland",
@@ -288,7 +336,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas", "toy-diary"],
+			"sources": [
+				"toy-atlas",
+				"toy-diary"
+			],
 			"extra": []
 		},
 		{
@@ -303,8 +354,13 @@
 			"capital": "Highland",
 			"gate": true,
 			"durationHours": 4,
-			"interests": ["modern", "show"],
-			"themes": ["nightlife"],
+			"interests": [
+				"modern",
+				"show"
+			],
+			"themes": [
+				"nightlife"
+			],
 			"famous": true,
 			"evening": false,
 			"area": "highland",
@@ -317,7 +373,10 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas", "toy-diary"],
+			"sources": [
+				"toy-atlas",
+				"toy-diary"
+			],
 			"extra": []
 		},
 		{
@@ -330,8 +389,14 @@
 			"lng": 22.61,
 			"city": false,
 			"durationHours": 3,
-			"interests": ["show", "modern"],
-			"themes": ["nightlife", "shopping"],
+			"interests": [
+				"show",
+				"modern"
+			],
+			"themes": [
+				"nightlife",
+				"shopping"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "highland",
@@ -344,7 +409,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas"],
+			"sources": [
+				"toy-atlas"
+			],
 			"extra": []
 		},
 		{
@@ -357,8 +424,12 @@
 			"lng": 22.7,
 			"city": false,
 			"durationHours": 2,
-			"interests": ["history"],
-			"themes": ["temple"],
+			"interests": [
+				"history"
+			],
+			"themes": [
+				"temple"
+			],
 			"famous": false,
 			"evening": false,
 			"area": "highland",
@@ -371,7 +442,9 @@
 				"local": ""
 			},
 			"photos": [],
-			"sources": ["toy-atlas"],
+			"sources": [
+				"toy-atlas"
+			],
 			"extra": []
 		}
 	],
@@ -495,25 +568,43 @@
 			"source": "toy-atlas",
 			"days": [
 				{
-					"places": ["harbor", "lighthouse"]
+					"places": [
+						"harbor",
+						"lighthouse"
+					]
 				},
 				{
-					"places": ["cliff-path", "fishing-village"]
+					"places": [
+						"cliff-path",
+						"fishing-village"
+					]
 				},
 				{
-					"places": ["inland-town"]
+					"places": [
+						"inland-town"
+					]
 				},
 				{
-					"places": ["inland-town", "salt-lake"]
+					"places": [
+						"inland-town",
+						"salt-lake"
+					]
 				},
 				{
-					"places": ["mountain-pass", "peak-city"]
+					"places": [
+						"mountain-pass",
+						"peak-city"
+					]
 				},
 				{
-					"places": ["night-bazaar"]
+					"places": [
+						"night-bazaar"
+					]
 				},
 				{
-					"places": ["glass-temple"]
+					"places": [
+						"glass-temple"
+					]
 				}
 			]
 		},
@@ -522,16 +613,26 @@
 			"source": "toy-diary",
 			"days": [
 				{
-					"places": ["harbor"]
+					"places": [
+						"harbor"
+					]
 				},
 				{
-					"places": ["inland-town"]
+					"places": [
+						"inland-town"
+					]
 				},
 				{
-					"places": ["inland-town", "canyon"]
+					"places": [
+						"inland-town",
+						"canyon"
+					]
 				},
 				{
-					"places": ["mountain-pass", "peak-city"]
+					"places": [
+						"mountain-pass",
+						"peak-city"
+					]
 				}
 			]
 		}
@@ -540,7 +641,9 @@
 		"lighthouse": [
 			{
 				"kind": "closed",
-				"weekdays": [1]
+				"weekdays": [
+					1
+				]
 			}
 		],
 		"salt-lake": [
@@ -581,7 +684,10 @@
 		"night-bazaar": [
 			{
 				"kind": "best",
-				"weekdays": [5, 6],
+				"weekdays": [
+					5,
+					6
+				],
 				"text": {
 					"en": "Weekend",
 					"local": "周末"
@@ -606,43 +712,62 @@
 		}
 	],
 	"tree": {
-		"gates": ["harbor", "peak-city"],
-		"hubs": ["harbor", "inland-town", "peak-city"],
+		"gates": [
+			"harbor",
+			"peak-city"
+		],
+		"hubs": [
+			"harbor",
+			"inland-town",
+			"peak-city"
+		],
 		"stays": [
 			{
 				"key": "stay.harbor.lighthouse",
 				"textKey": "stay.harbor",
 				"hub": "harbor",
 				"nights": 1,
-				"places": ["lighthouse"]
+				"places": [
+					"lighthouse"
+				]
 			},
 			{
 				"key": "stay.inland-town.salt-lake",
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
 				"nights": 1,
-				"places": ["salt-lake"]
+				"places": [
+					"salt-lake"
+				]
 			},
 			{
 				"key": "stay.inland-town.canyon",
 				"textKey": "stay.inland-town",
 				"hub": "inland-town",
 				"nights": 3,
-				"places": ["salt-lake", "canyon"]
+				"places": [
+					"salt-lake",
+					"canyon"
+				]
 			},
 			{
 				"key": "stay.peak-city.night-bazaar",
 				"textKey": "stay.peak-city",
 				"hub": "peak-city",
 				"nights": 1,
-				"places": ["night-bazaar"]
+				"places": [
+					"night-bazaar"
+				]
 			},
 			{
 				"key": "stay.peak-city.glass-temple",
 				"textKey": "stay.peak-city",
 				"hub": "peak-city",
 				"nights": 2,
-				"places": ["night-bazaar", "glass-temple"]
+				"places": [
+					"night-bazaar",
+					"glass-temple"
+				]
 			}
 		],
 		"ways": [
@@ -650,13 +775,18 @@
 				"key": "way.harbor.inland-town.cliff-path.fishing-village",
 				"from": "harbor",
 				"to": "inland-town",
-				"places": ["cliff-path", "fishing-village"]
+				"places": [
+					"cliff-path",
+					"fishing-village"
+				]
 			},
 			{
 				"key": "way.inland-town.peak-city.mountain-pass",
 				"from": "inland-town",
 				"to": "peak-city",
-				"places": ["mountain-pass"]
+				"places": [
+					"mountain-pass"
+				]
 			},
 			{
 				"key": "way.harbor.inland-town.direct",
@@ -668,7 +798,9 @@
 				"key": "way.harbor.inland-town.cliff-path",
 				"from": "harbor",
 				"to": "inland-town",
-				"places": ["cliff-path"]
+				"places": [
+					"cliff-path"
+				]
 			},
 			{
 				"key": "way.harbor.peak-city.direct",
@@ -688,7 +820,9 @@
 				"key": "decide.stay.harbor",
 				"kind": "stay",
 				"hub": "harbor",
-				"options": ["stay.harbor.lighthouse"]
+				"options": [
+					"stay.harbor.lighthouse"
+				]
 			},
 			{
 				"key": "decide.way.harbor",
@@ -705,25 +839,35 @@
 				"key": "decide.stay.inland-town",
 				"kind": "stay",
 				"hub": "inland-town",
-				"options": ["stay.inland-town.salt-lake", "stay.inland-town.canyon"]
+				"options": [
+					"stay.inland-town.salt-lake",
+					"stay.inland-town.canyon"
+				]
 			},
 			{
 				"key": "decide.way.inland-town",
 				"kind": "way",
 				"hub": "inland-town",
-				"options": ["way.inland-town.peak-city.mountain-pass"]
+				"options": [
+					"way.inland-town.peak-city.mountain-pass"
+				]
 			},
 			{
 				"key": "decide.stay.peak-city",
 				"kind": "stay",
 				"hub": "peak-city",
-				"options": ["stay.peak-city.night-bazaar", "stay.peak-city.glass-temple"]
+				"options": [
+					"stay.peak-city.night-bazaar",
+					"stay.peak-city.glass-temple"
+				]
 			},
 			{
 				"key": "decide.way.peak-city",
 				"kind": "way",
 				"hub": "peak-city",
-				"options": ["way.peak-city.harbor.direct"]
+				"options": [
+					"way.peak-city.harbor.direct"
+				]
 			}
 		]
 	},
