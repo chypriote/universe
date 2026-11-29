@@ -90,6 +90,7 @@
 			"interests": ["history", "modern", "show"],
 			"themes": ["bazaar"],
 			"famous": true,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Main city of the South. Old town 喀什古城, night markets, start of the Pamir road.",
@@ -130,6 +131,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Day trip west of Kashgar, with the Irkeshtam border port 伊尔克什坦口岸 and the meeting point of the Tianshan and Kunlun ranges.",
@@ -161,6 +163,7 @@
 			"interests": ["nature"],
 			"themes": ["canyon"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Red canyon with valley barbecue and apple picking, on the South 8-day route.",
@@ -192,6 +195,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": true,
 			"area": "south",
 			"summary": {
 				"en": "Lake with white sand dunes on the Karakoram road. Sunset and stars.",
@@ -223,6 +227,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Lake at the foot of Muztagh Ata.",
@@ -254,6 +259,7 @@
 			"interests": ["nature"],
 			"themes": ["high"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "\"Father of glaciers\" peak and glacier park.",
@@ -285,6 +291,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Wetland on the way to Tashkurgan, near the tree-hole road 树洞公路.",
@@ -316,6 +323,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Tajik town on the Pamir. Base for Khunjerab, Panlong road and the Wakhan corridor 瓦罕走廊.",
@@ -357,6 +365,7 @@
 			"interests": ["nature"],
 			"themes": ["road"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Mountain road with many hairpin bends. Bandier Lake 班迪尔湖 and the \"Eye of the Pamir\" 帕米尔之眼 are on the same day.",
@@ -388,6 +397,7 @@
 			"interests": ["nature"],
 			"themes": ["high"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Border gate with Pakistan on the Karakoram Highway.",
@@ -419,6 +429,7 @@
 			"interests": ["history", "modern"],
 			"themes": ["bazaar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Old teahouse and night market 老茶馆 + 老夜市, intangible heritage park 非遗博览园.",
@@ -450,6 +461,7 @@
 			"interests": ["nature"],
 			"themes": ["poplar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Desert poplar forest near Yarkand.",
@@ -476,6 +488,7 @@
 			"interests": ["history", "modern"],
 			"themes": ["bazaar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Oasis city on the south edge of the Taklamakan. Listed on the overview map only.",
@@ -507,6 +520,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Oasis city between Kashgar and Kuqa.",
@@ -533,6 +547,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "South end of the Duku Highway. Base for the Kuqa Grand Canyon.",
@@ -559,6 +574,7 @@
 			"interests": ["nature"],
 			"themes": ["canyon"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Red-rock canyon near the south end of the Duku Highway.",
@@ -590,6 +606,7 @@
 			"interests": ["nature"],
 			"themes": ["poplar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Desert poplar forest along the Tarim river.",
@@ -622,6 +639,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Hub of the trip. Xinjiang Museum, International Grand Bazaar 国际大巴扎, Hongshan park.",
@@ -661,6 +679,7 @@
 			"interests": ["history", "modern"],
 			"themes": ["ruins"],
 			"famous": true,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Oasis town. Jiaohe ruins 交河故城, Karez wells 坎儿井, Grape Valley 葡萄沟.",
@@ -710,6 +729,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Red sandstone hills east of Turpan. Tuyugou Mazar village 吐峪沟麻扎村 is on the same day.",
@@ -747,6 +767,7 @@
 			"interests": ["nature"],
 			"themes": ["desert"],
 			"famous": false,
+			"evening": true,
 			"area": "east",
 			"summary": {
 				"en": "Dunes next to Shanshan 鄯善 town. Sunrise, sand sliding, camel ride, sunset.",
@@ -778,6 +799,7 @@
 			"interests": ["nature"],
 			"themes": ["desert", "yardang"],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Gobi and yardang area, the \"Mars base\". Yilong canyon 翼龙峡谷, Esgehxiaer castle 艾斯开霞尔古堡, Shenxiandong yardangs 神仙洞雅丹群.",
@@ -804,6 +826,7 @@
 			"interests": ["nature"],
 			"themes": ["yardang"],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Yardang landforms. Gobi sunrise.",
@@ -841,6 +864,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Hui king's palace 回王府, Hami Museum.",
@@ -878,6 +902,7 @@
 			"interests": ["nature"],
 			"themes": ["lake", "grassland"],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Grassland and lake north of Hami.",
@@ -909,6 +934,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Desert poplar forest on the Hami loop.",
@@ -935,6 +961,7 @@
 			"interests": ["history", "modern"],
 			"themes": ["bazaar"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Main city of Ili. Liuxing street 六星街 for photos. Start and end of the Ili 8-day route.",
@@ -966,6 +993,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": true,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Large alpine lake. Drive the loop counter-clockwise: in by the East gate, out by the South gate.",
@@ -1035,6 +1063,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Big bridge on the road from Sayram Lake down to Yining.",
@@ -1061,6 +1090,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Town reached by the Yi-Zhao road 伊昭公路. Base for Xiata.",
@@ -1092,6 +1122,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Valley and old trail into the Tianshan, south of Zhaosu.",
@@ -1123,6 +1154,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "High grassland. The Ili route drives through it.",
@@ -1154,6 +1186,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "\"Bagua city\" with an eight-sided street plan. Base for Kalajun and Qiongkushitai.",
@@ -1185,6 +1218,7 @@
 			"interests": ["history"],
 			"themes": ["village"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Kazakh village with log houses in a mountain valley.",
@@ -1211,6 +1245,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": true,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Grassland on the Duku Highway. Sky grassland 空中草原, River valley grassland 河谷草原, Tianshentai 天神台.",
@@ -1273,6 +1308,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "\"100-li gallery\" valley on the Duku Highway north section.",
@@ -1304,6 +1340,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Swan lake and the \"nine bends, eighteen turns\" river, on the Duku Highway south section.",
@@ -1335,6 +1372,7 @@
 			"interests": ["nature"],
 			"themes": ["road"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Mountain road from Dushanzi 独山子 (north) to Kuqa 库车 (south), about 565 km. Passes up to 3,400 m.",
@@ -1396,6 +1434,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "North end of the Duku Highway. Dushanzi Grand Canyon. Overnight stop on the Ili route.",
@@ -1422,6 +1461,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": true,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Mountain lake near Urumqi. Easy day trip from the city.",
@@ -1453,6 +1493,7 @@
 			"interests": ["nature"],
 			"themes": ["yardang"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Wind-eroded yardang landscape between Kuitun and Burqin.",
@@ -1484,6 +1525,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "\"Fairy-tale town\". Gateway to Kanas, Hemu and Baihaba.",
@@ -1521,6 +1563,7 @@
 			"interests": ["nature"],
 			"themes": ["yardang"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Colourful eroded banks on the Irtysh river, west of Burqin.",
@@ -1552,6 +1595,7 @@
 			"interests": ["history"],
 			"themes": ["village"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Border village of log cabins. The North route sleeps in a \"big window\" cabin.",
@@ -1589,6 +1633,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": true,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Mountain lake in the taiga. Fish-viewing pavilion 观鱼台 (1068 steps) and three bays: Shenxian 神仙湾, Moon 月亮湾, Wolong 卧龙湾.",
@@ -1659,6 +1704,7 @@
 			"interests": ["history"],
 			"themes": ["village"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Tuvan log village in a river valley. Viewing platform, Hemu River bridge, birch forest, Meili peak 美丽峰.",
@@ -1731,6 +1777,7 @@
 			"interests": ["nature"],
 			"themes": ["road"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Scenic road from Hemu to Altay city. Tuoleihaite grassland, Tongba forest 通巴森林, Yeka gorge 野卡峡, Wuxilike wetland 乌西里克.",
@@ -1757,6 +1804,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "End of the A-He Highway. Has an airport (Altay Xuedu).",
@@ -1788,6 +1836,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Large lake with eroded cliffs, on the way back from Altay to Urumqi.",
@@ -1819,6 +1868,7 @@
 			"interests": ["nature"],
 			"themes": ["canyon"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Granite valley east of Altay.",
@@ -1850,6 +1900,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Oil city south of Urho Ghost City.",
@@ -1876,6 +1927,7 @@
 			"interests": ["history"],
 			"themes": ["ruins"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Buddhist cave temples west of Kuqa.",
@@ -1907,6 +1959,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Spruce forest and grassland valley in Gongliu county 巩留县, between Tekes and Nalati. The Ili loop map pairs it with Qiaxi grassland 恰西.",
@@ -1938,6 +1991,7 @@
 			"interests": ["history"],
 			"themes": ["bazaar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Weekly Monday market in Upal 乌帕尔, on the Karakoram road about 50 km south-west of Kashgar.",
@@ -1969,6 +2023,7 @@
 			"interests": ["history"],
 			"themes": ["bazaar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Weekly animal market on the edge of Kashgar: sheep, cattle, horses and camels. Main day is Sunday.",
@@ -2000,6 +2055,7 @@
 			"interests": ["nature"],
 			"themes": ["desert", "road"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Road across the Taklamakan desert, Luntai 轮台 (north) to Minfeng 民丰 (south), about 520 km. A full day of dunes and poplar forest.",
@@ -2031,6 +2087,7 @@
 			"interests": ["history"],
 			"themes": ["ruins"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Ruins of a large Buddhist temple site on both banks of the Kuqa river, about 20 km north of Kuqa.",
@@ -2062,6 +2119,7 @@
 			"interests": ["nature"],
 			"themes": ["canyon"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Red-rock canyon in Wensu county 温宿县, north of Aksu, below the Tomur peak of the Tianshan.",
@@ -2093,6 +2151,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Large freshwater lake with reed wetlands, east of Korla 库尔勒. Korla is on the Kuqa–Turpan train line.",
@@ -2124,6 +2183,7 @@
 			"interests": ["nature"],
 			"themes": ["flowers"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Lavender farms west of Yining, on the way to Sayram Lake and Guozigou. Bloom is about mid-June to mid-July (not from the sources).",
@@ -2155,6 +2215,7 @@
 			"interests": ["history", "modern"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Gateway village with hotels and guesthouses outside the Kanas scenic area, at the shuttle-bus junction for Kanas and Hemu.",
@@ -2186,6 +2247,7 @@
 			"interests": ["nature"],
 			"themes": ["flowers"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Valley of wild red flowers in the Ili area, named in Trip.com traveller posts. Exact place and Chinese name not checked; the pin is a guess near Yining.",
@@ -2217,6 +2279,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "18th-century mud-brick minaret at the edge of Turpan, next to vineyards.",
@@ -2248,6 +2311,7 @@
 			"interests": ["nature"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "east",
 			"summary": {
 				"en": "Main museum in Urumqi, with the Loulan and Tarim basin mummies and Silk Road finds.",
@@ -2279,6 +2343,7 @@
 			"interests": ["nature"],
 			"themes": ["poplar"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Large desert-poplar forest on the Tarim river south of Shaya 沙雅, about 2 h from Kuqa. On the China Highlights South loop.",
@@ -2310,6 +2375,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": true,
 			"area": "south",
 			"summary": {
 				"en": "Ruined fort above wetland meadows at the edge of Tashkurgan town. Walk from town, best at sunset.",
@@ -2341,6 +2407,7 @@
 			"interests": ["history"],
 			"themes": ["bazaar"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Old quarter of Yining laid out as a six-pointed star, with painted houses, cafés and music.",
@@ -2372,6 +2439,7 @@
 			"interests": ["nature"],
 			"themes": ["high"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Volcano craters on the high Muji plain near the Kyrgyz border. Side trip from Baisha Lake, or between the Wakhan corridor and Aoyitake on the loop maps.",
@@ -2398,6 +2466,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Blue reservoir lake on the Panlong road loop from Tashkurgan.",
@@ -2424,6 +2493,7 @@
 			"interests": ["nature"],
 			"themes": ["high"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Valley that leads to the Afghan Wakhan, south of Tashkurgan. Part of the Tashkurgan loop day with Panlong road and Bandier lake.",
@@ -2450,6 +2520,7 @@
 			"interests": ["nature", "show"],
 			"themes": [],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Kyrgyz county north-west of Aksu, known for eagle hunting.",
@@ -2476,6 +2547,7 @@
 			"interests": ["history"],
 			"themes": ["ruins"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Site of the old Khotan kingdom capital, near Hotan.",
@@ -2502,6 +2574,7 @@
 			"interests": ["nature"],
 			"themes": ["high"],
 			"famous": false,
+			"evening": false,
 			"area": "ili",
 			"summary": {
 				"en": "Glacier at the end of the Xiata valley road, south of Zhaosu.",
@@ -2533,6 +2606,7 @@
 			"interests": ["nature"],
 			"themes": ["desert"],
 			"famous": false,
+			"evening": false,
 			"area": "north",
 			"summary": {
 				"en": "Desert park on the S21 desert highway between Urumqi and Altay.",
@@ -2559,6 +2633,7 @@
 			"interests": ["nature"],
 			"themes": ["desert"],
 			"famous": false,
+			"evening": false,
 			"area": "south",
 			"summary": {
 				"en": "Desert stop between Aoyitake and Kashgar on the South loop map. Location approximate.",
@@ -4180,7 +4255,7 @@
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 2,
-				"places": ["tahman", "muztagh"]
+				"places": ["tahman", "muztagh", "panlong"]
 			},
 			{
 				"key": "stay.tashkurgan.3",
@@ -4218,17 +4293,17 @@
 				"places": ["tianchi"]
 			},
 			{
-				"key": "stay.urumqi.4",
+				"key": "stay.urumqi.3",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 4,
+				"nights": 3,
 				"places": ["tianchi", "ulungur"]
 			},
 			{
-				"key": "stay.urumqi.7",
+				"key": "stay.urumqi.6",
 				"textKey": "stay.urumqi",
 				"hub": "urumqi",
-				"nights": 7,
+				"nights": 6,
 				"places": ["tianchi", "ulungur", "sayram"]
 			},
 			{
@@ -4274,10 +4349,10 @@
 				"places": ["guozigou"]
 			},
 			{
-				"key": "stay.yining.3",
+				"key": "stay.yining.2",
 				"textKey": "stay.yining",
 				"hub": "yining",
-				"nights": 3,
+				"nights": 2,
 				"places": ["guozigou", "xiata"]
 			},
 			{
@@ -4288,10 +4363,10 @@
 				"places": ["qiongkushitai"]
 			},
 			{
-				"key": "stay.tekes.3",
+				"key": "stay.tekes.2",
 				"textKey": "stay.tekes",
 				"hub": "tekes",
-				"nights": 3,
+				"nights": 2,
 				"places": ["qiongkushitai", "nalati"]
 			},
 			{
@@ -4590,7 +4665,7 @@
 				"key": "decide.stay.urumqi",
 				"kind": "stay",
 				"hub": "urumqi",
-				"options": ["stay.urumqi.1", "stay.urumqi.4", "stay.urumqi.7"]
+				"options": ["stay.urumqi.1", "stay.urumqi.3", "stay.urumqi.6"]
 			},
 			{
 				"key": "decide.way.urumqi",
@@ -4639,7 +4714,7 @@
 				"key": "decide.stay.yining",
 				"kind": "stay",
 				"hub": "yining",
-				"options": ["stay.yining.1", "stay.yining.3"]
+				"options": ["stay.yining.1", "stay.yining.2"]
 			},
 			{
 				"key": "decide.way.yining",
@@ -4656,7 +4731,7 @@
 				"key": "decide.stay.tekes",
 				"kind": "stay",
 				"hub": "tekes",
-				"options": ["stay.tekes.1", "stay.tekes.3"]
+				"options": ["stay.tekes.1", "stay.tekes.2"]
 			},
 			{
 				"key": "decide.way.tekes",

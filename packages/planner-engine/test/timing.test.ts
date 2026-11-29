@@ -109,10 +109,10 @@ describe('Best period', () => {
 		delete (shut.timing as Record<string, unknown>)['salt-lake'];
 		delete (shut.timing as Record<string, unknown>)['night-bazaar'];
 		const toy = parseRegion(shut);
-		// the pass is closed from 1 Nov to 31 Mar and is visited on Day 4
+		// the pass is closed from 1 Nov to 31 Mar and is visited on Day 3
 		expect(view(toy, walk(PATH, undefined, toy)).bestPeriod).toEqual({
-			from: '03-29',
-			to: '10-28',
+			from: '03-30',
+			to: '10-29',
 			closed: []
 		});
 	});

@@ -37,6 +37,8 @@ const place = z.object({
 	interests: z.array(z.enum(INTERESTS)).min(1),
 	themes: z.array(z.string().min(1)).default([]),
 	famous: z.boolean().default(false),
+	/** Seen in the evening slot of a Day (a show, a sunset), outside its daytime hours. */
+	evening: z.boolean().default(false),
 	rating: rating.optional(),
 	area: id.optional(),
 	summary: text.default({ en: '', local: '' }),

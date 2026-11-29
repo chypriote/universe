@@ -188,6 +188,7 @@
 			"interests": ["nature"],
 			"themes": ["lake"],
 			"famous": false,
+			"evening": true,
 			"area": "south",
 			"summary": {
 				"en": "Lake with white sand dunes on the Karakoram road. Sunset and stars.",
@@ -739,6 +740,7 @@
 			"interests": ["nature"],
 			"themes": ["desert"],
 			"famous": false,
+			"evening": true,
 			"area": "east",
 			"summary": {
 				"en": "Dunes next to Shanshan 鄯善 town. Sunrise, sand sliding, camel ride, sunset.",
@@ -2291,6 +2293,7 @@
 			"interests": ["nature"],
 			"themes": ["grassland"],
 			"famous": false,
+			"evening": true,
 			"area": "south",
 			"summary": {
 				"en": "Ruined fort above wetland meadows at the edge of Tashkurgan town. Walk from town, best at sunset.",
