@@ -73,7 +73,7 @@ A Famous sight the Visitor does not want. The planner never adds it by choice. W
 The Visitor's own value of a Place, from 1 to 4. The levels match the Zhongguo Activity rating (Do not miss = 4, Avoid = 1); the display differs.
 
 **Suggested rating**:
-The Rating a Place has until the Visitor rates it. It comes from the Owner's research or from a feeding app. The Configuration raises it by 1 for Famous sights when it is the Visitor's first time, and by 1 for Places of a picked Interest (4 at most). The Visitor's Rating always wins.
+The Rating a Place has until the Visitor rates it. It comes from the Owner's research or from a feeding app; without one, from the share of Route guides that list the Place, against the Place that is not a City with the most guides. The Configuration raises it by 1 for Famous sights when it is the Visitor's first time, and by 1 for Places of a picked Interest (4 at most). The Visitor's Rating always wins.
 
 **Decision**:
 One question in the route, for example the arrival city. Each Decision has Options.
@@ -135,7 +135,7 @@ A change the planner suggests for an Itinerary: add a missed Place, take another
 _Avoid_: Suggestion, tip
 
 **Score**:
-One number that compares Itineraries: the Ratings of the Places visited, minus the Long travel cost. Timing never changes it.
+One number that compares Itineraries: the Ratings of the Places visited, minus the Long travel cost. An Excluded Famous sight counts 0. Timing never changes it.
 
 **Long travel cost**:
 Points lost for a Day with more than a Half day of Transfers and little to see on it.
