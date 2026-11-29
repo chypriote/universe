@@ -5,10 +5,13 @@ import {
 	itineraryOf,
 	newTrip,
 	parseRegion,
+	rate,
+	ratingOf,
 	view
 } from '@universe/planner-engine';
 import toy from '../../../packages/planner-engine/test/toy/region.json';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../app/lib/storage';
+import { placesByArea, timingText } from '../app/lib/places';
 import { areaName, daysByArea, pick, textFor } from '../app/lib/texts';
 
 const region = parseRegion(toy);
@@ -89,5 +92,35 @@ describe('storage', () => {
 		expect(loadTrip(store, 'toy')).toEqual(newTrip('toy'));
 		store.setItem('planner.trip.toy', JSON.stringify(newTrip('other')));
 		expect(loadTrip(store, 'toy').regionId).toBe('toy');
+	});
+});
+
+describe('places', () => {
+	it('groups every Place by Area, route Places first', () => {
+		const trip = answer(
+			region,
+			newTrip(region.id),
+			gatesKey(region.tree.gates[0], region.tree.gates[0])
+		);
+		const itinerary = itineraryOf(region, trip);
+		const groups = placesByArea(region, itinerary);
+		expect(groups.flatMap((g) => g.places).length).toBe(region.places.length);
+		const first = groups.flatMap((g) => g.places).map((p) => p.id);
+		expect(first.slice(0, itinerary.places.length).sort()).toEqual([...itinerary.places].sort());
+	});
+
+	it('writes the timing rules as plain text', () => {
+		const withRule = Object.keys(region.timing)[0];
+		if (!withRule) return;
+		expect(
+			timingText(region, withRule, 'en').every((line) => /^(Best time|Degraded|Closed)/.test(line))
+		).toBe(true);
+	});
+
+	it('updates the Suggested rating mark after the Visitor rates', () => {
+		const place = region.places.find((p) => !p.city)!;
+		const rated = rate(region, newTrip(region.id), place.id, 4);
+		expect(ratingOf(region, rated, place.id)).toEqual({ value: 4, suggested: false });
+		expect(ratingOf(region, newTrip(region.id), place.id).suggested).toBe(true);
 	});
 });

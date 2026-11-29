@@ -18,6 +18,7 @@ import {
 import { cloudflareContext } from '../context';
 import { loadRegion } from '../lib/regions';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../lib/storage';
+import { Places } from '../components/Places';
 import { areaName, daysByArea, nameOf, pick, textFor, type Lang } from '../lib/texts';
 import type { Route } from './+types/plan';
 
@@ -85,6 +86,13 @@ function Planner({ region }: { region: Region }) {
 				onChange={(change) => run((t) => configure(region, t, change))}
 			/>
 			<Walk region={region} trip={trip} lang={lang} run={run} setNotice={setNotice} />
+			<Places
+				region={region}
+				trip={trip}
+				itinerary={view(region, trip).itinerary}
+				lang={lang}
+				run={run}
+			/>
 		</main>
 	);
 }
