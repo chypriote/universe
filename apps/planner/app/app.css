@@ -1003,3 +1003,11 @@ select {
 .confirm p {
 	margin: 0;
 }
+
+.rating-star {
+	width: 1.15em;
+	height: 1.15em;
+	margin-left: 0.25em;
+	vertical-align: -0.2em;
+	color: var(--pine);
+}

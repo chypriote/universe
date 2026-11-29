@@ -25,7 +25,7 @@ const INTEREST: Record<Interest, string> = {
 	modern: 'Modern city',
 	show: 'Show'
 };
-const RATING = ['Not for me', 'If it is on the way', 'I want to see it', 'Do not miss'];
+export const RATING = ['Not for me', 'If it is on the way', 'I want to see it', 'Do not miss'];
 const FAMOUS: [Famous, string][] = [
 	['must', 'Must see'],
 	['open', 'Maybe'],

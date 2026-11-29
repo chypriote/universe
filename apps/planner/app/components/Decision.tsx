@@ -4,6 +4,7 @@ import { nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
 import { OptionsMap, optionLetter } from './OptionsMap';
 import { Photo } from './Photo';
+import { RatingStar } from './RatingStar';
 
 const NOTE = {
 	later: '',
@@ -110,7 +111,7 @@ function Option(props: {
 							{option.gains.map((gain) => (
 								<li key={gain.place}>
 									{place(gain.place)}
-									{gain.rating !== undefined && <span className="muted"> {gain.rating}</span>}{' '}
+									{gain.rating !== undefined && <RatingStar rating={gain.rating} />}{' '}
 									{NOTE[gain.note] && <span className="tag">{NOTE[gain.note]}</span>}{' '}
 									{gain.flag && <span className="tag">{FLAG[gain.flag]}</span>}
 								</li>
@@ -124,7 +125,7 @@ function Option(props: {
 							{option.misses.map((miss) => (
 								<li key={miss.place}>
 									{place(miss.place)}
-									{miss.rating !== undefined && <span className="muted"> {miss.rating}</span>}{' '}
+									{miss.rating !== undefined && <RatingStar rating={miss.rating} />}{' '}
 									{miss.mustSee && <span className="tag tag-bad">Must see</span>}{' '}
 									{NOTE[miss.note] && <span className="tag">{NOTE[miss.note]}</span>}
 								</li>
