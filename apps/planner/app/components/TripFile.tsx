@@ -8,8 +8,10 @@ export function TripFile(props: {
 	lang: Lang;
 	onImport: (trip: Trip, message?: string) => void;
 	onError: (message: string) => void;
+	/** Show only one of the two actions. */
+	only?: 'import' | 'export';
 }) {
-	const { region, trip, lang, onImport, onError } = props;
+	const { region, trip, lang, onImport, onError, only } = props;
 	const download = () => {
 		const url = URL.createObjectURL(new Blob([exportTrip(trip)], { type: 'application/json' }));
 		const link = document.createElement('a');
@@ -28,17 +30,21 @@ export function TripFile(props: {
 		<section className="card panel">
 			<h2>Saved trip</h2>
 			<div className="row">
-				<button type="button" className="btn" onClick={download}>
-					Export
-				</button>
-				<label>
-					Import (replaces this browser&apos;s Saved trip){' '}
-					<input
-						type="file"
-						accept="application/json,.json"
-						onChange={(e) => load(e.target.files?.[0])}
-					/>
-				</label>
+				{only !== 'import' && (
+					<button type="button" className="btn" onClick={download}>
+						Export
+					</button>
+				)}
+				{only !== 'export' && (
+					<label>
+						Import a Saved trip file (replaces the trip in this browser){' '}
+						<input
+							type="file"
+							accept="application/json,.json"
+							onChange={(e) => load(e.target.files?.[0])}
+						/>
+					</label>
+				)}
 			</div>
 		</section>
 	);

@@ -249,10 +249,17 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 						</article>
 					))}
 			</div>
-			<p className="muted">
-				Must see: every Itinerary includes it. Maybe: the Decisions settle it. Not for me: the
-				planner does not add it by choice.
-			</p>
+			<ul className="legend muted">
+				<li>
+					<b>Must see</b>: every Itinerary includes it.
+				</li>
+				<li>
+					<b>Maybe</b>: the Decisions settle it.
+				</li>
+				<li>
+					<b>Not for me</b>: the planner does not add it by choice.
+				</li>
+			</ul>
 		</>
 	);
 }
@@ -350,6 +357,44 @@ export function RatePlaces(props: {
 	);
 }
 
+/** One question of step 4: a photo card per Place, of which one is chosen. */
+function GateCards(props: {
+	title: string;
+	name: string;
+	region: Region;
+	lang: Lang;
+	ids: string[];
+	value: string;
+	onChange: (id: string) => void;
+}) {
+	const { title, name, region, lang, ids, value, onChange } = props;
+	const other = lang === 'en' ? 'local' : 'en';
+	return (
+		<fieldset className="gates">
+			<legend>{title}</legend>
+			<div className="gate-cards">
+				{ids.map((id) => (
+					<label key={id} className="card gate">
+						<Photo region={region} places={[id]} />
+						<span className="body">
+							<input
+								type="radio"
+								name={name}
+								checked={id === value}
+								onChange={() => onChange(id)}
+							/>
+							<b>{nameOf(region, id, lang)}</b>
+							{nameOf(region, id, other) !== nameOf(region, id, lang) && (
+								<span className="muted">{nameOf(region, id, other)}</span>
+							)}
+						</span>
+					</label>
+				))}
+			</div>
+		</fieldset>
+	);
+}
+
 /** Step 4: the first Decision, where the trip starts and ends. */
 export function Gates(props: {
 	region: Region;
@@ -370,42 +415,24 @@ export function Gates(props: {
 		<>
 			<Steps current="plan" />
 			<h1>Arrival and exit</h1>
-			<div>
-				<div className="question">
-					<label className="name" htmlFor="arrival">
-						Arrive in
-					</label>
-					<select
-						id="arrival"
-						className="field"
-						value={arrival}
-						onChange={(e) => setArrival(e.target.value)}
-					>
-						{arrivals.map((id) => (
-							<option key={id} value={id}>
-								{nameOf(region, id, lang)}
-							</option>
-						))}
-					</select>
-				</div>
-				<div className="question">
-					<label className="name" htmlFor="exit">
-						Leave from
-					</label>
-					<select
-						id="exit"
-						className="field"
-						value={chosen}
-						onChange={(e) => setExit(e.target.value)}
-					>
-						{options.map((id) => (
-							<option key={id} value={id}>
-								{nameOf(region, id, lang)}
-							</option>
-						))}
-					</select>
-				</div>
-			</div>
+			<GateCards
+				title="Arrive in"
+				name="arrival"
+				region={region}
+				lang={lang}
+				ids={arrivals}
+				value={arrival}
+				onChange={setArrival}
+			/>
+			<GateCards
+				title="Leave from"
+				name="exit"
+				region={region}
+				lang={lang}
+				ids={options}
+				value={chosen}
+				onChange={setExit}
+			/>
 			<div className="row">
 				<span className="grow" />
 				<button type="button" className="btn" onClick={onBack}>

@@ -142,7 +142,23 @@ function Planner({ region }: { region: Region }) {
 					{notice}
 				</p>
 			)}
-			{step === 'trip' && <TripQuestions {...configuration} />}
+			{step === 'trip' && (
+				<>
+					<TripQuestions {...configuration} />
+					<TripFile
+						region={region}
+						trip={trip}
+						lang={lang}
+						only="import"
+						onImport={(imported, message) => {
+							update(imported);
+							setStep('plan');
+							setNotice(message ?? '');
+						}}
+						onError={setNotice}
+					/>
+				</>
+			)}
 			{step === 'sights' && <FamousSights {...configuration} />}
 			{step === 'rate' && (
 				<RatePlaces
@@ -210,17 +226,20 @@ function Planner({ region }: { region: Region }) {
 					{current.complete && (
 						<Places region={region} trip={trip} itinerary={itinerary} lang={lang} run={run} />
 					)}
-					<TripFile
-						region={region}
-						trip={trip}
-						lang={lang}
-						onImport={(imported, message) => {
-							update(imported);
-							setStep('plan');
-							setNotice(message ?? '');
-						}}
-						onError={setNotice}
-					/>
+					{current.complete && (
+						<TripFile
+							region={region}
+							trip={trip}
+							lang={lang}
+							only="export"
+							onImport={(imported, message) => {
+								update(imported);
+								setStep('plan');
+								setNotice(message ?? '');
+							}}
+							onError={setNotice}
+						/>
+					)}
 				</>
 			)}
 		</Frame>
