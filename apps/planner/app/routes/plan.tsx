@@ -60,7 +60,7 @@ function Planner({ region }: { region: Region }) {
 	const current = useMemo(() => (trip ? view(region, trip) : null), [region, trip]);
 
 	useEffect(() => {
-		const saved = loadTrip(localStorage, region.id);
+		const saved = loadTrip(localStorage, region.id, region);
 		setTrip(saved);
 		setLang(loadLang(localStorage));
 		setStep(saved.answers.length === 0 ? 'trip' : 'plan');

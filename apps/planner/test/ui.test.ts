@@ -118,6 +118,21 @@ describe('storage', () => {
 		store.setItem('planner.trip.toy', JSON.stringify(newTrip('other')));
 		expect(loadTrip(store, 'toy').regionId).toBe('toy');
 	});
+
+	it('starts a new trip when a save holds an answer the Region no longer has', () => {
+		const store = memory();
+		const old = { ...newTrip(region.id), answers: ['gates:old', 'stay-that-no-longer-exists'] };
+		saveTrip(store, old);
+		expect(() => view(region, old)).toThrow();
+		expect(loadTrip(store, region.id, region)).toEqual(newTrip(region.id));
+		const trip = answer(
+			region,
+			newTrip(region.id),
+			gatesKey(region.tree.gates[0], region.tree.gates[0])
+		);
+		saveTrip(store, trip);
+		expect(loadTrip(store, region.id, region)).toEqual(trip);
+	});
 });
 
 describe('places', () => {
