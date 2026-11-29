@@ -317,7 +317,9 @@ export function RatePlaces(props: {
 	const { region, trip, lang, go, onRate } = props;
 	const places = region.places.filter((place) => !place.city);
 	const [at, setAt] = useState(0);
+	const [asking, setAsking] = useState(false);
 	const place = places[at];
+	const unrated = places.filter((p) => trip.ratings[p.id] === undefined).length;
 	const other = lang === 'en' ? 'local' : 'en';
 	const next = () => (at + 1 < places.length ? setAt(at + 1) : go('plan'));
 	const choose = (value: number) => {
@@ -326,7 +328,7 @@ export function RatePlaces(props: {
 	};
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
-			if (['1', '2', '3', '4'].includes(event.key)) choose(Number(event.key));
+			if (!asking && ['1', '2', '3', '4'].includes(event.key)) choose(Number(event.key));
 		};
 		window.addEventListener('keydown', onKey);
 		return () => window.removeEventListener('keydown', onKey);
@@ -341,8 +343,26 @@ export function RatePlaces(props: {
 				go={go}
 				back="sights"
 				skip="plan"
-				next="plan"
+				onNext={() => (unrated > 0 ? setAsking(true) : go('plan'))}
 			/>
+			{asking && (
+				<div className="card confirm" role="alertdialog" aria-labelledby="confirm-title">
+					<p id="confirm-title">
+						<b>
+							{unrated} of {places.length} Places {unrated === 1 ? 'is' : 'are'} not rated.
+						</b>{' '}
+						They keep the suggested Rating.
+					</p>
+					<div className="row">
+						<button type="button" className="btn btn-primary" onClick={() => go('plan')}>
+							Go on
+						</button>
+						<button type="button" className="btn" onClick={() => setAsking(false)}>
+							Keep rating
+						</button>
+					</div>
+				</div>
+			)}
 			<article className="card rate">
 				<Photo region={region} places={[place.id]} />
 				<div className="body">
