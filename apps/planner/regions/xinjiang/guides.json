@@ -280,5 +280,77 @@
 				"places": ["altay", "ulungur", "urumqi"]
 			}
 		]
+	},
+	{
+		"id": "own22",
+		"source": "owner",
+		"days": [
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["urumqi", "tianchi"]
+			},
+			{
+				"places": ["urho", "karamay"]
+			},
+			{
+				"places": ["burqin"]
+			},
+			{
+				"places": ["kanas"]
+			},
+			{
+				"places": ["hemu"]
+			},
+			{
+				"places": ["keketuohai"]
+			},
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["sayram"]
+			},
+			{
+				"places": ["yining"]
+			},
+			{
+				"places": ["kalajun", "nalati"]
+			},
+			{
+				"places": ["bayanbulak"]
+			},
+			{
+				"places": ["kuqa-canyon", "kuqa"]
+			},
+			{
+				"places": ["kizil", "kuqa"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["baisha", "karakul", "tashkurgan"]
+			},
+			{
+				"places": ["khunjerab", "tashkurgan"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["urumqi", "turpan"]
+			},
+			{
+				"places": ["turpan", "flaming"]
+			},
+			{
+				"places": ["urumqi"]
+			}
+		]
 	}
 ]
