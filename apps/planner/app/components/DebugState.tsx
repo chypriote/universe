@@ -3,7 +3,7 @@ import { useState } from 'react';
 /** TEMPORARY: remove when the Planner leaves development. */
 export function DebugState({ state }: { state: unknown }) {
 	const [copied, setCopied] = useState(false);
-	const json = JSON.stringify(state, null, 2);
+	const json = JSON.stringify(state);
 	const copy = async () => {
 		await navigator.clipboard.writeText(json);
 		setCopied(true);
@@ -16,7 +16,7 @@ export function DebugState({ state }: { state: unknown }) {
 					{copied ? 'Copied' : 'Copy'}
 				</button>
 			</p>
-			<pre>{json}</pre>
+			<pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{json}</pre>
 		</details>
 	);
 }
