@@ -1,0 +1,104 @@
+import {
+	FINISH,
+	answer,
+	bestPeriod,
+	flagsOf,
+	itineraryOf,
+	newTrip,
+	offered,
+	scoreOf,
+	type BestPeriod,
+	type Flag,
+	type Itinerary,
+	type Region,
+	type Trip
+} from '@universe/planner-engine';
+
+export type Candidate = {
+	trip: Trip;
+	itinerary: Itinerary;
+	days: number;
+	score: number;
+	flags: Flag[];
+	/** Without a start date: the start dates that suit the Itinerary best. */
+	best?: BestPeriod;
+};
+
+export type Options = {
+	/** The Configuration, Ratings and Removed Places of a Saved trip. Its answers are not used. */
+	from?: Trip;
+	days?: { min: number; max: number };
+	count?: number;
+	/** Most Trees paths to try, so a big Region stops in finite time. */
+	cap?: number;
+};
+
+/** Every complete trip of the Tree, a path per Itinerary. Stops after `cap` paths. */
+function* paths(region: Region, root: Trip, cap: number): Generator<Trip> {
+	let seen = 0;
+	function* go(trip: Trip): Generator<Trip> {
+		if (seen >= cap) return;
+		if (trip.answers.at(-1) === FINISH) {
+			seen++;
+			yield trip;
+			return;
+		}
+		for (const key of offered(region, trip)) yield* go(answer(region, trip, key));
+	}
+	yield* go(root);
+}
+
+/**
+ * The best Itineraries of a Region by the engine's own Score, the fewest Days first on a tie. With a
+ * start date, an Itinerary with a Closed Place is dropped.
+ */
+export function bestRoutes(region: Region, options: Options = {}): Candidate[] {
+	const { from, days, count = 5, cap = 200_000 } = options;
+	const root: Trip = {
+		...(from ?? newTrip(region.id)),
+		regionId: region.id,
+		answers: [],
+		later: []
+	};
+	const startDate = root.configuration.startDate;
+	const found: Candidate[] = [];
+	for (const trip of paths(region, root, cap)) {
+		const itinerary = itineraryOf(region, trip);
+		const length = itinerary.halfDays / 2;
+		if (days && (length < days.min || length > days.max)) continue;
+		const flags = flagsOf(region, itinerary, startDate);
+		if (startDate && flags.some((flag) => flag.level === 'closed')) continue;
+		found.push({
+			trip,
+			itinerary,
+			days: length,
+			score: scoreOf(region, trip, itinerary),
+			flags,
+			best: startDate ? undefined : bestPeriod(region, itinerary)
+		});
+	}
+	const key = (c: Candidate) => c.itinerary.places.join();
+	const unique = found.filter(
+		(c, i) => found.findIndex((d) => key(d) === key(c) && d.days === c.days) === i
+	);
+	return unique.sort((a, b) => b.score - a.score || a.days - b.days).slice(0, count);
+}
+
+/**
+ * The Itinerary's Stays and Ways as a Route guide entry, ready to paste in `guides.json`: each Stay
+ * is its nights at the Hub, with the Day trips on the first, and a Way's Places go on the arrival Day.
+ */
+export function guideEntry(region: Region, candidate: Candidate, id: string) {
+	const days: { places: string[] }[] = [];
+	let onTheWay: string[] = [];
+	for (const key of candidate.trip.answers) {
+		const stay = region.tree.stays.find((s) => s.key === key);
+		const way = region.tree.ways.find((w) => w.key === key);
+		if (stay) {
+			days.push({ places: [...onTheWay, stay.hub, ...stay.places] });
+			for (let night = 1; night < stay.nights; night++) days.push({ places: [stay.hub] });
+			onTheWay = [];
+		} else if (way) onTheWay = way.places;
+	}
+	return { id, source: region.sources[0]?.id ?? '', days };
+}

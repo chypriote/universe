@@ -8,7 +8,7 @@ export { BEST_PERIOD_YEAR, addDays, bestPeriod, flagsOf } from './timing';
 export type { BestPeriod, Flag } from './timing';
 export { LONG_DAY_COST, scoreOf } from './score';
 export type { Gain, Miss, Note, OptionView } from './options';
-export { FINISH } from './state';
+export { FINISH, offered } from './state';
 export { bestTransfer, type Leg } from './transfers';
 export { pack, transferHalfDays, visitHalfDays } from './time';
 export { daysOf, itineraryOf } from './itinerary';
