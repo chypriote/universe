@@ -4423,6 +4423,312 @@
 					]
 				}
 			]
+		},
+		{
+			"id": "silkroad12",
+			"source": "chinahighlights-10day",
+			"days": [
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"hotan",
+						"yotkan"
+					]
+				},
+				{
+					"places": [
+						"hotan"
+					]
+				},
+				{
+					"places": [
+						"taklamakan",
+						"shaya"
+					]
+				},
+				{
+					"places": [
+						"kuqa"
+					]
+				},
+				{
+					"places": [
+						"bosten"
+					]
+				},
+				{
+					"places": [
+						"turpan"
+					]
+				},
+				{
+					"places": [
+						"turpan"
+					]
+				},
+				{
+					"places": [
+						"urumqi"
+					]
+				}
+			]
+		},
+		{
+			"id": "aksu12",
+			"source": "chinahighlights-south12",
+			"days": [
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"hotan"
+					]
+				},
+				{
+					"places": [
+						"aksu",
+						"tomur"
+					]
+				},
+				{
+					"places": [
+						"aksu"
+					]
+				},
+				{
+					"places": [
+						"kuqa"
+					]
+				},
+				{
+					"places": [
+						"bosten"
+					]
+				},
+				{
+					"places": [
+						"turpan"
+					]
+				},
+				{
+					"places": [
+						"turpan"
+					]
+				},
+				{
+					"places": [
+						"urumqi"
+					]
+				}
+			]
+		},
+		{
+			"id": "duku4",
+			"source": "trip-duku",
+			"days": [
+				{
+					"places": [
+						"urumqi"
+					]
+				},
+				{
+					"places": [
+						"dushanzi"
+					]
+				},
+				{
+					"places": [
+						"duku",
+						"tangbula",
+						"nalati"
+					]
+				},
+				{
+					"places": [
+						"bayanbulak",
+						"kuqa-canyon",
+						"kuqa"
+					]
+				}
+			]
+		},
+		{
+			"id": "ili5",
+			"source": "xhs-loops9",
+			"days": [
+				{
+					"places": [
+						"yining",
+						"liuxing"
+					]
+				},
+				{
+					"places": [
+						"xiata",
+						"muzart",
+						"zhaosu"
+					]
+				},
+				{
+					"places": [
+						"kalajun",
+						"tekes"
+					]
+				},
+				{
+					"places": [
+						"kurdening",
+						"nalati"
+					]
+				},
+				{
+					"places": [
+						"tangbula",
+						"dushanzi"
+					]
+				}
+			]
+		},
+		{
+			"id": "yining2",
+			"source": "trip-yining",
+			"days": [
+				{
+					"places": [
+						"yining"
+					]
+				},
+				{
+					"places": [
+						"huocheng",
+						"manjiang",
+						"yining"
+					]
+				}
+			]
+		},
+		{
+			"id": "museum6",
+			"source": "museumofwander",
+			"days": [
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"golden-grassland",
+						"tashkurgan"
+					]
+				},
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"kashgar-market",
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"turpan",
+						"flaming"
+					]
+				},
+				{
+					"places": [
+						"xj-museum",
+						"urumqi"
+					]
+				}
+			]
+		},
+		{
+			"id": "altay4",
+			"source": "trip-altay6",
+			"days": [
+				{
+					"places": [
+						"urumqi"
+					]
+				},
+				{
+					"places": [
+						"tianchi",
+						"kelameili",
+						"burqin"
+					]
+				},
+				{
+					"places": [
+						"hemu"
+					]
+				},
+				{
+					"places": [
+						"kanas",
+						"jiadengyu"
+					]
+				}
+			]
+		},
+		{
+			"id": "pamir4",
+			"source": "xhs-south10",
+			"days": [
+				{
+					"places": [
+						"kashgar"
+					]
+				},
+				{
+					"places": [
+						"baisha",
+						"karakul",
+						"tashkurgan"
+					]
+				},
+				{
+					"places": [
+						"wakhan",
+						"bandier",
+						"panlong",
+						"tashkurgan"
+					]
+				},
+				{
+					"places": [
+						"muji",
+						"tashkurgan"
+					]
+				},
+				{
+					"places": [
+						"kashgar"
+					]
+				}
+			]
 		}
 	],
 	"timing": {
@@ -5131,17 +5437,57 @@
 			"site": "Owner",
 			"url": "https://github.com/chypriote/universe",
 			"date": "2026-11-29"
+		},
+		{
+			"id": "chinahighlights-10day",
+			"title": "10 Days in Xinjiang: 3 Top Itineraries for a First Visit",
+			"site": "China Highlights",
+			"url": "https://www.chinahighlights.com/xinjiang/10-day-itinerary.htm",
+			"date": "2026-11-29"
+		},
+		{
+			"id": "chinahighlights-south12",
+			"title": "12-Day South Xinjiang Adventure Tour",
+			"site": "China Highlights",
+			"url": "https://www.chinahighlights.com/xinjiang/tours/south-xinjiang-adventure.htm",
+			"date": "2026-11-29"
+		},
+		{
+			"id": "trip-duku",
+			"title": "Duku Highway travel guide (traveller posts)",
+			"site": "Trip.com",
+			"url": "https://uk.trip.com/travel-guide/nilka-county/duku-highway-22865725/",
+			"date": "2026-11-29"
+		},
+		{
+			"id": "museumofwander",
+			"title": "Visit Xinjiang With Our Perfect Travel Itinerary",
+			"site": "Museum of Wander",
+			"url": "https://museumofwander.com/visit-xinjiang-travel-itinerary/",
+			"date": "2026-11-29"
+		},
+		{
+			"id": "trip-altay6",
+			"title": "Northern Xinjiang 6-Day Loop: Kanas and Hemu",
+			"site": "Trip.com",
+			"url": "https://uk.trip.com/travel-guide/attraction/habahe/three-bays-of-kanas-scenic-area-22865695",
+			"date": "2026-11-29"
 		}
 	],
 	"tree": {
 		"gates": [
 			"kashgar",
+			"kuqa",
 			"urumqi",
-			"yining"
+			"yining",
+			"dushanzi",
+			"jiadengyu"
 		],
 		"hubs": [
 			"kashgar",
 			"tashkurgan",
+			"hotan",
+			"aksu",
 			"kuqa",
 			"urumqi",
 			"turpan",
@@ -5149,7 +5495,8 @@
 			"yining",
 			"tekes",
 			"dushanzi",
-			"burqin"
+			"burqin",
+			"jiadengyu"
 		],
 		"stays": [
 			{
@@ -5160,11 +5507,21 @@
 				"places": []
 			},
 			{
+				"key": "stay.kashgar.kashgar-market",
+				"textKey": "stay.kashgar",
+				"hub": "kashgar",
+				"nights": 2,
+				"places": [
+					"kashgar-market"
+				]
+			},
+			{
 				"key": "stay.kashgar.simuhana",
 				"textKey": "stay.kashgar",
 				"hub": "kashgar",
 				"nights": 3,
 				"places": [
+					"kashgar-market",
 					"simuhana"
 				]
 			},
@@ -5174,31 +5531,76 @@
 				"hub": "tashkurgan",
 				"nights": 1,
 				"places": [
+					"bandier",
 					"tahman"
 				]
 			},
 			{
-				"key": "stay.tashkurgan.panlong",
+				"key": "stay.tashkurgan.muztagh",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
 				"nights": 2,
 				"places": [
+					"bandier",
 					"tahman",
-					"muztagh",
-					"panlong"
+					"panlong",
+					"muztagh"
 				]
 			},
 			{
 				"key": "stay.tashkurgan.khunjerab",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
-				"nights": 3,
+				"nights": 4,
 				"places": [
+					"bandier",
 					"tahman",
-					"muztagh",
 					"panlong",
+					"muztagh",
+					"wakhan",
 					"baisha",
 					"khunjerab"
+				]
+			},
+			{
+				"key": "stay.tashkurgan.muji",
+				"textKey": "stay.tashkurgan",
+				"hub": "tashkurgan",
+				"nights": 6,
+				"places": [
+					"bandier",
+					"tahman",
+					"panlong",
+					"muztagh",
+					"wakhan",
+					"baisha",
+					"khunjerab",
+					"muji"
+				]
+			},
+			{
+				"key": "stay.hotan.yotkan",
+				"textKey": "stay.hotan",
+				"hub": "hotan",
+				"nights": 1,
+				"places": [
+					"yotkan"
+				]
+			},
+			{
+				"key": "stay.aksu.hub",
+				"textKey": "stay.aksu",
+				"hub": "aksu",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.aksu.tomur",
+				"textKey": "stay.aksu",
+				"hub": "aksu",
+				"nights": 2,
+				"places": [
+					"tomur"
 				]
 			},
 			{
@@ -5305,21 +5707,36 @@
 				]
 			},
 			{
-				"key": "stay.yining.guozigou",
+				"key": "stay.yining.liuxing",
 				"textKey": "stay.yining",
 				"hub": "yining",
 				"nights": 1,
 				"places": [
-					"guozigou"
+					"liuxing"
+				]
+			},
+			{
+				"key": "stay.yining.manjiang",
+				"textKey": "stay.yining",
+				"hub": "yining",
+				"nights": 2,
+				"places": [
+					"liuxing",
+					"huocheng",
+					"guozigou",
+					"manjiang"
 				]
 			},
 			{
 				"key": "stay.yining.xiata",
 				"textKey": "stay.yining",
 				"hub": "yining",
-				"nights": 3,
+				"nights": 4,
 				"places": [
+					"liuxing",
+					"huocheng",
 					"guozigou",
+					"manjiang",
 					"xiata"
 				]
 			},
@@ -5367,6 +5784,13 @@
 					"wucaitan",
 					"baihaba"
 				]
+			},
+			{
+				"key": "stay.jiadengyu.hub",
+				"textKey": "stay.jiadengyu",
+				"hub": "jiadengyu",
+				"nights": 1,
+				"places": []
 			}
 		],
 		"ways": [
@@ -5378,6 +5802,12 @@
 					"baisha",
 					"karakul"
 				]
+			},
+			{
+				"key": "way.kashgar.hotan.direct",
+				"from": "kashgar",
+				"to": "hotan",
+				"places": []
 			},
 			{
 				"key": "way.kashgar.kuqa.direct",
@@ -5397,12 +5827,32 @@
 				]
 			},
 			{
+				"key": "way.kashgar.tashkurgan.golden-grassland",
+				"from": "kashgar",
+				"to": "tashkurgan",
+				"places": [
+					"golden-grassland"
+				]
+			},
+			{
+				"key": "way.kashgar.turpan.direct",
+				"from": "kashgar",
+				"to": "turpan",
+				"places": []
+			},
+			{
 				"key": "way.kashgar.turpan.urumqi",
 				"from": "kashgar",
 				"to": "turpan",
 				"places": [
 					"urumqi"
 				]
+			},
+			{
+				"key": "way.tashkurgan.kashgar.direct",
+				"from": "tashkurgan",
+				"to": "kashgar",
+				"places": []
 			},
 			{
 				"key": "way.tashkurgan.kashgar.aoyitake.zepu.yarkand",
@@ -5423,17 +5873,48 @@
 				]
 			},
 			{
-				"key": "way.tashkurgan.kashgar.direct",
-				"from": "tashkurgan",
-				"to": "kashgar",
-				"places": []
-			},
-			{
 				"key": "way.tashkurgan.kashgar.aoyitake",
 				"from": "tashkurgan",
 				"to": "kashgar",
 				"places": [
 					"aoyitake"
+				]
+			},
+			{
+				"key": "way.hotan.aksu.direct",
+				"from": "hotan",
+				"to": "aksu",
+				"places": []
+			},
+			{
+				"key": "way.hotan.kuqa.taklamakan.shaya",
+				"from": "hotan",
+				"to": "kuqa",
+				"places": [
+					"taklamakan",
+					"shaya"
+				]
+			},
+			{
+				"key": "way.hotan.kuqa.taklamakan",
+				"from": "hotan",
+				"to": "kuqa",
+				"places": [
+					"taklamakan"
+				]
+			},
+			{
+				"key": "way.aksu.kuqa.direct",
+				"from": "aksu",
+				"to": "kuqa",
+				"places": []
+			},
+			{
+				"key": "way.kuqa.turpan.bosten",
+				"from": "kuqa",
+				"to": "turpan",
+				"places": [
+					"bosten"
 				]
 			},
 			{
@@ -5455,6 +5936,15 @@
 				"places": []
 			},
 			{
+				"key": "way.urumqi.burqin.tianchi.kelameili",
+				"from": "urumqi",
+				"to": "burqin",
+				"places": [
+					"tianchi",
+					"kelameili"
+				]
+			},
+			{
 				"key": "way.urumqi.burqin.urho.karamay",
 				"from": "urumqi",
 				"to": "burqin",
@@ -5462,6 +5952,12 @@
 					"urho",
 					"karamay"
 				]
+			},
+			{
+				"key": "way.urumqi.dushanzi.direct",
+				"from": "urumqi",
+				"to": "dushanzi",
+				"places": []
 			},
 			{
 				"key": "way.urumqi.hami.direct",
@@ -5523,11 +6019,11 @@
 				]
 			},
 			{
-				"key": "way.turpan.hami.kumtag",
+				"key": "way.turpan.urumqi.xj-museum",
 				"from": "turpan",
-				"to": "hami",
+				"to": "urumqi",
 				"places": [
-					"kumtag"
+					"xj-museum"
 				]
 			},
 			{
@@ -5566,20 +6062,22 @@
 				]
 			},
 			{
+				"key": "way.yining.tekes.xiata.muzart.zhaosu.kalajun",
+				"from": "yining",
+				"to": "tekes",
+				"places": [
+					"xiata",
+					"muzart",
+					"zhaosu",
+					"kalajun"
+				]
+			},
+			{
 				"key": "way.yining.kuqa.kalajun",
 				"from": "yining",
 				"to": "kuqa",
 				"places": [
 					"kalajun"
-				]
-			},
-			{
-				"key": "way.yining.kuqa.kalajun.nalati",
-				"from": "yining",
-				"to": "kuqa",
-				"places": [
-					"kalajun",
-					"nalati"
 				]
 			},
 			{
@@ -5592,10 +6090,29 @@
 				]
 			},
 			{
-				"key": "way.tekes.dushanzi.nalati",
+				"key": "way.tekes.dushanzi.kurdening.nalati.tangbula",
 				"from": "tekes",
 				"to": "dushanzi",
 				"places": [
+					"kurdening",
+					"nalati",
+					"tangbula"
+				]
+			},
+			{
+				"key": "way.tekes.dushanzi.kurdening",
+				"from": "tekes",
+				"to": "dushanzi",
+				"places": [
+					"kurdening"
+				]
+			},
+			{
+				"key": "way.tekes.dushanzi.kurdening.nalati",
+				"from": "tekes",
+				"to": "dushanzi",
+				"places": [
+					"kurdening",
 					"nalati"
 				]
 			},
@@ -5608,6 +6125,18 @@
 				]
 			},
 			{
+				"key": "way.dushanzi.kuqa.duku.tangbula.nalati.bayanbulak.kuqa-canyon",
+				"from": "dushanzi",
+				"to": "kuqa",
+				"places": [
+					"duku",
+					"tangbula",
+					"nalati",
+					"bayanbulak",
+					"kuqa-canyon"
+				]
+			},
+			{
 				"key": "way.dushanzi.yining.sayram.guozigou",
 				"from": "dushanzi",
 				"to": "yining",
@@ -5617,11 +6146,11 @@
 				]
 			},
 			{
-				"key": "way.dushanzi.yining.sayram",
+				"key": "way.dushanzi.kuqa.duku",
 				"from": "dushanzi",
-				"to": "yining",
+				"to": "kuqa",
 				"places": [
-					"sayram"
+					"duku"
 				]
 			},
 			{
@@ -5638,6 +6167,15 @@
 				]
 			},
 			{
+				"key": "way.burqin.jiadengyu.hemu.kanas",
+				"from": "burqin",
+				"to": "jiadengyu",
+				"places": [
+					"hemu",
+					"kanas"
+				]
+			},
+			{
 				"key": "way.burqin.urumqi.kanas.hemu.keketuohai",
 				"from": "burqin",
 				"to": "urumqi",
@@ -5648,20 +6186,11 @@
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.baihaba",
+				"key": "way.burqin.jiadengyu.hemu",
 				"from": "burqin",
-				"to": "urumqi",
+				"to": "jiadengyu",
 				"places": [
-					"baihaba"
-				]
-			},
-			{
-				"key": "way.burqin.urumqi.baihaba.kanas",
-				"from": "burqin",
-				"to": "urumqi",
-				"places": [
-					"baihaba",
-					"kanas"
+					"hemu"
 				]
 			}
 		],
@@ -5672,6 +6201,7 @@
 				"hub": "kashgar",
 				"options": [
 					"stay.kashgar.hub",
+					"stay.kashgar.kashgar-market",
 					"stay.kashgar.simuhana"
 				]
 			},
@@ -5681,8 +6211,11 @@
 				"hub": "kashgar",
 				"options": [
 					"way.kashgar.tashkurgan.baisha.karakul",
+					"way.kashgar.hotan.direct",
 					"way.kashgar.kuqa.direct",
 					"way.kashgar.tashkurgan.baisha.karakul.muztagh.tahman",
+					"way.kashgar.tashkurgan.golden-grassland",
+					"way.kashgar.turpan.direct",
 					"way.kashgar.turpan.urumqi"
 				]
 			},
@@ -5692,8 +6225,9 @@
 				"hub": "tashkurgan",
 				"options": [
 					"stay.tashkurgan.tahman",
-					"stay.tashkurgan.panlong",
-					"stay.tashkurgan.khunjerab"
+					"stay.tashkurgan.muztagh",
+					"stay.tashkurgan.khunjerab",
+					"stay.tashkurgan.muji"
 				]
 			},
 			{
@@ -5701,10 +6235,45 @@
 				"kind": "way",
 				"hub": "tashkurgan",
 				"options": [
+					"way.tashkurgan.kashgar.direct",
 					"way.tashkurgan.kashgar.aoyitake.zepu.yarkand",
 					"way.tashkurgan.kashgar.baisha",
-					"way.tashkurgan.kashgar.direct",
 					"way.tashkurgan.kashgar.aoyitake"
+				]
+			},
+			{
+				"key": "decide.stay.hotan",
+				"kind": "stay",
+				"hub": "hotan",
+				"options": [
+					"stay.hotan.yotkan"
+				]
+			},
+			{
+				"key": "decide.way.hotan",
+				"kind": "way",
+				"hub": "hotan",
+				"options": [
+					"way.hotan.aksu.direct",
+					"way.hotan.kuqa.taklamakan.shaya",
+					"way.hotan.kuqa.taklamakan"
+				]
+			},
+			{
+				"key": "decide.stay.aksu",
+				"kind": "stay",
+				"hub": "aksu",
+				"options": [
+					"stay.aksu.hub",
+					"stay.aksu.tomur"
+				]
+			},
+			{
+				"key": "decide.way.aksu",
+				"kind": "way",
+				"hub": "aksu",
+				"options": [
+					"way.aksu.kuqa.direct"
 				]
 			},
 			{
@@ -5721,6 +6290,7 @@
 				"kind": "way",
 				"hub": "kuqa",
 				"options": [
+					"way.kuqa.turpan.bosten",
 					"way.kuqa.kashgar.direct",
 					"way.kuqa.turpan.direct"
 				]
@@ -5742,7 +6312,9 @@
 				"hub": "urumqi",
 				"options": [
 					"way.urumqi.burqin.direct",
+					"way.urumqi.burqin.tianchi.kelameili",
 					"way.urumqi.burqin.urho.karamay",
+					"way.urumqi.dushanzi.direct",
 					"way.urumqi.hami.direct",
 					"way.urumqi.turpan.direct",
 					"way.urumqi.yining.direct",
@@ -5767,7 +6339,7 @@
 					"way.turpan.urumqi.direct",
 					"way.turpan.hami.kumtag.dahaidao.hami-yardang",
 					"way.turpan.urumqi.kumtag",
-					"way.turpan.hami.kumtag"
+					"way.turpan.urumqi.xj-museum"
 				]
 			},
 			{
@@ -5794,7 +6366,8 @@
 				"kind": "stay",
 				"hub": "yining",
 				"options": [
-					"stay.yining.guozigou",
+					"stay.yining.liuxing",
+					"stay.yining.manjiang",
 					"stay.yining.xiata"
 				]
 			},
@@ -5805,8 +6378,8 @@
 				"options": [
 					"way.yining.tekes.xiata.zhaosu.kalajun",
 					"way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon",
-					"way.yining.kuqa.kalajun",
-					"way.yining.kuqa.kalajun.nalati"
+					"way.yining.tekes.xiata.muzart.zhaosu.kalajun",
+					"way.yining.kuqa.kalajun"
 				]
 			},
 			{
@@ -5824,7 +6397,9 @@
 				"hub": "tekes",
 				"options": [
 					"way.tekes.dushanzi.nalati.tangbula",
-					"way.tekes.dushanzi.nalati"
+					"way.tekes.dushanzi.kurdening.nalati.tangbula",
+					"way.tekes.dushanzi.kurdening",
+					"way.tekes.dushanzi.kurdening.nalati"
 				]
 			},
 			{
@@ -5841,8 +6416,9 @@
 				"hub": "dushanzi",
 				"options": [
 					"way.dushanzi.burqin.urho",
+					"way.dushanzi.kuqa.duku.tangbula.nalati.bayanbulak.kuqa-canyon",
 					"way.dushanzi.yining.sayram.guozigou",
-					"way.dushanzi.yining.sayram"
+					"way.dushanzi.kuqa.duku"
 				]
 			},
 			{
@@ -5860,9 +6436,17 @@
 				"hub": "burqin",
 				"options": [
 					"way.burqin.urumqi.baihaba.kanas.hemu.ahe.altay.ulungur",
+					"way.burqin.jiadengyu.hemu.kanas",
 					"way.burqin.urumqi.kanas.hemu.keketuohai",
-					"way.burqin.urumqi.baihaba",
-					"way.burqin.urumqi.baihaba.kanas"
+					"way.burqin.jiadengyu.hemu"
+				]
+			},
+			{
+				"key": "decide.stay.jiadengyu",
+				"kind": "stay",
+				"hub": "jiadengyu",
+				"options": [
+					"stay.jiadengyu.hub"
 				]
 			}
 		]

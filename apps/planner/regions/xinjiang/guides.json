@@ -352,5 +352,191 @@
 				"places": ["urumqi"]
 			}
 		]
+	},
+	{
+		"id": "silkroad12",
+		"source": "chinahighlights-10day",
+		"days": [
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["hotan", "yotkan"]
+			},
+			{
+				"places": ["hotan"]
+			},
+			{
+				"places": ["taklamakan", "shaya"]
+			},
+			{
+				"places": ["kuqa"]
+			},
+			{
+				"places": ["bosten"]
+			},
+			{
+				"places": ["turpan"]
+			},
+			{
+				"places": ["turpan"]
+			},
+			{
+				"places": ["urumqi"]
+			}
+		]
+	},
+	{
+		"id": "aksu12",
+		"source": "chinahighlights-south12",
+		"days": [
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["hotan"]
+			},
+			{
+				"places": ["aksu", "tomur"]
+			},
+			{
+				"places": ["aksu"]
+			},
+			{
+				"places": ["kuqa"]
+			},
+			{
+				"places": ["bosten"]
+			},
+			{
+				"places": ["turpan"]
+			},
+			{
+				"places": ["turpan"]
+			},
+			{
+				"places": ["urumqi"]
+			}
+		]
+	},
+	{
+		"id": "duku4",
+		"source": "trip-duku",
+		"days": [
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["dushanzi"]
+			},
+			{
+				"places": ["duku", "tangbula", "nalati"]
+			},
+			{
+				"places": ["bayanbulak", "kuqa-canyon", "kuqa"]
+			}
+		]
+	},
+	{
+		"id": "ili5",
+		"source": "xhs-loops9",
+		"days": [
+			{
+				"places": ["yining", "liuxing"]
+			},
+			{
+				"places": ["xiata", "muzart", "zhaosu"]
+			},
+			{
+				"places": ["kalajun", "tekes"]
+			},
+			{
+				"places": ["kurdening", "nalati"]
+			},
+			{
+				"places": ["tangbula", "dushanzi"]
+			}
+		]
+	},
+	{
+		"id": "yining2",
+		"source": "trip-yining",
+		"days": [
+			{
+				"places": ["yining"]
+			},
+			{
+				"places": ["huocheng", "manjiang", "yining"]
+			}
+		]
+	},
+	{
+		"id": "museum6",
+		"source": "museumofwander",
+		"days": [
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["golden-grassland", "tashkurgan"]
+			},
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["kashgar-market", "kashgar"]
+			},
+			{
+				"places": ["turpan", "flaming"]
+			},
+			{
+				"places": ["xj-museum", "urumqi"]
+			}
+		]
+	},
+	{
+		"id": "altay4",
+		"source": "trip-altay6",
+		"days": [
+			{
+				"places": ["urumqi"]
+			},
+			{
+				"places": ["tianchi", "kelameili", "burqin"]
+			},
+			{
+				"places": ["hemu"]
+			},
+			{
+				"places": ["kanas", "jiadengyu"]
+			}
+		]
+	},
+	{
+		"id": "pamir4",
+		"source": "xhs-south10",
+		"days": [
+			{
+				"places": ["kashgar"]
+			},
+			{
+				"places": ["baisha", "karakul", "tashkurgan"]
+			},
+			{
+				"places": ["wakhan", "bandier", "panlong", "tashkurgan"]
+			},
+			{
+				"places": ["muji", "tashkurgan"]
+			},
+			{
+				"places": ["kashgar"]
+			}
+		]
 	}
 ]
