@@ -76,6 +76,7 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 						`${name(flag.place)} is ${flag.level} on this Day.${flag.text ? ` ${pick(flag.text, lang)}` : ''}`
 				)
 		})),
+		stops: route.nights.map((stop) => `${both(stop.place)} · ${daysText(stop.days)}`),
 		notes,
 		route
 	};
