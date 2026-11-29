@@ -1,0 +1,93 @@
+import { z } from 'zod';
+import { INTERESTS } from './schema';
+
+export const TRIP_FORMAT = 1;
+
+export type Famous = 'must' | 'open' | 'excluded';
+
+export type Configuration = {
+	firstTime?: boolean;
+	interests: (typeof INTERESTS)[number][];
+	tripLength?: { min: number; max: number };
+	startDate?: string;
+	famous: Record<string, Famous>;
+};
+
+/**
+ * Everything a Visitor keeps, and the engine's only state. `answers` are the Decisions answered so
+ * far (the first is the Gates, see `gatesKey`); `later` holds answers waiting to be replayed after
+ * going back.
+ */
+export type Trip = {
+	regionId: string;
+	configuration: Configuration;
+	ratings: Record<string, number>;
+	answers: string[];
+	later: string[];
+	removed: string[];
+};
+
+export const GATES_SEPARATOR = '>';
+
+/** The answer that picks the arrival and the exit Gate. */
+export function gatesKey(arrival: string, exit: string): string {
+	return `${arrival}${GATES_SEPARATOR}${exit}`;
+}
+
+export function newTrip(regionId: string): Trip {
+	return {
+		regionId,
+		configuration: { interests: [], famous: {} },
+		ratings: {},
+		answers: [],
+		later: [],
+		removed: []
+	};
+}
+
+export class TripError extends Error {
+	constructor(message: string) {
+		super(message);
+		this.name = 'TripError';
+	}
+}
+
+const id = z.string().min(1);
+
+export const tripFileSchema = z.object({
+	format: z.number().int(),
+	region: id,
+	configuration: z
+		.object({
+			firstTime: z.boolean().optional(),
+			interests: z.array(z.enum(INTERESTS)).default([]),
+			tripLength: z.object({ min: z.number().min(0), max: z.number().min(0) }).optional(),
+			startDate: z
+				.string()
+				.regex(/^\d{4}-\d{2}-\d{2}$/)
+				.optional(),
+			famous: z.record(id, z.enum(['must', 'open', 'excluded'])).default({})
+		})
+		.default({ interests: [], famous: {} }),
+	ratings: z.record(id, z.number().int().min(1).max(4)).default({}),
+	arrival: id.optional(),
+	exit: id.optional(),
+	choices: z.array(id).default([]),
+	removed: z.array(id).default([])
+});
+
+/** The Saved trip as a versioned file. Answers waiting to be replayed are kept after the others. */
+export function serialize(trip: Trip): string {
+	const [gates, ...choices] = [...trip.answers, ...trip.later];
+	const [arrival, exit] = gates?.split(GATES_SEPARATOR) ?? [];
+	return JSON.stringify({
+		format: TRIP_FORMAT,
+		region: trip.regionId,
+		configuration: trip.configuration,
+		ratings: trip.ratings,
+		arrival,
+		exit,
+		choices,
+		removed: trip.removed
+	});
+}
