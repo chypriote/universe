@@ -81,6 +81,7 @@ const source = z.object({
 
 const stay = z.object({
 	key,
+	textKey: key,
 	hub: id,
 	nights: z.number().int().min(1),
 	places: z.array(id)

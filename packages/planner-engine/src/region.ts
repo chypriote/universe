@@ -207,9 +207,9 @@ function checkRegion(data: Region): Issue[] {
 				});
 		});
 	});
+	const textKeys = new Set([...tree.stays.map((stay) => stay.textKey), ...wayKeys.keys()]);
 	for (const key of Object.keys(data.texts)) {
-		if (!stayKeys.has(key) && !wayKeys.has(key))
-			issues.push({ path: ['texts', key], message: `unknown key "${key}"` });
+		if (!textKeys.has(key)) issues.push({ path: ['texts', key], message: `unknown key "${key}"` });
 	}
 	return issues;
 }

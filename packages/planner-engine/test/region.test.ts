@@ -6,7 +6,15 @@ import { toyResearch } from './toy';
 const tree = {
 	gates: ['harbor', 'peak-city'] as string[],
 	hubs: ['harbor', 'inland-town', 'peak-city'],
-	stays: [{ key: 'stay.harbor.1', hub: 'harbor', nights: 1, places: [] as string[] }],
+	stays: [
+		{
+			key: 'stay.harbor.1',
+			textKey: 'stay.harbor',
+			hub: 'harbor',
+			nights: 1,
+			places: [] as string[]
+		}
+	],
 	ways: [
 		{
 			key: 'way.harbor.inland-town.g2',

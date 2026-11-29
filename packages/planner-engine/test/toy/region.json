@@ -1,0 +1,711 @@
+{
+	"id": "toy",
+	"name": {
+		"en": "Toyland",
+		"local": "玩具国"
+	},
+	"localLanguage": "zh",
+	"extra": [
+		{
+			"label": {
+				"en": "Language spoken",
+				"local": "语言"
+			},
+			"text": {
+				"en": "Toyish",
+				"local": "玩具语"
+			}
+		}
+	],
+	"areas": [
+		{
+			"id": "coast",
+			"name": {
+				"en": "Coast",
+				"local": "海岸"
+			},
+			"color": "#2a7ab5",
+			"character": {
+				"en": "Sea and cliffs",
+				"local": "海和悬崖"
+			},
+			"note": {
+				"en": "",
+				"local": ""
+			},
+			"extra": []
+		},
+		{
+			"id": "inland",
+			"name": {
+				"en": "Inland",
+				"local": "内陆"
+			},
+			"color": "#c28a2c",
+			"character": {
+				"en": "",
+				"local": ""
+			},
+			"note": {
+				"en": "",
+				"local": ""
+			},
+			"extra": []
+		},
+		{
+			"id": "highland",
+			"name": {
+				"en": "Highland",
+				"local": "高地"
+			},
+			"color": "#6a8f3a",
+			"character": {
+				"en": "",
+				"local": ""
+			},
+			"note": {
+				"en": "",
+				"local": ""
+			},
+			"extra": []
+		}
+	],
+	"places": [
+		{
+			"id": "harbor",
+			"name": {
+				"en": "Harbor",
+				"local": "港口"
+			},
+			"lat": 10,
+			"lng": 20,
+			"city": true,
+			"capital": "Toyland",
+			"durationHours": 3,
+			"interests": ["modern"],
+			"themes": ["shopping"],
+			"famous": true,
+			"area": "coast",
+			"summary": {
+				"en": "A made-up port city.",
+				"local": "一座虚构的港口城市。"
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas"],
+			"extra": []
+		},
+		{
+			"id": "lighthouse",
+			"name": {
+				"en": "Lighthouse",
+				"local": "灯塔"
+			},
+			"lat": 10.1,
+			"lng": 20.1,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["tower"],
+			"famous": true,
+			"rating": 3,
+			"area": "coast",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas", "toy-diary"],
+			"extra": []
+		},
+		{
+			"id": "cliff-path",
+			"name": {
+				"en": "Cliff path",
+				"local": "悬崖路"
+			},
+			"lat": 10.4,
+			"lng": 20.5,
+			"city": false,
+			"durationHours": 4,
+			"interests": ["nature"],
+			"themes": ["coast"],
+			"famous": false,
+			"rating": 4,
+			"area": "coast",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas"],
+			"extra": []
+		},
+		{
+			"id": "fishing-village",
+			"name": {
+				"en": "Fishing village",
+				"local": "渔村"
+			},
+			"lat": 10.7,
+			"lng": 20.9,
+			"city": true,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "coast",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas"],
+			"extra": []
+		},
+		{
+			"id": "inland-town",
+			"name": {
+				"en": "Inland town",
+				"local": "内陆镇"
+			},
+			"lat": 11.2,
+			"lng": 21.6,
+			"city": true,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "inland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas", "toy-diary"],
+			"extra": []
+		},
+		{
+			"id": "salt-lake",
+			"name": {
+				"en": "Salt lake",
+				"local": "盐湖"
+			},
+			"lat": 11.4,
+			"lng": 21.9,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"area": "inland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas"],
+			"extra": []
+		},
+		{
+			"id": "canyon",
+			"name": {
+				"en": "Canyon",
+				"local": "峡谷"
+			},
+			"lat": 11.6,
+			"lng": 21.2,
+			"city": false,
+			"durationHours": 5,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"area": "inland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-diary"],
+			"extra": []
+		},
+		{
+			"id": "mountain-pass",
+			"name": {
+				"en": "Mountain pass",
+				"local": "山口"
+			},
+			"lat": 12,
+			"lng": 22.2,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["nature"],
+			"themes": ["mountain"],
+			"famous": false,
+			"area": "highland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas", "toy-diary"],
+			"extra": []
+		},
+		{
+			"id": "peak-city",
+			"name": {
+				"en": "Peak city",
+				"local": "峰城"
+			},
+			"lat": 12.5,
+			"lng": 22.6,
+			"city": true,
+			"capital": "Highland",
+			"durationHours": 4,
+			"interests": ["modern", "show"],
+			"themes": ["nightlife"],
+			"famous": true,
+			"area": "highland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas", "toy-diary"],
+			"extra": []
+		},
+		{
+			"id": "night-bazaar",
+			"name": {
+				"en": "Night bazaar",
+				"local": "夜市"
+			},
+			"lat": 12.51,
+			"lng": 22.61,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["show", "modern"],
+			"themes": ["nightlife", "shopping"],
+			"famous": false,
+			"area": "highland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas"],
+			"extra": []
+		},
+		{
+			"id": "glass-temple",
+			"name": {
+				"en": "Glass temple",
+				"local": "琉璃寺"
+			},
+			"lat": 12.55,
+			"lng": 22.7,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"area": "highland",
+			"summary": {
+				"en": "",
+				"local": ""
+			},
+			"tips": {
+				"en": "",
+				"local": ""
+			},
+			"photos": [],
+			"sources": ["toy-atlas"],
+			"extra": []
+		}
+	],
+	"transfers": [
+		{
+			"from": "harbor",
+			"to": "lighthouse",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "harbor",
+			"to": "cliff-path",
+			"mode": "car",
+			"hours": 1,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "cliff-path",
+			"to": "fishing-village",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "fishing-village",
+			"to": "inland-town",
+			"mode": "car",
+			"hours": 3,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "harbor",
+			"to": "inland-town",
+			"mode": "car",
+			"hours": 5,
+			"source": "toy-diary"
+		},
+		{
+			"from": "harbor",
+			"to": "inland-town",
+			"mode": "train",
+			"hours": 3,
+			"source": "toy-diary"
+		},
+		{
+			"from": "inland-town",
+			"to": "salt-lake",
+			"mode": "car",
+			"hours": 1.5,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "inland-town",
+			"to": "canyon",
+			"mode": "car",
+			"hours": 3.5,
+			"source": "toy-diary"
+		},
+		{
+			"from": "canyon",
+			"to": "salt-lake",
+			"mode": "car",
+			"hours": 2,
+			"source": "not checked"
+		},
+		{
+			"from": "inland-town",
+			"to": "mountain-pass",
+			"mode": "car",
+			"hours": 2,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "mountain-pass",
+			"to": "peak-city",
+			"mode": "car",
+			"hours": 3,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "inland-town",
+			"to": "peak-city",
+			"mode": "car",
+			"hours": 5,
+			"source": "toy-diary"
+		},
+		{
+			"from": "peak-city",
+			"to": "harbor",
+			"mode": "car",
+			"hours": 11,
+			"source": "not checked"
+		},
+		{
+			"from": "harbor",
+			"to": "peak-city",
+			"mode": "plane",
+			"hours": 2,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "peak-city",
+			"to": "night-bazaar",
+			"mode": "car",
+			"hours": 0.25,
+			"source": "toy-atlas"
+		},
+		{
+			"from": "peak-city",
+			"to": "glass-temple",
+			"mode": "car",
+			"hours": 0.5,
+			"source": "toy-atlas"
+		}
+	],
+	"guides": [
+		{
+			"id": "g1",
+			"source": "toy-atlas",
+			"days": [
+				{
+					"places": ["harbor", "lighthouse"]
+				},
+				{
+					"places": ["cliff-path", "fishing-village"]
+				},
+				{
+					"places": ["inland-town"]
+				},
+				{
+					"places": ["salt-lake"]
+				},
+				{
+					"places": ["mountain-pass", "peak-city"]
+				},
+				{
+					"places": ["night-bazaar"]
+				},
+				{
+					"places": ["glass-temple"]
+				}
+			]
+		},
+		{
+			"id": "g2",
+			"source": "toy-diary",
+			"days": [
+				{
+					"places": ["harbor"]
+				},
+				{
+					"places": ["inland-town"]
+				},
+				{
+					"places": ["canyon"]
+				},
+				{
+					"places": ["mountain-pass", "peak-city"]
+				}
+			]
+		}
+	],
+	"timing": {
+		"lighthouse": [
+			{
+				"kind": "closed",
+				"weekdays": [1]
+			}
+		],
+		"salt-lake": [
+			{
+				"kind": "best",
+				"range": {
+					"from": "06-01",
+					"to": "08-31"
+				},
+				"text": {
+					"en": "Summer",
+					"local": "夏天"
+				}
+			}
+		],
+		"canyon": [
+			{
+				"kind": "degraded",
+				"range": {
+					"from": "12-01",
+					"to": "02-28"
+				},
+				"text": {
+					"en": "Icy paths",
+					"local": "路上有冰"
+				}
+			}
+		],
+		"mountain-pass": [
+			{
+				"kind": "closed",
+				"range": {
+					"from": "11-01",
+					"to": "03-31"
+				}
+			}
+		],
+		"night-bazaar": [
+			{
+				"kind": "best",
+				"weekdays": [5, 6],
+				"text": {
+					"en": "Weekend",
+					"local": "周末"
+				}
+			}
+		]
+	},
+	"sources": [
+		{
+			"id": "toy-atlas",
+			"title": "The Toyland Atlas",
+			"site": "Made-up publisher",
+			"url": "https://example.org/toy-atlas",
+			"date": "2026-01-01"
+		},
+		{
+			"id": "toy-diary",
+			"title": "A made-up travel diary",
+			"site": "Made-up publisher",
+			"url": "https://example.org/toy-diary",
+			"date": "2026-01-01"
+		}
+	],
+	"tree": {
+		"gates": ["harbor", "peak-city"],
+		"hubs": ["harbor", "inland-town", "peak-city"],
+		"stays": [
+			{
+				"key": "stay.harbor.1",
+				"textKey": "stay.harbor",
+				"hub": "harbor",
+				"nights": 1,
+				"places": ["lighthouse"]
+			},
+			{
+				"key": "stay.inland-town.1",
+				"textKey": "stay.inland-town",
+				"hub": "inland-town",
+				"nights": 1,
+				"places": []
+			},
+			{
+				"key": "stay.inland-town.3",
+				"textKey": "stay.inland-town",
+				"hub": "inland-town",
+				"nights": 3,
+				"places": ["canyon", "salt-lake"]
+			},
+			{
+				"key": "stay.peak-city.1",
+				"textKey": "stay.peak-city",
+				"hub": "peak-city",
+				"nights": 1,
+				"places": ["glass-temple"]
+			},
+			{
+				"key": "stay.peak-city.2",
+				"textKey": "stay.peak-city",
+				"hub": "peak-city",
+				"nights": 2,
+				"places": ["glass-temple", "night-bazaar"]
+			}
+		],
+		"ways": [
+			{
+				"key": "way.harbor.inland-town.g1",
+				"from": "harbor",
+				"to": "inland-town",
+				"places": ["cliff-path", "fishing-village"]
+			},
+			{
+				"key": "way.inland-town.peak-city.g1",
+				"from": "inland-town",
+				"to": "peak-city",
+				"places": ["mountain-pass"]
+			},
+			{
+				"key": "way.harbor.inland-town.g2",
+				"from": "harbor",
+				"to": "inland-town",
+				"places": []
+			},
+			{
+				"key": "way.harbor.peak-city.direct",
+				"from": "harbor",
+				"to": "peak-city",
+				"places": []
+			},
+			{
+				"key": "way.peak-city.harbor.direct",
+				"from": "peak-city",
+				"to": "harbor",
+				"places": []
+			}
+		],
+		"decisions": [
+			{
+				"key": "decide.stay.harbor",
+				"kind": "stay",
+				"hub": "harbor",
+				"options": ["stay.harbor.1"]
+			},
+			{
+				"key": "decide.way.harbor",
+				"kind": "way",
+				"hub": "harbor",
+				"options": [
+					"way.harbor.inland-town.g1",
+					"way.harbor.inland-town.g2",
+					"way.harbor.peak-city.direct"
+				]
+			},
+			{
+				"key": "decide.stay.inland-town",
+				"kind": "stay",
+				"hub": "inland-town",
+				"options": ["stay.inland-town.1", "stay.inland-town.3"]
+			},
+			{
+				"key": "decide.way.inland-town",
+				"kind": "way",
+				"hub": "inland-town",
+				"options": ["way.inland-town.peak-city.g1"]
+			},
+			{
+				"key": "decide.stay.peak-city",
+				"kind": "stay",
+				"hub": "peak-city",
+				"options": ["stay.peak-city.1", "stay.peak-city.2"]
+			},
+			{
+				"key": "decide.way.peak-city",
+				"kind": "way",
+				"hub": "peak-city",
+				"options": ["way.peak-city.harbor.direct"]
+			}
+		]
+	},
+	"texts": {}
+}

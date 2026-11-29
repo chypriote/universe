@@ -1,0 +1,25 @@
+{
+	"name": "planner",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"generate": "tsx generator/cli.ts",
+		"generate:toy": "tsx generator/cli.ts toy --dir ../../packages/planner-engine/test/toy",
+		"test": "vitest run",
+		"check": "tsc -p tsconfig.json",
+		"lint": "eslint .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"verify": "npm run format:check && npm run lint && npm run check",
+		"ci": "npm run verify && npm test"
+	},
+	"dependencies": {
+		"@universe/planner-engine": "*"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"tsx": "^4.23.15",
+		"vitest": "^4.1.0"
+	}
+}
