@@ -1,0 +1,16 @@
+[
+	{
+		"id": "toy-atlas",
+		"title": "The Toyland Atlas",
+		"site": "Made-up publisher",
+		"url": "https://example.org/toy-atlas",
+		"date": "2026-01-01"
+	},
+	{
+		"id": "toy-diary",
+		"title": "A made-up travel diary",
+		"site": "Made-up publisher",
+		"url": "https://example.org/toy-diary",
+		"date": "2026-01-01"
+	}
+]

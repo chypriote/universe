@@ -1,0 +1,179 @@
+{
+	"id": "toy",
+	"name": { "en": "Toyland", "local": "玩具国" },
+	"localLanguage": "zh",
+	"extra": [
+		{
+			"label": { "en": "Language spoken", "local": "语言" },
+			"text": { "en": "Toyish", "local": "玩具语" }
+		}
+	],
+	"areas": [
+		{
+			"id": "coast",
+			"name": { "en": "Coast", "local": "海岸" },
+			"color": "#2a7ab5",
+			"character": { "en": "Sea and cliffs", "local": "海和悬崖" }
+		},
+		{
+			"id": "inland",
+			"name": { "en": "Inland", "local": "内陆" },
+			"color": "#c28a2c"
+		},
+		{
+			"id": "highland",
+			"name": { "en": "Highland", "local": "高地" },
+			"color": "#6a8f3a"
+		}
+	],
+	"places": [
+		{
+			"id": "harbor",
+			"name": { "en": "Harbor", "local": "港口" },
+			"lat": 10.0,
+			"lng": 20.0,
+			"city": true,
+			"capital": "Toyland",
+			"durationHours": 3,
+			"interests": ["modern"],
+			"themes": ["shopping"],
+			"famous": true,
+			"area": "coast",
+			"summary": { "en": "A made-up port city.", "local": "一座虚构的港口城市。" },
+			"sources": ["toy-atlas"]
+		},
+		{
+			"id": "lighthouse",
+			"name": { "en": "Lighthouse", "local": "灯塔" },
+			"lat": 10.1,
+			"lng": 20.1,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["tower"],
+			"famous": true,
+			"rating": 3,
+			"area": "coast",
+			"sources": ["toy-atlas", "toy-diary"]
+		},
+		{
+			"id": "cliff-path",
+			"name": { "en": "Cliff path", "local": "悬崖路" },
+			"lat": 10.4,
+			"lng": 20.5,
+			"city": false,
+			"durationHours": 4,
+			"interests": ["nature"],
+			"themes": ["coast"],
+			"famous": false,
+			"rating": 4,
+			"area": "coast",
+			"sources": ["toy-atlas"]
+		},
+		{
+			"id": "fishing-village",
+			"name": { "en": "Fishing village", "local": "渔村" },
+			"lat": 10.7,
+			"lng": 20.9,
+			"city": true,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "coast",
+			"sources": ["toy-atlas"]
+		},
+		{
+			"id": "inland-town",
+			"name": { "en": "Inland town", "local": "内陆镇" },
+			"lat": 11.2,
+			"lng": 21.6,
+			"city": true,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["village"],
+			"famous": false,
+			"area": "inland",
+			"sources": ["toy-atlas", "toy-diary"]
+		},
+		{
+			"id": "salt-lake",
+			"name": { "en": "Salt lake", "local": "盐湖" },
+			"lat": 11.4,
+			"lng": 21.9,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["nature"],
+			"themes": ["lake"],
+			"famous": true,
+			"area": "inland",
+			"sources": ["toy-atlas"]
+		},
+		{
+			"id": "canyon",
+			"name": { "en": "Canyon", "local": "峡谷" },
+			"lat": 11.6,
+			"lng": 21.2,
+			"city": false,
+			"durationHours": 5,
+			"interests": ["nature"],
+			"themes": ["canyon"],
+			"famous": false,
+			"area": "inland",
+			"sources": ["toy-diary"]
+		},
+		{
+			"id": "mountain-pass",
+			"name": { "en": "Mountain pass", "local": "山口" },
+			"lat": 12.0,
+			"lng": 22.2,
+			"city": false,
+			"durationHours": 1,
+			"interests": ["nature"],
+			"themes": ["mountain"],
+			"famous": false,
+			"area": "highland",
+			"sources": ["toy-atlas", "toy-diary"]
+		},
+		{
+			"id": "peak-city",
+			"name": { "en": "Peak city", "local": "峰城" },
+			"lat": 12.5,
+			"lng": 22.6,
+			"city": true,
+			"capital": "Highland",
+			"durationHours": 4,
+			"interests": ["modern", "show"],
+			"themes": ["nightlife"],
+			"famous": true,
+			"area": "highland",
+			"sources": ["toy-atlas", "toy-diary"]
+		},
+		{
+			"id": "night-bazaar",
+			"name": { "en": "Night bazaar", "local": "夜市" },
+			"lat": 12.51,
+			"lng": 22.61,
+			"city": false,
+			"durationHours": 3,
+			"interests": ["show", "modern"],
+			"themes": ["nightlife", "shopping"],
+			"famous": false,
+			"area": "highland",
+			"sources": ["toy-atlas"]
+		},
+		{
+			"id": "glass-temple",
+			"name": { "en": "Glass temple", "local": "琉璃寺" },
+			"lat": 12.55,
+			"lng": 22.7,
+			"city": false,
+			"durationHours": 2,
+			"interests": ["history"],
+			"themes": ["temple"],
+			"famous": false,
+			"area": "highland",
+			"sources": ["toy-atlas"]
+		}
+	]
+}

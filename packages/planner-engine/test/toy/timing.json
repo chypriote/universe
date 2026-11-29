@@ -1,0 +1,21 @@
+{
+	"lighthouse": [{ "kind": "closed", "weekdays": [1] }],
+	"salt-lake": [
+		{
+			"kind": "best",
+			"range": { "from": "06-01", "to": "08-31" },
+			"text": { "en": "Summer", "local": "夏天" }
+		}
+	],
+	"canyon": [
+		{
+			"kind": "degraded",
+			"range": { "from": "12-01", "to": "02-28" },
+			"text": { "en": "Icy paths", "local": "路上有冰" }
+		}
+	],
+	"mountain-pass": [{ "kind": "closed", "range": { "from": "11-01", "to": "03-31" } }],
+	"night-bazaar": [
+		{ "kind": "best", "weekdays": [5, 6], "text": { "en": "Weekend", "local": "周末" } }
+	]
+}
