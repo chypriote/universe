@@ -3,6 +3,7 @@ import type { Region, Text } from '@universe/planner-engine';
 import { cloudflareContext } from '../context';
 import { applyChange, changeFromForm, draftsOf, writeEdits } from '../lib/edits';
 import { isOwner } from '../lib/owner';
+import { savePhotoChange } from '../lib/photoAction';
 import { loadRegion, readEdits } from '../lib/regions';
 import { nameOf } from '../lib/texts';
 import type { Route } from './+types/admin.region';
@@ -18,7 +19,12 @@ export async function loader({ request, params, context }: Route.LoaderArgs) {
 export async function action({ request, params, context }: Route.ActionArgs) {
 	const { env } = context.get(cloudflareContext);
 	if (!(await isOwner(request, env))) throw redirect('/admin');
-	const change = changeFromForm(await request.formData());
+	const form = await request.formData();
+	if (String(form.get('intent')).startsWith('photo-')) {
+		await savePhotoChange(env.FILES, params.id, form);
+		return redirect(`/admin/${params.id}`);
+	}
+	const change = changeFromForm(form);
 	await writeEdits(
 		env.FILES,
 		params.id,
@@ -132,6 +138,7 @@ function PlaceForms(props: {
 					)}
 				</Form>
 			))}
+			<PhotoForms id={id} photos={place.photos} />
 			<Form method="post">
 				<h4>Extra entries</h4>
 				<input type="hidden" name="id" value={id} />
@@ -154,5 +161,60 @@ function PlaceForms(props: {
 				)}
 			</Form>
 		</details>
+	);
+}
+
+function PhotoForms({ id, photos }: { id: string; photos: { url: string; credit: string }[] }) {
+	const ids = (index?: number) => (
+		<>
+			<input type="hidden" name="id" value={id} />
+			{index !== undefined && <input type="hidden" name="index" value={index} />}
+		</>
+	);
+	const move = (index: number, to: number, label: string) => (
+		<Form method="post">
+			{ids(index)}
+			<input type="hidden" name="to" value={to} />
+			<button type="submit" name="intent" value="photo-move">
+				{label}
+			</button>
+		</Form>
+	);
+	return (
+		<div>
+			<h4>Photos (the first is the cover)</h4>
+			{photos.map((photo, index) => (
+				<figure key={photo.url}>
+					<img src={photo.url} alt="" width={160} loading="lazy" />
+					<Form method="post">
+						{ids(index)}
+						<input name="credit" defaultValue={photo.credit} aria-label="Credit" />
+						<button type="submit" name="intent" value="photo-credit">
+							Save credit
+						</button>
+						<button type="submit" name="intent" value="photo-remove">
+							Remove
+						</button>
+					</Form>
+					{index > 0 && move(index, index - 1, 'Move up')}
+					{index < photos.length - 1 && move(index, index + 1, 'Move down')}
+					<Form method="post" encType="multipart/form-data">
+						{ids(index)}
+						<input type="file" name="file" accept="image/jpeg,image/png,image/webp" />
+						<button type="submit" name="intent" value="photo-replace">
+							Replace
+						</button>
+					</Form>
+				</figure>
+			))}
+			<Form method="post" encType="multipart/form-data">
+				{ids()}
+				<input type="file" name="file" accept="image/jpeg,image/png,image/webp" />
+				<input name="credit" placeholder="Credit" aria-label="New photo credit" />
+				<button type="submit" name="intent" value="photo-add">
+					Add photo
+				</button>
+			</Form>
+		</div>
 	);
 }
