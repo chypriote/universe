@@ -813,9 +813,6 @@ select {
 }
 
 .rate {
-	width: 100%;
-	max-width: 640px;
-	margin: 0 auto;
 	overflow: hidden;
 }
 
@@ -823,7 +820,7 @@ select {
 .rate .no-photo {
 	display: block;
 	width: 100%;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 2 / 1;
 	object-fit: cover;
 }
 
@@ -918,7 +915,7 @@ select {
 
 .gate-cards {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
 	gap: 12px;
 }
 
