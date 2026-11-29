@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
 	INTERESTS,
 	ratingOf,
@@ -271,6 +271,17 @@ export function RatePlaces(props: {
 	const place = places[at];
 	const other = lang === 'en' ? 'local' : 'en';
 	const next = () => (at + 1 < places.length ? setAt(at + 1) : go('plan'));
+	const choose = (value: number) => {
+		onRate(place.id, value);
+		next();
+	};
+	useEffect(() => {
+		const onKey = (event: KeyboardEvent) => {
+			if (['1', '2', '3', '4'].includes(event.key)) choose(Number(event.key));
+		};
+		window.addEventListener('keydown', onKey);
+		return () => window.removeEventListener('keydown', onKey);
+	});
 	if (!place) return null;
 	const rated = ratingOf(region, trip, place.id);
 	return (
@@ -301,17 +312,15 @@ export function RatePlaces(props: {
 						)}
 					</h2>
 					<p>{pick(place.summary, lang)}</p>
+					{pick(place.tips, lang) && <p className="muted">Tips: {pick(place.tips, lang)}</p>}
 					<div className="rate-values" role="group" aria-label="Rating">
 						{RATING.map((label, index) => (
 							<button
 								key={label}
 								type="button"
-								className="btn"
-								aria-pressed={rated.value === index + 1}
-								onClick={() => {
-									onRate(place.id, index + 1);
-									next();
-								}}
+								className={rated.suggested && rated.value === index + 1 ? 'btn suggested' : 'btn'}
+								aria-pressed={trip.ratings[place.id] === index + 1}
+								onClick={() => choose(index + 1)}
 							>
 								<b>{index + 1}</b> {label}
 								{rated.suggested && rated.value === index + 1 && (
@@ -329,6 +338,7 @@ export function RatePlaces(props: {
 							Back
 						</button>
 						<span className="grow" />
+						<span className="muted">Keys 1 to 4 also rate.</span>
 						<button type="button" className="btn" onClick={next}>
 							Skip this Place
 						</button>
