@@ -33,19 +33,23 @@ export type Options = {
 	cap?: number;
 };
 
-/** Every complete trip of the Tree, a path per Itinerary. Stops after `cap` paths. */
+/**
+ * Every complete trip of the Tree, a path per Itinerary, the shortest in answers first. A Tree with
+ * loops and dead ends has too many deep paths to walk one after the other. Stops after `cap` paths,
+ * or after `cap` * 1000 Tree nodes.
+ */
 function* paths(region: Region, root: Trip, cap: number): Generator<Trip> {
+	const queue = [root];
 	let seen = 0;
-	function* go(trip: Trip): Generator<Trip> {
-		if (seen >= cap) return;
+	for (let at = 0; at < queue.length && seen < cap && at < cap * 1000; at++) {
+		const trip = queue[at];
 		if (trip.answers.at(-1) === FINISH) {
 			seen++;
 			yield trip;
-			return;
+		} else {
+			for (const key of offered(region, trip)) queue.push(answer(region, trip, key));
 		}
-		for (const key of offered(region, trip)) yield* go(answer(region, trip, key));
 	}
-	yield* go(root);
 }
 
 /**

@@ -652,6 +652,12 @@
 				"places": []
 			},
 			{
+				"key": "way.harbor.inland-town.g1.cliff-path",
+				"from": "harbor",
+				"to": "inland-town",
+				"places": ["cliff-path"]
+			},
+			{
 				"key": "way.harbor.peak-city.direct",
 				"from": "harbor",
 				"to": "peak-city",
@@ -678,6 +684,7 @@
 				"options": [
 					"way.harbor.inland-town.g1",
 					"way.harbor.inland-town.g2",
+					"way.harbor.inland-town.g1.cliff-path",
 					"way.harbor.peak-city.direct"
 				]
 			},

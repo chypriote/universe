@@ -165,7 +165,7 @@ describe('Option values', () => {
 		expect(long.kind).toBe('way');
 		if (long.kind === 'finish') throw new Error('unexpected');
 		expect(long.gains.map((gain) => gain.place)).toEqual(['cliff-path', 'fishing-village']);
-		expect(long.gains[0]).toMatchObject({ rating: 4, note: 'last-chance' });
+		expect(long.gains[0]).toMatchObject({ rating: 4, note: 'later' });
 		expect(long.days).toBe(1.5);
 		expect(long.scoreChange).toBe(4);
 		const short = choices['way.harbor.inland-town.g2'];

@@ -1,4 +1,4 @@
-import { bestTransfer, type Leg } from './transfers';
+import { transferOrEstimate, type Leg } from './transfers';
 import { pack, visitHalfDays } from './time';
 import { addDays } from './timing';
 import type { Region } from './schema';
@@ -86,7 +86,7 @@ function wayItems(
 }
 
 function leg(region: Region, from: string, to: string): Leg {
-	const found = bestTransfer(region.transfers, from, to);
+	const found = transferOrEstimate(region.transfers, region.places, from, to);
 	if (!found) throw new Error(`No Transfer between "${from}" and "${to}"`);
 	return found;
 }

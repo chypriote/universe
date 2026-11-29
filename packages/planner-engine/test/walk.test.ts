@@ -82,6 +82,7 @@ describe('walking the Tree', () => {
 		const days = Object.fromEntries(options(atHarbor).map((option) => [option.key, option.days]));
 		expect(days).toEqual({
 			'way.harbor.inland-town.g1': 1.5,
+			'way.harbor.inland-town.g1.cliff-path': 2,
 			'way.harbor.inland-town.g2': 0.5,
 			'way.harbor.peak-city.direct': 0.5
 		});

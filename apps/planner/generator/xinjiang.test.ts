@@ -7,6 +7,7 @@ import {
 	gatesKey,
 	newTrip,
 	parseRegion,
+	transferOrEstimate,
 	view
 } from '@universe/planner-engine';
 import { generate, pathOf } from './generate';
@@ -74,6 +75,14 @@ describe('the Xinjiang Region', () => {
 		const decision = view(region, trip).decision;
 		const keys = decision?.kind === 'way' ? decision.options.map((option) => option.key) : [];
 		expect(keys).toContain('way.tashkurgan.kashgar.own22');
+	});
+
+	it('offers a Way that stops at Aoyitake and drives straight to Kashgar, with an estimated time', () => {
+		const way = region.tree.ways.find((w) => w.key === 'way.tashkurgan.kashgar.south8.aoyitake');
+		expect(way).toMatchObject({ from: 'tashkurgan', to: 'kashgar', places: ['aoyitake'] });
+		const leg = transferOrEstimate(region.transfers, region.places, 'aoyitake', 'kashgar');
+		expect(leg?.hours).toBeGreaterThan(1.2);
+		expect(leg?.hours).toBeLessThan(1.8);
 	});
 
 	it('gives every photo a credit and a file', () => {
