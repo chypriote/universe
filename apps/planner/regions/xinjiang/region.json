@@ -5908,6 +5908,12 @@
 				"places": []
 			},
 			{
+				"key": "way.kuqa.kashgar.direct",
+				"from": "kuqa",
+				"to": "kashgar",
+				"places": []
+			},
+			{
 				"key": "way.kuqa.turpan.bosten",
 				"from": "kuqa",
 				"to": "turpan",
@@ -5916,15 +5922,15 @@
 				]
 			},
 			{
-				"key": "way.kuqa.kashgar.direct",
-				"from": "kuqa",
-				"to": "kashgar",
-				"places": []
-			},
-			{
 				"key": "way.kuqa.turpan.direct",
 				"from": "kuqa",
 				"to": "turpan",
+				"places": []
+			},
+			{
+				"key": "way.urumqi.yining.direct",
+				"from": "urumqi",
+				"to": "yining",
 				"places": []
 			},
 			{
@@ -5967,12 +5973,6 @@
 				"key": "way.urumqi.turpan.direct",
 				"from": "urumqi",
 				"to": "turpan",
-				"places": []
-			},
-			{
-				"key": "way.urumqi.yining.direct",
-				"from": "urumqi",
-				"to": "yining",
 				"places": []
 			},
 			{
@@ -6049,6 +6049,12 @@
 				]
 			},
 			{
+				"key": "way.yining.urumqi.direct",
+				"from": "yining",
+				"to": "urumqi",
+				"places": []
+			},
+			{
 				"key": "way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon",
 				"from": "yining",
 				"to": "kuqa",
@@ -6067,14 +6073,6 @@
 					"xiata",
 					"muzart",
 					"zhaosu",
-					"kalajun"
-				]
-			},
-			{
-				"key": "way.yining.kuqa.kalajun",
-				"from": "yining",
-				"to": "kuqa",
-				"places": [
 					"kalajun"
 				]
 			},
@@ -6135,20 +6133,18 @@
 				]
 			},
 			{
+				"key": "way.dushanzi.urumqi.direct",
+				"from": "dushanzi",
+				"to": "urumqi",
+				"places": []
+			},
+			{
 				"key": "way.dushanzi.yining.sayram.guozigou",
 				"from": "dushanzi",
 				"to": "yining",
 				"places": [
 					"sayram",
 					"guozigou"
-				]
-			},
-			{
-				"key": "way.dushanzi.kuqa.duku",
-				"from": "dushanzi",
-				"to": "kuqa",
-				"places": [
-					"duku"
 				]
 			},
 			{
@@ -6165,6 +6161,15 @@
 				]
 			},
 			{
+				"key": "way.burqin.jiadengyu.hemu.kanas",
+				"from": "burqin",
+				"to": "jiadengyu",
+				"places": [
+					"hemu",
+					"kanas"
+				]
+			},
+			{
 				"key": "way.burqin.urumqi.kanas.hemu.keketuohai",
 				"from": "burqin",
 				"to": "urumqi",
@@ -6175,21 +6180,18 @@
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.baihaba",
+				"key": "way.burqin.jiadengyu.hemu",
 				"from": "burqin",
-				"to": "urumqi",
+				"to": "jiadengyu",
 				"places": [
-					"baihaba"
+					"hemu"
 				]
 			},
 			{
-				"key": "way.burqin.urumqi.baihaba.kanas",
-				"from": "burqin",
+				"key": "way.jiadengyu.urumqi.direct",
+				"from": "jiadengyu",
 				"to": "urumqi",
-				"places": [
-					"baihaba",
-					"kanas"
-				]
+				"places": []
 			}
 		],
 		"decisions": [
@@ -6288,8 +6290,8 @@
 				"kind": "way",
 				"hub": "kuqa",
 				"options": [
-					"way.kuqa.turpan.bosten",
 					"way.kuqa.kashgar.direct",
+					"way.kuqa.turpan.bosten",
 					"way.kuqa.turpan.direct"
 				]
 			},
@@ -6309,13 +6311,13 @@
 				"kind": "way",
 				"hub": "urumqi",
 				"options": [
+					"way.urumqi.yining.direct",
 					"way.urumqi.burqin.direct",
 					"way.urumqi.burqin.tianchi.kelameili",
 					"way.urumqi.burqin.urho.karamay",
 					"way.urumqi.dushanzi.direct",
 					"way.urumqi.hami.direct",
 					"way.urumqi.turpan.direct",
-					"way.urumqi.yining.direct",
 					"way.urumqi.yining.sayram",
 					"way.urumqi.yining.sayram.guozigou"
 				]
@@ -6375,9 +6377,9 @@
 				"hub": "yining",
 				"options": [
 					"way.yining.tekes.xiata.zhaosu.kalajun",
+					"way.yining.urumqi.direct",
 					"way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon",
-					"way.yining.tekes.xiata.muzart.zhaosu.kalajun",
-					"way.yining.kuqa.kalajun"
+					"way.yining.tekes.xiata.muzart.zhaosu.kalajun"
 				]
 			},
 			{
@@ -6415,8 +6417,8 @@
 				"options": [
 					"way.dushanzi.burqin.urho",
 					"way.dushanzi.kuqa.duku.tangbula.nalati.bayanbulak.kuqa-canyon",
-					"way.dushanzi.yining.sayram.guozigou",
-					"way.dushanzi.kuqa.duku"
+					"way.dushanzi.urumqi.direct",
+					"way.dushanzi.yining.sayram.guozigou"
 				]
 			},
 			{
@@ -6434,9 +6436,9 @@
 				"hub": "burqin",
 				"options": [
 					"way.burqin.urumqi.baihaba.kanas.hemu.ahe.altay.ulungur",
+					"way.burqin.jiadengyu.hemu.kanas",
 					"way.burqin.urumqi.kanas.hemu.keketuohai",
-					"way.burqin.urumqi.baihaba",
-					"way.burqin.urumqi.baihaba.kanas"
+					"way.burqin.jiadengyu.hemu"
 				]
 			},
 			{
@@ -6445,6 +6447,14 @@
 				"hub": "jiadengyu",
 				"options": [
 					"stay.jiadengyu.hub"
+				]
+			},
+			{
+				"key": "decide.way.jiadengyu",
+				"kind": "way",
+				"hub": "jiadengyu",
+				"options": [
+					"way.jiadengyu.urumqi.direct"
 				]
 			}
 		]

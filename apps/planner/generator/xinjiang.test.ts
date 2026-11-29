@@ -72,17 +72,17 @@ describe('the Xinjiang Region', () => {
 		['draft28', 27, 69],
 		['south8', 9, 22],
 		['east8', 7.5, 9],
-		['ili8', 8, 23],
+		['ili8', 9.5, 19],
 		['north8', 6.5, 16],
 		['draft22', 26.5, 38],
 		['own22', 23, 48],
 		['silkroad12', 9.5, 2],
 		['aksu12', 10, -2],
-		['duku4', 5, 13],
-		['ili5', 6.5, 22],
-		['yining2', 2, 8],
+		['duku4', 6, 13],
+		['ili5', 8, 19],
+		['yining2', 3.5, 8],
 		['museum6', 9.5, 8],
-		['altay4', 5, 13],
+		['altay4', 6.5, 13],
 		['pamir4', 6.5, 18]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
@@ -174,7 +174,7 @@ describe('walking the Xinjiang Tree', () => {
 
 	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
 		const trip = walkKeys([
-			gatesKey('urumqi', 'yining'),
+			gatesKey('urumqi', 'kashgar'),
 			'stay.urumqi.sayram',
 			'way.urumqi.turpan.direct',
 			'stay.turpan.hub',
@@ -212,7 +212,9 @@ describe('walking the Xinjiang Tree', () => {
 
 	it('offers from Kuqa only Ways that still lead to a full trip, quickly', () => {
 		const trip = walkKeys([
-			gatesKey('yining', 'kashgar'),
+			gatesKey('urumqi', 'kashgar'),
+			'stay.urumqi.hub',
+			'way.urumqi.yining.direct',
 			'stay.yining.xiata',
 			'way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon',
 			'stay.kuqa.kuqa-canyon'

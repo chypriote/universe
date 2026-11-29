@@ -170,6 +170,25 @@ export function buildTree(research: Research): Tree {
 			addWay({ key: '', from: runs[a].city, to: runs[b].city, places: wayPlaces(runs, a, b) });
 		}
 	});
+	// A Route guide that starts or ends away from a Gate gets a direct Way from the nearest Gate to its
+	// start, and one from its end back to that Gate, so that it is still a full path.
+	const nearestGate = (hub: string) =>
+		[...gates].sort(
+			(a, b) =>
+				(transferOrEstimate(research.transfers, research.places, a, hub)?.hours ?? Infinity) -
+				(transferOrEstimate(research.transfers, research.places, b, hub)?.hours ?? Infinity)
+		)[0];
+	for (const runs of allRuns) {
+		const [start, end] = [runs[0].city, runs[runs.length - 1].city];
+		if (!gates.has(start)) {
+			const gate = nearestGate(start);
+			if (gate) addWay({ key: '', from: gate, to: start, places: [] });
+		}
+		if (!gates.has(end)) {
+			const gate = nearestGate(end);
+			if (gate) addWay({ key: '', from: end, to: gate, places: [] });
+		}
+	}
 	// A Way that stops early: the Places of a Route guide Way up to one, then straight to the end Hub.
 	for (const { way } of [...ways]) {
 		for (let k = 1; k < way.places.length; k++) {
@@ -282,8 +301,35 @@ export function pathOf(region: Region, guide: Guide): string[] {
 		path.push(way.key);
 	});
 	const { gates } = region.tree;
-	if (!gates.includes(runs[0].city) || !gates.includes(runs[runs.length - 1].city))
-		throw new Error(`Route guide "${guide.id}" does not start and end at a Gate`);
+	// A guide that starts or ends away from a Gate: add the Stay at a Gate and the direct Way to or from it.
+	const direct = (match: (w: Way) => boolean, gateOf: (w: Way) => string) => {
+		const way = region.tree.ways.find(
+			(w) => w.places.length === 0 && offered.has(w.key) && match(w)
+		);
+		const stay = way
+			? region.tree.stays
+					.filter((s) => s.hub === gateOf(way) && offered.has(s.key))
+					.sort((a, b) => a.nights - b.nights)[0]
+			: undefined;
+		if (!way || !stay)
+			throw new Error(`Route guide "${guide.id}" does not start and end at a Gate`);
+		return { way: way.key, stay: stay.key };
+	};
+	const [first, last] = [runs[0].city, runs[runs.length - 1].city];
+	if (!gates.includes(first)) {
+		const { way, stay } = direct(
+			(w) => w.to === first && gates.includes(w.from),
+			(w) => w.from
+		);
+		path.unshift(stay, way);
+	}
+	if (!gates.includes(last)) {
+		const { way, stay } = direct(
+			(w) => w.from === last && gates.includes(w.to),
+			(w) => w.to
+		);
+		path.push(way, stay);
+	}
 	return path;
 }
 
