@@ -20,6 +20,23 @@ describe('pdfModel', () => {
 			expect(shown).toContain(region.places.find((p) => p.id === id)!.name.en);
 	});
 
+	it('maps only the Places of the trip: nights apart from visits', () => {
+		const { stops, visits } = pdfModel(region, trip, current, 'en').route;
+		const nights = new Set(current.itinerary.days.map((day) => day.sleeps));
+		expect(stops).toHaveLength(nights.size);
+		expect(visits).toHaveLength(current.itinerary.places.filter((id) => !nights.has(id)).length);
+	});
+
+	it('takes the Day photo from a visited Place, not from the night', () => {
+		const model = pdfModel(region, trip, current, 'en');
+		current.itinerary.days.forEach((day, at) => {
+			const photos = day.places.flatMap(
+				(id) => region.places.find((p) => p.id === id)!.photos[0]?.url ?? []
+			);
+			expect(model.days[at].photo).toBe(photos[0]);
+		});
+	});
+
 	it('writes in the chosen language', () => {
 		const model = pdfModel(region, trip, current, 'local');
 		expect(model.title).toBe(region.name.local);

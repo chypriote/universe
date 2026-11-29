@@ -1,6 +1,6 @@
 import { formatDate, formatDayMonth } from '@universe/universe/format';
 import type { Region, Trip, View } from '@universe/planner-engine';
-import { LEG_STYLE, daysText, routeOf, type LatLng } from './route';
+import { LEG_STYLE, routeOf, type LatLng, type MapLeg } from './route';
 import { coverOf } from './places';
 import { dayDate, nameOf, pick, type Lang } from './texts';
 
@@ -26,7 +26,12 @@ export type PdfModel = {
 		flags: string[];
 	}[];
 	notes: string[];
-	route: ReturnType<typeof routeOf>;
+	/** The map: the Transfers, the Places with a night (a city gets its name), and the other Places the trip visits. */
+	route: {
+		legs: MapLeg[];
+		stops: { point: LatLng; name: string; city: boolean }[];
+		visits: LatLng[];
+	};
 };
 
 const MODE = { car: 'Car', train: 'Train', plane: 'Plane' };
@@ -41,7 +46,8 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 		return { name: name(id), other: second === name(id) ? '' : second };
 	};
 	const { itinerary } = view;
-	const route = routeOf(region, itinerary, trip);
+	const { legs, nights, places } = routeOf(region, itinerary, trip);
+	const slept = new Set(nights.map((stop) => stop.place));
 	const notes = [
 		...view.warnings.map((w) => `You excluded ${name(w.place)}, but this trip keeps it.`)
 	];
@@ -63,7 +69,7 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 		days: itinerary.days.map((day) => ({
 			number: day.number,
 			date: day.date ? dayDate(day.date) : '',
-			photo: coverOf(region, [...day.places, day.sleeps])?.url,
+			photo: coverOf(region, day.places)?.url,
 			places: day.places.map(names),
 			transfers: day.items.flatMap((item) =>
 				item.kind === 'transfer' ? [`${MODE[item.mode]} ${item.hours} h to ${name(item.to)}`] : []
@@ -77,7 +83,17 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 				)
 		})),
 		notes,
-		route
+		route: {
+			legs,
+			stops: nights.map((stop) => ({
+				point: stop.point,
+				name: name(stop.place),
+				city: region.places.some((place) => place.id === stop.place && place.city)
+			})),
+			visits: places
+				.filter((place) => place.kind === 'seen' && !slept.has(place.id))
+				.map((place) => place.point)
+		}
 	};
 }
 
@@ -223,8 +239,8 @@ export function drawPages(
 	ctx.beginPath();
 	ctx.roundRect(box.x, box.y, box.w, box.h, 12);
 	ctx.fill();
-	const { legs, nights, places } = model.route;
-	const points = [...legs.flatMap((l) => l.line), ...places.map((p) => p.point)];
+	const { legs, stops, visits } = model.route;
+	const points = [...legs.flatMap((l) => l.line), ...stops.map((s) => s.point), ...visits];
 	if (points.length > 0) {
 		const at = project(points, { x: box.x + 40, y: box.y + 40, w: box.w - 140, h: box.h - 80 });
 		for (const leg of legs) {
@@ -248,36 +264,53 @@ export function drawPages(
 			ctx.fill();
 		}
 		ctx.setLineDash([]);
-		for (const place of places) {
-			const [px, py] = at(place.point);
+		ctx.lineWidth = 3;
+		ctx.strokeStyle = PINE;
+		for (const [px, py] of visits.map(at)) {
 			ctx.beginPath();
-			ctx.arc(px, py, 8, 0, Math.PI * 2);
-			ctx.lineWidth = 3;
-			ctx.strokeStyle = place.color;
-			ctx.fillStyle = place.kind === 'seen' ? place.color : SURFACE;
+			ctx.arc(px, py, 6, 0, Math.PI * 2);
+			ctx.fillStyle = SURFACE;
 			ctx.fill();
 			ctx.stroke();
 		}
-		font(15, BODY, '700');
-		for (const stop of nights) {
-			const [px, py] = at(stop.point);
-			const label = daysText(stop.days);
-			const w = Math.max(26, ctx.measureText(label).width + 14);
-			ctx.fillStyle = INK;
+		ctx.fillStyle = PINE;
+		for (const [px, py] of stops.map((stop) => at(stop.point))) {
 			ctx.beginPath();
-			ctx.roundRect(px + 10, py - 24, w, 24, 12);
+			ctx.arc(px, py, 8, 0, Math.PI * 2);
 			ctx.fill();
-			ctx.fillStyle = SURFACE;
-			ctx.textAlign = 'center';
-			ctx.fillText(label, px + 10 + w / 2, py - 20);
-			ctx.textAlign = 'left';
+		}
+		font(17, BODY, '700');
+		ctx.lineWidth = 5;
+		ctx.strokeStyle = LAND;
+		ctx.fillStyle = INK;
+		/** The labels drawn so far, to keep the next one clear of them. */
+		const taken: { x: number; y: number; w: number }[] = [];
+		for (const stop of stops.filter((s) => s.city)) {
+			const [px, py] = at(stop.point);
+			const w = ctx.measureText(stop.name).width;
+			const spots = [
+				{ x: px + 14, y: py - 10 },
+				{ x: px - 14 - w, y: py - 10 },
+				{ x: px - w / 2, y: py - 34 },
+				{ x: px - w / 2, y: py + 14 }
+			];
+			const spot =
+				spots.find(
+					(s) =>
+						s.x > box.x &&
+						s.x + w < box.x + box.w &&
+						taken.every((t) => s.x > t.x + t.w || s.x + w < t.x || Math.abs(s.y - t.y) > 20)
+				) ?? spots[0];
+			taken.push({ ...spot, w });
+			ctx.strokeText(stop.name, spot.x, spot.y);
+			ctx.fillText(stop.name, spot.x, spot.y);
 		}
 	}
 	y = box.y + box.h + 12;
 	const notes = lay(
 		[
 			text(
-				'Solid line: car. Dashed: train. Dotted: plane. Numbers: the Days of the nights there.',
+				'Full dot: a night there. Ring: a visit without a night. Solid line: car. Dashed: train. Dotted: plane.',
 				16,
 				'400',
 				MUTED
