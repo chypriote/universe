@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-	FINISH,
 	answer,
 	configure,
 	gatesKey,
@@ -19,8 +18,9 @@ import { cloudflareContext } from '../context';
 import { loadRegion } from '../lib/regions';
 import { loadLang, loadTrip, saveLang, saveTrip } from '../lib/storage';
 import { ItineraryView } from '../components/Itinerary';
+import { TripFile } from '../components/TripFile';
 import { Places } from '../components/Places';
-import { areaName, daysByArea, nameOf, pick, textFor, type Lang } from '../lib/texts';
+import { answerLabel, areaName, daysByArea, nameOf, pick, textFor, type Lang } from '../lib/texts';
 import type { Route } from './+types/plan';
 
 export async function loader({ params, context }: Route.LoaderArgs) {
@@ -88,6 +88,16 @@ function Planner({ region }: { region: Region }) {
 			/>
 			<Walk region={region} trip={trip} lang={lang} run={run} setNotice={setNotice} />
 			<ItineraryView region={region} trip={trip} view={view(region, trip)} lang={lang} run={run} />
+			<TripFile
+				region={region}
+				trip={trip}
+				lang={lang}
+				onImport={(imported, message) => {
+					update(imported);
+					setNotice(message ?? '');
+				}}
+				onError={setNotice}
+			/>
 			<Places
 				region={region}
 				trip={trip}
@@ -247,7 +257,7 @@ function Walk(props: {
 				<ol>
 					{current.history.map(({ step, answer: key }) => (
 						<li key={step}>
-							{labelOf(region, key, lang)}{' '}
+							{answerLabel(region, key, lang)}{' '}
 							<button type="button" onClick={() => run((t) => goBack(region, t, step))}>
 								Go back here
 							</button>
@@ -290,16 +300,6 @@ function Walk(props: {
 			)}
 		</section>
 	);
-}
-
-function labelOf(region: Region, key: string, lang: Lang): string {
-	const [arrival, exit] = key.split('>');
-	if (exit) return `${nameOf(region, arrival, lang)} to ${nameOf(region, exit, lang)}`;
-	if (key === FINISH) return 'Finish';
-	const stay = region.tree.stays.find((s) => s.key === key);
-	if (stay) return `${stay.nights} night(s) in ${nameOf(region, stay.hub, lang)}`;
-	const way = region.tree.ways.find((w) => w.key === key);
-	return way ? `${nameOf(region, way.from, lang)} to ${nameOf(region, way.to, lang)}` : key;
 }
 
 function Gauge(props: {

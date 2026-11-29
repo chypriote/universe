@@ -1,4 +1,10 @@
-import type { Itinerary, OptionView, Region, Text } from '@universe/planner-engine';
+import {
+	FINISH,
+	type Itinerary,
+	type OptionView,
+	type Region,
+	type Text
+} from '@universe/planner-engine';
 
 export type Lang = 'en' | 'local';
 
@@ -57,3 +63,13 @@ export const areaName = (region: Region, areaId: string, lang: Lang) => {
 	const area = region.areas.find((a) => a.id === areaId);
 	return area ? pick(area.name, lang) : 'Elsewhere';
 };
+
+export function answerLabel(region: Region, key: string, lang: Lang): string {
+	const [arrival, exit] = key.split('>');
+	if (exit) return `${nameOf(region, arrival, lang)} to ${nameOf(region, exit, lang)}`;
+	if (key === FINISH) return 'Finish';
+	const stay = region.tree.stays.find((s) => s.key === key);
+	if (stay) return `${stay.nights} night(s) in ${nameOf(region, stay.hub, lang)}`;
+	const way = region.tree.ways.find((w) => w.key === key);
+	return way ? `${nameOf(region, way.from, lang)} to ${nameOf(region, way.to, lang)}` : key;
+}
