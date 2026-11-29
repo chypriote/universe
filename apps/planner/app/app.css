@@ -977,26 +977,15 @@ select {
 }
 
 .step-nav {
-	display: grid;
-	grid-template-columns: repeat(3, 84px);
+	display: flex;
+	justify-content: flex-end;
 	gap: 8px;
 }
 
 .step-nav .btn {
 	justify-content: center;
+	width: 84px;
 	padding-inline: 0;
-}
-
-.step-nav .back {
-	grid-column: 1;
-}
-
-.step-nav .skip {
-	grid-column: 2;
-}
-
-.step-nav .next {
-	grid-column: 3;
 }
 
 .confirm {
