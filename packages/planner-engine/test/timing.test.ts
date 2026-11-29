@@ -54,7 +54,7 @@ describe('Timing flags', () => {
 		expect(flag?.text?.en).toBe('Icy paths');
 	});
 
-	it('does not flag a Place when one of its visits is in its Best time', () => {
+	it('lets a Closed or Degraded rule win over a Best rule on the same date', () => {
 		const fixed = structuredClone(regionFile);
 		fixed.timing.canyon.push({
 			kind: 'best',
@@ -62,7 +62,7 @@ describe('Timing flags', () => {
 			text: { en: 'Frost', local: '霜' }
 		} as never);
 		const toy = parseRegion(fixed);
-		expect(flags(walk(WITH_CANYON, '2028-01-11', toy), toy)).toEqual({ 'mountain-pass': 'closed' });
+		expect(flags(walk(WITH_CANYON, '2028-01-11', toy), toy)).toMatchObject({ canyon: 'degraded' });
 		expect(flags(walk(WITH_CANYON, '2027-12-02', toy), toy)).toMatchObject({ canyon: 'degraded' });
 	});
 
@@ -124,6 +124,13 @@ describe('Best period', () => {
 		const period = view(toy, walk(WITH_CANYON, undefined, toy)).bestPeriod;
 		// nothing closed or degraded from April to October; the salt lake is at its best in summer,
 		// and it is visited 2 days after the start
+		expect(period).toEqual({ from: '05-30', to: '08-29', closed: [] });
+	});
+
+	it('leaves weekday rules out', () => {
+		// The night bazaar is at its best on Fridays and Saturdays.
+		const toy = parseRegion(open);
+		const period = view(toy, walk(WITH_CANYON, undefined, toy)).bestPeriod;
 		expect(period).toEqual({ from: '05-30', to: '08-29', closed: [] });
 	});
 
