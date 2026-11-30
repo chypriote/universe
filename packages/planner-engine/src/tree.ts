@@ -7,6 +7,8 @@ export type Index = {
 	decision(kind: 'stay' | 'way', hub: string): Decision | undefined;
 	/** The Ways that end at a Hub. */
 	waysInto: Map<string, Way[]>;
+	/** Where a Visitor on a Way can sleep: the Hubs, and each Place where a Route guide Day ends. */
+	nightStops: Set<string>;
 };
 
 const cache = new WeakMap<Region, Index>();
@@ -17,6 +19,7 @@ export function indexOf(region: Region): Index {
 	const places = new Map(region.places.map((place) => [place.id, place]));
 	const waysInto = new Map<string, Way[]>();
 	for (const way of region.tree.ways) waysInto.set(way.to, [...(waysInto.get(way.to) ?? []), way]);
+	const decisions = new Map(region.tree.decisions.map((d) => [`${d.kind} ${d.hub}`, d]));
 	const index: Index = {
 		place(id) {
 			const place = places.get(id);
@@ -26,9 +29,13 @@ export function indexOf(region: Region): Index {
 		stays: new Map(region.tree.stays.map((stay) => [stay.key, stay])),
 		ways: new Map(region.tree.ways.map((way) => [way.key, way])),
 		decision(kind, hub) {
-			return region.tree.decisions.find((d) => d.kind === kind && d.hub === hub);
+			return decisions.get(`${kind} ${hub}`);
 		},
-		waysInto
+		waysInto,
+		nightStops: new Set([
+			...region.tree.hubs,
+			...region.guides.flatMap((guide) => guide.days.map((day) => day.places.at(-1)!))
+		])
 	};
 	cache.set(region, index);
 	return index;
