@@ -2,8 +2,8 @@ import { formatDayMonth } from '@universe/universe/format';
 import {
 	FINISH,
 	type DayPlan,
+	type DayTransfer,
 	type FixKind,
-	type Item,
 	type Itinerary,
 	type OptionView,
 	type Region,
@@ -87,11 +87,15 @@ export function answerLabel(region: Region, key: string, lang: Lang): string {
 	return way ? `${nameOf(region, way.from, lang)} to ${nameOf(region, way.to, lang)}` : key;
 }
 
-export function itemLine(region: Region, item: Item, lang: Lang): string {
+/** The hours of a Transfer on its Day, to one decimal. */
+export const hoursText = (transfer: DayTransfer) => `${Math.round(transfer.hours * 10) / 10} h`;
+
+/** Said after a Transfer that goes on from the Day before. */
+export const continuedText = (transfer: DayTransfer) => (transfer.continued ? ', continued' : '');
+
+export function transferLine(region: Region, transfer: DayTransfer, lang: Lang): string {
 	const name = (id: string) => nameOf(region, id, lang);
-	return item.kind === 'transfer'
-		? `${item.mode} ${name(item.from)} to ${name(item.to)} (${item.hours} h)`
-		: name(item.place);
+	return `${transfer.mode} ${name(transfer.from)} to ${name(transfer.to)} (${hoursText(transfer)}${continuedText(transfer)})`;
 }
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -104,7 +108,7 @@ export function dayDate(date: string): string {
 /** A Day in a few words: its first Place, or its Transfer, or where the Visitor sleeps. */
 export function dayLabel(region: Region, day: DayPlan, lang: Lang): string {
 	if (day.places[0]) return nameOf(region, day.places[0], lang);
-	const transfer = day.items.find((item) => item.kind === 'transfer');
+	const transfer = day.transfers[0];
 	if (!transfer) return nameOf(region, day.sleeps, lang);
 	const mode = transfer.mode[0].toUpperCase() + transfer.mode.slice(1);
 	return `${mode} to ${nameOf(region, transfer.to, lang)}`;

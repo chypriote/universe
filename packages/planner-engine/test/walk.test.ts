@@ -160,6 +160,26 @@ describe('where a Day sleeps', () => {
 	});
 });
 
+describe('the Transfers of a Day', () => {
+	it('cuts a Transfer at the end of a Day: the next Day lists the rest as continued', () => {
+		// The Peak city and its Night bazaar take 4.5 h. Then the car to the Harbor takes 11 h.
+		const { days } = view(
+			region,
+			walk([
+				gatesKey('peak-city', 'harbor'),
+				'stay.peak-city.night-bazaar',
+				'way.peak-city.harbor.direct'
+			])
+		).itinerary;
+		const toHarbor = { from: 'peak-city', to: 'harbor', mode: 'car' };
+		expect(days.map((day) => day.transfers.filter((transfer) => transfer.to === 'harbor'))).toEqual(
+			[[{ ...toHarbor, hours: 3.5 }], [{ ...toHarbor, hours: 7.5, continued: true }]]
+		);
+		// The whole Transfer is one item, on the Day where it starts.
+		expect(days.map((day) => day.items.filter((item) => item.hours === 11).length)).toEqual([1, 0]);
+	});
+});
+
 describe('a Hub on a Way', () => {
 	it('is passed with no visit: a Stay visits it', () => {
 		const file = structuredClone(regionFile);

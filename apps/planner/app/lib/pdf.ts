@@ -2,7 +2,7 @@ import { formatDate, formatDayMonth } from '@universe/universe/format';
 import { daysOf, type Region, type Trip, type View } from '@universe/planner-engine';
 import { LEG_STYLE, routeOf, type LatLng, type MapLeg } from './route';
 import { coverOf } from './places';
-import { dayDate, nameOf, pick, warningText, type Lang } from './texts';
+import { continuedText, dayDate, hoursText, nameOf, pick, warningText, type Lang } from './texts';
 
 /** A Place name in the chosen language, and in the other one when it differs. */
 type Names = { name: string; other: string };
@@ -69,8 +69,9 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 			date: day.date ? dayDate(day.date) : '',
 			photo: coverOf(region, day.places)?.url,
 			places: day.places.map(names),
-			transfers: day.items.flatMap((item) =>
-				item.kind === 'transfer' ? [`${MODE[item.mode]} ${item.hours} h to ${name(item.to)}`] : []
+			transfers: day.transfers.map(
+				(transfer) =>
+					`${MODE[transfer.mode]} ${hoursText(transfer)} to ${name(transfer.to)}${continuedText(transfer)}`
 			),
 			sleep: names(day.sleeps),
 			flags: view.flags
