@@ -230,7 +230,15 @@ export function buildTree(research: Research): Tree {
 				.filter(({ way }) => way.from === hub && reach.has(way.to))
 				.sort((a, b) => b.used - a.used || a.way.key.localeCompare(b.way.key));
 			const taken = out.filter(({ used }) => used > 0).length;
-			return out.slice(0, Math.max(taken, MAX_OPTIONS));
+			// Of the other Ways, one to a Hub that has no Way yet comes before a second Way to a Hub.
+			const ends = new Set<string>();
+			const fresh = out.filter(({ way, used }) => {
+				const first = !ends.has(way.to);
+				ends.add(way.to);
+				return used > 0 || first;
+			});
+			const ordered = [...fresh, ...out.filter((entry) => !fresh.includes(entry))];
+			return ordered.slice(0, Math.max(taken, MAX_OPTIONS));
 		});
 		if (next.length === kept.length) break;
 		kept = next;

@@ -136,7 +136,7 @@ The generator in [packages/planner-generator](../planner-generator/README.md) bu
 | A Route guide that starts or ends away from a Gate gets a direct Way from the nearest Gate to its start, and one from its end back to that Gate. | `generate.ts` `buildTree` |
 | A Way that stops early: for each Way with Places, a Way with its first Places only, then straight to the end Hub. It is added when a Transfer, or an estimate, links the last Place to the end Hub. | `generate.ts` `buildTree` |
 | A direct Way is added between two Capitals when a Transfer links them. | `generate.ts` `buildTree` |
-| "Which way?" always offers every Way a Route guide takes, even above 4 Options, so each Route guide stays a full path. Other Ways fill a Hub up to 4. A Way that dead-ends is dropped. | `generate.ts` `buildTree` |
+| "Which way?" always offers every Way a Route guide takes, even above 4 Options, so each Route guide stays a full path. Other Ways fill a Hub up to 4: first one Way to each Hub that has no Way yet, then more Ways to the same Hub. A Way that dead-ends is dropped. | `generate.ts` `buildTree` |
 | A Stay adds Day trips nearest first (round-trip hours, then rating). Stays with the same night count collapse into one. | `generate.ts` `buildStays` |
 | A Day trip is one Day: the way out, the visit and the way back take at most a long Day (10.5 h). The generator stops with a message for a longer one. | `generate.ts` `buildStays` |
 | "How long?" never offers more than 4 Stays: the shortest, the longest, and the others most used by Route guides. | `generate.ts` `buildStays` |
