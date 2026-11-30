@@ -64,6 +64,21 @@ describe('Must-sees while planning', () => {
 	});
 });
 
+describe('Must-sees on the Gates step', () => {
+	it('says which Gate pairs cannot reach a Must-see', () => {
+		// From the Peak city to the Harbor there is one Way, and no Way back from the Inland town.
+		const { decision } = view(region, mustSee('salt-lake'));
+		if (decision?.kind !== 'gates') throw new Error('unexpected');
+		expect(decision.losesMustSee).toEqual({ [gatesKey('peak-city', 'harbor')]: ['salt-lake'] });
+	});
+
+	it('says nothing without a Must-see', () => {
+		const { decision } = view(region, newTrip('toy'));
+		if (decision?.kind !== 'gates') throw new Error('unexpected');
+		expect(decision.losesMustSee).toEqual({});
+	});
+});
+
 describe('Must-sees in Fixes', () => {
 	const SHORT = [
 		gatesKey('harbor', 'peak-city'),

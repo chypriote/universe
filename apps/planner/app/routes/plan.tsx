@@ -224,6 +224,7 @@ function Planner({ region }: { region: Region }) {
 							lang={lang}
 							arrivals={decision.arrivals}
 							exits={decision.exits}
+							losesMustSee={decision.losesMustSee}
 							previous={decision.previous}
 							go={go}
 							onPick={(arrival, exit) => run((t) => answer(region, t, gatesKey(arrival, exit)))}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
 	INTERESTS,
+	gatesKey,
 	ratingOf,
 	type Configuration,
 	type Famous,
@@ -470,16 +471,19 @@ export function Gates(props: {
 	lang: Lang;
 	arrivals: string[];
 	exits: Record<string, string[]>;
+	losesMustSee: Record<string, string[]>;
 	previous?: string;
 	go: (step: Step) => void;
 	onPick: (arrival: string, exit: string) => void;
 }) {
-	const { region, lang, arrivals, exits, previous, go, onPick } = props;
+	const { region, lang, arrivals, exits, losesMustSee, previous, go, onPick } = props;
 	const [saved] = (previous ?? '').split('>');
 	const [arrival, setArrival] = useState(saved || arrivals[0]);
 	const options = exits[arrival] ?? [];
 	const [exit, setExit] = useState(previous?.split('>')[1] ?? '');
 	const chosen = options.includes(exit) ? exit : options[0];
+	const lost = chosen ? (losesMustSee[gatesKey(arrival, chosen)] ?? []) : [];
+	const name = (id: string) => nameOf(region, id, lang);
 	return (
 		<>
 			<Head
@@ -509,6 +513,12 @@ export function Gates(props: {
 				value={chosen}
 				onChange={setExit}
 			/>
+			{lost.length > 0 && (
+				<p role="alert" className="notice">
+					A trip from {name(arrival)} to {name(chosen)} misses a must see:{' '}
+					{lost.map(name).join(', ')}
+				</p>
+			)}
 		</>
 	);
 }
