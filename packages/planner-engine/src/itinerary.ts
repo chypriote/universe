@@ -248,11 +248,8 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	}
 	const items = segments.flatMap((segment) => segment.items);
 	const owners = segments.flatMap((segment) => segment.items.map(() => segment));
-	// A Way's long Day ends at a Hub, or at a Night stop: a Place where a Route guide Day ends.
-	const stops = new Set([
-		...region.tree.hubs,
-		...region.guides.flatMap((guide) => guide.days.map((day) => day.places.at(-1)!))
-	]);
+	// A Way's long Day ends at a Hub, or at a Night stop.
+	const stops = index.nightStops;
 	const line = dayLine(
 		items,
 		(i) =>

@@ -7,13 +7,36 @@ export type Leg = { from: string; to: string; mode: Mode; hours: number };
  * its own exist.
  */
 export function bestTransfer(transfers: Transfer[], from: string, to: string): Leg | undefined {
-	const direct = transfers.filter((t) => t.from === from && t.to === to);
-	const rows = direct.length > 0 ? direct : transfers.filter((t) => t.from === to && t.to === from);
-	let best: Leg | undefined;
-	for (const row of rows) {
-		if (!best || row.hours < best.hours) best = { from, to, mode: row.mode, hours: row.hours };
-	}
-	return best;
+	return kept(known, transfers, from, to, () => {
+		const direct = transfers.filter((t) => t.from === from && t.to === to);
+		const rows =
+			direct.length > 0 ? direct : transfers.filter((t) => t.from === to && t.to === from);
+		let best: Leg | undefined;
+		for (const row of rows) {
+			if (!best || row.hours < best.hours) best = { from, to, mode: row.mode, hours: row.hours };
+		}
+		return best;
+	});
+}
+
+/** The answers already found, for each list: a Region's lists do not change, and the lookups repeat. */
+type Kept = WeakMap<object, Map<string, Leg | undefined>>;
+const known: Kept = new WeakMap();
+/** An estimate reads the Transfers (the speed) and the Places: one table for each pair of lists. */
+const estimated = new WeakMap<Transfer[], Kept>();
+
+function kept(
+	table: Kept,
+	list: object,
+	from: string,
+	to: string,
+	find: () => Leg | undefined
+): Leg | undefined {
+	const legs = table.get(list) ?? new Map<string, Leg | undefined>();
+	table.set(list, legs);
+	const key = `${from}>${to}`;
+	if (!legs.has(key)) legs.set(key, find());
+	return legs.get(key);
 }
 
 type Spot = Pick<Place, 'id' | 'lat' | 'lng'>;
@@ -55,10 +78,14 @@ export function transferOrEstimate(
 	from: string,
 	to: string
 ): Leg | undefined {
-	const known = bestTransfer(transfers, from, to);
-	if (known) return known;
-	const [a, b] = [places.find((p) => p.id === from), places.find((p) => p.id === to)];
-	const perKm = carHoursPerKm(transfers, places);
-	if (!a || !b || perKm === undefined) return undefined;
-	return { from, to, mode: 'car', hours: distanceKm(a, b) * perKm };
+	const row = bestTransfer(transfers, from, to);
+	if (row) return row;
+	const table = estimated.get(transfers) ?? new WeakMap();
+	estimated.set(transfers, table);
+	return kept(table, places, from, to, () => {
+		const [a, b] = [places.find((p) => p.id === from), places.find((p) => p.id === to)];
+		const perKm = carHoursPerKm(transfers, places);
+		if (!a || !b || perKm === undefined) return undefined;
+		return { from, to, mode: 'car', hours: distanceKm(a, b) * perKm };
+	});
 }
