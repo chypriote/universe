@@ -44,7 +44,7 @@ export const daysOf = (halfDays: number) => halfDays / 2;
 
 const EPSILON = 1e-9;
 
-type Spot = Pick<Place, 'id' | 'lat' | 'lng' | 'durationHours'>;
+type Spot = Pick<Place, 'id' | 'lat' | 'lng' | 'durationHours'> & { evening?: boolean };
 
 /**
  * The Hub visit, then Day trips one after another: the car goes back to the Hub only when that is
@@ -170,10 +170,14 @@ export function stayNights(
 	ids: string[]
 ): number {
 	const items = stayRoute(spots, transfers, hub, ids, true);
+	const evenings = new Set(spots.filter((spot) => spot.evening).map((spot) => spot.id));
 	const line = dayLine(
 		items,
 		(i) => arrives(items[i], (place) => place === hub),
-		() => false
+		(i) => {
+			const item = items[i];
+			return item.kind === 'visit' && evenings.has(item.place);
+		}
 	);
 	return Math.max(1, Math.ceil(line.halfDays / 2));
 }

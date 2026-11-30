@@ -3240,7 +3240,7 @@
 				]
 			},
 			{
-				"key": "stay.xian.yongxingfang",
+				"key": "stay.xian.qin-mausoleum",
 				"textKey": "stay.xian",
 				"hub": "xian",
 				"nights": 1,
@@ -3249,7 +3249,8 @@
 					"city-walls",
 					"datang-everbright-city",
 					"guang-ren-si",
-					"yongxingfang"
+					"yongxingfang",
+					"qin-mausoleum"
 				]
 			},
 			{
@@ -3337,7 +3338,7 @@
 				"places": []
 			},
 			{
-				"key": "stay.chongqing.liziba",
+				"key": "stay.chongqing.testbed-2",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
 				"nights": 1,
@@ -3347,7 +3348,9 @@
 					"eling-park",
 					"hongyadong",
 					"jiefangbei",
-					"liziba"
+					"liziba",
+					"shibati",
+					"testbed-2"
 				]
 			},
 			{
@@ -3369,29 +3372,10 @@
 				]
 			},
 			{
-				"key": "stay.chongqing.longshui-gorge",
-				"textKey": "stay.chongqing",
-				"hub": "chongqing",
-				"nights": 3,
-				"places": [
-					"baixiang-street",
-					"bayi-square-chongqing",
-					"eling-park",
-					"hongyadong",
-					"jiefangbei",
-					"liziba",
-					"shibati",
-					"testbed-2",
-					"xiahaoli",
-					"ciqikou",
-					"longshui-gorge"
-				]
-			},
-			{
 				"key": "stay.chongqing.three-natural-bridges",
 				"textKey": "stay.chongqing",
 				"hub": "chongqing",
-				"nights": 4,
+				"nights": 3,
 				"places": [
 					"baixiang-street",
 					"bayi-square-chongqing",
@@ -3648,7 +3632,7 @@
 				"kind": "stay",
 				"hub": "xian",
 				"options": [
-					"stay.xian.yongxingfang",
+					"stay.xian.qin-mausoleum",
 					"stay.xian.terracotta-army"
 				]
 			},
@@ -3704,9 +3688,8 @@
 				"kind": "stay",
 				"hub": "chongqing",
 				"options": [
-					"stay.chongqing.liziba",
+					"stay.chongqing.testbed-2",
 					"stay.chongqing.ciqikou",
-					"stay.chongqing.longshui-gorge",
 					"stay.chongqing.three-natural-bridges"
 				]
 			},

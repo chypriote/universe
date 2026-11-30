@@ -91,7 +91,7 @@ describe('the hexi Region round trip', () => {
 
 	it('does the Xining Stay at the end, after leaving right away', () => {
 		let trip = answer(region, start, out);
-		trip = answer(region, trip, 'stay.dunhuang.silk-road-heritage-city');
+		trip = answer(region, trip, 'stay.dunhuang.mogao');
 		trip = answer(region, trip, back);
 		expect(offered(region, trip)).toEqual(['stay.xining.kumbum']);
 		trip = answer(region, trip, 'stay.xining.kumbum');
