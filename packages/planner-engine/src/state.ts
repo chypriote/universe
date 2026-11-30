@@ -1,5 +1,5 @@
 import { itineraryOf } from './itinerary';
-import type { Region } from './schema';
+import type { Region, Way } from './schema';
 import { indexOf } from './tree';
 import { GATES_SEPARATOR, gatesKey, mustSeesLeft, type Trip } from './trip';
 
@@ -76,32 +76,37 @@ function stayKeys(region: Region, state: State, seen: Set<string>): string[] {
 	return distinct.some((key) => fresh(key) !== '') ? distinct : [];
 }
 
-/** Whether the route can still go from `hub` to `exit` with the Ways not used yet. */
-export function canReach(region: Region, hub: string, exit: string, used: Set<string>): boolean {
-	const found = new Set([hub]);
-	for (const next of found) {
-		if (next === exit) return true;
-		for (const way of region.tree.ways)
-			if (way.from === next && !used.has(way.key)) found.add(way.to);
+/**
+ * The one search over the Ways: for each Hub with a chain of Ways to `exit`, the cost of its cheapest
+ * chain. A Way costs `weight` (1 with none: the fewest Ways). The `used` Ways are left out.
+ */
+export function toExit(
+	region: Region,
+	exit: string,
+	used?: Set<string>,
+	weight: (way: Way) => number = () => 1
+): Map<string, number> {
+	const { waysInto } = indexOf(region);
+	const found = new Map([[exit, 0]]);
+	// A Hub goes back in the list when a cheaper chain is found.
+	const list = [exit];
+	for (const hub of list) {
+		const after = found.get(hub)!;
+		for (const way of waysInto.get(hub) ?? []) {
+			if (used?.has(way.key)) continue;
+			const total = after + weight(way);
+			if (total < (found.get(way.from) ?? Infinity)) {
+				found.set(way.from, total);
+				list.push(way.from);
+			}
+		}
 	}
-	return false;
+	return found;
 }
 
-/** The fewest unused Ways on a route from `hub` to `exit`, or Infinity with none. */
-function waysToExit(region: Region, hub: string, exit: string, used: Set<string>): number {
-	let level = new Set([hub]);
-	const found = new Set(level);
-	for (let length = 0; level.size > 0; length++) {
-		if (level.has(exit)) return length;
-		const next = new Set<string>();
-		for (const way of region.tree.ways)
-			if (level.has(way.from) && !used.has(way.key) && !found.has(way.to)) {
-				found.add(way.to);
-				next.add(way.to);
-			}
-		level = next;
-	}
-	return Infinity;
+/** The exit Gates a route can reach from an arrival Gate through the Ways. */
+export function exitGates(region: Region, arrival: string): string[] {
+	return region.tree.gates.filter((exit) => toExit(region, exit).has(arrival));
 }
 
 /**
@@ -110,11 +115,15 @@ function waysToExit(region: Region, hub: string, exit: string, used: Set<string>
  */
 function wayKeys(region: Region, state: State, seen: Set<string>, wanted: Set<string>): string[] {
 	const index = indexOf(region);
-	const open = (index.decision('way', state.hub)?.options ?? []).filter(
-		(key) =>
-			!state.usedWays.has(key) &&
-			canReach(region, index.ways.get(key)!.to, state.exit, new Set([...state.usedWays, key]))
-	);
+	// The fewest Ways from the end of each Way to the exit Gate, with the Ways left after it.
+	const lengths = new Map<string, number>();
+	for (const key of index.decision('way', state.hub)?.options ?? []) {
+		if (state.usedWays.has(key)) continue;
+		const left = toExit(region, state.exit, new Set([...state.usedWays, key]));
+		const length = left.get(index.ways.get(key)!.to);
+		if (length !== undefined) lengths.set(key, length);
+	}
+	const open = [...lengths.keys()];
 	const hubHasNew = (hub: string) =>
 		!seen.has(hub) ||
 		region.tree.stays.some(
@@ -135,12 +144,6 @@ function wayKeys(region: Region, state: State, seen: Set<string>, wanted: Set<st
 	if (state.hub === state.exit) return worthIt;
 	if (worthIt.length === 0) return open;
 	// The Way on the shortest chain to the exit Gate is always offered, even with nothing new on it.
-	const lengths = new Map(
-		open.map((key) => [
-			key,
-			waysToExit(region, index.ways.get(key)!.to, state.exit, new Set([...state.usedWays, key]))
-		])
-	);
 	const shortest = Math.min(...lengths.values());
 	if (worthIt.some((key) => lengths.get(key) === shortest)) return worthIt;
 	return open.filter((key) => worthIt.includes(key) || lengths.get(key) === shortest);
@@ -196,7 +199,7 @@ export function laterPlaces(region: Region, trip: Trip): Set<string> {
 			if (used.has(key)) continue;
 			const way = index.ways.get(key)!;
 			const after = new Set([...used, key]);
-			if (!canReach(region, way.to, state.exit, after)) continue;
+			if (!toExit(region, state.exit, after).has(way.to)) continue;
 			way.places.forEach((p) => found.add(p));
 			walk(way.to, true, after, mask | bitOf.get(key)!);
 		}
@@ -243,9 +246,7 @@ function choices(region: Region, trip: Trip): string[] {
 	if (state.stage === 'gates') {
 		const { gates } = region.tree;
 		return gates.flatMap((arrival) =>
-			gates
-				.filter((exit) => indexOf(region).reach(arrival).has(exit))
-				.map((exit) => gatesKey(arrival, exit))
+			exitGates(region, arrival).map((exit) => gatesKey(arrival, exit))
 		);
 	}
 	if (state.stage === 'done') return [];
