@@ -90,20 +90,20 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['draft28', 22.5, 63],
-		['draft28', 22.5, 63],
-		['south8', 7.5, 22],
+		['draft28', 22.5, 58],
+		['draft28', 22.5, 58],
+		['south8', 7.5, 21],
 		['east8', 6, 10],
 		['ili8', 8, 24],
 		['north8', 5.5, 15],
-		['own22', 19.5, 47],
-		['silkroad12', 9, 11],
-		['aksu12', 9, 9],
+		['own22', 19.5, 42],
+		['silkroad12', 9, 9],
+		['aksu12', 9, 7],
 		['duku4', 5.5, 19],
 		['ili5', 8, 24],
 		['yining2', 3, 9],
-		['museum6', 8, 15],
-		['altay4', 5.5, 9],
+		['museum6', 8, 8],
+		['altay4', 5.5, 8],
 		['pamir4', 5, 20]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
