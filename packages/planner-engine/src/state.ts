@@ -1,7 +1,7 @@
 import { itineraryOf } from './itinerary';
 import type { Region } from './schema';
 import { indexOf } from './tree';
-import { GATES_SEPARATOR, gatesKey, type Trip } from './trip';
+import { GATES_SEPARATOR, gatesKey, mustSeesLeft, type Trip } from './trip';
 
 export const FINISH = 'finish';
 
@@ -208,15 +208,6 @@ export function laterPlaces(region: Region, trip: Trip): Set<string> {
 	return found;
 }
 
-/** Must-sees the Visitor did not remove and the route has not seen yet. */
-function mustSeesLeft(trip: Trip, seen: string[]): string[] {
-	return Object.entries(trip.configuration.famous)
-		.filter(
-			([place, kind]) => kind === 'must' && !seen.includes(place) && !trip.removed.includes(place)
-		)
-		.map(([place]) => place);
-}
-
 /**
  * While planning, an Option never gives up a Must-see that the route can still reach, and Finish
  * waits until none is left. Only a Fix at the end may skip one.
@@ -270,7 +261,7 @@ function choices(region: Region, trip: Trip): string[] {
 	}
 	if (stage === 'way') {
 		const seen = new Set(itineraryOf(region, trip).places);
-		const wanted = new Set(mustSeesLeft(trip, [...seen]));
+		const wanted = new Set(mustSeesLeft(trip, seen));
 		return [...wayKeys(region, state, seen, wanted), ...(state.hub === state.exit ? [FINISH] : [])];
 	}
 	return [];

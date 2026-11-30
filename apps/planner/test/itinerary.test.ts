@@ -74,4 +74,19 @@ describe('warningText', () => {
 		expect(text('salt-lake')).toContain('you removed it');
 		expect(text('lighthouse')).toContain('no route reaches it');
 	});
+
+	it('says "you removed it" for a Must-see recorded as skipped by "remove"', () => {
+		const trip = {
+			...newTrip(region.id),
+			removed: ['salt-lake'],
+			skipped: { 'salt-lake': 'remove' as const }
+		};
+		const text = warningText(
+			region,
+			trip,
+			{ kind: 'must-see', place: 'salt-lake', fix: 'remove' },
+			'en'
+		);
+		expect(text).toContain('you removed it');
+	});
 });

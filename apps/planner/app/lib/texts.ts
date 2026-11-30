@@ -134,10 +134,10 @@ export function warningText(
 ): string {
 	const name = nameOf(region, warning.place, lang);
 	if (warning.kind === 'excluded') return `You excluded ${name}, but this trip keeps it.`;
-	const from = warning.fix
-		? `the Fix "${FIX_NAMES[warning.fix]}" skipped it`
-		: trip.removed.includes(warning.place)
-			? 'you removed it'
+	const from = trip.removed.includes(warning.place)
+		? 'you removed it'
+		: warning.fix
+			? `the Fix "${FIX_NAMES[warning.fix]}" skipped it`
 			: 'no route reaches it';
 	return `${name} is a must see, but this trip leaves it out: ${from}.`;
 }

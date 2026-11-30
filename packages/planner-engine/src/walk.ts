@@ -6,7 +6,7 @@ import type { FixKind } from './fixes';
 import { accepted, stageOf, stateOf } from './state';
 import type { Region } from './schema';
 import { indexOf } from './tree';
-import { TRIP_FORMAT, TripError, gatesKey, tripFileSchema, type Trip } from './trip';
+import { TRIP_FORMAT, TripError, gatesKey, mustSees, tripFileSchema, type Trip } from './trip';
 
 export type DecisionView =
 	| {
@@ -63,9 +63,9 @@ export function view(region: Region, trip: Trip): View {
 	};
 	if (stage === 'done') {
 		const period = trip.configuration.startDate ? undefined : bestPeriod(region, itinerary);
-		const missed = Object.entries(trip.configuration.famous)
-			.filter(([place, kind]) => kind === 'must' && !itinerary.places.includes(place))
-			.map(([place]) => ({ kind: 'must-see' as const, place, fix: trip.skipped[place] }));
+		const missed = mustSees(trip)
+			.filter((place) => !itinerary.places.includes(place))
+			.map((place) => ({ kind: 'must-see' as const, place, fix: trip.skipped[place] }));
 		return {
 			complete: true,
 			decision: null,
