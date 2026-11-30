@@ -9,6 +9,8 @@ import {
 	newTrip,
 	parseRegion,
 	parseTrip,
+	putBack,
+	remove,
 	serialize,
 	view,
 	type Trip
@@ -96,5 +98,47 @@ describe('Must-sees in Fixes', () => {
 			fix: 'remove'
 		});
 		expect(parseTrip(region, serialize(applied)).trip.skipped).toEqual({ 'salt-lake': 'remove' });
+	});
+});
+
+describe('A Must-see the Visitor removes by hand', () => {
+	const AT_INLAND_TOWN = [
+		gatesKey('harbor', 'peak-city'),
+		'stay.harbor.lighthouse',
+		'way.harbor.inland-town.cliff-path.fishing-village',
+		'stay.inland-town.salt-lake'
+	];
+	const TO_END = ['way.inland-town.peak-city.mountain-pass', 'stay.peak-city.night-bazaar', FINISH];
+	const removed = remove(region, walk(AT_INLAND_TOWN, mustSee('salt-lake')), 'salt-lake');
+
+	it('records it in the Saved trip as skipped by "remove"', () => {
+		expect(removed.skipped).toEqual({ 'salt-lake': 'remove' });
+		expect(parseTrip(region, serialize(removed)).trip.skipped).toEqual({ 'salt-lake': 'remove' });
+	});
+
+	it('records nothing for a Place that is not a Must-see', () => {
+		expect(remove(region, removed, 'lighthouse').skipped).toEqual({ 'salt-lake': 'remove' });
+	});
+
+	it('does not list it as lost on the Options', () => {
+		const { decision } = view(region, removed);
+		const options = decision && decision.kind !== 'gates' ? decision.options : [];
+		expect(options.length).toBeGreaterThan(0);
+		for (const option of options)
+			if (option.kind !== 'finish') expect(option.losesMustSee).toEqual([]);
+	});
+
+	it('says at the end that it was removed, and gives no Fix to add it', () => {
+		const done = walk(TO_END, removed);
+		expect(view(region, done).warnings).toEqual([
+			{ kind: 'must-see', place: 'salt-lake', fix: 'remove' }
+		]);
+		expect(fixes(region, done).filter((fix) => fix.kind === 'add')).toEqual([]);
+	});
+
+	it('clears the record when the Visitor puts it back', () => {
+		const back = putBack(region, walk(TO_END, removed), 'salt-lake');
+		expect(back.skipped).toEqual({});
+		expect(view(region, back).warnings).toEqual([]);
 	});
 });

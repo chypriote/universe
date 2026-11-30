@@ -26,9 +26,22 @@ export type Trip = {
 	answers: string[];
 	later: string[];
 	removed: string[];
-	/** Must-sees a Fix left out, with the kind of that Fix. */
+	/** Must-sees a Fix left out, with the kind of that Fix; `remove` also when the Visitor removed it by hand. */
 	skipped: Record<string, FixKind>;
 };
+
+/** The Famous sights the Visitor answered "yes" to. */
+export function mustSees(trip: Trip): string[] {
+	return Object.entries(trip.configuration.famous)
+		.filter(([, kind]) => kind === 'must')
+		.map(([place]) => place);
+}
+
+/** The Must-sees the planner still looks for: not in `seen`, and not Removed by the Visitor. */
+export function mustSeesLeft(trip: Trip, seen: Iterable<string>): string[] {
+	const done = new Set([...seen, ...trip.removed]);
+	return mustSees(trip).filter((place) => !done.has(place));
+}
 
 export const GATES_SEPARATOR = '>';
 

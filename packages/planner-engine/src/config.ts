@@ -1,5 +1,5 @@
 import type { Region } from './schema';
-import { TripError, isDate, type Configuration, type Trip } from './trip';
+import { TripError, isDate, mustSees, type Configuration, type Trip } from './trip';
 
 /** Change the Configuration. Ratings, answers and Removed Places stay. */
 export function configure(region: Region, trip: Trip, change: Partial<Configuration>): Trip {
@@ -31,14 +31,25 @@ export function rate(
 	return { ...trip, ratings };
 }
 
-/** Take a Place out of the Itinerary. Its visit leaves the count of Days; a Stay also frees its Day trip. */
+/**
+ * Take a Place out of the Itinerary. Its visit leaves the count of Days; a Stay also frees its Day
+ * trip. A Must-see is recorded as skipped by `remove`.
+ */
 export function remove(region: Region, trip: Trip, placeId: string): Trip {
 	if (!region.places.some((place) => place.id === placeId))
 		throw new TripError(`Unknown place "${placeId}"`);
-	return trip.removed.includes(placeId) ? trip : { ...trip, removed: [...trip.removed, placeId] };
+	if (trip.removed.includes(placeId)) return trip;
+	const skipped = mustSees(trip).includes(placeId)
+		? { ...trip.skipped, [placeId]: 'remove' as const }
+		: trip.skipped;
+	return { ...trip, removed: [...trip.removed, placeId], skipped };
 }
 
-/** Put a Removed Place back. */
+/** Put a Removed Place back. A Must-see is no longer recorded as skipped. */
 export function putBack(_region: Region, trip: Trip, placeId: string): Trip {
-	return { ...trip, removed: trip.removed.filter((id) => id !== placeId) };
+	if (!trip.removed.includes(placeId)) return trip;
+	const skipped = Object.fromEntries(
+		Object.entries(trip.skipped).filter(([place]) => place !== placeId)
+	);
+	return { ...trip, removed: trip.removed.filter((id) => id !== placeId), skipped };
 }
