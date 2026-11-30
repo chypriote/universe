@@ -1,6 +1,6 @@
 # Planner engine glossary
 
-The words of the planner's rules, as `packages/planner-engine` uses them: Regions, Places, Decisions, Options, the route, timing and research. The words of the app around it (Visitor, Owner, Configuration, texts) are in [apps/planner/GLOSSARY.md](../../apps/planner/GLOSSARY.md).
+The words of the planner's rules (the rules themselves are in [RULES.md](RULES.md)), as `packages/planner-engine` uses them: Regions, Places, Decisions, Options, the route, timing and research. The words of the app around it (Visitor, Owner, Configuration, texts) are in [apps/planner/GLOSSARY.md](../../apps/planner/GLOSSARY.md).
 
 ## Regions and Places
 

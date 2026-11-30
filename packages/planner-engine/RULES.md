@@ -1,0 +1,115 @@
+# Planner engine rules
+
+The rules the engine plays, in one table per topic. Words are defined in [GLOSSARY.md](GLOSSARY.md); who owns what is in [architecture](../../apps/planner/docs/architecture.md). Hours and limits are constants in `src/time.ts` and `src/score.ts`. When a rule changes, change its row in the same PR.
+
+## Rating
+
+| Rule | Where |
+|---|---|
+| A Visitor's own Rating (1 to 4, whole number) always wins. | `rating.ts`, `config.ts` `rate` |
+| Without one, the Suggested rating is the Place's own value if set. | `rating.ts` `baseRating` |
+| Otherwise it is 1 + 3 × (Route guides that list the Place ÷ the most guides of a Place that is not a City), rounded. | `rating.ts` `baseRating` |
+| A City has no Suggested rating unless one is set. | `rating.ts` `baseRating` |
+| On a first time, a Famous sight gets +1. A Place of a picked Interest gets +1. The total is 4 at most. | `rating.ts` `ratingOf` |
+
+## Configuration
+
+| Rule | Where |
+|---|---|
+| A start date must be a real date (YYYY-MM-DD). | `config.ts` `configure` |
+| Trip length: the fewest Days cannot be more than the most Days. | `config.ts` `configure` |
+| Only a Famous sight of the Region can be Must-see, Open or Excluded. | `config.ts` `configure` |
+| Changing the Configuration keeps Ratings, answers and Removed Places. | `config.ts` `configure` |
+| A Removed Place leaves the count of Days, and `putBack` returns it. | `config.ts` `remove`, `putBack` |
+
+## Choosing: what a Decision offers
+
+| Decision | Rule | Where |
+|---|---|---|
+| Gates | Offers each pair (arrival, exit) where the exit Gate can be reached from the arrival Gate through the Ways. | `state.ts` `choices` |
+| Stay | Offers the Stays of the Hub not yet used. | `state.ts` `openStays` |
+| Stay | Leaves out a longer Stay that adds no Place beyond a shorter one (its other Places seen or Removed). | `state.ts` `stayKeys` |
+| Stay | Back at a Hub already stayed in: offers the Stays with a Place not seen yet, and the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped. | `state.ts` `stayKeys` |
+| Stay | A round trip may leave its Gate at once and do the Gate's Stay at the end: at the start Hub, which is also the exit Gate, Stays and Ways are both offered. | `state.ts` `choices` |
+| Way | Offers the Ways out of the Hub that are not used yet and from whose end the exit Gate can still be reached with the Ways left. A Way is used once. | `state.ts` `wayKeys` |
+| Way | A Way is worth offering when it is direct (no Places), or has a Place not seen yet, or ends at a Hub that is new or has a Stay with a new Place. | `state.ts` `wayKeys` |
+| Way | At the exit Gate, a Way to a Hub already stayed in is worth it only for a Stay with a Must-see not seen yet. | `state.ts` `wayKeys` |
+| Way | Away from the exit Gate, the Way on the shortest chain to the exit Gate is always offered, even with nothing new on it. | `state.ts` `wayKeys` |
+| Way | "Finish" is offered only at the exit Gate. | `state.ts` `choices` |
+| Any | Coming back to a Hub gives its Stays again. | `state.ts` `stateOf` |
+| Any | Answers a Saved trip or Route guide may give also include the Stays not asked at a Hub already stayed in, so every Route guide stays a full path. | `state.ts` `accepted` |
+
+## Must-see
+
+| Rule | Where |
+|---|---|
+| While planning, no Option gives up a Must-see the route can still reach, and "Finish" waits until none is left. | `state.ts` `keepMustSees` |
+| If every Option would lose one, all Options stay offered. | `state.ts` `keepMustSees` |
+| A Must-see the Visitor removed does not count as left. | `state.ts` `mustSeesLeft` |
+| Only a Fix at the end may leave one out. The Saved trip records the kind of Fix. | `fixes.ts` `applyFix`, `trip.ts` `skipped` |
+| An Excluded Famous sight is never added by choice. When a Way cannot avoid it, the Itinerary keeps it with a warning. | `options.ts` `completeTrip`, `walk.ts` `warnings` |
+
+## Options shown
+
+| Rule | Where |
+|---|---|
+| Each Option shows the Places it gains (best Rating first), the Places the other Options gain and it does not (misses), the Must-sees it loses, and its change of Score. | `options.ts` `optionViews` |
+| Each Option shows the Days of the shortest full trip after it, or nothing when no trip can finish. | `options.ts` `completeTrip` |
+| The shortest trip avoids Excluded Famous sights when it can (cost 1000 each). | `options.ts` `EXCLUDED_COST` |
+| With a start date, a gain on a Degraded or Closed date is flagged. | `options.ts`, `timing.ts` |
+
+## Day model
+
+| Rule | Where |
+|---|---|
+| A Day has 9.5 daytime hours, of which 1.5 are kept for meals, check-ins and waits. The other 8 hold visits and Transfers: two Half days of 4 hours. | `time.ts` |
+| Visits and Transfers fill the Days in route order. An item can run on into the next Day. | `itinerary.ts` `dayLine` |
+| A Day that arrives at a Hub or a Night stop within 10.5 hours runs on to that arrival, ends there and counts as one full Day. | `time.ts` `LONG_DAY_HOURS`, `itinerary.ts` |
+| The total is rounded up to a Half day once, at the end, and only when it passes a Half day by more than 0.5 hour. | `time.ts` `halfDaysOf` |
+| A Hub's own visit counts at most 1 hour. | `time.ts` `HUB_VISIT_MAX_HOURS` |
+| After the daytime, 19:00 to 22:00 holds one evening Place per Day, outside the daytime hours. | `time.ts` `EVENING_HOURS` |
+| A Stay does its Day trips one after another and goes back to the Hub only when that is quicker. A Place chains from the one before when a Transfer links them or both are car trips. | `itinerary.ts` `stayRoute` |
+| A Stay has at least one night. | `itinerary.ts` `stayNights` |
+| During a Stay the Visitor sleeps at the Hub. On a Way, at the last Place reached. | `itinerary.ts` (`sleeps`) |
+
+## Transfers
+
+| Rule | Where |
+|---|---|
+| The quickest row between two Places is used. The way back uses the same rows unless rows of its own exist. | `transfers.ts` `bestTransfer` |
+| With no row, a car Transfer is estimated from the straight-line distance at the Region's usual speed (the median of its own car Transfers). | `transfers.ts` `transferOrEstimate` |
+
+## Score
+
+| Rule | Where |
+|---|---|
+| Score = the Ratings of the Places visited, minus the Long travel cost. An Excluded Famous sight counts 0. Timing never changes it. | `score.ts` `scoreOf` |
+| A Day with more than a Half day of Transfers costs 3 (some Transfer is not by plane) or 2 (all by plane), minus 1 for each Place visited that Day. | `score.ts` `longTravelCost` |
+| No cost when a Place visited that Day is rated 4, or two are rated 3. | `score.ts` `longTravelCost` |
+
+## Timing
+
+| Rule | Where |
+|---|---|
+| On a date, Closed wins over Degraded, and Degraded over Best. | `timing.ts` `statusOn` |
+| A Place is flagged only when none of its visits is in its Best time or on a normal date. A Half day takes the date of its Day. | `timing.ts` `flagsOf` |
+| Without a start date, the Best period ranks start dates by no Closed Place first, then the fewest Degraded, then the most Places at their Best time. | `timing.ts` `bestPeriod` |
+| The Best period ignores weekday rules and looks at the leap year 2028. | `timing.ts` |
+
+## Fixes
+
+| Rule | Where |
+|---|---|
+| Fixes are offered only when the Itinerary is finished. | `fixes.ts` `fixes` |
+| A Fix is one of: add a missed rated Place, take another route without a Removed Place, or make a Stay shorter or longer (or remove one Place) to fit the Trip length. | `fixes.ts` |
+| Each Fix shows the Days it adds or frees, what it gains and loses, and the route before and after. | `fixes.ts` `Fix` |
+| Applying a Fix keeps Ratings and Configuration. | `fixes.ts` `applyFix` |
+
+## Saved trip
+
+| Rule | Where |
+|---|---|
+| The Saved trip is the engine's only state. The same Region and Saved trip always give the same result. | `trip.ts` |
+| The file carries a format version. Export leaves out answers waiting to be replayed. | `trip.ts` `serialize` |
+| Reading a file replays its answers in order and stops at the first one that no longer fits. | `walk.ts` `parseTrip` |
+| Going back keeps the later answers waiting. Replay matches them by Stay and Way: each Decision takes the first waiting answer that fits it and drops the ones before it. | `walk.ts` `goBack`, `replay` |

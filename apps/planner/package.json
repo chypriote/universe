@@ -4,8 +4,8 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"generate": "tsx generator/cli.ts",
-		"generate:toy": "tsx generator/cli.ts toy --dir ../../packages/planner-engine/test/toy",
+		"generate": "tsx ../../packages/planner-generator/src/cli.ts",
+		"generate:toy": "tsx ../../packages/planner-generator/src/cli.ts toy --dir ../../packages/planner-engine/test/toy",
 		"test": "vitest run",
 		"check": "react-router typegen && tsc -p tsconfig.json",
 		"lint": "eslint .",
@@ -18,11 +18,12 @@
 		"types": "wrangler types && react-router typegen",
 		"start": "wrangler dev",
 		"deploy": "npm run build && wrangler deploy",
-		"best-routes": "tsx generator/best-routes.ts"
+		"best-routes": "tsx ../../packages/planner-generator/src/best-routes.ts"
 	},
 	"dependencies": {
 		"@universe/owner": "*",
 		"@universe/planner-engine": "*",
+		"@universe/planner-generator": "*",
 		"@universe/universe": "*",
 		"isbot": "^5.2.4",
 		"jspdf": "^4.2.1",
