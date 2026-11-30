@@ -269,35 +269,35 @@
 		"from": "riyue-shan",
 		"to": "dunhuang",
 		"mode": "car",
-		"hours": 14.0,
+		"hours": 12.5,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "qinghai-lake",
 		"to": "dunhuang",
 		"mode": "car",
-		"hours": 14.0,
+		"hours": 12.5,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "chaka",
 		"to": "dunhuang",
 		"mode": "car",
-		"hours": 11.5,
+		"hours": 10.0,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "son-of-earth",
 		"to": "xining",
 		"mode": "car",
-		"hours": 11.5,
+		"hours": 10.5,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "yulin-caves",
 		"to": "xining",
 		"mode": "car",
-		"hours": 12.5,
+		"hours": 11.5,
 		"source": "osrm-drive"
 	},
 	{

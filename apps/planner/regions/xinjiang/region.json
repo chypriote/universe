@@ -3786,28 +3786,28 @@
 			"from": "hotan",
 			"to": "aksu",
 			"mode": "car",
-			"hours": 8.5,
+			"hours": 7.5,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "hotan",
 			"to": "taklamakan",
 			"mode": "car",
-			"hours": 7.5,
+			"hours": 6.5,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "keketuohai",
 			"to": "urumqi",
 			"mode": "car",
-			"hours": 7.5,
+			"hours": 6.5,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "jiadengyu",
 			"to": "urumqi",
 			"mode": "car",
-			"hours": 10,
+			"hours": 9,
 			"source": "osrm-drive"
 		}
 	],
@@ -5386,7 +5386,7 @@
 		},
 		{
 			"id": "osrm-drive",
-			"title": "Driving times on OpenStreetMap roads, plus 25% for stops",
+			"title": "Driving times on OpenStreetMap roads, plus 12.5% for stops",
 			"site": "OSRM",
 			"url": "https://map.project-osrm.org/",
 			"date": "2026-11-30"
