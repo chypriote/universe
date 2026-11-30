@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
 	answer,
 	configure,
+	daysOf,
 	gatesKey,
 	goBack,
 	rate,
@@ -111,7 +112,7 @@ function Planner({ region }: { region: Region }) {
 	};
 	const { decision, itinerary } = current;
 	const length = trip.configuration.tripLength;
-	const days = itinerary.halfDays / 2;
+	const days = daysOf(itinerary.halfDays);
 	const other = lang === 'en' ? 'local' : 'en';
 
 	return (

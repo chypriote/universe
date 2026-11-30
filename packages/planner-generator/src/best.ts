@@ -2,6 +2,7 @@ import {
 	FINISH,
 	answer,
 	bestPeriod,
+	daysOf,
 	flagsOf,
 	itineraryOf,
 	newTrip,
@@ -77,7 +78,7 @@ export function bestRoutes(region: Region, options: Options = {}): Candidate[] {
 	const found: Candidate[] = [];
 	for (const trip of paths(region, root, cap, days ? days.max * 2 : Infinity)) {
 		const itinerary = itineraryOf(region, trip);
-		const length = itinerary.halfDays / 2;
+		const length = daysOf(itinerary.halfDays);
 		if (days && (length < days.min || length > days.max)) continue;
 		const flags = flagsOf(region, itinerary, startDate);
 		if (startDate && flags.some((flag) => flag.level === 'closed')) continue;

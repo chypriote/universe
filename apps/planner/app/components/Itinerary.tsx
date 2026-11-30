@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
 	applyFix,
+	daysOf,
 	fixes,
 	putBack,
 	remove,
@@ -71,7 +72,7 @@ export function ItineraryView(props: {
 			<div className="row">
 				<h1 className="grow">Itinerary</h1>
 				<span className="muted">
-					{plural(itinerary.halfDays / 2, 'Day')} · Score {view.score}
+					{plural(daysOf(itinerary.halfDays), 'Day')} · Score {view.score}
 					{daysByArea(region, itinerary).map(
 						({ area, days }) => ` · ${areaName(region, area, lang)} ${days}`
 					)}

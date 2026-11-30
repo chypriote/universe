@@ -1,5 +1,5 @@
 import { formatDate, formatDayMonth } from '@universe/universe/format';
-import type { Region, Trip, View } from '@universe/planner-engine';
+import { daysOf, type Region, type Trip, type View } from '@universe/planner-engine';
 import { LEG_STYLE, routeOf, type LatLng, type MapLeg } from './route';
 import { coverOf } from './places';
 import { dayDate, nameOf, pick, warningText, type Lang } from './texts';
@@ -62,7 +62,7 @@ export function pdfModel(region: Region, trip: Trip, view: View, lang: Lang): Pd
 		title: pick(region.name, lang),
 		otherTitle: region.name.en === region.name.local ? '' : pick(region.name, other),
 		summary:
-			plural(itinerary.halfDays / 2, 'Day') +
+			plural(daysOf(itinerary.halfDays), 'Day') +
 			(first && last ? ` · ${formatDayMonth(first)} to ${formatDate(last)}` : ''),
 		days: itinerary.days.map((day) => ({
 			number: day.number,
