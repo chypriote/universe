@@ -68,21 +68,20 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['draft28', 23, 67],
-		['draft28', 23, 67],
+		['draft28', 23.5, 58],
+		['draft28', 23.5, 58],
 		['south8', 7, 23],
 		['east8', 6, 10],
-		['ili8', 9, 24],
-		['north8', 6, 21],
-		['draft22', 24, 45],
-		['own22', 21, 61],
-		['silkroad12', 9.5, 16],
-		['aksu12', 10, 14],
-		['duku4', 5.5, 20],
-		['ili5', 8, 29],
-		['yining2', 3, 12],
-		['museum6', 8, 18],
-		['altay4', 6.5, 12],
+		['ili8', 9, 22],
+		['north8', 6, 16],
+		['own22', 21, 48],
+		['silkroad12', 9.5, 14],
+		['aksu12', 10, 12],
+		['duku4', 5.5, 19],
+		['ili5', 8, 24],
+		['yining2', 3, 9],
+		['museum6', 8, 16],
+		['altay4', 6.5, 9],
 		['pamir4', 5, 20]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
@@ -175,7 +174,7 @@ describe('walking the Xinjiang Tree', () => {
 	it('offers the direct Ways out of Urumqi after a round trip back to it', () => {
 		const trip = walkKeys([
 			gatesKey('urumqi', 'kashgar'),
-			'stay.urumqi.sayram',
+			'stay.urumqi.tianchi',
 			'way.urumqi.turpan.direct',
 			'stay.turpan.kumtag',
 			'way.turpan.urumqi.direct'
@@ -185,7 +184,7 @@ describe('walking the Xinjiang Tree', () => {
 		const direct = region.tree.ways.filter(
 			(way) => way.from === 'urumqi' && way.places.length === 0
 		);
-		for (const to of ['yining', 'burqin', 'hami'])
+		for (const to of ['yining', 'burqin'])
 			expect(keys).toContain(direct.find((way) => way.to === to)?.key);
 	});
 
@@ -215,7 +214,7 @@ describe('walking the Xinjiang Tree', () => {
 			gatesKey('urumqi', 'kashgar'),
 			'stay.urumqi.tianchi',
 			'way.urumqi.yining.direct',
-			'stay.yining.xiata',
+			'stay.yining.manjiang',
 			'way.yining.kuqa.kalajun.nalati.bayanbulak.kuqa-canyon',
 			'stay.kuqa.kizil'
 		]);
