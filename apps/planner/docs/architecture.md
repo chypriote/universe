@@ -5,7 +5,7 @@ Who owns what. Three parts: the generator builds a Region, the engine plays the 
 ```mermaid
 flowchart LR
   research["Research files<br/>places, transfers, guides,<br/>timing, sources (repo)"]
-  generator["Generator<br/>apps/planner/generator"]
+  generator["Generator<br/>packages/planner-generator"]
   region["region.json<br/>research + Tree, Keys, no text"]
   texts["texts.json (repo)<br/>Owner edits (R2)"]
   worker["Worker<br/>GET /regions/id"]
@@ -23,9 +23,9 @@ flowchart LR
   generator -. "shared rule helpers" .-> engine
 ```
 
-## Generator (`apps/planner/generator`)
+## Generator (`packages/planner-generator`)
 
-Turns the research files into `region.json`. It runs on a developer machine, never in the Worker.
+Turns the research files into `region.json`. It runs on a developer machine, never in the Worker. It is its own package, not part of the app: it needs only the engine, and it reads and writes files in any folder it is given. The Region folders (`apps/planner/regions`) stay in the app, which serves them.
 
 - Owns: finding Hubs, Stays, Ways and Gates from the Route guides; Keys; the list of estimated Transfers.
 - Does not own: any text (it writes Keys only), any rule about a Visitor's choices.

@@ -13,7 +13,7 @@ import {
 	transferOrEstimate,
 	view
 } from '@universe/planner-engine';
-import { generate, pathOf, runsOf } from './generate';
+import { generate, pathOf, runsOf } from '@universe/planner-generator';
 
 const dir = new URL('../regions/xinjiang/', import.meta.url);
 const read = (name: string) => JSON.parse(readFileSync(new URL(name, dir), 'utf8'));

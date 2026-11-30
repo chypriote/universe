@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseRegion, parseTrip, serialize, view, type Trip } from '@universe/planner-engine';
-import { bestRoutes, guideEntry } from './best';
-import { generate, pathOf } from './generate';
+import { bestRoutes, generate, guideEntry, pathOf } from '@universe/planner-generator';
 
 const read = (name: string) =>
 	JSON.parse(readFileSync(new URL(`../regions/xinjiang/${name}`, import.meta.url), 'utf8'));

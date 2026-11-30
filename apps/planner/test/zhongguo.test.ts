@@ -10,7 +10,7 @@ import {
 	parseRegion,
 	view
 } from '@universe/planner-engine';
-import { generate, pathOf } from './generate';
+import { generate, pathOf } from '@universe/planner-generator';
 
 const load = (id: string) => {
 	const dir = new URL(`../regions/${id}/`, import.meta.url);

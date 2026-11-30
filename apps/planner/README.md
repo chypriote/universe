@@ -1,6 +1,6 @@
 # Planner
 
-The public trip planner (see [docs/architecture.md](docs/architecture.md) for who owns what, then `GLOSSARY.md`, the engine's `packages/planner-engine/GLOSSARY.md` and `docs/adr/`). The rules live in `packages/planner-engine`; this app holds the generator, the Worker and the pages: React Router in framework mode on Cloudflare (ADR 0002).
+The public trip planner (see [docs/architecture.md](docs/architecture.md) for who owns what, then `GLOSSARY.md`, the engine's `packages/planner-engine/GLOSSARY.md` and `docs/adr/`). The rules live in `packages/planner-engine`; the generator is `packages/planner-generator`; this app holds the Region files, the Worker and the pages: React Router in framework mode on Cloudflare (ADR 0002).
 
 ## Region route
 
@@ -8,7 +8,7 @@ The public trip planner (see [docs/architecture.md](docs/architecture.md) for wh
 
 ## Region files
 
-A Region is a folder `regions/<id>/` with five research files: `places.json` (Region, Areas, Places), `transfers.json`, `guides.json`, `timing.json` and `sources.json`. The generator writes `region.json` beside them: the research plus the Tree, with Keys and no text. The toy Region's research files are in `packages/planner-engine/test/toy/`.
+A Region is a folder `regions/<id>/` with five research files: `places.json` (Region, Areas, Places), `transfers.json`, `guides.json`, `timing.json` and `sources.json`. The generator (`packages/planner-generator`) writes `region.json` beside them: the research plus the Tree, with Keys and no text. The toy Region's research files are in `packages/planner-engine/test/toy/`.
 
 ## Admin
 
