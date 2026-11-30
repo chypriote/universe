@@ -34,8 +34,8 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Stay | Back at a Hub already stayed in: offers the Stays with a Place not seen yet, and the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped. | `state.ts` `stayKeys` |
 | Stay | A round trip may leave its Gate at once and do the Gate's Stay at the end: at the start Hub, which is also the exit Gate, Stays and Ways are both offered. | `state.ts` `choices` |
 | Way | Offers the Ways out of the Hub that are not used yet and from whose end the exit Gate can still be reached with the Ways left. A Way is used once. | `state.ts` `wayKeys` |
-| Way | A Way is worth offering when it is direct (no Places), or has a Place not seen yet, or ends at a Hub that is new or has a Stay with a new Place. | `state.ts` `wayKeys` |
-| Way | At the exit Gate, a Way to a Hub already stayed in is worth it only for a Stay with a Must-see not seen yet. | `state.ts` `wayKeys` |
+| Way | A Way adds something at once when it has a new Place, or ends at a new Hub, or ends at a Hub that has a Stay with a new Place. Away from the exit Gate, a Way is worth offering when it adds something at once or is direct (no Places). | `state.ts` `addsNow`, `wayKeys` |
+| Way | At the exit Gate, the Visitor does not leave again for Places on a later Way or for a longer Stay: a Way is offered only when it adds something at once, and a direct Way gets no exception. A Hub already stayed in counts only for a Stay with a Must-see not seen yet. A Day trip from the exit Gate is a Stay there, and stays offered. | `state.ts` `addsNow`, `wayKeys` |
 | Way | Away from the exit Gate, the Way on the shortest chain to the exit Gate is always offered, even with nothing new on it. | `state.ts` `wayKeys` |
 | Way | "Finish" is offered only at the exit Gate. | `state.ts` `choices` |
 | Any | A Place is new when the Itinerary did not visit it and the Visitor did not remove it. This holds for a Hub too. Stays and Ways use this one test. | `state.ts` `seenPlaces` |
@@ -59,6 +59,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 
 | Rule | Where |
 |---|---|
+| A Place can still be seen "later" only when a chain of Ways that the "Which way?" Decisions will offer reaches it. The misses, the Must-sees an Option loses and the Must-see rule all use this one search. | `state.ts` `laterPlaces` |
 | Each Option adds Half days and Places, and shows the Places it gains (best Rating first), the Places the other Options gain and it does not (misses), the Must-sees it loses, and its change of Score. | `options.ts` `optionViews` |
 | Each Option shows the Days of the shortest full trip after it, or nothing when no trip can finish. | `options.ts` `completeTrip` |
 | The shortest trip avoids Excluded Famous sights when it can (cost 1000 each). | `options.ts` `EXCLUDED_COST` |

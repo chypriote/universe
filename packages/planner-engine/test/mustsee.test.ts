@@ -47,6 +47,16 @@ describe('Must-sees while planning', () => {
 		expect(keys(trip)).toEqual(['way.peak-city.harbor.direct']);
 	});
 
+	it('does not offer a Way to the exit Gate that leaves a Must-see behind', () => {
+		// From Peak city, the exit Gate, the Visitor does not go back to the Harbor for the Salt lake.
+		const trip = walk(
+			[gatesKey('harbor', 'peak-city'), 'stay.harbor.lighthouse'],
+			mustSee('salt-lake')
+		);
+		expect(keys(trip)).not.toContain('way.harbor.peak-city.direct');
+		expect(keys(trip).length).toBeGreaterThan(0);
+	});
+
 	it('offers Finish when the Must-see can no longer be reached', () => {
 		const late = walk(
 			[

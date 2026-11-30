@@ -222,11 +222,20 @@ describe('Option values', () => {
 		expect(long.gains.map((gain) => gain.place)).toEqual(['salt-lake', 'canyon', 'inland-town']);
 	});
 
-	it('does not list a Place as missed when the route reaches it later through a Hub stayed in', () => {
-		// Harbor, Peak city, back to the Harbor, then the long Way to the Inland town.
+	it('lists a Place as missed when only a Way out of the exit Gate again reaches it', () => {
+		// Harbor, Peak city (the exit Gate): the Visitor does not go back to the Harbor for the Cliff path.
 		const direct = options(walk(AT_HARBOR))['way.harbor.peak-city.direct'];
 		if (direct.kind === 'finish') throw new Error('unexpected');
-		expect(direct.misses.map((miss) => miss.place)).not.toContain('cliff-path');
+		expect(direct.misses.map((miss) => [miss.place, miss.note])).toContainEqual([
+			'cliff-path',
+			'last-chance'
+		]);
+		const atExit = walk([
+			...AT_HARBOR,
+			'way.harbor.peak-city.direct',
+			'stay.peak-city.night-bazaar'
+		]);
+		expect(Object.keys(options(atExit))).toEqual([FINISH]);
 	});
 
 	it('gives the shortest full trip after the Option', () => {

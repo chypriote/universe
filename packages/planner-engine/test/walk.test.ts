@@ -405,6 +405,11 @@ describe('a Way back to a Hub already stayed in', () => {
 		expect(keys).toContain(again);
 	});
 
+	it('is not offered as a direct Way either: the Visitor does not leave the exit Gate again', () => {
+		const keys = options(walk(answers, newTrip('toy'), toy), toy).map((option) => option.key);
+		expect(keys).toEqual([FINISH]);
+	});
+
 	it('is not offered when its only new Place is a Removed Place', () => {
 		const trip = remove(toy, walk(answers, newTrip('toy'), toy), 'cliff-path');
 		expect(options(trip, toy).map((option) => option.key)).not.toContain(again);
