@@ -2,7 +2,7 @@
 
 > A trip planner: the Visitor answers Decisions on a map and gets an Itinerary.
 
-Atlas builds on the Universe layer ([packages/universe/DESIGN.md](../../packages/universe/DESIGN.md)): press and hover timings, reduced motion, formats and the koala come from there and are not repeated here. Domain words are in [GLOSSARY.md](GLOSSARY.md).
+Atlas builds on the Universe layer ([packages/universe/DESIGN.md](../../packages/universe/DESIGN.md)): press and hover timings, reduced motion, formats and the koala come from there and are not repeated here. Domain words are in [GLOSSARY.md](GLOSSARY.md) and, for the rules, [the engine glossary](../../packages/planner-engine/GLOSSARY.md).
 
 ## 1. Theme
 
