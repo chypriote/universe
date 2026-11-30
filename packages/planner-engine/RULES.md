@@ -92,7 +92,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Rule | Where |
 |---|---|
 | Score = the Ratings of the Places visited, minus the Long travel cost. An Excluded Famous sight counts 0. Timing never changes it. | `score.ts` `scoreOf` |
-| A Day with more than a Half day of Transfers costs 3 (some Transfer is not by plane) or 2 (all by plane), minus 1 for each Place visited that Day. For this cost a Transfer counts whole, on the Day where it starts. | `score.ts` `longTravelCost` |
+| A Day with more than a Half day of Transfers costs 3 (some Transfer is not by plane) or 2 (all by plane), minus 1 for each Place visited that Day. A Transfer that passes the end of a Day counts on each Day with the hours of that Day. | `score.ts` `longTravelCost` |
 | No cost when a Place visited that Day is rated 4, or two are rated 3. | `score.ts` `longTravelCost` |
 
 ## Timing

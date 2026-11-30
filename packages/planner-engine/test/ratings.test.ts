@@ -133,7 +133,7 @@ describe('Score', () => {
 		expect(choices['stay.harbor.lighthouse']).toMatchObject({ scoreChange: 0 });
 	});
 
-	// Peak city, then 11 h of car to a Harbor that is not visited: one long Day.
+	// Peak city, then 11 h of car to a Harbor that is not visited: 7 h of it on Day 1, a long Day.
 	const long = remove(
 		region,
 		walk([
@@ -157,15 +157,22 @@ describe('Score', () => {
 	});
 
 	describe('a Day filled by Transfers around Places', () => {
-		// The Peak city, a Day trip to the Night bazaar, then 11 h of car: the only Places of Day 1.
-		const trip = walk([
-			gatesKey('peak-city', 'harbor'),
-			'stay.peak-city.night-bazaar',
-			'way.peak-city.harbor.direct'
-		]);
+		// The Peak city, a Day trip to the Night bazaar, then a car of 4 h here: one Day with 4.5 h of
+		// Transfers and these two Places.
+		const file = structuredClone(regionFile);
+		file.transfers.find((row) => row.from === 'peak-city' && row.to === 'harbor')!.hours = 4;
+		const near = parseRegion(file);
+		const trip = walk(
+			[
+				gatesKey('peak-city', 'harbor'),
+				'stay.peak-city.night-bazaar',
+				'way.peak-city.harbor.direct'
+			],
+			newTrip('toy'),
+			near
+		);
 		const score = (bazaar: number, city: number) =>
-			view(region, rate(region, rate(region, trip, 'night-bazaar', bazaar), 'peak-city', city))
-				.score;
+			view(near, rate(near, rate(near, trip, 'night-bazaar', bazaar), 'peak-city', city)).score;
 
 		it('takes 3 minus the Places visited on it off', () => {
 			expect(score(2, 2)).toBe(2 + 2 - (3 - 2));

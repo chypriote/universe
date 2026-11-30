@@ -14,7 +14,7 @@ function worth(region: Region, trip: Trip, id: string): number {
 }
 
 function longTravelCost(region: Region, trip: Trip, day: DayPlan): number {
-	const transfers = day.items.flatMap((item) => (item.kind === 'transfer' ? [item] : []));
+	const { transfers } = day;
 	if (transfers.reduce((sum, item) => sum + item.hours, 0) <= HALF_DAY_HOURS) return 0;
 	const onIt = new Set(day.places);
 	const ratings = [...onIt].map((id) => worth(region, trip, id));
