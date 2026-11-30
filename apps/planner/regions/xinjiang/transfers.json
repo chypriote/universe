@@ -628,5 +628,40 @@
 		"mode": "train",
 		"hours": 13.0,
 		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "hotan",
+		"mode": "train",
+		"hours": 6.0,
+		"source": "rail-kashgar-hotan"
+	},
+	{
+		"from": "hotan",
+		"to": "aksu",
+		"mode": "car",
+		"hours": 6.5,
+		"source": "osrm-drive"
+	},
+	{
+		"from": "hotan",
+		"to": "taklamakan",
+		"mode": "car",
+		"hours": 6.0,
+		"source": "osrm-drive"
+	},
+	{
+		"from": "keketuohai",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 6.0,
+		"source": "osrm-drive"
+	},
+	{
+		"from": "jiadengyu",
+		"to": "urumqi",
+		"mode": "car",
+		"hours": 8.0,
+		"source": "osrm-drive"
 	}
 ]
