@@ -191,8 +191,16 @@ function checkRegion(data: Region): Issue[] {
 	});
 	const stayKeys = new Map(tree.stays.map((stay) => [stay.key, stay]));
 	const wayKeys = new Map(tree.ways.map((way) => [way.key, way]));
+	const decided = new Set<string>();
 	tree.decisions.forEach((decision, index) => {
 		claim('decisions', index, decision.key);
+		const slot = `${decision.kind} ${decision.hub}`;
+		if (decided.has(slot))
+			issues.push({
+				path: ['tree', 'decisions', index],
+				message: `Hub "${decision.hub}" already has a ${decision.kind} Decision`
+			});
+		decided.add(slot);
 		decision.options.forEach((optionKey, at) => {
 			const target = decision.kind === 'stay' ? stayKeys.get(optionKey) : wayKeys.get(optionKey);
 			const origin = target && ('hub' in target ? target.hub : target.from);
@@ -207,6 +215,17 @@ function checkRegion(data: Region): Issue[] {
 					message: `"${optionKey}" does not start at Hub "${decision.hub}"`
 				});
 		});
+	});
+	// The reach checks read the Ways and the Options read the Decisions: the two must agree.
+	const offeredWays = new Set(
+		tree.decisions.flatMap((decision) => (decision.kind === 'way' ? decision.options : []))
+	);
+	tree.ways.forEach((way, index) => {
+		if (!offeredWays.has(way.key))
+			issues.push({
+				path: ['tree', 'ways', index],
+				message: `"${way.key}" is in no "Which way?" Decision`
+			});
 	});
 	const textKeys = new Set([...tree.stays.map((stay) => stay.textKey), ...wayKeys.keys()]);
 	for (const key of Object.keys(data.texts)) {
