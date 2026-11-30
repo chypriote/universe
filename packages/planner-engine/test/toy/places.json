@@ -116,7 +116,7 @@
 			"lat": 11.6,
 			"lng": 21.2,
 			"city": false,
-			"durationHours": 5,
+			"durationHours": 3.5,
 			"interests": ["nature"],
 			"themes": ["canyon"],
 			"famous": false,

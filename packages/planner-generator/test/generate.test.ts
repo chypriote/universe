@@ -69,6 +69,14 @@ describe('generate', () => {
 	});
 });
 
+describe('a Day trip that is too long', () => {
+	it('stops the generator when out, visit and back pass the long Day', () => {
+		const long = structuredClone(toyResearch);
+		long.places.find((place) => place.id === 'lighthouse')!.durationHours = 10.5;
+		expect(() => generate(long)).toThrow(/Day trip from "harbor" to "lighthouse"/);
+	});
+});
+
 describe('a Hub with many Ways out', () => {
 	const spokes = ['a', 'b', 'c', 'd', 'e', 'f'];
 	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
