@@ -7,6 +7,6 @@ The planner's rules as plain TypeScript: no region, UI framework, storage, fetch
 
 `test/toy/` holds the research files of the toy Region (made-up Places), shared by the engine and generator tests.
 
-Who owns what, between the generator, the engine and the app: [apps/planner/docs/architecture.md](../../apps/planner/docs/architecture.md). Its words are in [GLOSSARY.md](GLOSSARY.md); the app's words are in [apps/planner/GLOSSARY.md](../../apps/planner/GLOSSARY.md).
+Who owns what, between the generator, the engine and the app: [apps/planner/docs/architecture.md](../../apps/planner/docs/architecture.md). Its rules are in a table in [RULES.md](RULES.md) and its words in [GLOSSARY.md](GLOSSARY.md); the app's words are in [apps/planner/GLOSSARY.md](../../apps/planner/GLOSSARY.md).
 
 Commands, from the repo root: `npm run ci -w packages/planner-engine`, `npm test -w packages/planner-engine`.
