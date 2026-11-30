@@ -4,7 +4,7 @@ import { ratingOf } from './rating';
 import type { Region } from './schema';
 import { FINISH, accepted, offered, stageOf, stateOf } from './state';
 import { indexOf } from './tree';
-import { TripError, type Trip } from './trip';
+import { TripError, mustSeesLeft, type Trip } from './trip';
 
 export type FixKind = 'add' | 'avoid' | 'shorter' | 'longer' | 'remove';
 
@@ -141,9 +141,7 @@ export function fixes(region: Region, trip: Trip): Fix[] {
 
 	// Add a missed Must-see, then a rated Place: change the latest Decision that can bring it.
 	const missing = (id: string) => !before.places.includes(id) && !trip.removed.includes(id);
-	const musts = Object.entries(trip.configuration.famous)
-		.filter(([id, kind]) => kind === 'must' && missing(id))
-		.map(([id]) => id);
+	const musts = mustSeesLeft(trip, before.places);
 	const rated = Object.entries(trip.ratings)
 		.filter(([id, rating]) => rating >= 3 && missing(id) && !musts.includes(id))
 		.sort((a, b) => b[1] - a[1])

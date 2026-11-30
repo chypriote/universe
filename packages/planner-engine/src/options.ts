@@ -7,7 +7,7 @@ import { transferOrEstimate } from './transfers';
 import type { Region, Way } from './schema';
 import { FINISH, laterPlaces, offered, stageOf, stateOf } from './state';
 import { indexOf } from './tree';
-import type { Trip } from './trip';
+import { mustSeesLeft, type Trip } from './trip';
 
 /** One word on a Place in a gains or misses list. */
 export type Note = 'later' | 'similar-later' | 'seen' | 'last-chance';
@@ -185,10 +185,7 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 	const seen = new Set(before.places);
 	const scoreBefore = scoreOf(region, trip, before);
 	const rated = (place: string) => ratingOf(region, trip, place).value;
-	const must = Object.entries(trip.configuration.famous)
-		.filter(([, kind]) => kind === 'must')
-		.map(([place]) => place)
-		.filter((place) => !seen.has(place));
+	const must = mustSeesLeft(trip, seen);
 
 	const options = keys
 		.filter((key) => key !== FINISH)
