@@ -49,7 +49,7 @@ export type View = {
 /** The current Decision with its Options, and the Itinerary so far. */
 export function view(region: Region, trip: Trip): View {
 	const itinerary = itineraryOf(region, trip);
-	const stage = stageOf(region, stateOf(region, trip));
+	const stage = stageOf(region, trip);
 	const step = trip.answers.length;
 	const previous = trip.later[0];
 	const common = {

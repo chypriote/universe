@@ -38,6 +38,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Way | At the exit Gate, a Way to a Hub already stayed in is worth it only for a Stay with a Must-see not seen yet. | `state.ts` `wayKeys` |
 | Way | Away from the exit Gate, the Way on the shortest chain to the exit Gate is always offered, even with nothing new on it. | `state.ts` `wayKeys` |
 | Way | "Finish" is offered only at the exit Gate. | `state.ts` `choices` |
+| Any | A Place is new when the Itinerary did not visit it and the Visitor did not remove it. This holds for a Hub too. Stays and Ways use this one test. | `state.ts` `seenPlaces` |
 | Any | Coming back to a Hub gives its Stays again. | `state.ts` `stateOf` |
 | Gates | A Region with one Gate skips the choice and uses it for both arrival and exit. This is done in the app, not the engine. | `apps/planner/app/routes/plan.tsx` |
 | Gates | The exit Gate limits the Ways to those that can still reach it. | `state.ts` `canReach` |

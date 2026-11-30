@@ -2,7 +2,7 @@ import { itineraryOf, daysOf, type Itinerary } from './itinerary';
 import { completeTrip, push } from './options';
 import { ratingOf } from './rating';
 import type { Region } from './schema';
-import { FINISH, accepted, offered, stageOf, stateOf } from './state';
+import { FINISH, accepted, offered, stageOf } from './state';
 import { indexOf } from './tree';
 import { TripError, mustSeesLeft, type Trip } from './trip';
 
@@ -131,7 +131,7 @@ const same = (a: Candidate, b: string[]) => a.answers.join() === b.join();
  * or a shorter or longer Stay (or one Removed Place) to fit the Trip length.
  */
 export function fixes(region: Region, trip: Trip): Fix[] {
-	if (stageOf(region, stateOf(region, trip)) !== 'done') return [];
+	if (stageOf(region, trip) !== 'done') return [];
 	const before = itineraryOf(region, trip);
 	const index = indexOf(region);
 	const length = trip.configuration.tripLength;

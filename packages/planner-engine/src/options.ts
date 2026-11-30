@@ -131,7 +131,7 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 		const { trip } = queue.shift()!;
 		const itinerary = itineraryOf(region, trip);
 		const state = stateOf(region, trip);
-		const stage = stageOf(region, state);
+		const stage = stageOf(region, trip);
 		if (stage === 'done') {
 			if (!target || itinerary.places.includes(target)) return trip;
 			continue;
@@ -143,7 +143,6 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 			[...state.usedWays].sort(),
 			[...state.usedStays].sort(),
 			[...state.stayedHubs].sort(),
-			[...state.seen].sort(),
 			[...itinerary.places].sort()
 		].join('|');
 		if (done.has(at)) continue;

@@ -14,9 +14,6 @@ export type State = {
 	usedWays: Set<string>;
 	/** Hubs the Visitor stayed in. */
 	stayedHubs: Set<string>;
-	/** Places of every Stay and Way answered so far. */
-	seen: Set<string>;
-	removed: Set<string>;
 };
 
 export function stateOf(region: Region, trip: Trip): State {
@@ -27,9 +24,7 @@ export function stateOf(region: Region, trip: Trip): State {
 		exit: '',
 		usedStays: new Set(),
 		usedWays: new Set(),
-		stayedHubs: new Set(),
-		seen: new Set(),
-		removed: new Set(trip.removed)
+		stayedHubs: new Set()
 	};
 	for (const answer of trip.answers) {
 		if (state.stage === 'gates') {
@@ -40,12 +35,10 @@ export function stateOf(region: Region, trip: Trip): State {
 			const stay = index.stays.get(answer)!;
 			state.usedStays.add(answer);
 			state.stayedHubs.add(stay.hub);
-			stay.places.forEach((place) => state.seen.add(place));
 			state.stage = 'way';
 		} else {
 			const way = index.ways.get(answer)!;
 			state.usedWays.add(answer);
-			way.places.forEach((place) => state.seen.add(place));
 			// Coming back to a Hub gives its Stays again.
 			for (const stay of region.tree.stays)
 				if (stay.hub === way.to) state.usedStays.delete(stay.key);
@@ -62,17 +55,25 @@ function openStays(region: Region, state: State): string[] {
 }
 
 /**
+ * The Places that are not new for a trip: the visited ones, Hubs too, and the Removed ones. Stays and
+ * Ways use this one list to tell what an Option still adds.
+ */
+export function seenPlaces(region: Region, trip: Trip): Set<string> {
+	return new Set([...itineraryOf(region, trip).places, ...trip.removed]);
+}
+
+/**
  * The Stays the Visitor is asked about, without a longer Stay that adds no Place beyond a shorter one
- * (its other Places seen or Removed). Back at a Hub already stayed in: the Stays with a new Place, and
+ * (its other Places are not new). Back at a Hub already stayed in: the Stays with a new Place, and
  * the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped.
  */
-export function stayKeys(region: Region, state: State): string[] {
+function stayKeys(region: Region, state: State, seen: Set<string>): string[] {
 	const open = openStays(region, state);
 	const stays = indexOf(region).stays;
 	const fresh = (key: string) =>
 		stays
 			.get(key)!
-			.places.filter((place) => !state.seen.has(place) && !state.removed.has(place))
+			.places.filter((place) => !seen.has(place))
 			.join();
 	const distinct = open.filter(
 		(key, at) => !open.slice(0, at).some((shorter) => fresh(shorter) === fresh(key))
@@ -151,8 +152,11 @@ function wayKeys(region: Region, state: State, seen: Set<string>, wanted: Set<st
 	return open.filter((key) => worthIt.includes(key) || lengths.get(key) === shortest);
 }
 
-export function stageOf(region: Region, state: State): Stage {
-	return state.stage === 'stay' && stayKeys(region, state).length === 0 ? 'way' : state.stage;
+/** The stage of the current Decision: a Stay question with no Stay to ask goes on to the Way. */
+export function stageOf(region: Region, trip: Trip): Stage {
+	const state = stateOf(region, trip);
+	if (state.stage !== 'stay') return state.stage;
+	return stayKeys(region, state, seenPlaces(region, trip)).length === 0 ? 'way' : 'stay';
 }
 
 /**
@@ -242,8 +246,7 @@ export function offered(region: Region, trip: Trip): string[] {
 /** The answers the current Decision offers, before the Must-see rule. */
 function choices(region: Region, trip: Trip): string[] {
 	const state = stateOf(region, trip);
-	const stage = stageOf(region, state);
-	if (stage === 'gates') {
+	if (state.stage === 'gates') {
 		const { gates } = region.tree;
 		return gates.flatMap((arrival) =>
 			gates
@@ -251,18 +254,15 @@ function choices(region: Region, trip: Trip): string[] {
 				.map((exit) => gatesKey(arrival, exit))
 		);
 	}
-	if (stage === 'stay') {
+	if (state.stage === 'done') return [];
+	const seen = seenPlaces(region, trip);
+	const stays = state.stage === 'stay' ? stayKeys(region, state, seen) : [];
+	const ways = () => wayKeys(region, state, seen, new Set(mustSeesLeft(trip, seen)));
+	if (stays.length > 0) {
 		// A round trip may leave its Gate at once and do the Gate's Stay on the way back at the end.
 		const later =
 			state.hub === state.exit && state.usedWays.size === 0 && !state.stayedHubs.has(state.hub);
-		return later
-			? [...stayKeys(region, state), ...wayKeys(region, state, new Set(), new Set())]
-			: stayKeys(region, state);
+		return later ? [...stays, ...ways()] : stays;
 	}
-	if (stage === 'way') {
-		const seen = new Set(itineraryOf(region, trip).places);
-		const wanted = new Set(mustSeesLeft(trip, seen));
-		return [...wayKeys(region, state, seen, wanted), ...(state.hub === state.exit ? [FINISH] : [])];
-	}
-	return [];
+	return [...ways(), ...(state.hub === state.exit ? [FINISH] : [])];
 }
