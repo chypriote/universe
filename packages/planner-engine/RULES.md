@@ -39,7 +39,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Way | Away from the exit Gate, the Way on the shortest chain to the exit Gate is always offered, even with nothing new on it. | `state.ts` `wayKeys` |
 | Way | "Finish" is offered only at the exit Gate. | `state.ts` `choices` |
 | Any | A Place is new when the Itinerary did not visit it and the Visitor did not remove it. This holds for a Hub too. Stays and Ways use this one test. | `state.ts` `seenPlaces` |
-| Any | Coming back to a Hub gives its Stays again. | `state.ts` `stateOf` |
+| Any | Coming back to a Hub gives its Stays again. | `state.ts` `openStays` |
 | Gates | A Region with one Gate skips the choice and uses it for both arrival and exit. This is done in the app, not the engine. | `apps/planner/app/routes/plan.tsx` |
 | Gates | The exit Gate limits the Ways to those that can still reach it. | `state.ts` `toExit` |
 | Any | Answers a Saved trip or Route guide may give also include the Stays not asked at a Hub already stayed in, so every Route guide stays a full path. | `state.ts` `accepted` |
@@ -107,6 +107,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 |---|---|
 | Fixes are offered only when the Itinerary is finished. | `fixes.ts` `fixes` |
 | A Fix is one of: add a missed rated Place, take another route without a Removed Place, or make a Stay shorter or longer (or remove one Place) to fit the Trip length. | `fixes.ts` |
+| An "add" Fix is offered for a missed Must-see, and for a missed Place the Visitor rated 3 or 4 themselves. A Suggested rating gives no Fix. The map of the app marks a missed Place from a Rating of 3, own or Suggested, so it can show a missed Place that has no Fix. | `fixes.ts` `fixes`; `apps/planner/app/lib/route.ts` `MISSED_FROM` |
 | Each Fix shows the Days it adds or frees, what it gains and loses, and the route before and after. | `fixes.ts` `Fix` |
 | Applying a Fix keeps Ratings and Configuration. | `fixes.ts` `applyFix` |
 
@@ -115,7 +116,8 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Rule | Where |
 |---|---|
 | The Saved trip is the engine's only state. The same Region and Saved trip always give the same result. | `trip.ts` |
-| The file carries a format version, so an older file still loads. Export is offered only once the trip is finished. It leaves out answers waiting to be replayed. | `trip.ts` `serialize` |
+| The file carries a format version. A file with a newer format is refused. Export is offered only once the trip is finished. It leaves out answers waiting to be replayed. | `trip.ts` `serialize`, `walk.ts` `parseTrip` |
+| An older Saved trip is not kept compatible: a Stay Key or a Way Key can change when the Route guides change. | `walk.ts` `parseTrip` |
 | Reading a file replays its answers in order and stops at the first one that no longer fits. | `walk.ts` `parseTrip` |
 | Going back keeps the later answers waiting. Replay matches them by Stay and Way: each Decision takes the first waiting answer that fits it and drops the ones before it. | `walk.ts` `goBack`, `replay` |
 
@@ -129,6 +131,7 @@ The generator in [packages/planner-generator](../planner-generator/README.md) bu
 | A Gate is set by hand on the Place; it is never found automatically. | research `places.json` |
 | A Way goes from one Hub to the next Hub on a Route guide, or back to the same Hub. It carries the Places on the way and each Day trip as a detour. | `generate.ts` `buildTree`, `wayPlaces` |
 | A Route guide that starts or ends away from a Gate gets a direct Way from the nearest Gate to its start, and one from its end back to that Gate. | `generate.ts` `buildTree` |
+| A Way that stops early: for each Way with Places, a Way with its first Places only, then straight to the end Hub. It is added when a Transfer, or an estimate, links the last Place to the end Hub. | `generate.ts` `buildTree` |
 | A direct Way is added between two Capitals when a Transfer links them. | `generate.ts` `buildTree` |
 | "Which way?" always offers every Way a Route guide takes, even above 4 Options, so each Route guide stays a full path. Other Ways fill a Hub up to 4. A Way that dead-ends is dropped. | `generate.ts` `buildTree` |
 | A Stay adds Day trips nearest first (round-trip hours, then rating). Stays with the same night count collapse into one. | `generate.ts` `buildStays` |
