@@ -123,6 +123,62 @@ describe('a Hub with many Ways out', () => {
 	});
 });
 
+describe('a full Hub', () => {
+	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
+	const place = (id: string, lng: number, extra = {}) => ({
+		id,
+		name: { en: id, local: id },
+		lat: 0,
+		lng,
+		city: false,
+		durationHours: 1,
+		interests: ['history'],
+		...extra
+	});
+	const car = (from: string, to: string) => ({ from, to, mode: 'car', hours: 1, source: 'src' });
+	// One guide Way from Aa to Bb with 4 Places: with its 3 shorter copies, Aa has 4 Ways to Bb.
+	const research = {
+		id: 'full',
+		name: { en: 'Full', local: 'Full' },
+		localLanguage: 'zh',
+		places: [
+			place('aa', 0, { city: true, gate: true, capital: 'A' }),
+			place('p1', 0.1),
+			place('p2', 0.2),
+			place('p3', 0.3),
+			place('p4', 0.4),
+			place('bb', 0.5, { city: true, gate: true }),
+			place('cc', -0.5, { city: true, gate: true, capital: 'C' })
+		],
+		transfers: [
+			car('aa', 'p1'),
+			car('p1', 'p2'),
+			car('p2', 'p3'),
+			car('p3', 'p4'),
+			car('p4', 'bb'),
+			car('aa', 'cc')
+		],
+		guides: [
+			{
+				id: 'g1',
+				source: 'src',
+				days: [{ places: ['aa'] }, { places: ['p1', 'p2', 'p3', 'p4', 'bb'] }]
+			}
+		],
+		sources: [source]
+	};
+
+	it('takes a Way to a Hub with no Way yet before another Way to the same Hub', () => {
+		const out = generate(research).tree.decisions.find((d) => d.key === 'decide.way.aa')!;
+		expect(out.options).toEqual([
+			'way.aa.bb.p1.p2.p3.p4',
+			'way.aa.cc.direct',
+			'way.aa.bb.p1',
+			'way.aa.bb.p1.p2'
+		]);
+	});
+});
+
 describe('a Way that passes a Place twice', () => {
 	const source = { id: 'src', title: 't', site: 's', url: 'u', date: '2026-01-01' };
 	const place = (id: string, city: boolean, lng: number, gate = false) => ({

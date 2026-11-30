@@ -5,5 +5,12 @@
 		"site": "Zhongguo",
 		"url": "https://zhongguo.nicolastemeni.workers.dev/trips/china-360",
 		"date": "2026-11-29"
+	},
+	{
+		"id": "rail-beijing-nanchang",
+		"title": "Beijing to Nanchang high-speed trains",
+		"site": "Rail Ninja",
+		"url": "https://rail.ninja/route/beijing-to-nanchang",
+		"date": "2026-11-30"
 	}
 ]

@@ -628,5 +628,12 @@
 		"mode": "train",
 		"hours": 1.53,
 		"source": "not checked"
+	},
+	{
+		"from": "nanchang",
+		"to": "beijing",
+		"mode": "train",
+		"hours": 5.87,
+		"source": "rail-beijing-nanchang"
 	}
 ]

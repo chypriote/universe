@@ -2966,6 +2966,13 @@
 			"mode": "train",
 			"hours": 1.53,
 			"source": "not checked"
+		},
+		{
+			"from": "nanchang",
+			"to": "beijing",
+			"mode": "train",
+			"hours": 5.87,
+			"source": "rail-beijing-nanchang"
 		}
 	],
 	"guides": [
@@ -3179,6 +3186,13 @@
 			"site": "Zhongguo",
 			"url": "https://zhongguo.nicolastemeni.workers.dev/trips/china-360",
 			"date": "2026-11-29"
+		},
+		{
+			"id": "rail-beijing-nanchang",
+			"title": "Beijing to Nanchang high-speed trains",
+			"site": "Rail Ninja",
+			"url": "https://rail.ninja/route/beijing-to-nanchang",
+			"date": "2026-11-30"
 		}
 	],
 	"tree": {
@@ -3464,6 +3478,12 @@
 				]
 			},
 			{
+				"key": "way.beijing.nanchang.direct",
+				"from": "beijing",
+				"to": "nanchang",
+				"places": []
+			},
+			{
 				"key": "way.beijing.xian.direct",
 				"from": "beijing",
 				"to": "xian",
@@ -3507,18 +3527,16 @@
 				]
 			},
 			{
+				"key": "way.chengdu.xian.direct",
+				"from": "chengdu",
+				"to": "xian",
+				"places": []
+			},
+			{
 				"key": "way.chengdu.chongqing.direct",
 				"from": "chengdu",
 				"to": "chongqing",
 				"places": []
-			},
-			{
-				"key": "way.chengdu.chongqing.leshan-grand-buddha",
-				"from": "chengdu",
-				"to": "chongqing",
-				"places": [
-					"leshan-grand-buddha"
-				]
 			},
 			{
 				"key": "way.jiuzhaigou.chengdu.direct",
@@ -3593,6 +3611,12 @@
 				]
 			},
 			{
+				"key": "way.nanchang.beijing.direct",
+				"from": "nanchang",
+				"to": "beijing",
+				"places": []
+			},
+			{
 				"key": "way.nanchang.changsha.direct",
 				"from": "nanchang",
 				"to": "changsha",
@@ -3615,6 +3639,7 @@
 				"hub": "beijing",
 				"options": [
 					"way.beijing.xian.pingyao",
+					"way.beijing.nanchang.direct",
 					"way.beijing.xian.direct"
 				]
 			},
@@ -3654,8 +3679,8 @@
 				"options": [
 					"way.chengdu.chongqing.leshan-grand-buddha.chaotianmen-square",
 					"way.chengdu.jiuzhaigou.huanglong",
-					"way.chengdu.chongqing.direct",
-					"way.chengdu.chongqing.leshan-grand-buddha"
+					"way.chengdu.xian.direct",
+					"way.chengdu.chongqing.direct"
 				]
 			},
 			{
@@ -3745,6 +3770,7 @@
 				"kind": "way",
 				"hub": "nanchang",
 				"options": [
+					"way.nanchang.beijing.direct",
 					"way.nanchang.changsha.direct"
 				]
 			}
