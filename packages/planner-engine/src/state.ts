@@ -138,7 +138,9 @@ function wayKeys(region: Region, state: State, seen: Set<string>, wanted: Set<st
 	const worthIt = open.filter((key) => {
 		const way = index.ways.get(key)!;
 		return (
-			way.places.length === 0 || way.places.some((place) => !seen.has(place)) || hubHasNew(way.to)
+			way.places.length === 0 ||
+			index.visits(way).some((place) => !seen.has(place)) ||
+			hubHasNew(way.to)
 		);
 	});
 	if (state.hub === state.exit) return worthIt;
@@ -200,7 +202,7 @@ export function laterPlaces(region: Region, trip: Trip): Set<string> {
 			const way = index.ways.get(key)!;
 			const after = new Set([...used, key]);
 			if (!toExit(region, state.exit, after).has(way.to)) continue;
-			way.places.forEach((p) => found.add(p));
+			index.visits(way).forEach((p) => found.add(p));
 			walk(way.to, true, after, mask | bitOf.get(key)!);
 		}
 	};
@@ -228,7 +230,7 @@ function keepMustSees(region: Region, trip: Trip, keys: string[]): string[] {
 		const gained = new Set([
 			...laterPlaces(region, next),
 			...(stay ? [stay.hub, ...stay.places] : []),
-			...(way ? [...way.places, way.to] : [])
+			...(way ? [...index.visits(way), way.to] : [])
 		]);
 		return reachable.every((place) => gained.has(place));
 	});

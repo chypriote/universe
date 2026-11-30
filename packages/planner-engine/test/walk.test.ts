@@ -151,6 +151,21 @@ describe('where a Day sleeps', () => {
 	});
 });
 
+describe('a Hub on a Way', () => {
+	it('is passed with no visit: a Stay visits it', () => {
+		const file = structuredClone(regionFile);
+		file.tree.ways.find((way) => way.key === 'way.harbor.peak-city.direct')!.places = [
+			'inland-town'
+		];
+		const through = parseRegion(file);
+		const trip = walk([PATH[0], PATH[1], 'way.harbor.peak-city.direct'], newTrip('toy'), through);
+		const { itinerary } = view(through, trip);
+		const items = itinerary.days.flatMap((day) => day.items);
+		expect(items.some((item) => item.kind === 'transfer' && item.to === 'inland-town')).toBe(true);
+		expect(itinerary.places).not.toContain('inland-town');
+	});
+});
+
 describe('an Itinerary with no length', () => {
 	it('gives no Days', () => {
 		const file = structuredClone(regionFile);

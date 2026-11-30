@@ -5,6 +5,8 @@ export type Index = {
 	stays: Map<string, Stay>;
 	ways: Map<string, Way>;
 	decision(kind: 'stay' | 'way', hub: string): Decision | undefined;
+	/** The Places a Way visits. A Hub on the way is passed with no visit: a Stay visits it. */
+	visits(way: Way): string[];
 	/** The Ways that end at a Hub. */
 	waysInto: Map<string, Way[]>;
 	/** Where a Visitor on a Way can sleep: the Hubs, and each Place where a Route guide Day ends. */
@@ -20,6 +22,7 @@ export function indexOf(region: Region): Index {
 	const waysInto = new Map<string, Way[]>();
 	for (const way of region.tree.ways) waysInto.set(way.to, [...(waysInto.get(way.to) ?? []), way]);
 	const decisions = new Map(region.tree.decisions.map((d) => [`${d.kind} ${d.hub}`, d]));
+	const hubs = new Set(region.tree.hubs);
 	const index: Index = {
 		place(id) {
 			const place = places.get(id);
@@ -31,6 +34,7 @@ export function indexOf(region: Region): Index {
 		decision(kind, hub) {
 			return decisions.get(`${kind} ${hub}`);
 		},
+		visits: (way) => way.places.filter((place) => !hubs.has(place)),
 		waysInto,
 		nightStops: new Set([
 			...region.tree.hubs,

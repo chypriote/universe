@@ -76,6 +76,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | A Day trip is the hours of the way out, the visit and the way back. A Stay does its Day trips one after another and goes back to the Hub only when that is quicker. A Place chains from the one before when a Transfer links them or both are car trips. | `itinerary.ts` `stayRoute` |
 | A Stay has at least one night. | `itinerary.ts` `stayNights` |
 | During a Stay the Visitor sleeps at the Hub. On a Way, at the last Place reached. | `itinerary.ts` (`sleeps`) |
+| A Hub on a Way is passed with no visit: only a Stay visits a Hub. The Way does not count it as a new Place. | `tree.ts` `visits`, `itinerary.ts` `wayItems` |
 
 ## Transfers
 

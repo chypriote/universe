@@ -1,7 +1,7 @@
 import { bestTransfer, transferOrEstimate, type Leg } from './transfers';
 import { DAY_HOURS, EVENING_HOURS, halfDaysOf, HUB_VISIT_MAX_HOURS, LONG_DAY_HOURS } from './time';
 import { addDays } from './timing';
-import type { Place, Region, Transfer } from './schema';
+import type { Place, Region, Transfer, Way } from './schema';
 import { GATES_SEPARATOR, type Trip } from './trip';
 import { indexOf } from './tree';
 
@@ -191,18 +191,15 @@ function stayItems(
 	return stayRoute(region.places, region.transfers, hub, ids, withHub);
 }
 
-function wayItems(
-	region: Region,
-	chain: string[],
-	seen: Set<string>,
-	removed: Set<string>
-): Item[] {
+function wayItems(region: Region, way: Way, seen: Set<string>, removed: Set<string>): Item[] {
 	const index = indexOf(region);
+	const chain = [way.from, ...way.places, way.to];
+	const visits = new Set(index.visits(way));
 	const items: Item[] = [];
 	chain.forEach((place, at) => {
 		if (at === 0) return;
 		items.push({ kind: 'transfer', ...leg(region, chain[at - 1], place) });
-		if (at < chain.length - 1 && !seen.has(place) && !removed.has(place)) {
+		if (visits.has(place) && !seen.has(place) && !removed.has(place)) {
 			seen.add(place);
 			items.push({ kind: 'visit', place, hours: index.place(place).durationHours });
 		}
@@ -241,7 +238,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 				key: way.key,
 				textKey: way.key,
 				hub: way.from,
-				items: wayItems(region, [way.from, ...way.places, way.to], seen, removed)
+				items: wayItems(region, way, seen, removed)
 			});
 			hub = way.to;
 		}
