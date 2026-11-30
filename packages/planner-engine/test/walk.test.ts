@@ -10,6 +10,7 @@ import {
 	newTrip,
 	parseRegion,
 	parseTrip,
+	remove,
 	replay,
 	serialize,
 	view,
@@ -358,5 +359,15 @@ describe('a Way back to a Hub already stayed in', () => {
 		trip.configuration.famous = { canyon: 'must' };
 		const keys = options(walk(answers, trip, toy), toy).map((option) => option.key);
 		expect(keys).toContain(again);
+	});
+
+	it('is not offered when its only new Place is a Removed Place', () => {
+		const trip = remove(toy, walk(answers, newTrip('toy'), toy), 'cliff-path');
+		expect(options(trip, toy).map((option) => option.key)).not.toContain(again);
+	});
+
+	it('is not offered when only its Hub is a Removed Place', () => {
+		const trip = remove(toy, walk(answers, newTrip('toy'), toy), 'inland-town');
+		expect(options(trip, toy).map((option) => option.key)).not.toContain(again);
 	});
 });
