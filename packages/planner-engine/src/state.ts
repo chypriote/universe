@@ -10,7 +10,6 @@ export type State = {
 	stage: Stage;
 	hub: string;
 	exit: string;
-	usedStays: Set<string>;
 	usedWays: Set<string>;
 	/** Hubs the Visitor stayed in. */
 	stayedHubs: Set<string>;
@@ -22,7 +21,6 @@ export function stateOf(region: Region, trip: Trip): State {
 		stage: 'gates',
 		hub: '',
 		exit: '',
-		usedStays: new Set(),
 		usedWays: new Set(),
 		stayedHubs: new Set()
 	};
@@ -33,15 +31,11 @@ export function stateOf(region: Region, trip: Trip): State {
 		} else if (answer === FINISH) state.stage = 'done';
 		else if (index.stays.has(answer)) {
 			const stay = index.stays.get(answer)!;
-			state.usedStays.add(answer);
 			state.stayedHubs.add(stay.hub);
 			state.stage = 'way';
 		} else {
 			const way = index.ways.get(answer)!;
 			state.usedWays.add(answer);
-			// Coming back to a Hub gives its Stays again.
-			for (const stay of region.tree.stays)
-				if (stay.hub === way.to) state.usedStays.delete(stay.key);
 			state.hub = way.to;
 			state.stage = 'stay';
 		}
@@ -49,9 +43,9 @@ export function stateOf(region: Region, trip: Trip): State {
 	return state;
 }
 
+/** The Stays of the Hub. Coming back to a Hub gives its Stays again. */
 function openStays(region: Region, state: State): string[] {
-	const decision = indexOf(region).decision('stay', state.hub);
-	return (decision?.options ?? []).filter((key) => !state.usedStays.has(key));
+	return indexOf(region).decision('stay', state.hub)?.options ?? [];
 }
 
 /**

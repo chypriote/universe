@@ -141,7 +141,6 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 			state.hub,
 			itinerary.lastDayHours.toFixed(2),
 			[...state.usedWays].sort(),
-			[...state.usedStays].sort(),
 			[...state.stayedHubs].sort(),
 			[...itinerary.places].sort()
 		].join('|');

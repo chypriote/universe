@@ -29,7 +29,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Decision | Rule | Where |
 |---|---|---|
 | Gates | Offers each pair (arrival, exit) where the exit Gate can be reached from the arrival Gate through the Ways. | `state.ts` `choices` |
-| Stay | Offers the Stays of the Hub not yet used. | `state.ts` `openStays` |
+| Stay | Offers the Stays of the Hub. Coming back to a Hub gives its Stays again (see the rows below). | `state.ts` `openStays` |
 | Stay | Leaves out a longer Stay that adds no Place beyond a shorter one (its other Places seen or Removed). | `state.ts` `stayKeys` |
 | Stay | Back at a Hub already stayed in: offers the Stays with a Place not seen yet, and the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped. | `state.ts` `stayKeys` |
 | Stay | A round trip may leave its Gate at once and do the Gate's Stay at the end: at the start Hub, which is also the exit Gate, Stays and Ways are both offered. | `state.ts` `choices` |
