@@ -621,5 +621,12 @@
 		"mode": "plane",
 		"hours": 3.0,
 		"source": "not checked"
+	},
+	{
+		"from": "kashgar",
+		"to": "turpan",
+		"mode": "train",
+		"hours": 13.0,
+		"source": "not checked"
 	}
 ]

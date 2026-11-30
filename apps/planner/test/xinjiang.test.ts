@@ -102,7 +102,7 @@ describe('the Xinjiang Region', () => {
 		['duku4', 5.5, 19],
 		['ili5', 8, 24],
 		['yining2', 3, 9],
-		['museum6', 8, 8],
+		['museum6', 6.5, 12],
 		['altay4', 5.5, 8],
 		['pamir4', 5, 20]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
@@ -123,18 +123,13 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it('lists a Transfer longer than a Day on each of its Days', () => {
-		// The car from Kashgar to Turpan takes 25.4 h: Days 3 to 6 of the museum6 walk.
+		// The train from Kashgar to Turpan takes 13 h, after 4.5 h of car: Days 3 to 5 of the museum6 walk.
 		const toTurpan = walkGuide('museum6').itinerary.days.map((day) =>
 			day.transfers.filter((transfer) => transfer.from === 'kashgar' && transfer.to === 'turpan')
 		);
-		expect(toTurpan.map((parts) => parts.length)).toEqual([0, 0, 1, 1, 1, 1, 0, 0]);
-		expect(toTurpan.flat().map((part) => part.continued ?? false)).toEqual([
-			false,
-			true,
-			true,
-			true
-		]);
-		expect(toTurpan.flat().reduce((sum, part) => sum + part.hours, 0)).toBeCloseTo(25.4, 1);
+		expect(toTurpan.map((parts) => parts.length)).toEqual([0, 0, 1, 1, 1, 0, 0]);
+		expect(toTurpan.flat().map((part) => part.continued ?? false)).toEqual([false, true, true]);
+		expect(toTurpan.flat().reduce((sum, part) => sum + part.hours, 0)).toBeCloseTo(13, 1);
 	});
 
 	it('offers the direct Way from Tashkurgan back to Kashgar after a Stay that saw its Places', () => {
