@@ -104,6 +104,27 @@ describe('parseRegion', () => {
 		).toContain('does not start at Hub "harbor"');
 	});
 
+	it('rejects a Way that no "Which way?" Decision offers', () => {
+		expect(
+			problems((r) => {
+				r.tree.ways.push({
+					key: 'way.inland-town.peak-city.mountain-pass',
+					from: 'inland-town',
+					to: 'peak-city',
+					places: []
+				});
+			})
+		).toContain('"way.inland-town.peak-city.mountain-pass" is in no "Which way?" Decision');
+	});
+
+	it('rejects two Decisions of one kind at one Hub', () => {
+		expect(
+			problems((r) => {
+				r.tree.decisions.push({ ...r.tree.decisions[1], key: 'decide.way.harbor.again' });
+			})
+		).toContain('Hub "harbor" already has a way Decision');
+	});
+
 	it('accepts a Way leg with no Transfer row when a car time can be estimated', () => {
 		const region = toy();
 		region.tree.ways[0].places = ['night-bazaar'];
