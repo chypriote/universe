@@ -141,7 +141,7 @@
 	},
 	{
 		"id": "osrm-drive",
-		"title": "Driving times on OpenStreetMap roads",
+		"title": "Driving times on OpenStreetMap roads, plus 25% for stops",
 		"site": "OSRM",
 		"url": "https://map.project-osrm.org/",
 		"date": "2026-11-30"

@@ -640,28 +640,28 @@
 		"from": "hotan",
 		"to": "aksu",
 		"mode": "car",
-		"hours": 6.5,
+		"hours": 8.5,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "hotan",
 		"to": "taklamakan",
 		"mode": "car",
-		"hours": 6.0,
+		"hours": 7.5,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "keketuohai",
 		"to": "urumqi",
 		"mode": "car",
-		"hours": 6.0,
+		"hours": 7.5,
 		"source": "osrm-drive"
 	},
 	{
 		"from": "jiadengyu",
 		"to": "urumqi",
 		"mode": "car",
-		"hours": 8.0,
+		"hours": 10.0,
 		"source": "osrm-drive"
 	}
 ]

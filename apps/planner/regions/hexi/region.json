@@ -555,8 +555,8 @@
 				"en": "Yulin Caves",
 				"local": "榆林窟"
 			},
-			"lat": 39.06,
-			"lng": 95.9,
+			"lat": 40.06,
+			"lng": 95.94,
 			"city": false,
 			"durationHours": 1,
 			"interests": [
@@ -1141,35 +1141,35 @@
 			"from": "riyue-shan",
 			"to": "dunhuang",
 			"mode": "car",
-			"hours": 11,
+			"hours": 14,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "qinghai-lake",
 			"to": "dunhuang",
 			"mode": "car",
-			"hours": 11,
+			"hours": 14,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "chaka",
 			"to": "dunhuang",
 			"mode": "car",
-			"hours": 9,
+			"hours": 11.5,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "son-of-earth",
 			"to": "xining",
 			"mode": "car",
-			"hours": 9.5,
+			"hours": 11.5,
 			"source": "osrm-drive"
 		},
 		{
 			"from": "yulin-caves",
 			"to": "xining",
 			"mode": "car",
-			"hours": 10,
+			"hours": 12.5,
 			"source": "osrm-drive"
 		},
 		{
@@ -1270,7 +1270,7 @@
 		},
 		{
 			"id": "osrm-drive",
-			"title": "Driving times on OpenStreetMap roads",
+			"title": "Driving times on OpenStreetMap roads, plus 25% for stops",
 			"site": "OSRM",
 			"url": "https://map.project-osrm.org/",
 			"date": "2026-11-30"
