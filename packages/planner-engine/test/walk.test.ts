@@ -13,6 +13,7 @@ import {
 	remove,
 	replay,
 	serialize,
+	stayNights,
 	view,
 	type Trip
 } from '../src';
@@ -112,6 +113,14 @@ describe('walking the Tree', () => {
 		const at = items.findIndex((item) => item.kind === 'visit' && item.place === 'night-bazaar');
 		const before = items.slice(0, at).reduce((sum, item) => sum + item.hours, 0);
 		expect(late.days.indexOf(bazaar)).toBe(Math.ceil(before / DAY_HOURS) - 1);
+	});
+
+	it('counts the nights of a Stay with the evening rule, like its Days', () => {
+		const places = structuredClone(regionFile.places);
+		const stay = ['night-bazaar', 'glass-temple'];
+		expect(stayNights(places, region.transfers, 'peak-city', stay)).toBe(2);
+		places.find((place) => place.id === 'night-bazaar')!.evening = true;
+		expect(stayNights(places, region.transfers, 'peak-city', stay)).toBe(1);
 	});
 
 	it('adds up the hours of visits and Transfers, and rounds up only at the end', () => {

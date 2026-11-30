@@ -5411,7 +5411,7 @@
 				"key": "stay.tashkurgan.khunjerab",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
-				"nights": 4,
+				"nights": 3,
 				"places": [
 					"bandier",
 					"tahman",
@@ -5426,7 +5426,7 @@
 				"key": "stay.tashkurgan.muji",
 				"textKey": "stay.tashkurgan",
 				"hub": "tashkurgan",
-				"nights": 5,
+				"nights": 4,
 				"places": [
 					"bandier",
 					"tahman",

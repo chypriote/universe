@@ -1248,35 +1248,22 @@
 				]
 			},
 			{
-				"key": "stay.dunhuang.silk-road-heritage-city",
+				"key": "stay.dunhuang.mogao",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
 				"nights": 1,
 				"places": [
 					"shazhou-night-market",
 					"mingsha",
-					"silk-road-heritage-city"
-				]
-			},
-			{
-				"key": "stay.dunhuang.yumenguan",
-				"textKey": "stay.dunhuang",
-				"hub": "dunhuang",
-				"nights": 2,
-				"places": [
-					"shazhou-night-market",
-					"mingsha",
 					"silk-road-heritage-city",
-					"mogao",
-					"yangguan",
-					"yumenguan"
+					"mogao"
 				]
 			},
 			{
 				"key": "stay.dunhuang.dunhuang-yadan",
 				"textKey": "stay.dunhuang",
 				"hub": "dunhuang",
-				"nights": 3,
+				"nights": 2,
 				"places": [
 					"shazhou-night-market",
 					"mingsha",
@@ -1398,8 +1385,7 @@
 				"kind": "stay",
 				"hub": "dunhuang",
 				"options": [
-					"stay.dunhuang.silk-road-heritage-city",
-					"stay.dunhuang.yumenguan",
+					"stay.dunhuang.mogao",
 					"stay.dunhuang.dunhuang-yadan"
 				]
 			},
