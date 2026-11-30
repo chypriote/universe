@@ -15,7 +15,6 @@
 		"rootDirs": [".", "./.react-router/types"]
 	},
 	"include": [
-		"generator",
 		"app",
 		"workers",
 		"test",

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { toyResearch } from '../../../packages/planner-engine/test/toy';
-import { estimatedLegs, generate, pathOf } from './generate';
+import { toyResearch } from '../../planner-engine/test/toy';
+import { estimatedLegs, generate, pathOf } from '../src/generate';
 
 const toy = generate(toyResearch);
 
@@ -64,7 +64,7 @@ describe('generate', () => {
 	});
 
 	it('keeps the generated toy Region file up to date', () => {
-		const file = new URL('../../../packages/planner-engine/test/toy/region.json', import.meta.url);
+		const file = new URL('../../planner-engine/test/toy/region.json', import.meta.url);
 		expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(JSON.parse(JSON.stringify(toy)));
 	});
 });
