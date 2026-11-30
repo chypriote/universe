@@ -3,9 +3,17 @@ import { optionViews, type OptionView } from './options';
 import { scoreOf } from './score';
 import { bestPeriod, flagsOf, type BestPeriod, type Flag } from './timing';
 import type { FixKind } from './fixes';
-import { accepted, exitGates, stageOf, stateOf } from './state';
+import { accepted, exitGates, laterPlaces, stageOf, stateOf } from './state';
 import type { Region } from './schema';
-import { TRIP_FORMAT, TripError, gatesKey, mustSees, tripFileSchema, type Trip } from './trip';
+import {
+	TRIP_FORMAT,
+	TripError,
+	gatesKey,
+	mustSees,
+	mustSeesLeft,
+	tripFileSchema,
+	type Trip
+} from './trip';
 
 export type DecisionView =
 	| {
@@ -14,6 +22,11 @@ export type DecisionView =
 			arrivals: string[];
 			/** For each arrival Gate, the exit Gates a route can still reach. */
 			exits: Record<string, string[]>;
+			/**
+			 * By Gates Key: the Must-sees that no route from that arrival Gate to that exit Gate reaches.
+			 * A pair that reaches them all has no entry.
+			 */
+			losesMustSee: Record<string, string[]>;
 			previous?: string;
 	  }
 	| {
@@ -76,9 +89,17 @@ export function view(region: Region, trip: Trip): View {
 	if (stage === 'gates') {
 		const { gates } = region.tree;
 		const exits = Object.fromEntries(gates.map((arrival) => [arrival, exitGates(region, arrival)]));
+		const must = mustSeesLeft(trip, []);
+		const losesMustSee: Record<string, string[]> = {};
+		const pairs = gates.flatMap((arrival) => exits[arrival].map((exit) => gatesKey(arrival, exit)));
+		for (const key of must.length > 0 ? pairs : []) {
+			const later = laterPlaces(region, { ...trip, answers: [key], later: [] });
+			const lost = must.filter((place) => !later.has(place));
+			if (lost.length > 0) losesMustSee[key] = lost;
+		}
 		return {
 			complete: false,
-			decision: { kind: 'gates', step, arrivals: gates, exits, previous },
+			decision: { kind: 'gates', step, arrivals: gates, exits, losesMustSee, previous },
 			...common
 		};
 	}

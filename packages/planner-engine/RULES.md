@@ -50,6 +50,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 |---|---|
 | While planning, no Option gives up a Must-see the route can still reach, and "Finish" waits until none is left. | `state.ts` `keepMustSees` |
 | If every Option would lose one, all Options stay offered. | `state.ts` `keepMustSees` |
+| The Gates step keeps every Gate pair. It says for each pair which Must-sees no route between the two Gates reaches, and the page warns for the pair the Visitor picks. | `walk.ts` `view` (`losesMustSee`) |
 | A Must-see the Visitor removed does not count as left: no Option shows it as lost, and no Fix adds it. The end warning says the Visitor removed it. | `trip.ts` `mustSeesLeft`, `walk.ts` `warnings` |
 | Only a Fix at the end, or the Visitor who removes it by hand, may leave one out. The Saved trip records the kind of Fix ("remove" for a removal by hand). Putting the Place back clears the record. | `fixes.ts` `applyFix`, `config.ts` `remove`, `putBack`, `trip.ts` `skipped` |
 | An Excluded Famous sight is never added by choice. When a Way cannot avoid it, or the Visitor excludes it after choosing an Option that visits it, the Itinerary keeps it with a warning. | `options.ts` `completeTrip`, `walk.ts` `warnings` |
