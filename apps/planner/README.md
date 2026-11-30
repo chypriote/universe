@@ -1,6 +1,6 @@
 # Planner
 
-The public trip planner (see `GLOSSARY.md` and `docs/adr/`). The rules live in `packages/planner-engine`; this app holds the generator, the Worker and the pages: React Router in framework mode on Cloudflare (ADR 0002).
+The public trip planner (see `GLOSSARY.md`, the engine's `packages/planner-engine/GLOSSARY.md` and `docs/adr/`). The rules live in `packages/planner-engine`; this app holds the generator, the Worker and the pages: React Router in framework mode on Cloudflare (ADR 0002).
 
 ## Region route
 

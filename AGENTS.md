@@ -14,7 +14,7 @@ Default labels: needs-triage, needs-info, ready-for-agent, ready-for-human, wont
 
 ### Domain docs
 
-Multi-context: `CONTEXT-MAP.md` at the root points to one `GLOSSARY.md` per app. See `docs/agents/domain.md`.
+Multi-context: `CONTEXT-MAP.md` at the root points to one `GLOSSARY.md` per app (the planner has two: the app and `packages/planner-engine`). See `docs/agents/domain.md`.
 
 ## Project rules
 
