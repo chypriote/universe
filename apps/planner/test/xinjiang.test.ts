@@ -268,6 +268,36 @@ describe('walking the Xinjiang Tree', () => {
 			if (option.kind !== 'finish') expect(option.shortestTrip, option.key).toBeDefined();
 	});
 
+	it('shows the Options quickly with a far Must-see', () => {
+		const trip = configure(region, walkKeys([gatesKey('urumqi', 'urumqi')]), {
+			tripLength: { min: 0, max: 60 },
+			famous: { kanas: 'must' }
+		});
+		const started = Date.now();
+		const decision = view(region, trip).decision;
+		expect(Date.now() - started).toBeLessThan(5000);
+		const options = decision && decision.kind !== 'gates' ? decision.options : [];
+		expect(options.length).toBeGreaterThan(0);
+		for (const option of options)
+			if (option.kind !== 'finish') expect(option.losesMustSee, option.key).toEqual([]);
+	});
+
+	it('gives the Fixes of a long finished trip quickly', () => {
+		const guide = region.guides.find((g) => g.id === 'own22')!;
+		const keys = pathOf(region, guide);
+		const hub = (key: string) => region.tree.stays.find((s) => s.key === key)!.hub;
+		const done = rate(
+			region,
+			walkKeys([gatesKey(hub(keys[0]), hub(keys[keys.length - 1])), ...keys, FINISH]),
+			'simuhana',
+			4
+		);
+		const started = Date.now();
+		const found = fixes(region, done);
+		expect(Date.now() - started).toBeLessThan(5000);
+		expect(found.find((fix) => fix.kind === 'add')).toMatchObject({ place: 'simuhana' });
+	});
+
 	it('offers no Way back out of the exit Gate that needs a Way already used', () => {
 		const trip = walkKeys([
 			gatesKey('kashgar', 'kashgar'),
