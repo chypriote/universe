@@ -5,5 +5,19 @@
 		"site": "Zhongguo",
 		"url": "https://zhongguo.nicolastemeni.workers.dev/trips/qinghai-gansu",
 		"date": "2026-11-29"
+	},
+	{
+		"id": "osrm-drive",
+		"title": "Driving times on OpenStreetMap roads, plus 12.5% for stops",
+		"site": "OSRM",
+		"url": "https://map.project-osrm.org/",
+		"date": "2026-11-30"
+	},
+	{
+		"id": "rail-jiayuguan-xining",
+		"title": "Jiayuguan to Xining trains",
+		"site": "Trip.com",
+		"url": "https://uk.trip.com/transport/city/jgn-xnn/",
+		"date": "2026-11-30"
 	}
 ]

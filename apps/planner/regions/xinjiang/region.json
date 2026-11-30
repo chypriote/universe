@@ -3774,6 +3774,41 @@
 			"mode": "train",
 			"hours": 13,
 			"source": "not checked"
+		},
+		{
+			"from": "kashgar",
+			"to": "hotan",
+			"mode": "train",
+			"hours": 6,
+			"source": "rail-kashgar-hotan"
+		},
+		{
+			"from": "hotan",
+			"to": "aksu",
+			"mode": "car",
+			"hours": 7.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "hotan",
+			"to": "taklamakan",
+			"mode": "car",
+			"hours": 6.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "keketuohai",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 6.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "jiadengyu",
+			"to": "urumqi",
+			"mode": "car",
+			"hours": 9,
+			"source": "osrm-drive"
 		}
 	],
 	"guides": [
@@ -5348,6 +5383,20 @@
 			"site": "Trip.com",
 			"url": "https://uk.trip.com/travel-guide/attraction/habahe/three-bays-of-kanas-scenic-area-22865695",
 			"date": "2026-11-29"
+		},
+		{
+			"id": "osrm-drive",
+			"title": "Driving times on OpenStreetMap roads, plus 12.5% for stops",
+			"site": "OSRM",
+			"url": "https://map.project-osrm.org/",
+			"date": "2026-11-30"
+		},
+		{
+			"id": "rail-kashgar-hotan",
+			"title": "Kashgar to Hotan trains",
+			"site": "China Discovery",
+			"url": "https://www.chinadiscovery.com/china-trains/schedules/kashgar-to-hotan.html",
+			"date": "2026-11-30"
 		}
 	],
 	"tree": {

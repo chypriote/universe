@@ -555,8 +555,8 @@
 				"en": "Yulin Caves",
 				"local": "榆林窟"
 			},
-			"lat": 39.06,
-			"lng": 95.9,
+			"lat": 40.06,
+			"lng": 95.94,
 			"city": false,
 			"durationHours": 1,
 			"interests": [
@@ -1136,6 +1136,48 @@
 			"mode": "car",
 			"hours": 5,
 			"source": "not checked"
+		},
+		{
+			"from": "riyue-shan",
+			"to": "dunhuang",
+			"mode": "car",
+			"hours": 12.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "qinghai-lake",
+			"to": "dunhuang",
+			"mode": "car",
+			"hours": 12.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "chaka",
+			"to": "dunhuang",
+			"mode": "car",
+			"hours": 10,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "son-of-earth",
+			"to": "xining",
+			"mode": "car",
+			"hours": 10.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "yulin-caves",
+			"to": "xining",
+			"mode": "car",
+			"hours": 11.5,
+			"source": "osrm-drive"
+		},
+		{
+			"from": "jiayuguan",
+			"to": "xining",
+			"mode": "train",
+			"hours": 4,
+			"source": "rail-jiayuguan-xining"
 		}
 	],
 	"guides": [
@@ -1225,6 +1267,20 @@
 			"site": "Zhongguo",
 			"url": "https://zhongguo.nicolastemeni.workers.dev/trips/qinghai-gansu",
 			"date": "2026-11-29"
+		},
+		{
+			"id": "osrm-drive",
+			"title": "Driving times on OpenStreetMap roads, plus 12.5% for stops",
+			"site": "OSRM",
+			"url": "https://map.project-osrm.org/",
+			"date": "2026-11-30"
+		},
+		{
+			"id": "rail-jiayuguan-xining",
+			"title": "Jiayuguan to Xining trains",
+			"site": "Trip.com",
+			"url": "https://uk.trip.com/transport/city/jgn-xnn/",
+			"date": "2026-11-30"
 		}
 	],
 	"tree": {

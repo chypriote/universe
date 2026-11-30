@@ -96,14 +96,14 @@ describe('the Xinjiang Region', () => {
 		['east8', 6, 10],
 		['ili8', 8, 24],
 		['north8', 5.5, 15],
-		['own22', 19.5, 42],
-		['silkroad12', 9, 9],
-		['aksu12', 9, 7],
+		['own22', 19.5, 44],
+		['silkroad12', 8, 11],
+		['aksu12', 8, 10],
 		['duku4', 5.5, 19],
 		['ili5', 8, 24],
 		['yining2', 3, 9],
 		['museum6', 6.5, 12],
-		['altay4', 5.5, 8],
+		['altay4', 5, 8],
 		['pamir4', 5, 20]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
