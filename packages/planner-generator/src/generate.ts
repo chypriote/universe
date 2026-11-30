@@ -1,4 +1,5 @@
 import {
+	LONG_DAY_HOURS,
 	baseRating,
 	bestTransfer,
 	guideNights,
@@ -111,6 +112,14 @@ function buildStays(research: Research, allRuns: Run[][], hub: string): Stay[] {
 			(baseRating(research, b) ?? 0) - (baseRating(research, a) ?? 0) ||
 			a.localeCompare(b)
 	);
+	// A Day trip is one Day: out, the visit and back fit a long Day.
+	for (const id of around) {
+		const hours = tripHours(id) + research.places.find((place) => place.id === id)!.durationHours;
+		if (hours > LONG_DAY_HOURS)
+			throw new Error(
+				`The Day trip from "${hub}" to "${id}" takes ${hours} h: the limit is ${LONG_DAY_HOURS} h`
+			);
+	}
 	const byNights = new Map<number, Stay>();
 	for (let k = 0; k <= around.length; k++) {
 		const places = around.slice(0, k);

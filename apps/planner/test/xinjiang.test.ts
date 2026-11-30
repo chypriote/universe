@@ -90,8 +90,8 @@ describe('the Xinjiang Region', () => {
 	});
 
 	it.each([
-		['draft28', 23, 64],
-		['draft28', 23, 64],
+		['draft28', 22.5, 63],
+		['draft28', 22.5, 63],
 		['south8', 7.5, 22],
 		['east8', 6, 10],
 		['ili8', 8, 24],

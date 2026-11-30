@@ -138,5 +138,6 @@ The generator in [packages/planner-generator](../planner-generator/README.md) bu
 | A direct Way is added between two Capitals when a Transfer links them. | `generate.ts` `buildTree` |
 | "Which way?" always offers every Way a Route guide takes, even above 4 Options, so each Route guide stays a full path. Other Ways fill a Hub up to 4. A Way that dead-ends is dropped. | `generate.ts` `buildTree` |
 | A Stay adds Day trips nearest first (round-trip hours, then rating). Stays with the same night count collapse into one. | `generate.ts` `buildStays` |
+| A Day trip is one Day: the way out, the visit and the way back take at most a long Day (10.5 h). The generator stops with a message for a longer one. | `generate.ts` `buildStays` |
 | "How long?" never offers more than 4 Stays: the shortest, the longest, and the others most used by Route guides. | `generate.ts` `buildStays` |
 | A Stay Key names its last Day trip (`hub` for the Hub alone); a Way Key lists its Places (or `direct`). | `generate.ts` `wayKey`, `buildStays` |
