@@ -143,12 +143,12 @@ function addsNow(
 function wayKeys(region: Region, at: Position, seen: Set<string>, wanted: Set<string>): string[] {
 	const index = indexOf(region);
 	const atExit = at.hub === at.exit;
-	// The fewest Ways from the end of each Way to the exit Gate, with the Ways left after it.
+	// The fewest Ways from the end of each Way to the exit Gate, with the Ways left. One search is
+	// enough: the shortest chain from the end of a Way never comes back to take that Way again.
+	const left = toExit(region, at.exit, at.usedWays);
 	const lengths = new Map<string, number>();
 	for (const key of index.decision('way', at.hub)?.options ?? []) {
-		if (at.usedWays.has(key)) continue;
-		const left = toExit(region, at.exit, new Set([...at.usedWays, key]));
-		const length = left.get(index.ways.get(key)!.to);
+		const length = at.usedWays.has(key) ? undefined : left.get(index.ways.get(key)!.to);
 		if (length !== undefined) lengths.set(key, length);
 	}
 	const open = [...lengths.keys()];
@@ -184,54 +184,113 @@ export function accepted(region: Region, trip: Trip): string[] {
 
 /** States the search for later Places looks at, at most: past it, the list may miss a Place. */
 const LATER_CAP = 5000;
+/** Results of the search kept for each Region, at most. */
+const LATER_KEPT = 20000;
+const laterTables = new WeakMap<Region, Map<string, ReadonlySet<string>>>();
+/** The results of a search that stopped at `LATER_CAP`. */
+const cutShort = new WeakSet<ReadonlySet<string>>();
 
 /**
  * The Places a route can still visit after this trip on its way to the exit Gate. It follows the
  * chains of Ways that the "Which way?" Decisions will offer, back through Hubs stayed in too, and
  * uses each Way once. On a chain, each Way adds its Places and its end Hub to the Places seen.
  */
-export function laterPlaces(region: Region, trip: Trip): Set<string> {
+export function laterPlaces(region: Region, trip: Trip): ReadonlySet<string> {
+	return later(region, trip);
+}
+
+/** Whether a route can still visit `place` after this trip. Also true when the search was cut short. */
+export function canStillSee(region: Region, trip: Trip, place: string): boolean {
+	const found = later(region, trip, [place]);
+	return found.has(place) || cutShort.has(found);
+}
+
+/** `laterPlaces`, or with `only`: which of these Places the route can still visit. It stops sooner. */
+function later(region: Region, trip: Trip, only?: string[]): ReadonlySet<string> {
 	const index = indexOf(region);
 	const state = stateOf(region, trip);
 	const start = seenPlaces(region, trip);
 	const wanted = new Set(mustSeesLeft(trip, start));
+	// Two trips at the same point of the Tree, with the same Places seen, have the same later Places.
+	const sorted = (list: Iterable<string>) => [...list].sort().join();
+	const key = [
+		state.hub,
+		state.exit,
+		state.stage,
+		sorted(state.usedWays),
+		sorted(state.stayedHubs),
+		sorted(start),
+		sorted(wanted),
+		sorted(trip.removed),
+		only ? sorted(only) : '*'
+	].join('|');
+	const table = laterTables.get(region) ?? new Map<string, ReadonlySet<string>>();
+	laterTables.set(region, table);
+	const known = table.get(key);
+	if (known) return known;
 	const found = new Set<string>();
+	const staysAt = (hub: string) =>
+		region.tree.stays.flatMap((stay) => (stay.hub === hub ? stay.places : []));
+	// No route finds more than this: the Places of each unused Way that the route can reach by unused
+	// Ways and whose end still reaches the exit Gate. The search stops when it has found them all.
+	const ahead = new Set([state.hub]);
+	for (const hub of ahead)
+		for (const way of region.tree.ways)
+			if (way.from === hub && !state.usedWays.has(way.key)) ahead.add(way.to);
+	const back = toExit(region, state.exit, state.usedWays);
+	const most = new Set(state.stage !== 'way' ? [state.hub, ...staysAt(state.hub)] : []);
+	for (const way of region.tree.ways)
+		if (!state.usedWays.has(way.key) && ahead.has(way.from) && back.has(way.to))
+			for (const place of [...index.visits(way), way.to, ...staysAt(way.to)]) most.add(place);
 	// A Hub reached before with fewer Ways used, and Stays when this visit has them, finds no more.
-	// The used Ways are also kept as a bit mask, so that "fewer Ways used" is one operation.
+	// The used Ways are also kept as a bit mask, so that "fewer Ways used" is one operation. The
+	// search goes level by level, so a route with fewer Ways used comes first.
 	const bitOf = new Map(region.tree.ways.map((way, at) => [way.key, 1n << BigInt(at)]));
 	const maskOf = (keys: Iterable<string>) =>
 		[...keys].reduce((mask, key) => mask | bitOf.get(key)!, 0n);
 	const seenAt = new Map<string, { withStays: boolean; mask: bigint }[]>();
+	type Step = { at: Position; withStays: boolean; mask: bigint; seen: Set<string> };
+	let level: Step[] = [
+		{ at: state, withStays: state.stage !== 'way', mask: maskOf(state.usedWays), seen: start }
+	];
 	let budget = LATER_CAP;
-	const walk = (at: Position, withStays: boolean, mask: bigint, seen: Set<string>) => {
-		const earlier = seenAt.get(at.hub) ?? [];
-		const covered = earlier.some((e) => (e.withStays || !withStays) && (e.mask & ~mask) === 0n);
-		if (covered || budget-- <= 0) return;
-		seenAt.set(at.hub, [...earlier, { withStays, mask }]);
-		if (withStays) {
-			found.add(at.hub);
-			for (const stay of region.tree.stays)
-				if (stay.hub === at.hub) stay.places.forEach((p) => found.add(p));
+	const goal = only ? only.filter((place) => most.has(place)) : [...most];
+	const all = () => goal.every((place) => found.has(place));
+	search: while (level.length > 0 && goal.length > 0) {
+		const next: Step[] = [];
+		for (const { at, withStays, mask, seen } of level) {
+			const earlier = seenAt.get(at.hub) ?? [];
+			seenAt.set(at.hub, earlier);
+			if (earlier.some((e) => (e.withStays || !withStays) && (e.mask & ~mask) === 0n)) continue;
+			if (budget-- <= 0) {
+				cutShort.add(found);
+				break search;
+			}
+			earlier.push({ withStays, mask });
+			if (withStays) for (const place of [at.hub, ...staysAt(at.hub)]) found.add(place);
+			for (const key of wayKeys(region, at, seen, wanted)) {
+				const way = index.ways.get(key)!;
+				const visits = index.visits(way);
+				visits.forEach((p) => found.add(p));
+				next.push({
+					at: {
+						hub: way.to,
+						exit: at.exit,
+						usedWays: new Set([...at.usedWays, key]),
+						stayedHubs: new Set([...at.stayedHubs, way.to])
+					},
+					withStays: true,
+					mask: mask | bitOf.get(key)!,
+					seen: new Set([...seen, ...visits, way.to])
+				});
+			}
+			if (all()) break search;
 		}
-		for (const key of wayKeys(region, at, seen, wanted)) {
-			const way = index.ways.get(key)!;
-			const visits = index.visits(way);
-			visits.forEach((p) => found.add(p));
-			walk(
-				{
-					hub: way.to,
-					exit: at.exit,
-					usedWays: new Set([...at.usedWays, key]),
-					stayedHubs: new Set([...at.stayedHubs, way.to])
-				},
-				true,
-				mask | bitOf.get(key)!,
-				new Set([...seen, ...visits, way.to])
-			);
-		}
-	};
-	walk(state, state.stage !== 'way', maskOf(state.usedWays), start);
+		level = next;
+	}
 	for (const place of trip.removed) found.delete(place);
+	if (table.size >= LATER_KEPT) table.clear();
+	table.set(key, found);
 	return found;
 }
 
@@ -243,7 +302,7 @@ function keepMustSees(region: Region, trip: Trip, keys: string[]): string[] {
 	const must = mustSeesLeft(trip, itineraryOf(region, trip).places);
 	if (must.length === 0) return keys;
 	const index = indexOf(region);
-	const now = laterPlaces(region, trip);
+	const now = later(region, trip, must);
 	const reachable = must.filter((place) => now.has(place));
 	if (reachable.length === 0) return keys;
 	const kept = keys.filter((key) => {
@@ -252,7 +311,7 @@ function keepMustSees(region: Region, trip: Trip, keys: string[]): string[] {
 		const stay = index.stays.get(key);
 		const way = index.ways.get(key);
 		const gained = new Set([
-			...laterPlaces(region, next),
+			...later(region, next, reachable),
 			...(stay ? [stay.hub, ...stay.places] : []),
 			...(way ? [...index.visits(way), way.to] : [])
 		]);

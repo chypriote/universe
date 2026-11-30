@@ -5,7 +5,7 @@ import { flagsOf } from './timing';
 import { LONG_DAY_HOURS } from './time';
 import { transferOrEstimate } from './transfers';
 import type { Region, Way } from './schema';
-import { FINISH, laterPlaces, offered, stageOf, stateOf, toExit } from './state';
+import { FINISH, canStillSee, laterPlaces, offered, stageOf, stateOf, toExit } from './state';
 import { indexOf } from './tree';
 import { mustSeesLeft, type Trip } from './trip';
 
@@ -124,6 +124,9 @@ export function completeTrip(region: Region, from: Trip, target?: string): Trip 
 			if (!target || itinerary.places.includes(target)) return trip;
 			continue;
 		}
+		// A route that can no longer reach the target does not go on.
+		if (target && !itinerary.places.includes(target) && !canStillSee(region, trip, target))
+			continue;
 		const at = [
 			stage,
 			state.hub,
@@ -188,7 +191,7 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 		const me = options.find((o) => o.key === key)!;
 		const others = options.filter((o) => o !== me);
 		const mine = new Set(me.gained);
-		const note = (place: string, canSee: Set<string>): Note => {
+		const note = (place: string, canSee: ReadonlySet<string>): Note => {
 			if (canSee.has(place)) return 'later';
 			if ([...canSee].some((p) => similar(region, place, p))) return 'similar-later';
 			if ([...seen, ...mine].some((p) => similar(region, place, p))) return 'seen';
