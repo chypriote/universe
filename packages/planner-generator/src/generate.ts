@@ -1,6 +1,7 @@
 import {
 	baseRating,
 	bestTransfer,
+	guideNights,
 	parseRegion,
 	parseResearch,
 	stayNights,
@@ -23,44 +24,42 @@ const wayKey = (from: string, to: string, places: string[]) =>
 export type Run = { city: string; nights: number; enRoute: string[]; trips: string[] };
 
 /**
- * A guide sleeps in the last City of a Day. Places before that City, on the day of arrival, are on
- * the way (on the first Day, Day trips); the others are Day trips from it. A Day with no City is a Day trip from the City of the
- * night before when the next Day with a City comes back to it; otherwise the guide sleeps at its
- * last Place, and its Places are on the way to that next City.
+ * The runs of a guide, from where it sleeps (`guideNights`). In a Day that ends in a City, the Places
+ * before that City are on the way to it (on the first Day, Day trips), and the others are Day trips
+ * from it. When the guide sleeps at a Place that is not a City, the Places after the City of the
+ * night before are on the way to the next City.
  */
 export function runsOf(research: Research, guide: Guide): Run[] {
 	const cities = new Set(research.places.filter((place) => place.city).map((place) => place.id));
-	const hasCity = (places: string[]) => places.some((id) => cities.has(id));
+	const nights = guideNights(research.places, guide);
 	const runs: Run[] = [];
 	let stops: string[] = [];
 	guide.days.forEach((day, index) => {
-		const inDay = day.places.filter((id) => cities.has(id));
+		const night = nights[index];
 		const previous = runs.at(-1);
-		const sleeps = inDay.at(-1) ?? previous?.city;
-		if (!sleeps)
-			throw new Error(
-				`Route guide "${guide.id}": day ${index + 1} has no City and no earlier night`
-			);
-		if (inDay.length === 0) {
-			const next = guide.days.slice(index + 1).find((later) => hasCity(later.places));
-			if (next && !next.places.includes(sleeps)) {
-				stops.push(...day.places);
-				return;
-			}
+		if (!cities.has(night)) {
+			if (!previous)
+				throw new Error(
+					`Route guide "${guide.id}": day ${index + 1} has no night in a City and no earlier night`
+				);
+			const at = day.places.lastIndexOf(previous.city);
+			previous.trips.push(...day.places.slice(0, Math.max(at, 0)));
+			stops.push(...day.places.slice(at + 1));
+			return;
 		}
-		const at = inDay.length > 0 ? day.places.lastIndexOf(sleeps) : -1;
+		const at = day.places.lastIndexOf(night);
 		const before = [...stops, ...day.places.slice(0, Math.max(at, 0))];
 		const after = day.places.slice(at + 1);
 		stops = [];
-		if (previous && previous.city === sleeps) {
+		if (previous && previous.city === night) {
 			previous.nights += 1;
 			previous.trips.push(...before, ...after);
 		} else {
 			// Nothing leads into a guide's first City, so the Places before it are Day trips from it.
 			runs.push(
 				previous
-					? { city: sleeps, nights: 1, enRoute: before, trips: after }
-					: { city: sleeps, nights: 1, enRoute: [], trips: [...before, ...after] }
+					? { city: night, nights: 1, enRoute: before, trips: after }
+					: { city: night, nights: 1, enRoute: [], trips: [...before, ...after] }
 			);
 		}
 	});

@@ -5476,13 +5476,12 @@
 				]
 			},
 			{
-				"key": "stay.turpan.kumtag",
+				"key": "stay.turpan.flaming",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
 				"nights": 1,
 				"places": [
-					"flaming",
-					"kumtag"
+					"flaming"
 				]
 			},
 			{
@@ -5535,16 +5534,6 @@
 				]
 			},
 			{
-				"key": "stay.tekes.nalati",
-				"textKey": "stay.tekes",
-				"hub": "tekes",
-				"nights": 2,
-				"places": [
-					"qiongkushitai",
-					"nalati"
-				]
-			},
-			{
 				"key": "stay.dushanzi.hub",
 				"textKey": "stay.dushanzi",
 				"hub": "dushanzi",
@@ -5552,13 +5541,12 @@
 				"places": []
 			},
 			{
-				"key": "stay.burqin.baihaba",
+				"key": "stay.burqin.wucaitan",
 				"textKey": "stay.burqin",
 				"hub": "burqin",
 				"nights": 1,
 				"places": [
-					"wucaitan",
-					"baihaba"
+					"wucaitan"
 				]
 			},
 			{
@@ -5771,10 +5759,11 @@
 				"places": []
 			},
 			{
-				"key": "way.turpan.hami.kumtag.dahaidao.hami-yardang",
+				"key": "way.turpan.hami.flaming.kumtag.dahaidao.hami-yardang",
 				"from": "turpan",
 				"to": "hami",
 				"places": [
+					"flaming",
 					"kumtag",
 					"dahaidao",
 					"hami-yardang"
@@ -6084,7 +6073,7 @@
 				"kind": "stay",
 				"hub": "turpan",
 				"options": [
-					"stay.turpan.kumtag"
+					"stay.turpan.flaming"
 				]
 			},
 			{
@@ -6093,7 +6082,7 @@
 				"hub": "turpan",
 				"options": [
 					"way.turpan.urumqi.direct",
-					"way.turpan.hami.kumtag.dahaidao.hami-yardang",
+					"way.turpan.hami.flaming.kumtag.dahaidao.hami-yardang",
 					"way.turpan.urumqi.kumtag",
 					"way.turpan.urumqi.xj-museum"
 				]
@@ -6140,8 +6129,7 @@
 				"kind": "stay",
 				"hub": "tekes",
 				"options": [
-					"stay.tekes.qiongkushitai",
-					"stay.tekes.nalati"
+					"stay.tekes.qiongkushitai"
 				]
 			},
 			{
@@ -6179,7 +6167,7 @@
 				"kind": "stay",
 				"hub": "burqin",
 				"options": [
-					"stay.burqin.baihaba"
+					"stay.burqin.wucaitan"
 				]
 			},
 			{

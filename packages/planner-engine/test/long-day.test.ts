@@ -4,11 +4,12 @@ import regionFile from './toy/region.json';
 
 const WAY = 'way.inland-town.peak-city.mountain-pass';
 
-/** The toy Region with another visit time at the mountain pass, and maybe a guide Day ending there. */
+/** The toy Region with another visit time at the mountain pass, and maybe a guide that sleeps there. */
 function toy(passHours: number, nightStop = false) {
 	const file = structuredClone(regionFile);
 	file.places.find((place) => place.id === 'mountain-pass')!.durationHours = passHours;
-	if (nightStop) file.guides[1].days.push({ places: ['mountain-pass'] });
+	// A Day that ends at the pass, before the Day that starts there.
+	if (nightStop) file.guides[1].days.splice(3, 0, { places: ['mountain-pass'] });
 	return parseRegion(file);
 }
 
@@ -34,7 +35,7 @@ describe('a long Day', () => {
 		expect(halfDays(0, ['stay.inland-town.salt-lake', WAY])).toBe(4);
 	});
 
-	it('ends at a Night stop, a Place where a Route guide Day ends', () => {
+	it('ends at a Night stop, a Place where a Route guide sleeps', () => {
 		// 7 h at the salt lake, 2 h to the pass: 9 h, then 4.5 h
 		expect(halfDays(0, ['stay.inland-town.salt-lake', WAY], true)).toBe(3);
 	});

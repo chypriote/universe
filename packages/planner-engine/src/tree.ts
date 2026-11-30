@@ -1,3 +1,4 @@
+import { guideNights } from './guides';
 import type { Decision, Place, Region, Stay, Way } from './schema';
 
 export type Index = {
@@ -9,7 +10,7 @@ export type Index = {
 	visits(way: Way): string[];
 	/** The Ways that end at a Hub. */
 	waysInto: Map<string, Way[]>;
-	/** Where a Visitor on a Way can sleep: the Hubs, and each Place where a Route guide Day ends. */
+	/** Where a Visitor on a Way can sleep: the Hubs, and each Place where a Route guide sleeps. */
 	nightStops: Set<string>;
 };
 
@@ -38,7 +39,7 @@ export function indexOf(region: Region): Index {
 		waysInto,
 		nightStops: new Set([
 			...region.tree.hubs,
-			...region.guides.flatMap((guide) => guide.days.map((day) => day.places.at(-1)!))
+			...region.guides.flatMap((guide) => guideNights(region.places, guide))
 		])
 	};
 	cache.set(region, index);

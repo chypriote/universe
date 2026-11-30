@@ -129,6 +129,7 @@ The generator in [packages/planner-generator](../planner-generator/README.md) bu
 
 | Rule | Where |
 |---|---|
+| A Route guide sleeps at the last Place of a Day when its next Day starts there. Otherwise it sleeps in the last City of the Day, and a Place after that City is a Day trip. A Day with no City is a Day trip from the City of the night before when the next Day with a City comes back to it; otherwise the guide sleeps at the Day's last Place. The generator and the Night stops of the engine use this one rule. | `guides.ts` `guideNights` |
 | A Hub is the start or end of a Route guide, a City where a Route guide sleeps two nights in a row, a City where Route guides split or join, a Capital or a Gate. | `generate.ts` `findHubs` |
 | A Gate is set by hand on the Place; it is never found automatically. | research `places.json` |
 | A Way goes from one Hub to the next Hub on a Route guide, or back to the same Hub. It carries the Places on the way and each Day trip as a detour. | `generate.ts` `buildTree`, `wayPlaces` |
