@@ -4168,139 +4168,6 @@
 			]
 		},
 		{
-			"id": "draft22",
-			"source": "draft",
-			"days": [
-				{
-					"places": [
-						"urumqi"
-					]
-				},
-				{
-					"places": [
-						"urumqi",
-						"hami"
-					]
-				},
-				{
-					"places": [
-						"hami-yardang"
-					]
-				},
-				{
-					"places": [
-						"yiwu"
-					]
-				},
-				{
-					"places": [
-						"hami",
-						"dahaidao",
-						"turpan"
-					]
-				},
-				{
-					"places": [
-						"flaming"
-					]
-				},
-				{
-					"places": [
-						"kumtag"
-					]
-				},
-				{
-					"places": [
-						"turpan",
-						"urumqi"
-					]
-				},
-				{
-					"places": [
-						"tianchi"
-					]
-				},
-				{
-					"places": [
-						"sayram"
-					]
-				},
-				{
-					"places": [
-						"ulungur"
-					]
-				},
-				{
-					"places": [
-						"urumqi",
-						"yining"
-					]
-				},
-				{
-					"places": [
-						"xiata"
-					]
-				},
-				{
-					"places": [
-						"guozigou"
-					]
-				},
-				{
-					"places": [
-						"yining",
-						"xiata",
-						"zhaosu"
-					]
-				},
-				{
-					"places": [
-						"kalajun",
-						"tekes"
-					]
-				},
-				{
-					"places": [
-						"nalati"
-					]
-				},
-				{
-					"places": [
-						"nalati",
-						"tangbula",
-						"dushanzi"
-					]
-				},
-				{
-					"places": [
-						"dushanzi",
-						"urho",
-						"burqin"
-					]
-				},
-				{
-					"places": [
-						"baihaba",
-						"kanas"
-					]
-				},
-				{
-					"places": [
-						"hemu",
-						"ahe",
-						"altay"
-					]
-				},
-				{
-					"places": [
-						"altay",
-						"ulungur",
-						"urumqi"
-					]
-				}
-			]
-		},
-		{
 			"id": "own22",
 			"source": "owner",
 			"days": [
@@ -5609,27 +5476,6 @@
 				]
 			},
 			{
-				"key": "stay.urumqi.ulungur",
-				"textKey": "stay.urumqi",
-				"hub": "urumqi",
-				"nights": 3,
-				"places": [
-					"tianchi",
-					"ulungur"
-				]
-			},
-			{
-				"key": "stay.urumqi.sayram",
-				"textKey": "stay.urumqi",
-				"hub": "urumqi",
-				"nights": 6,
-				"places": [
-					"tianchi",
-					"ulungur",
-					"sayram"
-				]
-			},
-			{
 				"key": "stay.turpan.kumtag",
 				"textKey": "stay.turpan",
 				"hub": "turpan",
@@ -5640,12 +5486,12 @@
 				]
 			},
 			{
-				"key": "stay.hami.hami-yardang",
+				"key": "stay.hami.yiwu",
 				"textKey": "stay.hami",
 				"hub": "hami",
 				"nights": 1,
 				"places": [
-					"hami-yardang"
+					"yiwu"
 				]
 			},
 			{
@@ -5654,20 +5500,18 @@
 				"hub": "hami",
 				"nights": 2,
 				"places": [
-					"hami-yardang",
 					"yiwu",
 					"barkol"
 				]
 			},
 			{
-				"key": "stay.yining.guozigou",
+				"key": "stay.yining.huocheng",
 				"textKey": "stay.yining",
 				"hub": "yining",
 				"nights": 1,
 				"places": [
 					"liuxing",
-					"huocheng",
-					"guozigou"
+					"huocheng"
 				]
 			},
 			{
@@ -5678,21 +5522,7 @@
 				"places": [
 					"liuxing",
 					"huocheng",
-					"guozigou",
 					"manjiang"
-				]
-			},
-			{
-				"key": "stay.yining.xiata",
-				"textKey": "stay.yining",
-				"hub": "yining",
-				"nights": 3,
-				"places": [
-					"liuxing",
-					"huocheng",
-					"guozigou",
-					"manjiang",
-					"xiata"
 				]
 			},
 			{
@@ -5912,12 +5742,6 @@
 				"places": []
 			},
 			{
-				"key": "way.urumqi.hami.direct",
-				"from": "urumqi",
-				"to": "hami",
-				"places": []
-			},
-			{
 				"key": "way.urumqi.turpan.direct",
 				"from": "urumqi",
 				"to": "turpan",
@@ -5970,14 +5794,6 @@
 				"to": "urumqi",
 				"places": [
 					"xj-museum"
-				]
-			},
-			{
-				"key": "way.hami.turpan.dahaidao",
-				"from": "hami",
-				"to": "turpan",
-				"places": [
-					"dahaidao"
 				]
 			},
 			{
@@ -6245,9 +6061,7 @@
 				"kind": "stay",
 				"hub": "urumqi",
 				"options": [
-					"stay.urumqi.tianchi",
-					"stay.urumqi.ulungur",
-					"stay.urumqi.sayram"
+					"stay.urumqi.tianchi"
 				]
 			},
 			{
@@ -6260,7 +6074,6 @@
 					"way.urumqi.burqin.tianchi.kelameili",
 					"way.urumqi.burqin.urho.karamay",
 					"way.urumqi.dushanzi.direct",
-					"way.urumqi.hami.direct",
 					"way.urumqi.turpan.direct",
 					"way.urumqi.yining.sayram",
 					"way.urumqi.yining.sayram.guozigou"
@@ -6290,7 +6103,7 @@
 				"kind": "stay",
 				"hub": "hami",
 				"options": [
-					"stay.hami.hami-yardang",
+					"stay.hami.yiwu",
 					"stay.hami.barkol"
 				]
 			},
@@ -6299,7 +6112,6 @@
 				"kind": "way",
 				"hub": "hami",
 				"options": [
-					"way.hami.turpan.dahaidao",
 					"way.hami.urumqi.direct"
 				]
 			},
@@ -6308,9 +6120,8 @@
 				"kind": "stay",
 				"hub": "yining",
 				"options": [
-					"stay.yining.guozigou",
-					"stay.yining.manjiang",
-					"stay.yining.xiata"
+					"stay.yining.huocheng",
+					"stay.yining.manjiang"
 				]
 			},
 			{
