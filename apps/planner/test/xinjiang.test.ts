@@ -67,21 +67,43 @@ describe('the Xinjiang Region', () => {
 		]);
 	});
 
+	it('puts a Place on the way when the guide sleeps there: the next Day starts at it', () => {
+		const runs = runsOf(
+			region,
+			region.guides.find((g) => g.id === 'north8')!
+		);
+		// Day 3 is Burqin then Baihaba, and Day 4 starts at Baihaba.
+		const burqin = runs.find((r) => r.city === 'burqin');
+		expect(burqin).toMatchObject({ nights: 1, trips: [] });
+		const next = runs[runs.indexOf(burqin!) + 1];
+		expect(next.city).toBe('altay');
+		expect([...new Set(next.enRoute)]).toEqual(['baihaba', 'kanas', 'hemu', 'ahe']);
+	});
+
+	it('keeps a Place as a Day trip when the next Day does not start at it', () => {
+		const runs = runsOf(
+			region,
+			region.guides.find((g) => g.id === 'own22')!
+		);
+		// Day 2 is Urumqi then Tianchi, and Day 3 starts at Urho.
+		expect(runs[0]).toMatchObject({ city: 'urumqi', trips: ['tianchi'] });
+	});
+
 	it.each([
-		['draft28', 23.5, 58],
-		['draft28', 23.5, 58],
-		['south8', 7, 23],
+		['draft28', 23, 64],
+		['draft28', 23, 64],
+		['south8', 7.5, 22],
 		['east8', 6, 10],
-		['ili8', 9, 22],
-		['north8', 6, 16],
-		['own22', 21, 48],
-		['silkroad12', 9.5, 14],
-		['aksu12', 10, 12],
+		['ili8', 8, 24],
+		['north8', 5.5, 15],
+		['own22', 19.5, 47],
+		['silkroad12', 9, 11],
+		['aksu12', 9, 9],
 		['duku4', 5.5, 19],
 		['ili5', 8, 24],
 		['yining2', 3, 9],
-		['museum6', 8, 16],
-		['altay4', 6.5, 9],
+		['museum6', 8, 15],
+		['altay4', 5.5, 9],
 		['pamir4', 5, 20]
 	])('walks the %s guide in %s Days with a Score of %s', (id, days, score) => {
 		const done = walkGuide(id);
@@ -176,7 +198,7 @@ describe('walking the Xinjiang Tree', () => {
 			gatesKey('urumqi', 'kashgar'),
 			'stay.urumqi.tianchi',
 			'way.urumqi.turpan.direct',
-			'stay.turpan.kumtag',
+			'stay.turpan.flaming',
 			'way.turpan.urumqi.direct'
 		]);
 		const decision = view(region, trip).decision;

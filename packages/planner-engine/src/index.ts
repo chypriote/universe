@@ -9,6 +9,7 @@ export type { BestPeriod, Flag } from './timing';
 export { LONG_DAY_COST, scoreOf } from './score';
 export type { Gain, Miss, Note, OptionView } from './options';
 export { FINISH, offered } from './state';
+export { guideNights } from './guides';
 export { bestTransfer, transferOrEstimate, type Leg } from './transfers';
 export {
 	BREAK_HOURS,

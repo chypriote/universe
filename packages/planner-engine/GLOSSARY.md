@@ -106,7 +106,7 @@ The unit of length the Visitor sees: 4 hours, two to a Day. An Itinerary shows i
 _Avoid_: Block, slot
 
 **Night stop**:
-A Place where a Route guide Day ends, so a Visitor can sleep there. The engine reads Night stops from the Route guides; there is no Night stop switch.
+A Place where a Route guide sleeps, so a Visitor can sleep there. The engine reads Night stops from the Route guides; there is no Night stop switch. Which Place that is for each guide Day is in [Tree](RULES.md#tree-built-by-the-generator).
 _Avoid_: Overnight, stopover
 
 **Day trip**:
