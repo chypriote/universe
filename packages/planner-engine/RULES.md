@@ -70,6 +70,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 |---|---|
 | A Day has 9.5 daytime hours (8:30 to 18:00 on a travel Day, 9:30 to 19:00 on another), of which 1.5 are kept for meals, check-ins and waits. The other 8 hold visits and Transfers: two Half days of 4 hours. | `time.ts` |
 | Visits and Transfers fill the Days in route order. An item can run on into the next Day. | `itinerary.ts` `dayLine` |
+| A Day lists its own hours of each Transfer: a Transfer that passes the end of a Day is cut there, and the next Day lists the rest as continued. A part under 3 minutes is not cut off. A Place is on the Day where its visit starts. | `itinerary.ts` `itineraryOf`, `DayPlan.transfers` |
 | A Day that arrives at a Hub or a Night stop on a Way within 10.5 hours runs on to that arrival, ends there and counts as one full Day. A Day trip back to the Stay's Hub counts too. A Day that passes 8 hours and arrives at neither runs on into the next Day. | `time.ts` `LONG_DAY_HOURS`, `itinerary.ts` |
 | The total is rounded up to a Half day once, at the end, and only when it passes a Half day by more than 0.5 hour. | `time.ts` `halfDaysOf` |
 | A Hub's own visit counts at most 1 hour, because it happens while arriving and going to Places. | `time.ts` `HUB_VISIT_MAX_HOURS` |
@@ -91,7 +92,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Rule | Where |
 |---|---|
 | Score = the Ratings of the Places visited, minus the Long travel cost. An Excluded Famous sight counts 0. Timing never changes it. | `score.ts` `scoreOf` |
-| A Day with more than a Half day of Transfers costs 3 (some Transfer is not by plane) or 2 (all by plane), minus 1 for each Place visited that Day. | `score.ts` `longTravelCost` |
+| A Day with more than a Half day of Transfers costs 3 (some Transfer is not by plane) or 2 (all by plane), minus 1 for each Place visited that Day. For this cost a Transfer counts whole, on the Day where it starts. | `score.ts` `longTravelCost` |
 | No cost when a Place visited that Day is rated 4, or two are rated 3. | `score.ts` `longTravelCost` |
 
 ## Timing

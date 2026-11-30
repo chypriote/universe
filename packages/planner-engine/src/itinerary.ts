@@ -15,9 +15,15 @@ export type Segment = {
 	items: Item[];
 };
 
+/** A Transfer in the list of a Day. `continued`: it goes on from the Day before. */
+export type DayTransfer = Leg & { continued?: true };
+
 export type DayPlan = {
 	number: number;
+	/** The visits and Transfers that start on this Day, each one whole. */
 	items: Item[];
+	/** The Transfers of this Day: one that passes the end of a Day is cut there. */
+	transfers: DayTransfer[];
 	places: string[];
 	/** Where the Visitor sleeps that night: the Hub during a Stay, the last Place reached on a Way. */
 	sleeps: string;
@@ -43,6 +49,8 @@ export type Itinerary = {
 export const daysOf = (halfDays: number) => halfDays / 2;
 
 const EPSILON = 1e-9;
+/** A part of a Transfer under 3 minutes shows as 0 h: it is not cut off. */
+const SHORTEST_PART_HOURS = 0.05;
 
 type Spot = Pick<Place, 'id' | 'lat' | 'lng' | 'durationHours'> & { evening?: boolean };
 
@@ -268,19 +276,46 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	const days: DayPlan[] = Array.from({ length: Math.ceil(halfDays / 2) }, (_, n) => ({
 		number: n + 1,
 		items: [],
+		transfers: [],
 		places: [],
 		sleeps: start,
 		date: trip.configuration.startDate ? addDays(trip.configuration.startDate, n) : undefined
 	}));
+	// Where Day `n` ends on the line. The line ends no Day after the start of its last item: the Days
+	// from there are plain ones, and the last Day holds what is left.
+	const endOf = (n: number) =>
+		n >= days.length - 1
+			? Infinity
+			: (line.ends[n] ?? (line.ends.at(-1) ?? 0) + (n - line.ends.length + 1) * DAY_HOURS);
 	const ends: { slot: number; at: string }[] = [];
 	let at = start;
 	items.forEach((item, i) => {
 		if (days.length === 0) return;
-		const day = days[Math.min(line.dayOf[i], days.length - 1)];
-		day.items.push(item);
-		if (item.kind === 'visit') day.places.push(item.place);
-		// A Day trip comes back to its Hub for the night; a Way may stop for it at a Place.
-		else at = owners[i].kind === 'stay' ? owners[i].hub : item.to;
+		let n = Math.min(line.dayOf[i], days.length - 1);
+		days[n].items.push(item);
+		if (item.kind === 'visit') days[n].places.push(item.place);
+		else {
+			// Each Day lists its own hours of a Transfer. A part too short to show stays with the rest.
+			const { from, to, mode } = item;
+			let slot = starts[i];
+			let left = item.hours;
+			let continued = false;
+			const list = (hours: number) =>
+				days[n].transfers.push({ from, to, mode, hours, ...(continued && { continued }) });
+			while (left - (endOf(n) - slot) >= SHORTEST_PART_HOURS) {
+				const room = endOf(n) - slot;
+				if (room >= SHORTEST_PART_HOURS) {
+					list(room);
+					left -= room;
+					continued = true;
+				}
+				slot = endOf(n);
+				n++;
+			}
+			list(left);
+			// A Day trip comes back to its Hub for the night; a Way may stop for it at a Place.
+			at = owners[i].kind === 'stay' ? owners[i].hub : to;
+		}
 		ends.push({ slot: starts[i] + lengths[i], at });
 	});
 	for (const day of days) {

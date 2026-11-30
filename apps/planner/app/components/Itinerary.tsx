@@ -15,9 +15,9 @@ import {
 	dayDate,
 	dayLabel,
 	daysByArea,
-	itemLine,
 	nameOf,
 	pick,
+	transferLine,
 	warningText,
 	type Lang
 } from '../lib/texts';
@@ -65,7 +65,7 @@ export function ItineraryView(props: {
 				.map((segment) => pick(region.texts[segment.textKey], lang))
 				.filter(Boolean)
 		: [];
-	const transfers = day ? day.items.filter((item) => item.kind === 'transfer') : [];
+	const transfers = day ? day.transfers : [];
 
 	return (
 		<>
@@ -114,9 +114,9 @@ export function ItineraryView(props: {
 										? day.places.map(name).join(', ')
 										: dayLabel(region, day, lang)}
 								</h3>
-								{transfers.map((item) => (
-									<p key={itemLine(region, item, lang)} className="muted">
-										{itemLine(region, item, lang)}
+								{transfers.map((transfer) => (
+									<p key={transferLine(region, transfer, lang)} className="muted">
+										{transferLine(region, transfer, lang)}
 									</p>
 								))}
 								{texts.map((text) => (
