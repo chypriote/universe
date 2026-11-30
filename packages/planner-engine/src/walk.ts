@@ -3,9 +3,8 @@ import { optionViews, type OptionView } from './options';
 import { scoreOf } from './score';
 import { bestPeriod, flagsOf, type BestPeriod, type Flag } from './timing';
 import type { FixKind } from './fixes';
-import { accepted, stageOf, stateOf } from './state';
+import { accepted, exitGates, stageOf, stateOf } from './state';
 import type { Region } from './schema';
-import { indexOf } from './tree';
 import { TRIP_FORMAT, TripError, gatesKey, mustSees, tripFileSchema, type Trip } from './trip';
 
 export type DecisionView =
@@ -76,12 +75,7 @@ export function view(region: Region, trip: Trip): View {
 	}
 	if (stage === 'gates') {
 		const { gates } = region.tree;
-		const exits = Object.fromEntries(
-			gates.map((arrival) => [
-				arrival,
-				gates.filter((exit) => indexOf(region).reach(arrival).has(exit))
-			])
-		);
+		const exits = Object.fromEntries(gates.map((arrival) => [arrival, exitGates(region, arrival)]));
 		return {
 			complete: false,
 			decision: { kind: 'gates', step, arrivals: gates, exits, previous },

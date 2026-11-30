@@ -5,8 +5,8 @@ export type Index = {
 	stays: Map<string, Stay>;
 	ways: Map<string, Way>;
 	decision(kind: 'stay' | 'way', hub: string): Decision | undefined;
-	/** The Hubs a route can reach from a Hub through the Ways, itself included. */
-	reach(hub: string): Set<string>;
+	/** The Ways that end at a Hub. */
+	waysInto: Map<string, Way[]>;
 };
 
 const cache = new WeakMap<Region, Index>();
@@ -15,7 +15,8 @@ export function indexOf(region: Region): Index {
 	const known = cache.get(region);
 	if (known) return known;
 	const places = new Map(region.places.map((place) => [place.id, place]));
-	const reaches = new Map<string, Set<string>>();
+	const waysInto = new Map<string, Way[]>();
+	for (const way of region.tree.ways) waysInto.set(way.to, [...(waysInto.get(way.to) ?? []), way]);
 	const index: Index = {
 		place(id) {
 			const place = places.get(id);
@@ -27,16 +28,7 @@ export function indexOf(region: Region): Index {
 		decision(kind, hub) {
 			return region.tree.decisions.find((d) => d.kind === kind && d.hub === hub);
 		},
-		reach(hub) {
-			const known = reaches.get(hub);
-			if (known) return known;
-			const found = new Set([hub]);
-			for (const next of found) {
-				for (const way of region.tree.ways) if (way.from === next) found.add(way.to);
-			}
-			reaches.set(hub, found);
-			return found;
-		}
+		waysInto
 	};
 	cache.set(region, index);
 	return index;

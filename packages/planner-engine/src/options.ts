@@ -5,7 +5,7 @@ import { flagsOf } from './timing';
 import { LONG_DAY_HOURS } from './time';
 import { transferOrEstimate } from './transfers';
 import type { Region, Way } from './schema';
-import { FINISH, laterPlaces, offered, stageOf, stateOf } from './state';
+import { FINISH, laterPlaces, offered, stageOf, stateOf, toExit } from './state';
 import { indexOf } from './tree';
 import { mustSeesLeft, type Trip } from './trip';
 
@@ -74,19 +74,7 @@ function halfDaysToExit(region: Region, exit: string): Map<string, number> {
 							(LONG_DAY_HOURS / 2),
 			0
 		);
-	const found = new Map([[exit, 0]]);
-	for (let grew = true; grew;) {
-		grew = false;
-		for (const way of region.tree.ways) {
-			const after = found.get(way.to);
-			if (after === undefined) continue;
-			const total = after + weight(way);
-			if (total < (found.get(way.from) ?? Infinity)) {
-				found.set(way.from, total);
-				grew = true;
-			}
-		}
-	}
+	const found = toExit(region, exit, undefined, weight);
 	byExit.set(exit, found);
 	return found;
 }

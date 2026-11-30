@@ -28,7 +28,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 
 | Decision | Rule | Where |
 |---|---|---|
-| Gates | Offers each pair (arrival, exit) where the exit Gate can be reached from the arrival Gate through the Ways. | `state.ts` `choices` |
+| Gates | Offers each pair (arrival, exit) where the exit Gate can be reached from the arrival Gate through the Ways. | `state.ts` `exitGates` |
 | Stay | Offers the Stays of the Hub. Coming back to a Hub gives its Stays again (see the rows below). | `state.ts` `openStays` |
 | Stay | Leaves out a longer Stay that adds no Place beyond a shorter one (its other Places seen or Removed). | `state.ts` `stayKeys` |
 | Stay | Back at a Hub already stayed in: offers the Stays with a Place not seen yet, and the shortest Stay with nothing new, to go on. With no new Place at all, the question is skipped. | `state.ts` `stayKeys` |
@@ -41,7 +41,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Any | A Place is new when the Itinerary did not visit it and the Visitor did not remove it. This holds for a Hub too. Stays and Ways use this one test. | `state.ts` `seenPlaces` |
 | Any | Coming back to a Hub gives its Stays again. | `state.ts` `stateOf` |
 | Gates | A Region with one Gate skips the choice and uses it for both arrival and exit. This is done in the app, not the engine. | `apps/planner/app/routes/plan.tsx` |
-| Gates | The exit Gate limits the Ways to those that can still reach it. | `state.ts` `canReach` |
+| Gates | The exit Gate limits the Ways to those that can still reach it. | `state.ts` `toExit` |
 | Any | Answers a Saved trip or Route guide may give also include the Stays not asked at a Hub already stayed in, so every Route guide stays a full path. | `state.ts` `accepted` |
 
 ## Must-see
