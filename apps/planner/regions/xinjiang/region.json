@@ -3767,6 +3767,13 @@
 			"mode": "plane",
 			"hours": 3,
 			"source": "not checked"
+		},
+		{
+			"from": "kashgar",
+			"to": "turpan",
+			"mode": "train",
+			"hours": 13,
+			"source": "not checked"
 		}
 	],
 	"guides": [
