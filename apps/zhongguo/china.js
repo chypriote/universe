@@ -16,12 +16,13 @@ const requestObject = {
   departure_id: 'CDG, ORY',
   type: '1',
   sort_by: '2',
-  max_duration: 1260,
   deep_search: true,
 };
 // SerpApi stops: "2" = one stop or fewer, "3" = two stops or fewer.
-// Few flights reach Lhasa and Urumqi with one stop.
-const TWO_STOP_AIRPORTS = new Set(['LXA', 'URC']);
+// Few flights reach Lhasa, Nyingchi and Urumqi with one stop, and they take longer than 21 hours.
+const TWO_STOP_AIRPORTS = new Set(['LXA', 'LZY', 'URC']);
+const MAX_DURATION = 1260; // minutes
+const MAX_DURATION_TWO_STOPS = 2160;
 const MAX_REQUESTS_PER_HOUR = 200;
 const HOUR_MS = 60 * 60 * 1000;
 const requestTimes = [];
@@ -84,6 +85,7 @@ async function run() {
         ...requestObject,
         arrival_id: window.airport,
         stops: TWO_STOP_AIRPORTS.has(window.airport) ? '3' : '2',
+        max_duration: TWO_STOP_AIRPORTS.has(window.airport) ? MAX_DURATION_TWO_STOPS : MAX_DURATION,
         outbound_date: window.outbound,
         return_date: window.return,
       });
