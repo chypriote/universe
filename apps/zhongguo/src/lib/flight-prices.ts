@@ -108,9 +108,7 @@ export function flightPrices(
       days: plan.seasons.length,
       fits: fitRuns(plan.seasons, first, last),
       windows: found.map(toWindow),
-      bars: priced
-        .sort((a, b) => a.outbound_date.localeCompare(b.outbound_date))
-        .map(toWindow),
+      bars: priced.sort((a, b) => a.outbound_date.localeCompare(b.outbound_date)).map(toWindow),
     };
     if (found.length === 0) {
       lane.note =
