@@ -1,4 +1,4 @@
-// What the Plan page shows: per plan, the start dates that fit it and its 3 cheapest Fare windows.
+// What the Plan page shows: per plan, the start dates that fit it, every priced Fare window, and the 3 cheapest.
 import {
   addDays,
   fareWindows,
@@ -38,6 +38,8 @@ export type PlanLane = {
   fits: { from: string; to: string }[];
   /** Its 3 cheapest Fare windows, cheapest first; none until searched. */
   windows: PricedWindow[];
+  /** Every priced Fare window, by outbound date: one bar each. */
+  bars: PricedWindow[];
   /** Why it has no window yet. */
   note?:
     | 'no Airport in its Cities'
@@ -81,29 +83,32 @@ export function flightPrices(
     const title = plan.title ?? plan.slug;
     if (plan.seasons.length === 0) continue;
     const windows = fareWindows([plan], today);
-    const found =
+    const priced =
       plan.search === false
         ? []
         : windows
             .map((window) => latest.get(windowKey(window)))
-            .filter((search): search is FlightSearch & { price: number } => search?.price != null)
-            .sort((a, b) => a.price - b.price || a.outbound_date.localeCompare(b.outbound_date))
-            .slice(0, SHOWN);
+            .filter((search): search is FlightSearch & { price: number } => search?.price != null);
+    const found = [...priced]
+      .sort((a, b) => a.price - b.price || a.outbound_date.localeCompare(b.outbound_date))
+      .slice(0, SHOWN);
+    const toWindow = (search: FlightSearch & { price: number }): PricedWindow => ({
+      airport: search.airport,
+      city: cities.get(search.airport) ?? search.airport,
+      outbound: search.outbound_date,
+      return: search.return_date,
+      price: search.price,
+      direct: search.stops === 'nostop',
+      searchedOn: search.searched_on,
+    });
     const lane: PlanLane = {
       slug: plan.slug,
       title,
       zh: plan.zh ?? '',
       days: plan.seasons.length,
       fits: fitRuns(plan.seasons, first, last),
-      windows: found.map((search) => ({
-        airport: search.airport,
-        city: cities.get(search.airport) ?? search.airport,
-        outbound: search.outbound_date,
-        return: search.return_date,
-        price: search.price,
-        direct: search.stops === 'nostop',
-        searchedOn: search.searched_on,
-      })),
+      windows: found.map(toWindow),
+      bars: priced.sort((a, b) => a.outbound_date.localeCompare(b.outbound_date)).map(toWindow),
     };
     if (found.length === 0) {
       lane.note =
