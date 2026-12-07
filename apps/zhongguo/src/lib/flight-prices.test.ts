@@ -89,6 +89,29 @@ describe('Plan page', () => {
     ]);
   });
 
+  it('keep every priced Fare window as a bar, by outbound date', () => {
+    const result = flightPrices(
+      [plan()],
+      [
+        search('2027-04-23', 650),
+        search('2027-04-02', 700),
+        search('2027-04-09', 500),
+        search('2027-04-16', 600),
+        search('2027-04-30', null),
+      ],
+      cities,
+      TODAY,
+    );
+
+    expect(result.plans[0].bars.map((bar) => bar.outbound)).toEqual([
+      '2027-04-02',
+      '2027-04-09',
+      '2027-04-16',
+      '2027-04-23',
+    ]);
+    expect(result.plans[0].windows).toHaveLength(3);
+  });
+
   it('order the plans by their cheapest window, plans with no price last by title', () => {
     const result = flightPrices(
       [

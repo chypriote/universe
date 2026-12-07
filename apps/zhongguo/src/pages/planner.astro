@@ -60,6 +60,26 @@ const day = (date: string, weekday = false) =>
   `${weekday ? `${WEEKDAYS[new Date(`${date}T12:00:00Z`).getUTCDay()]} ` : ''}${formatDayMonth(date)}`;
 const euros = (price: number) => formatEuros(price, { whole: true });
 
+// Bars are packed into sub-rows so none overlaps another, price label included.
+// Packed on a nominal 780 px lane; narrower screens scroll sideways.
+const NOMINAL = 780;
+const ROW = 26;
+const packed = new Map(
+  lanes.map((plan) => {
+    const ends: number[] = [];
+    const bars = plan.bars.map((window) => {
+      const left = (x(window.outbound) / 100) * NOMINAL;
+      const width = Math.max(((x(window.return) - x(window.outbound)) / 100) * NOMINAL, 44);
+      let row = ends.findIndex((endsAt) => endsAt <= left - 3);
+      if (row < 0) row = ends.push(0) - 1;
+      ends[row] = left + width;
+      return { window, row };
+    });
+    return [plan.slug, { bars, height: Math.max(ends.length, 1) * ROW + 14 }];
+  }),
+);
+const cheapest = new Map(lanes.map((plan) => [plan.slug, plan.windows[0]?.price]));
+
 const run = (fit: { from: string; to: string }) =>
   fit.from === fit.to ? day(fit.from) : `${day(fit.from)} – ${day(fit.to)}`;
 
@@ -89,9 +109,11 @@ const jsonLd = {
             <p class="eyebrow">{range}</p>
             <p class="text-xs text-muted-foreground">
               <span class="inline-block w-3 h-3 bg-gold/45 align-middle mr-1" /> Recommended dates ·{' '}
-              <span class="inline-block w-5 h-1.5 bg-primary align-middle mx-1" /> cheapest flights
+              <span class="inline-block w-5 h-1.5 bg-primary align-middle mx-1" /> every flight price
             </p>
           </div>
+          <div class="overflow-x-auto">
+          <div class="min-w-[50rem]">
           <div class="grid lg:grid-cols-[13rem_1fr]">
             <div class="hidden lg:block" />
             <div
@@ -133,7 +155,8 @@ const jsonLd = {
                 </span>
               </span>
               <span
-                class="relative block h-16 lg:h-auto opacity-60 group-aria-pressed:opacity-100 transition-opacity"
+                class="relative block opacity-60 group-aria-pressed:opacity-100 transition-opacity"
+                style={`min-height:${packed.get(plan.slug)!.height}px`}
                 aria-hidden="true"
               >
                 {plan.fits.map((fit) => (
@@ -143,23 +166,33 @@ const jsonLd = {
                     style={`left:${x(fit.from)}%;width:${x(fit.to) - x(fit.from) + 100 / ((end - start) / 864e5)}%`}
                   />
                 ))}
-                {plan.windows.map((window, rank) => (
+                {packed.get(plan.slug)!.bars.map(({ window, row }) => (
                   <span
                     class="absolute"
                     title={`${day(window.outbound, true)} – ${day(window.return)} · ${euros(window.price)}`}
-                    style={`left:${x(window.outbound)}%;width:${x(window.return) - x(window.outbound)}%;top:${30 + rank * 18}%`}
+                    style={`left:${x(window.outbound)}%;width:${x(window.return) - x(window.outbound)}%;top:${6 + row * ROW}px`}
                   >
-                    <span class={`block h-1.5 ${rank === 0 ? 'bg-primary' : 'bg-primary/45'}`} />
-                    {rank === 0 && (
-                      <span class="absolute left-full ml-1.5 -top-1.5 text-xs font-semibold tabular-nums whitespace-nowrap">
-                        {euros(window.price)}
-                      </span>
-                    )}
+                    <span
+                      class:list={[
+                        'block text-[11px] leading-[13px] tabular-nums whitespace-nowrap',
+                        window.price === cheapest.get(plan.slug) ? 'font-bold' : 'font-medium',
+                      ]}
+                    >
+                      {euros(window.price)}
+                    </span>
+                    <span
+                      class:list={[
+                        'mt-0.5 block h-[5px]',
+                        window.price === cheapest.get(plan.slug) ? 'bg-primary' : 'bg-primary/60',
+                      ]}
+                    />
                   </span>
                 ))}
               </span>
             </button>
           ))}
+          </div>
+          </div>
           <div class="mt-10 grid lg:grid-cols-[13rem_1fr] gap-x-6 gap-y-3" aria-live="polite">
             {lanes.map((plan, index) => {
               const urls = pictures.get(plan.slug) ?? [];

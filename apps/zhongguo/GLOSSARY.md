@@ -75,7 +75,7 @@ Every trip photo, grouped by Trip, at `/gallery`. Photos live in R2 (`docs/photo
 The admin tab at `/admin/gallery` where the Owner uploads Photos and sets what each one is (place, date, Photo time, title), and manages Activity pictures by Province. Not the public Gallery. Days and order are set in the Journal workspace.
 
 **Plan page**:
-The page at `/planner` (nav "Plan") that recommends when to leave for each visible Trip plan with Days: the start dates that fit it, and its 3 cheapest Fare windows once searched, built from the stored Flight searches.
+The page at `/planner` (nav "Plan") that recommends when to leave for each visible Trip plan with Days: the start dates that fit it, and every priced Fare window and its 3 cheapest once searched, built from the stored Flight searches.
 
 **Fits the plan**:
 A start date fits a Trip plan when at most 20% of its Days, counted from that date, fall outside the Season of their main City's Province.
