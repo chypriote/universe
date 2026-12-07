@@ -119,8 +119,8 @@ describe('Plan page', () => {
       TODAY,
     );
 
-    expect(result).toMatchObject({ first: '2027-03-27', last: '2027-11-10' });
-    expect(result.plans[0].fits).toEqual([{ from: '2027-03-31', to: '2027-04-27' }]);
+    expect(result).toMatchObject({ first: '2027-04-01', last: '2027-11-10' });
+    expect(result.plans[0].fits).toEqual([{ from: '2027-04-01', to: '2027-04-27' }]);
   });
 
   it('show the Season runs of a plan with no price and say why, and leave out a plan with no Days', () => {

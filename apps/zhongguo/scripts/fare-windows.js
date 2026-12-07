@@ -2,7 +2,7 @@
 // Plain JS: `npm run china` runs it with node, the Plan page and the tests import it.
 
 /** Start dates begin on this date, or two weeks from today when that is later. */
-export const FIRST_START = '2027-03-27';
+export const FIRST_START = '2027-04-01';
 const MONTHS_AHEAD = 10;
 const FRIDAY = 5;
 const EVERY_DAY = 0b1111111;

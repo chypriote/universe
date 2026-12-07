@@ -70,12 +70,12 @@ describe('Fare windows', () => {
     );
 
     expect(windows.slice(0, 2)).toEqual([
-      { slug: 'xian', airport: 'XIY', outbound: '2027-03-29', return: '2027-04-12' },
       { slug: 'xian', airport: 'XIY', outbound: '2027-04-01', return: '2027-04-15' },
+      { slug: 'xian', airport: 'XIY', outbound: '2027-04-05', return: '2027-04-19' },
     ]);
   });
 
-  it('begin two weeks from today once that is after 27 March 2027, and end 10 months from today', () => {
+  it('begin two weeks from today once that is after 1 April 2027, and end 10 months from today', () => {
     const windows = fareWindows(
       [
         {
