@@ -12,3 +12,6 @@ WITH RECURSIVE n (i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 14)
 INSERT INTO plan_days (plan_id, position, city_id, title, notes)
 SELECT plans.id, n.i, cities.id, cities.name, ''
 FROM n JOIN plans ON plans.slug = 'vietnam-ho-chi-minh' JOIN cities ON cities.name = 'Ho Chi Minh City';
+
+-- Japan Season: April to June, September to October.
+UPDATE provinces SET season = 824 WHERE name = 'Japan';
