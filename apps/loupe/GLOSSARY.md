@@ -52,17 +52,24 @@ The folder that receives a copy of every Kept Photo. The Originals stay where th
 
 ### Rating
 
+**Sorter**:
+The quick AI step the Owner starts for a Batch. It looks at each Group and makes up to two Suggestions in it. A Photo in no Group gets no Suggestion. The Sorter gives no Score.
+
+**Suggestion**:
+A Photo the Sorter marks as a likely Pick in its Group, with a one-line reason. A Suggestion is never a Decision: the Owner Picks or Keeps.
+_Avoid_: AI pick, recommendation
+
 **Critique**:
-The AI's opinion of one Photo: a Score and a short text on overall impact, composition and originality. It does not depend on the Decision. For a Group, the AI also suggests one Pick; the Owner decides.
+The AI's opinion of one Photo the Owner chooses: a title, a global Score, a Score for each criterion (overall impact, composition, originality) and two or three sentences on each criterion. It runs only when the Owner asks for it, on any Photo, whatever its Decision. A new Critique of the same Photo replaces the old one.
 
 **Score**:
-The number from 1 to 10 in a Critique.
+A number from 1 to 10 in a Critique. The global Score is the AI's overall view of the Photo, not the average of the criterion Scores. The Owner cannot change a Score and gives no rating of their own: their opinion is the Decision.
 
 ## Relationships
 
 - A Batch has many Photos; a Photo has one or two Originals.
 - A Photo has one Decision and at most one Critique.
-- A Group has two or more Photos and, once finished, one or more Picks.
+- A Group has two or more Photos, up to two Suggestions and, once finished, one or more Picks.
 - A Send adds Photos to one Day folder; Photos it adds start Undecided.
 
 ## Flagged ambiguities
