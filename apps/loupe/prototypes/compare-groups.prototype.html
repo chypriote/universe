@@ -46,6 +46,7 @@ kbd{font:600 13px/1 Archivo;border:1px solid var(--line);border-bottom-width:2px
 .cmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .cmp.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cmp .tile{width:auto}
+.hero .tile{width:100%}.hero svg{max-height:62vh;width:auto;max-width:100%}.hero{margin-bottom:10px}
 .num{position:absolute;top:6px;left:6px;font:800 18px/1 Archivo;background:var(--ink);color:var(--bg);padding:4px 8px}
 .ai{font-size:13px;color:var(--ink)}
 .ai.sug{color:var(--red);font-weight:700}
@@ -82,12 +83,13 @@ footer{max-width:1240px;margin:30px auto;padding:12px 16px;border-top:1px solid 
    <option value="time">Taken within N seconds of the previous shot</option>
    <option value="burst">Burst marker only (camera continuous mode, phone burst)</option>
    <option value="burstOrTime">Burst marker, or within N seconds</option>
-   <option value="similar">Looks similar, within 10 minutes (simulated)</option>
+   <option value="similar">pHash close to the previous shot (simulated)</option>
    <option value="none">No automatic Groups, only by hand</option>
   </select></label>
  <label>N seconds: <span id="gapv"></span><input id="gap" type="range" min="1" max="15" step="1"></label>
  <label>Shots on screen in a Group
   <select id="layout">
+   <option value="focus">Focused shot full width, Group strip below</option>
    <option value="all">All side by side</option>
    <option value="four">Up to 4, then page</option>
    <option value="duel">2 at a time (winner stays)</option>
@@ -113,7 +115,7 @@ footer{max-width:1240px;margin:30px auto;padding:12px 16px;border-top:1px solid 
 <div class="tabs" id="tabs" role="tablist"></div>
 <div id="tab"></div>
 </main>
-<footer class="note">Prototype only. Grouping by "looks similar" is faked with a hidden scene label; the real app would need image comparison. AI Scores are made up.</footer>
+<footer class="note">Prototype only. Grouping by pHash is faked with a hidden scene label; the real app computes a perceptual hash of each preview. AI Scores are made up.</footer>
 
 <script>
 {
@@ -123,7 +125,7 @@ const Loupe = (() => {
     time: (a, b, r) => b.t - a.t <= r.gap,
     burst: (a, b) => !!a.burst && a.burst === b.burst,
     burstOrTime: (a, b, r) => (!!a.burst && a.burst === b.burst) || b.t - a.t <= r.gap,
-    similar: (a, b) => a.scene === b.scene && b.t - a.t <= 600,
+    similar: (a, b) => a.scene === b.scene,
     none: () => false,
   };
   function groupPhotos(photos, rule) {
@@ -142,9 +144,9 @@ const Loupe = (() => {
   const aiPick = (st, g) => st.groups[g].reduce((m, id) => byId(st, id).ai > byId(st, m).ai ? id : m);
 
   function init(photos, opts = {}) {
-    const rule = { kind: opts.kind || 'time', gap: opts.gap || 5 };
+    const rule = { kind: opts.kind || 'similar', gap: opts.gap || 5 };
     return {
-      photos, rule, mode: opts.mode || 'rejectOthers', layout: opts.layout || 'all',
+      photos, rule, mode: opts.mode || 'several', layout: opts.layout || 'focus',
       groups: groupPhotos(photos, rule),
       decision: Object.fromEntries(photos.map(p => [p.id, 'Undecided'])),
       view: 'batch', cursor: 0, open: -1, focus: 0, page: 0, marked: [], duel: null,
@@ -191,6 +193,7 @@ const Loupe = (() => {
           st.focus = Math.max(0, Math.min(n - 1, st.focus + a.d));
           if (st.layout === 'four') st.page = Math.floor(st.focus / 4);
         } break;
+      case 'focusAt': st.focus = a.i; break;
       case 'select': st.cursor = ids.indexOf(a.id); break;
       case 'decide': {
         const id = a.id || ids[st.cursor];
@@ -318,10 +321,17 @@ function render() {
       h += `<div class="cmp two">${tile(byId(g[d.champ]), { num: '←', ai: 1, sug: g[d.champ] === sug })}${tile(byId(g[d.chall]), { num: '→', ai: 1, sug: g[d.chall] === sug })}</div><p class="note">Shot ${d.chall + 1} of ${g.length}. The loser is Rejected; the winner meets the next shot.</p>`;
       b = [['Left wins', { type: 'duel', side: 'L' }], ['Right wins', { type: 'duel', side: 'R' }], ['Leave Group', { type: 'close' }], ['Undo', { type: 'undo' }]];
       k = [['←', 'Left shot wins'], ['→', 'Right shot wins'], ['Esc', 'Leave the Group'], ['Z', 'Undo']];
-    } else {
+    } else if (st.layout === 'focus') {
+      h += `<div class="hero">${tile(byId(g[st.focus]), { ai: 1, sug: g[st.focus] === sug, marked: st.marked.includes(g[st.focus]) })}</div><div class="strip">` + g.map((id, j) => tile(byId(id), { num: j + 1, cur: j === st.focus, marked: st.marked.includes(id) })).join('') + '</div>';
+      h += `<p class="note">Green frame = marked as a keeper. ← → moves the large view through the Group.</p>`;
+    }
+    if (st.view === 'group' && st.layout !== 'duel') {
+      const g = st.groups[st.open], sug = Loupe.aiPick(st, st.open);
+      if (st.layout !== 'focus') {
       const from = st.layout === 'four' ? st.page * 4 : 0, to = st.layout === 'four' ? from + 4 : g.length;
       h += `<div class="cmp">` + g.slice(from, to).map((id, j) => tile(byId(id), { num: from + j + 1, cur: from + j === st.focus, ai: 1, sug: id === sug, marked: st.marked.includes(id) })).join('') + '</div>';
       if (st.layout === 'four' && g.length > 4) h += `<p class="note">Showing ${from + 1} to ${Math.min(to, g.length)} of ${g.length}. Arrow keys page on.</p>`;
+      }
       b = [[st.mode === 'several' ? 'Mark focused' : 'Pick focused', { type: 'pickFocus' }], ['Take the AI suggestion', { type: 'acceptAI' }]];
       if (st.mode === 'several') b.push(['Done: reject the rest', { type: 'finish' }]);
       b.push(['Leave Group', { type: 'close' }], ['Undo', { type: 'undo' }]);
@@ -341,6 +351,7 @@ function render() {
   document.querySelectorAll('#stage .tile').forEach(el => el.onclick = () => {
     const id = el.dataset.id;
     if (st.view === 'batch') dispatch({ type: 'select', id });
+    else if (st.layout === 'focus') { const g = st.groups[st.open]; if (el.closest('.hero')) dispatch({ type: 'pickFocus' }); else dispatch({ type: 'focusAt', i: g.indexOf(id) }); }
     else if (st.layout !== 'duel') { const g = st.groups[st.open]; dispatch({ type: 'pickAt', i: g.indexOf(id) }); }
   });
   renderTab();
@@ -368,14 +379,16 @@ $('layout').onchange = e => dispatch({ type: 'setLayout', layout: e.target.value
 $('mode').onchange = e => dispatch({ type: 'setMode', mode: e.target.value });
 
 /* ---------- Walkthroughs ---------- */
+const OLD = { kind: 'time', layout: 'all', mode: 'rejectOthers' };
 const TABS = [
-  { t: 'Camera burst', d: 'Six shots of a bird in continuous mode, 0.2 s apart. Rule: within 5 s. Open the Group and pick shot 3 by its number. Watch the other five turn Rejected and the next Group open by itself.', o: {}, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['Press 3', { type: 'pickAt', i: 2 }]] },
-  { t: 'Same scene, 2 min apart', d: 'The temple was shot three times, then twice more two minutes later. A time rule makes two Groups. "Looks similar" makes one Group of five. It also puts the dog burst and the two later dog shots in one Group. Which do you want?', o: {}, s: [['See the two temple Groups', { type: 'select', id: 'p07' }], ['Switch to "looks similar"', { type: 'setRule', kind: 'similar' }], ['Open the temple Group', { type: 'openGroupOf', id: 'p07' }], ['Press A (AI suggestion)', { type: 'acceptAI' }]] },
-  { t: 'Quick turn', d: 'A street, then 1.5 s later a bowl of noodles. The time rule puts them in one Group by mistake. Fix it by hand with S. Then try the burst rule: the street is fine, but the temple and the bracket lose their Groups.', o: {}, s: [['Select the noodles', { type: 'select', id: 'p13' }], ['Press S (take out)', { type: 'split' }], ['Switch to "burst marker only"', { type: 'setRule', kind: 'burst' }]] },
-  { t: 'Missed by the rule', d: 'Two phone shots of the dog, 8 s apart. With 5 s they are not grouped. Join them by hand with J.', o: {}, s: [['Select the first dog shot', { type: 'select', id: 'p21' }], ['Press J (join with next)', { type: 'join' }], ['Press Enter (open Group)', { type: 'openGroupOf' }]] },
-  { t: 'Keep two', d: 'A phone burst of the dog running. Two frames are good. With "mark keepers", mark two, then Enter rejects the rest.', o: { mode: 'several' }, s: [['Open the burst', { type: 'openGroupOf', id: 'p17' }], ['Press 2 (mark)', { type: 'pickAt', i: 1 }], ['Press 4 (mark)', { type: 'pickAt', i: 3 }], ['Press Enter (done)', { type: 'finish' }]] },
-  { t: 'Duel', d: 'Same bird burst, two shots at a time. The winner stays and meets the next shot; the loser is Rejected. Five choices for six shots.', o: { layout: 'duel' }, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['→ wins', { type: 'duel', side: 'R' }], ['→ wins', { type: 'duel', side: 'R' }], ['← wins', { type: 'duel', side: 'L' }], ['← wins', { type: 'duel', side: 'L' }], ['← wins', { type: 'duel', side: 'L' }]] },
-  { t: 'Pick without rejecting', d: 'With "others stay as they were", a Pick only keeps one shot. The rest stay Undecided, so they do not count as sorted.', o: { mode: 'keepOnly' }, s: [['Open the temple Group', { type: 'openGroupOf', id: 'p07' }], ['Press 2', { type: 'pickAt', i: 1 }]] },
+  { t: 'Your choice', d: 'Your answers: Groups by pHash, the focused shot full width on top with the Group below, and several keepers per Group. Open the bird burst, move with → , mark two with Space, then Enter keeps them and rejects the rest.', o: {}, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['→', { type: 'move', d: 1 }], ['→', { type: 'move', d: 1 }], ['Space (mark)', { type: 'pickFocus' }], ['→', { type: 'move', d: 1 }], ['Space (mark)', { type: 'pickFocus' }], ['Enter (done)', { type: 'finish' }]] },
+  { t: 'Camera burst', d: 'Six shots of a bird in continuous mode, 0.2 s apart. Rule: within 5 s. Open the Group and pick shot 3 by its number. Watch the other five turn Rejected and the next Group open by itself.', o: OLD, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['Press 3', { type: 'pickAt', i: 2 }]] },
+  { t: 'Same scene, 2 min apart', d: 'The temple was shot three times, then twice more two minutes later. A time rule makes two Groups. pHash makes one Group of five. It also puts the dog burst and the two later dog shots in one Group. Which do you want?', o: OLD, s: [['See the two temple Groups', { type: 'select', id: 'p07' }], ['Switch to pHash', { type: 'setRule', kind: 'similar' }], ['Open the temple Group', { type: 'openGroupOf', id: 'p07' }], ['Press A (AI suggestion)', { type: 'acceptAI' }]] },
+  { t: 'Quick turn', d: 'A street, then 1.5 s later a bowl of noodles. The time rule puts them in one Group by mistake. Fix it by hand with S. Then try the burst rule: the street is fine, but the temple and the bracket lose their Groups.', o: OLD, s: [['Select the noodles', { type: 'select', id: 'p13' }], ['Press S (take out)', { type: 'split' }], ['Switch to "burst marker only"', { type: 'setRule', kind: 'burst' }]] },
+  { t: 'Missed by the rule', d: 'Two phone shots of the dog, 8 s apart. With 5 s they are not grouped. Join them by hand with J.', o: OLD, s: [['Select the first dog shot', { type: 'select', id: 'p21' }], ['Press J (join with next)', { type: 'join' }], ['Press Enter (open Group)', { type: 'openGroupOf' }]] },
+  { t: 'Keep two', d: 'A phone burst of the dog running. Two frames are good. With "mark keepers", mark two, then Enter rejects the rest.', o: { ...OLD, mode: 'several' }, s: [['Open the burst', { type: 'openGroupOf', id: 'p17' }], ['Press 2 (mark)', { type: 'pickAt', i: 1 }], ['Press 4 (mark)', { type: 'pickAt', i: 3 }], ['Press Enter (done)', { type: 'finish' }]] },
+  { t: 'Duel', d: 'Same bird burst, two shots at a time. The winner stays and meets the next shot; the loser is Rejected. Five choices for six shots.', o: { ...OLD, layout: 'duel' }, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['→ wins', { type: 'duel', side: 'R' }], ['→ wins', { type: 'duel', side: 'R' }], ['← wins', { type: 'duel', side: 'L' }], ['← wins', { type: 'duel', side: 'L' }], ['← wins', { type: 'duel', side: 'L' }]] },
+  { t: 'Pick without rejecting', d: 'With "others stay as they were", a Pick only keeps one shot. The rest stay Undecided, so they do not count as sorted.', o: { ...OLD, mode: 'keepOnly' }, s: [['Open the temple Group', { type: 'openGroupOf', id: 'p07' }], ['Press 2', { type: 'pickAt', i: 1 }]] },
 ];
 let tabI = 0, stepI = 0;
 function startTab(i) { tabI = i; stepI = 0; hist = []; prevSt = null; st = fresh(TABS[i].o); render(); }
