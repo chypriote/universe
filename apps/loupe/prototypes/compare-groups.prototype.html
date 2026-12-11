@@ -72,7 +72,7 @@ footer{max-width:1240px;margin:30px auto;padding:12px 16px;border-top:1px solid 
 <body>
 <header>
 <h1>Comparing similar shots</h1>
-<p>Throwaway prototype for the Loupe ticket "Comparing similar shots side by side". It is not a design: only the behaviour counts. Sample Batch of 25 made-up shots; the pictures are placeholders.</p>
+<p>The large picture on top is the selected shot: move with ← →. Throwaway prototype for the Loupe ticket "Comparing similar shots side by side". It is not a design: only the behaviour counts. Sample Batch of 25 made-up shots; the pictures are placeholders.</p>
 <div class="ask"><p><b>What to tell me after you play with it:</b> (1) which grouping rule finds the right Groups, (2) how many shots you want on screen at once, (3) what a Pick does to the other shots, (4) whether you sometimes keep two shots of one Group, (5) whether the keys feel right.</p></div>
 </header>
 
@@ -304,7 +304,7 @@ function render() {
   const ids = Loupe.order(st);
   let h = '', b = '', k = [];
   if (st.view === 'batch') {
-    h += `<div class="stagehead"><span>Batch · ${ids.length} shots · ${st.groups.length} Groups</span><span class="note">Click a shot or use the arrow keys</span></div><div class="strip">`;
+    h += `<div class="stagehead"><span>Batch · ${ids.length} shots · ${st.groups.length} Groups</span><span class="note">Click a shot or use the arrow keys</span></div><div class="hero">${tile(byId(ids[st.cursor]), { ai: 1 })}</div><div class="strip">`;
     for (let i = 0; i < ids.length;) {
       const g = Loupe.groupOf(st, ids[i]);
       if (g >= 0) { h += `<div class="grp"><b>Group ${g + 1}</b>` + st.groups[g].map(id => tile(byId(id), { cur: ids.indexOf(id) === st.cursor })).join('') + '</div>'; i += st.groups[g].length; }
