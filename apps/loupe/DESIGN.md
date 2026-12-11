@@ -14,17 +14,17 @@ Proofing builds on the Universe layer ([packages/universe/DESIGN.md](../../packa
 
 Dark only. No light mode. Tokens go in the app's CSS `:root`; use the tokens, not raw values.
 
-| Token           | Value     | Role                                                                    |
-| --------------- | --------- | ----------------------------------------------------------------------- |
-| `--black`       | `#000000` | Page background; the area around the Photo                              |
-| `--rule`        | `#262626` | Rules between header, Photo, Critique panel, strip and key bar          |
-| `--rule-strong` | `#4a4a4a` | Button and field borders                                                |
-| `--text`        | `#d6d6d6` | Text, corner brackets                                                   |
-| `--text-soft`   | `#b0b0b0` | Critique sentences                                                      |
-| `--muted`       | `#8c8c8c` | Labels, file facts, frame numbers, key hints                            |
-| `--amber`       | `#f0a830` | Readouts: counts, Scores, Sorter line, KEEP tag, selected ring, focus   |
-| `--on-amber`    | `#000000` | Text on amber (primary button, KEEP tag)                                |
-| `--meter-off`   | `#2e2e2e` | Empty steps of the Score meter                                          |
+| Token           | Value     | Role                                                                  |
+| --------------- | --------- | --------------------------------------------------------------------- |
+| `--black`       | `#000000` | Page background; the area around the Photo                            |
+| `--rule`        | `#262626` | Rules between header, Photo, Critique panel, strip and key bar        |
+| `--rule-strong` | `#4a4a4a` | Button and field borders                                              |
+| `--text`        | `#d6d6d6` | Text, corner brackets                                                 |
+| `--text-soft`   | `#b0b0b0` | Critique sentences                                                    |
+| `--muted`       | `#8c8c8c` | Labels, file facts, frame numbers, key hints                          |
+| `--amber`       | `#f0a830` | Readouts: counts, Scores, Sorter line, KEEP tag, selected ring, focus |
+| `--on-amber`    | `#000000` | Text on amber (primary button, KEEP tag)                              |
+| `--meter-off`   | `#2e2e2e` | Empty steps of the Score meter                                        |
 
 The area around the Photo has no colour, so it does not change how the Photo looks. Amber is never a large area: at most a button, a tag or a 2px ring.
 
