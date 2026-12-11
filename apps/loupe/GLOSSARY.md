@@ -48,7 +48,11 @@ A Photo the Owner chooses in a Group. The Owner can Pick one or more Photos. Whe
 _Avoid_: Select, winner
 
 **Selection folder**:
-The folder that receives a copy of every Kept Photo. The Originals stay where they are.
+The one folder, set once by the Owner, that receives a copy of every Kept Photo of every Batch, with no subfolders. The copies are not Originals: Loupe writes into them and deletes them. When a file of the same name from another Photo is already there, Loupe adds the capture date (`-MMDD`) to the names of all files of the new Photo.
+
+**Copy keepers**:
+The Owner's action that makes the Selection folder match the Kept Photos of one Batch: it copies the new ones, updates the Stars and title of the copies, and deletes the copies of this Batch whose Photo is no longer Kept. The Owner can run it again at any time. Loupe copies nothing before it.
+_Avoid_: Export, sync
 
 ### Rating
 
@@ -65,12 +69,17 @@ The AI's opinion of one Photo the Owner chooses: a title, a global Score, a Scor
 **Score**:
 A number from 1 to 10 in a Critique. The global Score is the AI's overall view of the Photo, not the average of the criterion Scores. The Owner cannot change a Score and gives no rating of their own: their opinion is the Decision.
 
+**Stars**:
+The 1 to 5 rating Loupe gives a Photo for the Owner's photo editor: the global Score divided by 2, rounded up. Only a Photo with a Critique has Stars. A Rejected Photo has a reject mark in place of Stars.
+_Avoid_: Rating
+
 ## Relationships
 
 - A Batch has many Photos; a Photo has one or two Originals.
 - A Photo has one Decision and at most one Critique.
 - A Group has two or more Photos, up to two Suggestions and, once finished, one or more Picks.
 - A Send adds Photos to one Day folder; Photos it adds start Undecided.
+- A Kept Photo has at most one copy in the Selection folder, made by Copy keepers.
 
 ## Flagged ambiguities
 
