@@ -7,15 +7,27 @@ A local app that helps the Owner sort and rate the photos of one folder, for the
 ### Photos
 
 **Batch**:
-One folder the Owner opens in Loupe, up to about 150 files. Loupe works on one Batch at a time.
+One folder the Owner opens in Loupe, up to about 150 files. Loupe works on one Batch at a time. A Batch can hold camera and phone Photos together. A Send can add Photos to a Batch that is open.
 _Avoid_: Album, set, import
 
 **Photo**:
-One shot in a Batch. A RAW + JPEG pair of the same shot is one Photo with two files. A phone photo is the same kind of Photo. A Photo has one Decision and at most one Critique.
+One shot in a Batch. A RAW + JPEG pair of the same shot (NEF or DNG) is one Photo with two files. A phone photo is the same kind of Photo, in any format the phone saves (JPEG, HEIC, DNG). Videos and Live Photo clips are not Photos. A Photo has one Decision and at most one Critique.
 _Avoid_: Picture, image, file
 
 **Original**:
 A file of a Photo in the Batch folder. Loupe never moves, edits or deletes it.
+
+### Phone
+
+**Send**:
+The Owner sends photos from the phone gallery to Loupe over the home Wi-Fi. The files arrive unchanged in the Day folder of that day. A file already there with the same name and size is skipped.
+_Avoid_: Upload, import, sync
+
+**Day folder**:
+A folder named by the date of a Send (for example `2026-12-11`), in the root folder the Owner sets once. All Sends of one day go into it, so it is one Batch.
+
+**Paired phone**:
+The phone that holds Loupe's secret token. The Owner pairs it once; every Send uses the token. A new token unpairs the old phone.
 
 ### Sorting
 
@@ -50,8 +62,10 @@ The number from 1 to 10 in a Critique.
 - A Batch has many Photos; a Photo has one or two Originals.
 - A Photo has one Decision and at most one Critique.
 - A Group has two or more Photos and at most one Pick.
+- A Send adds Photos to one Day folder; Photos it adds start Undecided.
 
 ## Flagged ambiguities
 
 - Zhongguo also has "Photo": an uploaded picture shown on the site. It is a different thing from a Loupe Photo. Loupe has no link to Zhongguo.
 - "Owner" means Nico, as in the other apps.
+- Photos can also reach a folder by the phone's sync app or a cable copy. That is not a Send: Loupe only sees the folder.
