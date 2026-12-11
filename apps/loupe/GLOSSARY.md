@@ -41,10 +41,11 @@ Set a Photo to Kept.
 Set a Photo to Rejected. A Rejected Photo stays in the Batch and can still have a Critique.
 
 **Group**:
-Similar shots of one Batch, shown side by side for comparison. A Photo is in at most one Group.
+Similar shots of one Batch, compared one after the other. Loupe forms Groups from a perceptual hash (pHash): a Photo joins the Group of the shot before it (in capture time order) when their pHashes are close. The Owner can join a Photo to the next one or take it out of its Group by hand. A Photo is in at most one Group.
 
 **Pick**:
-The one Photo the Owner chooses in a Group. Picking it sets it to Kept and sets the other Photos of the Group to Rejected.
+A Photo the Owner chooses in a Group. The Owner can Pick one or more Photos. When the Owner finishes the Group, the Picks become Kept and the other Photos of the Group become Rejected.
+_Avoid_: Select, winner
 
 **Selection folder**:
 The folder that receives a copy of every Kept Photo. The Originals stay where they are.
@@ -52,7 +53,7 @@ The folder that receives a copy of every Kept Photo. The Originals stay where th
 ### Rating
 
 **Critique**:
-The AI's opinion of one Photo: a Score and a short text on overall impact, composition and originality. It does not depend on the Decision. For a Group, the AI also suggests a Pick; the Owner decides.
+The AI's opinion of one Photo: a Score and a short text on overall impact, composition and originality. It does not depend on the Decision. For a Group, the AI also suggests one Pick; the Owner decides.
 
 **Score**:
 The number from 1 to 10 in a Critique.
@@ -61,7 +62,7 @@ The number from 1 to 10 in a Critique.
 
 - A Batch has many Photos; a Photo has one or two Originals.
 - A Photo has one Decision and at most one Critique.
-- A Group has two or more Photos and at most one Pick.
+- A Group has two or more Photos and, once finished, one or more Picks.
 - A Send adds Photos to one Day folder; Photos it adds start Undecided.
 
 ## Flagged ambiguities
