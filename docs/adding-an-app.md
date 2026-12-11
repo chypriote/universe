@@ -2,7 +2,7 @@
 
 The steps to add a collection app (films, TV shows, books…) next to Jerseys and Vinyles. Do them in order: each one feeds the next.
 
-An app that is not a collection picks or brings its own design family instead of Showcase (`docs/adr/0001-design-families.md`): follow steps 1, 4 and 5, write its DESIGN.md on the structure in `packages/universe/DESIGN.md`, and use the Universe layer (`universe.css`, `@universe/universe/format`, the koala in its footer). Zhongguo is the example. `<app>` is the new app's folder and Worker name, lower case (`films`).
+An app that is not a collection picks or brings its own design family instead of Showcase (`docs/adr/0001-design-families.md`): follow steps 1, 4 and 5, write its DESIGN.md on the structure in `packages/universe/DESIGN.md`, and use the Universe layer (`universe.css`, `@universe/universe/format`, the koala in its footer). Zhongguo is the example. An app that runs only on the Owner's PC (Loupe) skips step 5 and the Worker parts of step 3. `<app>` is the new app's folder and Worker name, lower case (`films`).
 
 ## 1. Domain first: grill the idea into a glossary
 

@@ -20,7 +20,7 @@ A file of a Photo in the Batch folder. Loupe never moves, edits or deletes it.
 ### Phone
 
 **Send**:
-The Owner sends photos from the phone gallery to Loupe over the home Wi-Fi. The files arrive unchanged in the Day folder of that day. A file already there with the same name and size is skipped.
+The Owner sends photos from the phone gallery to Loupe, from anywhere the phone can reach the PC. The files arrive unchanged in the Day folder of that day. A file already there with the same name and size is skipped.
 _Avoid_: Upload, import, sync
 
 **Day folder**:

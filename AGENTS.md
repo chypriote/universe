@@ -1,6 +1,6 @@
 # Universe
 
-Nico's apps. The collection apps (Jerseys, Vinyles) share the Showcase design system; other apps, like Zhongguo, bring their own design family (`docs/adr/0001-design-families.md`). npm workspaces: `packages/*` and `apps/*`. Each app deploys as its own Cloudflare Worker.
+Nico's apps. The collection apps (Jerseys, Vinyles) share the Showcase design system; other apps, like Zhongguo, bring their own design family (`docs/adr/0001-design-families.md`). npm workspaces: `packages/*` and `apps/*`. Each app deploys as its own Cloudflare Worker, except Loupe, which runs only on the Owner's PC (`apps/loupe/docs/adr/0003-local-node-server-reached-through-tailscale.md`).
 
 ## Agent skills
 
