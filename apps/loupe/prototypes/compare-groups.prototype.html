@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loupe compare prototype</title>
+<meta name="claude:search" content="A throwaway click-through prototype for a photo sorting app. It shows a batch of sample shots, groups similar ones by a rule you choose, and lets you compare a group side by side and pick one with the keyboard. Plain white tool page with black type and one red accent, like a contact sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333);--red:#e4002b;--keep:light-dark(#0a7a3b,#4cc77f);--rej:light-dark(#888,#777);--card:light-dark(#f6f6f6,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header,main,section{max-width:1240px;margin:0 auto;padding:0 16px}
+header{border-top:6px solid var(--ink);padding-top:18px}
+h1{font:800 clamp(32px,5vw,48px)/1.05 Archivo;font-stretch:112%;margin:0 0 8px}
+h2{font:700 20px/1.2 Archivo;margin:28px 0 10px}
+p{max-width:70ch;margin:0 0 10px}
+.note{color:var(--mute);font-size:14px}
+.ask{border-left:4px solid var(--red);padding:6px 12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,button,input{font:inherit;font-size:16px;color:var(--ink)}
+select{min-height:44px;padding:6px 10px;border:1px solid var(--ink);background:var(--bg)}
+input[type=range]{width:160px;min-height:44px;accent-color:var(--red)}
+button{min-height:44px;padding:6px 14px;border:1px solid var(--ink);background:var(--bg);cursor:pointer}
+button:hover{background:var(--card)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.go{background:var(--ink);color:var(--bg)}
+kbd{font:600 13px/1 Archivo;border:1px solid var(--line);border-bottom-width:2px;padding:2px 6px;background:var(--card)}
+.stage{border:1px solid var(--ink);padding:14px;margin:8px 0;min-height:260px}
+.stagehead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-weight:700}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x proximity}
+.grp{display:flex;gap:6px;padding:6px;border:2px solid var(--ink);position:relative;padding-top:22px;flex:none}
+.grp>b{position:absolute;top:2px;left:8px;font-size:12px}
+.tile{flex:none;width:120px;cursor:pointer;scroll-snap-align:start;position:relative}
+.tile svg{display:block;width:100%;height:auto;border:3px solid transparent}
+.tile.cur svg{border-color:var(--red)}
+.tile .cap{font-size:12px;line-height:1.3;color:var(--mute)}
+.tile .cap b{color:var(--ink);font-weight:600}
+.tag:empty{display:none}
+.tag{position:absolute;top:6px;right:6px;font:700 12px/1 Archivo;padding:4px 6px;background:var(--bg);color:var(--ink)}
+.K .tag{background:var(--keep);color:#fff}
+.R svg{opacity:.35}.R .tag{background:var(--rej);color:#fff}
+.cmp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.cmp.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp .tile{width:auto}
+.num{position:absolute;top:6px;left:6px;font:800 18px/1 Archivo;background:var(--ink);color:var(--bg);padding:4px 8px}
+.ai{font-size:13px;color:var(--ink)}
+.ai.sug{color:var(--red);font-weight:700}
+.marked svg{border-color:var(--keep)!important}
+.cols{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.panel{border-top:3px solid var(--ink);padding-top:8px}
+.panel ul{margin:0;padding-left:18px}
+.panel li{margin:2px 0}
+.big{font:800 40px/1 Archivo}
+.counts{display:flex;gap:24px;flex-wrap:wrap}
+.counts div span{display:block;font-size:13px;color:var(--mute)}
+.changed{color:var(--red);font-weight:700}
+.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--ink)}
+.tabs button{border:0;border-bottom:4px solid transparent;flex:none}
+.tabs button[aria-selected=true]{border-bottom-color:var(--red);font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.steps button[disabled]{opacity:.4;cursor:default}
+.steps button.next{border-color:var(--red);border-width:2px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+footer{max-width:1240px;margin:30px auto;padding:12px 16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+<h1>Comparing similar shots</h1>
+<p>Throwaway prototype for the Loupe ticket "Comparing similar shots side by side". It is not a design: only the behaviour counts. Sample Batch of 25 made-up shots; the pictures are placeholders.</p>
+<div class="ask"><p><b>What to tell me after you play with it:</b> (1) which grouping rule finds the right Groups, (2) how many shots you want on screen at once, (3) what a Pick does to the other shots, (4) whether you sometimes keep two shots of one Group, (5) whether the keys feel right.</p></div>
+</header>
+
+<main>
+<div class="row">
+ <label>How Groups form
+  <select id="rule">
+   <option value="time">Taken within N seconds of the previous shot</option>
+   <option value="burst">Burst marker only (camera continuous mode, phone burst)</option>
+   <option value="burstOrTime">Burst marker, or within N seconds</option>
+   <option value="similar">Looks similar, within 10 minutes (simulated)</option>
+   <option value="none">No automatic Groups, only by hand</option>
+  </select></label>
+ <label>N seconds: <span id="gapv"></span><input id="gap" type="range" min="1" max="15" step="1"></label>
+ <label>Shots on screen in a Group
+  <select id="layout">
+   <option value="all">All side by side</option>
+   <option value="four">Up to 4, then page</option>
+   <option value="duel">2 at a time (winner stays)</option>
+  </select></label>
+ <label>What a Pick does
+  <select id="mode">
+   <option value="rejectOthers">Keeps it, rejects the others</option>
+   <option value="keepOnly">Keeps it, others stay as they were</option>
+   <option value="several">Mark one or more keepers, Enter rejects the rest</option>
+  </select></label>
+</div>
+
+<div class="stage" id="stage"></div>
+<div class="row" id="btns"></div>
+
+<div class="cols">
+ <div class="panel" id="state"></div>
+ <div class="panel" id="keys"></div>
+</div>
+
+<h2>Guided walkthroughs</h2>
+<p class="note">Each walkthrough starts from a fresh Batch. Press the buttons in order and watch the state change.</p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="tab"></div>
+</main>
+<footer class="note">Prototype only. Grouping by "looks similar" is faked with a hidden scene label; the real app would need image comparison. AI Scores are made up.</footer>
+
+<script>
+{
+/* ---------- Portable logic: no DOM below this line until "Page" ---------- */
+const Loupe = (() => {
+  const LINK = {
+    time: (a, b, r) => b.t - a.t <= r.gap,
+    burst: (a, b) => !!a.burst && a.burst === b.burst,
+    burstOrTime: (a, b, r) => (!!a.burst && a.burst === b.burst) || b.t - a.t <= r.gap,
+    similar: (a, b) => a.scene === b.scene && b.t - a.t <= 600,
+    none: () => false,
+  };
+  function groupPhotos(photos, rule) {
+    const s = [...photos].sort((a, b) => a.t - b.t), out = [];
+    let run = [s[0].id];
+    for (let i = 1; i < s.length; i++) {
+      if (LINK[rule.kind](s[i - 1], s[i], rule)) run.push(s[i].id);
+      else { if (run.length > 1) out.push(run); run = [s[i].id]; }
+    }
+    if (run.length > 1) out.push(run);
+    return out;
+  }
+  const order = st => [...st.photos].sort((a, b) => a.t - b.t).map(p => p.id);
+  const groupOf = (st, id) => st.groups.findIndex(g => g.includes(id));
+  const byId = (st, id) => st.photos.find(p => p.id === id);
+  const aiPick = (st, g) => st.groups[g].reduce((m, id) => byId(st, id).ai > byId(st, m).ai ? id : m);
+
+  function init(photos, opts = {}) {
+    const rule = { kind: opts.kind || 'time', gap: opts.gap || 5 };
+    return {
+      photos, rule, mode: opts.mode || 'rejectOthers', layout: opts.layout || 'all',
+      groups: groupPhotos(photos, rule),
+      decision: Object.fromEntries(photos.map(p => [p.id, 'Undecided'])),
+      view: 'batch', cursor: 0, open: -1, focus: 0, page: 0, marked: [], duel: null,
+      log: ['Batch opened: ' + photos.length + ' Photos, all Undecided.'],
+    };
+  }
+  function openGroup(st, g) {
+    st.view = 'group'; st.open = g; st.focus = 0; st.page = 0; st.marked = [];
+    st.duel = st.layout === 'duel' ? { champ: 0, chall: 1 } : null;
+    st.log.push('Opened Group ' + (g + 1) + ' (' + st.groups[g].length + ' shots).');
+  }
+  function afterGroup(st) {
+    const next = st.open + 1;
+    if (next < st.groups.length) openGroup(st, next);
+    else { st.view = 'batch'; st.open = -1; st.log.push('No more Groups: back to the Batch.'); }
+  }
+  function pick(st, id) {
+    const g = st.groups[st.open];
+    if (st.mode === 'several') {
+      st.marked = st.marked.includes(id) ? st.marked.filter(x => x !== id) : [...st.marked, id];
+      st.log.push((st.marked.includes(id) ? 'Marked ' : 'Unmarked ') + id + ' as a keeper.');
+      return;
+    }
+    st.decision[id] = 'Kept';
+    if (st.mode === 'rejectOthers') g.forEach(x => { if (x !== id) st.decision[x] = 'Rejected'; });
+    st.log.push('Picked ' + id + ': Kept' + (st.mode === 'rejectOthers' ? ', the other ' + (g.length - 1) + ' Rejected.' : ', the others unchanged.'));
+    afterGroup(st);
+  }
+
+  function reduce(prev, a) {
+    const st = structuredClone(prev);
+    const ids = order(st);
+    switch (a.type) {
+      case 'setRule':
+        st.rule = { kind: a.kind ?? st.rule.kind, gap: a.gap ?? st.rule.gap };
+        st.groups = groupPhotos(st.photos, st.rule); st.view = 'batch'; st.open = -1;
+        st.log.push('Groups rebuilt: ' + st.groups.length + ' Groups. Hand edits cleared.'); break;
+      case 'setMode': st.mode = a.mode; st.marked = []; st.log.push('Pick mode changed.'); break;
+      case 'setLayout': st.layout = a.layout; if (st.view === 'group') openGroup(st, st.open); break;
+      case 'move':
+        if (st.view === 'batch') st.cursor = Math.max(0, Math.min(ids.length - 1, st.cursor + a.d));
+        else {
+          const n = st.groups[st.open].length;
+          st.focus = Math.max(0, Math.min(n - 1, st.focus + a.d));
+          if (st.layout === 'four') st.page = Math.floor(st.focus / 4);
+        } break;
+      case 'select': st.cursor = ids.indexOf(a.id); break;
+      case 'decide': {
+        const id = a.id || ids[st.cursor];
+        st.decision[id] = a.value; st.log.push(id + ' set to ' + a.value + '.'); break;
+      }
+      case 'join': {
+        const id = a.id || ids[st.cursor], i = ids.indexOf(id);
+        if (i === ids.length - 1) { st.log.push('Nothing after ' + id + ' to join.'); break; }
+        const nx = ids[i + 1], ga = groupOf(st, id), gb = groupOf(st, nx);
+        if (ga >= 0 && ga === gb) { st.log.push(id + ' and ' + nx + ' are already together.'); break; }
+        const merged = [...(ga >= 0 ? st.groups[ga] : [id]), ...(gb >= 0 ? st.groups[gb] : [nx])];
+        st.groups = st.groups.filter((_, k) => k !== ga && k !== gb);
+        st.groups.push(merged);
+        st.groups.sort((x, y) => ids.indexOf(x[0]) - ids.indexOf(y[0]));
+        st.log.push('By hand: joined ' + id + ' with ' + nx + '.'); break;
+      }
+      case 'split': {
+        const id = a.id || ids[st.cursor], g = groupOf(st, id);
+        if (g < 0) { st.log.push(id + ' is not in a Group.'); break; }
+        st.groups[g] = st.groups[g].filter(x => x !== id);
+        if (st.groups[g].length < 2) { st.groups.splice(g, 1); st.log.push('By hand: took ' + id + ' out; its Group had 1 shot left, so it is gone.'); }
+        else st.log.push('By hand: took ' + id + ' out of Group ' + (g + 1) + '.');
+        break;
+      }
+      case 'openGroupOf': {
+        const g = groupOf(st, a.id || ids[st.cursor]);
+        if (g < 0) st.log.push('That shot is not in a Group.'); else openGroup(st, g);
+        break;
+      }
+      case 'pickAt': {
+        const g = st.groups[st.open]; if (a.i < g.length) pick(st, g[a.i]); break;
+      }
+      case 'pickFocus': pick(st, st.groups[st.open][st.focus]); break;
+      case 'acceptAI': pick(st, aiPick(st, st.open)); break;
+      case 'finish': {
+        const g = st.groups[st.open];
+        if (!st.marked.length) { st.log.push('No keeper marked: nothing changed.'); break; }
+        g.forEach(x => st.decision[x] = st.marked.includes(x) ? 'Kept' : 'Rejected');
+        st.log.push('Kept ' + st.marked.join(', ') + '; Rejected the other ' + (g.length - st.marked.length) + '.');
+        afterGroup(st); break;
+      }
+      case 'duel': {
+        const g = st.groups[st.open], d = st.duel;
+        const win = a.side === 'L' ? d.champ : d.chall, lose = a.side === 'L' ? d.chall : d.champ;
+        st.decision[g[lose]] = 'Rejected';
+        st.log.push('Duel: ' + g[win] + ' beats ' + g[lose] + ' (Rejected).');
+        const next = d.chall + 1;
+        if (next < g.length) st.duel = { champ: win, chall: next };
+        else { st.decision[g[win]] = 'Kept'; st.log.push(g[win] + ' wins the Group: Kept.'); afterGroup(st); }
+        break;
+      }
+      case 'close': st.view = 'batch'; st.open = -1; st.log.push('Left the Group; its shots keep their Decisions.'); break;
+    }
+    return st;
+  }
+  return { groupPhotos, init, reduce, order, groupOf, aiPick };
+})();
+
+/* ---------- Sample Batch ---------- */
+const P = [];
+const add = (n, src, t, scene, ai, extra = {}) => P.push({ id: 'p' + String(P.length + 1).padStart(2, '0'), name: n, src, t, scene, ai, dx: extra.dx || 0, light: extra.light || 1, burst: extra.burst || null, note: extra.note || '' });
+[0, .2, .4, .6, .8, 1].forEach((t, i) => add('DSC_' + (4101 + i), 'camera', t, 'bird', [6, 7, 8, 7, 6, 5][i], { dx: i * 9, burst: 'cam1', note: 'continuous' }));
+[60, 64, 69].forEach((t, i) => add('DSC_' + (4107 + i), 'camera', t, 'roof', [6, 7, 5][i], { dx: i * 6 - 6 }));
+[190, 193].forEach((t, i) => add('DSC_' + (4110 + i), 'camera', t, 'roof', [8, 6][i], { dx: i * 10 + 12 }));
+add('DSC_4112', 'camera', 300, 'street', 5);
+add('DSC_4113', 'camera', 301.5, 'bowl', 6);
+[400, 400.5, 401].forEach((t, i) => add('DSC_' + (4114 + i), 'camera', t, 'hills', [5, 7, 6][i], { light: [.6, 1, 1.4][i], note: 'bracket' }));
+[500, 500.4, 500.8, 501.2].forEach((t, i) => add('IMG_' + (2201 + i), 'phone', t, 'dog', [6, 8, 7, 7][i], { dx: i * 14, burst: 'ph1', note: 'burst' }));
+[600, 608].forEach((t, i) => add('IMG_' + (2205 + i), 'phone', t, 'dog', [6, 7][i], { dx: i * 20 }));
+add('DSC_4117', 'camera', 800, 'lake', 7);
+add('IMG_2207', 'phone', 950, 'face', 6);
+add('DSC_4118', 'camera', 1100, 'sun', 8);
+
+/* ---------- Page ---------- */
+const $ = id => document.getElementById(id);
+const clock = t => { const s = 14 * 3600 + 2 * 60 + t, h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60; return h + ':' + String(m).padStart(2, '0') + ':' + sec.toFixed(1).padStart(4, '0'); };
+const SC = {
+  bird: (d) => `<rect width="120" height="80" fill="#8ecae6"/><path d="M${30 + d} ${42 - d / 3} q8 -10 16 0 q8 -10 16 0" stroke="#1d3557" stroke-width="4" fill="none"/><rect y="68" width="120" height="12" fill="#5b8c5a"/>`,
+  roof: (d) => `<rect width="120" height="80" fill="#f1e3c8"/><rect x="${36 + d}" y="38" width="48" height="34" fill="#7a2e1f"/><polygon points="${26 + d},40 ${60 + d},18 ${94 + d},40" fill="#b23a2a"/>`,
+  street: () => `<rect width="120" height="80" fill="#9aa0a6"/><path d="M0 70 L60 30 L120 70" stroke="#eee" stroke-width="3" fill="none"/><rect x="10" y="10" width="20" height="40" fill="#6c7075"/><rect x="88" y="6" width="22" height="46" fill="#6c7075"/>`,
+  bowl: () => `<rect width="120" height="80" fill="#f4d9b0"/><ellipse cx="60" cy="46" rx="40" ry="22" fill="#fff"/><circle cx="60" cy="44" r="15" fill="#e76f51"/>`,
+  hills: () => `<rect width="120" height="80" fill="#cfe8ff"/><path d="M0 60 Q30 30 60 55 T120 45 V80 H0Z" fill="#4f7a3a"/>`,
+  dog: (d) => `<rect width="120" height="80" fill="#d8e8c8"/><ellipse cx="${30 + d}" cy="${50 - (d % 28) / 3}" rx="16" ry="9" fill="#6b4b2a"/><circle cx="${46 + d}" cy="${42 - (d % 28) / 3}" r="7" fill="#6b4b2a"/>`,
+  lake: () => `<rect width="120" height="80" fill="#bfe0f0"/><path d="M0 44 L30 22 L55 40 L80 18 L120 42 V48 H0Z" fill="#6a8caf"/><rect y="48" width="120" height="32" fill="#3d7ea6"/>`,
+  face: () => `<rect width="120" height="80" fill="#e7d3c1"/><circle cx="60" cy="34" r="16" fill="#c68e6a"/><path d="M30 80 Q60 44 90 80Z" fill="#344"/>`,
+  sun: () => `<rect width="120" height="80" fill="#f6a04d"/><circle cx="60" cy="52" r="18" fill="#ffd166"/><rect y="56" width="120" height="24" fill="#5a2e1e"/>`,
+};
+const svg = p => { const o = p.light === 1 ? '' : `<rect width="120" height="80" fill="${p.light < 1 ? '#000' : '#fff'}" opacity="${Math.abs(1 - p.light) * .7}"/>`; return `<svg viewBox="0 0 120 80" role="img" aria-label="${p.scene}">${SC[p.scene](p.dx)}${o}</svg>`; };
+const SHORT = { Undecided: '', Kept: 'Kept', Rejected: 'Rejected' };
+const CLS = { Undecided: '', Kept: 'K', Rejected: 'R' };
+
+let st, prevSt, hist = [];
+const fresh = (o) => Loupe.init(P, o);
+function dispatch(a) { if (a.type === 'undo') { if (hist.length) { prevSt = st; st = hist.pop(); st.log.push('Undo.'); } } else { hist.push(st); prevSt = st; st = Loupe.reduce(st, a); } render(); }
+
+function tile(p, opts = {}) {
+  const d = st.decision[p.id];
+  const changed = prevSt && prevSt.decision[p.id] !== d;
+  return `<div class="tile ${CLS[d]} ${opts.cur ? 'cur' : ''} ${opts.marked ? 'marked' : ''}" data-id="${p.id}">${opts.num ? `<span class="num">${opts.num}</span>` : ''}${svg(p)}<span class="tag">${SHORT[d]}</span>
+  <div class="cap"><b>${p.id}</b> ${p.name} · ${p.src}<br>${clock(p.t)}${p.note ? ' · ' + p.note : ''}${changed ? ' <span class="changed">changed</span>' : ''}${opts.ai ? `<div class="ai ${opts.sug ? 'sug' : ''}">AI Score ${p.ai}${opts.sug ? ' · AI suggests this' : ''}</div>` : ''}</div></div>`;
+}
+const byId = id => P.find(p => p.id === id);
+
+function render() {
+  $('rule').value = st.rule.kind; $('gap').value = st.rule.gap; $('gapv').textContent = st.rule.gap + ' s';
+  $('gap').disabled = !['time', 'burstOrTime'].includes(st.rule.kind);
+  $('layout').value = st.layout; $('mode').value = st.mode;
+  const ids = Loupe.order(st);
+  let h = '', b = '', k = [];
+  if (st.view === 'batch') {
+    h += `<div class="stagehead"><span>Batch · ${ids.length} shots · ${st.groups.length} Groups</span><span class="note">Click a shot or use the arrow keys</span></div><div class="strip">`;
+    for (let i = 0; i < ids.length;) {
+      const g = Loupe.groupOf(st, ids[i]);
+      if (g >= 0) { h += `<div class="grp"><b>Group ${g + 1}</b>` + st.groups[g].map(id => tile(byId(id), { cur: ids.indexOf(id) === st.cursor })).join('') + '</div>'; i += st.groups[g].length; }
+      else { h += tile(byId(ids[i]), { cur: i === st.cursor }); i++; }
+    }
+    h += '</div>';
+    b = [['Keep', { type: 'decide', value: 'Kept' }], ['Reject', { type: 'decide', value: 'Rejected' }], ['Undecided', { type: 'decide', value: 'Undecided' }], ['Join with next shot', { type: 'join' }], ['Take out of Group', { type: 'split' }], ['Open its Group', { type: 'openGroupOf' }], ['Undo', { type: 'undo' }]];
+    k = [['← →', 'Move between shots'], ['K', 'Keep'], ['X', 'Reject'], ['U', 'Back to Undecided'], ['J', 'Join this shot with the next one (makes or grows a Group)'], ['S', 'Take this shot out of its Group'], ['Enter', 'Open the Group of this shot'], ['Z', 'Undo']];
+  } else {
+    const g = st.groups[st.open], sug = Loupe.aiPick(st, st.open);
+    h += `<div class="stagehead"><span>Group ${st.open + 1} of ${st.groups.length} · ${g.length} shots</span><span class="note">${st.mode === 'several' ? 'Marked: ' + (st.marked.join(', ') || 'none') : ''}</span></div>`;
+    if (st.layout === 'duel') {
+      const d = st.duel;
+      h += `<div class="cmp two">${tile(byId(g[d.champ]), { num: '←', ai: 1, sug: g[d.champ] === sug })}${tile(byId(g[d.chall]), { num: '→', ai: 1, sug: g[d.chall] === sug })}</div><p class="note">Shot ${d.chall + 1} of ${g.length}. The loser is Rejected; the winner meets the next shot.</p>`;
+      b = [['Left wins', { type: 'duel', side: 'L' }], ['Right wins', { type: 'duel', side: 'R' }], ['Leave Group', { type: 'close' }], ['Undo', { type: 'undo' }]];
+      k = [['←', 'Left shot wins'], ['→', 'Right shot wins'], ['Esc', 'Leave the Group'], ['Z', 'Undo']];
+    } else {
+      const from = st.layout === 'four' ? st.page * 4 : 0, to = st.layout === 'four' ? from + 4 : g.length;
+      h += `<div class="cmp">` + g.slice(from, to).map((id, j) => tile(byId(id), { num: from + j + 1, cur: from + j === st.focus, ai: 1, sug: id === sug, marked: st.marked.includes(id) })).join('') + '</div>';
+      if (st.layout === 'four' && g.length > 4) h += `<p class="note">Showing ${from + 1} to ${Math.min(to, g.length)} of ${g.length}. Arrow keys page on.</p>`;
+      b = [[st.mode === 'several' ? 'Mark focused' : 'Pick focused', { type: 'pickFocus' }], ['Take the AI suggestion', { type: 'acceptAI' }]];
+      if (st.mode === 'several') b.push(['Done: reject the rest', { type: 'finish' }]);
+      b.push(['Leave Group', { type: 'close' }], ['Undo', { type: 'undo' }]);
+      k = [['← →', 'Move focus'], ['1 to 9', st.mode === 'several' ? 'Mark or unmark shot N' : 'Pick shot N'], ['Space', st.mode === 'several' ? 'Mark or unmark the focused shot' : 'Pick the focused shot'], ['A', 'Take the AI suggestion']];
+      if (st.mode === 'several') k.push(['Enter', 'Done: keep the marked, reject the rest']);
+      k.push(['Esc', 'Leave the Group, nothing changes'], ['Z', 'Undo']);
+    }
+  }
+  $('stage').innerHTML = h;
+  $('btns').innerHTML = b.map(([l], i) => `<button data-b="${i}">${l}</button>`).join('');
+  $('btns').onclick = e => { const x = e.target.closest('button'); if (x) dispatch(b[+x.dataset.b][1]); };
+  $('keys').innerHTML = '<h2 style="margin-top:0">Keys here</h2><div class="keys">' + k.map(([a, c]) => `<span>${a.split(' ').map(x => (x.length < 4 && x !== 'to') || x === 'Space' || x === 'Enter' ? `<kbd>${x}</kbd>` : x).join(' ')}</span><span>${c}</span>`).join('') + '</div>';
+  const n = v => Object.values(st.decision).filter(x => x === v).length;
+  $('state').innerHTML = `<h2 style="margin-top:0">State</h2><div class="counts"><div><span>Kept</span><b class="big">${n('Kept')}</b></div><div><span>Rejected</span><b class="big">${n('Rejected')}</b></div><div><span>Undecided</span><b class="big">${n('Undecided')}</b></div></div>
+  <p class="note" style="margin-top:10px">Groups: ${st.groups.map((g, i) => `<b>${i + 1}</b> ${g.join(' ')}`).join(' · ') || 'none'}</p>
+  <ul>${st.log.slice(-6).map((l, i, a) => `<li${i === a.length - 1 ? ' class="changed"' : ''}>${l}</li>`).join('')}</ul>`;
+  document.querySelectorAll('#stage .tile').forEach(el => el.onclick = () => {
+    const id = el.dataset.id;
+    if (st.view === 'batch') dispatch({ type: 'select', id });
+    else if (st.layout !== 'duel') { const g = st.groups[st.open]; dispatch({ type: 'pickAt', i: g.indexOf(id) }); }
+  });
+  renderTab();
+}
+
+document.addEventListener('keydown', e => {
+  if (['SELECT', 'INPUT'].includes(e.target.tagName) || e.metaKey || e.ctrlKey) return;
+  const k = e.key, ky = k.toLowerCase();
+  let a = null;
+  if (ky === 'z') a = { type: 'undo' };
+  else if (st.view === 'batch') {
+    a = { ArrowLeft: { type: 'move', d: -1 }, ArrowRight: { type: 'move', d: 1 }, Enter: { type: 'openGroupOf' } }[k]
+      || { k: { type: 'decide', value: 'Kept' }, x: { type: 'decide', value: 'Rejected' }, u: { type: 'decide', value: 'Undecided' }, j: { type: 'join' }, s: { type: 'split' } }[ky];
+  } else if (st.layout === 'duel') {
+    a = { ArrowLeft: { type: 'duel', side: 'L' }, ArrowRight: { type: 'duel', side: 'R' }, Escape: { type: 'close' } }[k];
+  } else {
+    if (/^[1-9]$/.test(k)) a = { type: 'pickAt', i: +k - 1 };
+    else a = { ArrowLeft: { type: 'move', d: -1 }, ArrowRight: { type: 'move', d: 1 }, ' ': { type: 'pickFocus' }, Escape: { type: 'close' }, Enter: st.mode === 'several' ? { type: 'finish' } : null }[k] || (ky === 'a' ? { type: 'acceptAI' } : null);
+  }
+  if (a) { e.preventDefault(); if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur(); dispatch(a); }
+});
+$('rule').onchange = e => dispatch({ type: 'setRule', kind: e.target.value });
+$('gap').oninput = e => dispatch({ type: 'setRule', gap: +e.target.value });
+$('layout').onchange = e => dispatch({ type: 'setLayout', layout: e.target.value });
+$('mode').onchange = e => dispatch({ type: 'setMode', mode: e.target.value });
+
+/* ---------- Walkthroughs ---------- */
+const TABS = [
+  { t: 'Camera burst', d: 'Six shots of a bird in continuous mode, 0.2 s apart. Rule: within 5 s. Open the Group and pick shot 3 by its number. Watch the other five turn Rejected and the next Group open by itself.', o: {}, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['Press 3', { type: 'pickAt', i: 2 }]] },
+  { t: 'Same scene, 2 min apart', d: 'The temple was shot three times, then twice more two minutes later. A time rule makes two Groups. "Looks similar" makes one Group of five. It also puts the dog burst and the two later dog shots in one Group. Which do you want?', o: {}, s: [['See the two temple Groups', { type: 'select', id: 'p07' }], ['Switch to "looks similar"', { type: 'setRule', kind: 'similar' }], ['Open the temple Group', { type: 'openGroupOf', id: 'p07' }], ['Press A (AI suggestion)', { type: 'acceptAI' }]] },
+  { t: 'Quick turn', d: 'A street, then 1.5 s later a bowl of noodles. The time rule puts them in one Group by mistake. Fix it by hand with S. Then try the burst rule: the street is fine, but the temple and the bracket lose their Groups.', o: {}, s: [['Select the noodles', { type: 'select', id: 'p13' }], ['Press S (take out)', { type: 'split' }], ['Switch to "burst marker only"', { type: 'setRule', kind: 'burst' }]] },
+  { t: 'Missed by the rule', d: 'Two phone shots of the dog, 8 s apart. With 5 s they are not grouped. Join them by hand with J.', o: {}, s: [['Select the first dog shot', { type: 'select', id: 'p21' }], ['Press J (join with next)', { type: 'join' }], ['Press Enter (open Group)', { type: 'openGroupOf' }]] },
+  { t: 'Keep two', d: 'A phone burst of the dog running. Two frames are good. With "mark keepers", mark two, then Enter rejects the rest.', o: { mode: 'several' }, s: [['Open the burst', { type: 'openGroupOf', id: 'p17' }], ['Press 2 (mark)', { type: 'pickAt', i: 1 }], ['Press 4 (mark)', { type: 'pickAt', i: 3 }], ['Press Enter (done)', { type: 'finish' }]] },
+  { t: 'Duel', d: 'Same bird burst, two shots at a time. The winner stays and meets the next shot; the loser is Rejected. Five choices for six shots.', o: { layout: 'duel' }, s: [['Open the bird Group', { type: 'openGroupOf', id: 'p01' }], ['→ wins', { type: 'duel', side: 'R' }], ['→ wins', { type: 'duel', side: 'R' }], ['← wins', { type: 'duel', side: 'L' }], ['← wins', { type: 'duel', side: 'L' }], ['← wins', { type: 'duel', side: 'L' }]] },
+  { t: 'Pick without rejecting', d: 'With "others stay as they were", a Pick only keeps one shot. The rest stay Undecided, so they do not count as sorted.', o: { mode: 'keepOnly' }, s: [['Open the temple Group', { type: 'openGroupOf', id: 'p07' }], ['Press 2', { type: 'pickAt', i: 1 }]] },
+];
+let tabI = 0, stepI = 0;
+function startTab(i) { tabI = i; stepI = 0; hist = []; prevSt = null; st = fresh(TABS[i].o); render(); }
+function renderTab() {
+  const T = TABS[tabI];
+  $('tabs').innerHTML = TABS.map((x, i) => `<button role="tab" aria-selected="${i === tabI}" data-t="${i}">${x.t}</button>`).join('');
+  $('tab').innerHTML = `<p style="margin-top:12px">${T.d}</p><div class="steps">${T.s.map(([l], i) => `<button data-s="${i}" ${i !== stepI ? 'disabled' : ''} class="${i === stepI ? 'next' : ''}">${i + 1}. ${l}</button>`).join('')}<button data-r="1">Restart</button></div>`;
+}
+$('tabs').onclick = e => { const x = e.target.closest('button'); if (x) startTab(+x.dataset.t); };
+$('tab').onclick = e => {
+  const x = e.target.closest('button'); if (!x) return;
+  if (x.dataset.r) return startTab(tabI);
+  const i = +x.dataset.s; if (i !== stepI) return;
+  stepI++; dispatch(TABS[tabI].s[i][1]);
+};
+
+st = fresh({}); render();
+}
+</script>
+</body>
+</html>
