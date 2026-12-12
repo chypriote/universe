@@ -15,6 +15,9 @@ export interface SidecarFields {
 	clear?: boolean;
 }
 
+/** The byte order mark the XMP packet header carries. */
+const BOM = '\u{FEFF}';
+
 const XMP_NS = 'http://ns.adobe.com/xap/1.0/';
 const DC_NS = 'http://purl.org/dc/elements/1.1/';
 
@@ -33,7 +36,7 @@ const titleBlock = (title: string) =>
 function newSidecar(fields: SidecarFields): string {
 	const rating = fields.rating === undefined ? '' : ` xmp:Rating="${fields.rating}"`;
 	const title = fields.title === undefined ? '' : `\n   ${titleBlock(fields.title)}`;
-	return `<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>
+	return `<?xpacket begin="${BOM}" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Loupe">
  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
   <rdf:Description rdf:about="" xmlns:xmp="${XMP_NS}" xmlns:dc="${DC_NS}"${rating}>${title}
@@ -92,7 +95,7 @@ export function applyFields(xml: string, fields: SidecarFields): string {
 
 /** Writes the sidecar at `path`, creating it when it does not exist. */
 export async function writeSidecar(path: string, fields: SidecarFields): Promise<void> {
-	let existing: string | null = null;
+	let existing: string | null;
 	try {
 		await stat(path);
 		existing = await readFile(path, 'utf8');
