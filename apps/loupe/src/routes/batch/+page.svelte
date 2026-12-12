@@ -1,51 +1,80 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import type { BatchView, PhotoView } from '$lib/types';
+	import { goto } from '$app/navigation';
+	import { imageUrl, loadBatch, setDecision, undoChange } from '$lib/client/api';
+	import type { BatchPhoto, BatchView } from '$lib/types';
 
 	let batch = $state<BatchView | null>(null);
 	let error = $state('');
 	let selected = $state(0);
+	let busy = $state(false);
 
 	const dir = $derived(page.url.searchParams.get('dir') ?? '');
-	const current = $derived<PhotoView | undefined>(batch?.photos[selected]);
+	const current = $derived<BatchPhoto | undefined>(batch?.photos[selected]);
+
+	function show(view: BatchView) {
+		batch = view;
+		error = '';
+		selected = Math.min(selected, Math.max(0, view.photos.length - 1));
+	}
+
+	function fail(reason: unknown) {
+		error = reason instanceof Error ? reason.message : String(reason);
+	}
 
 	$effect(() => {
 		const target = dir;
 		if (!target) return;
 		batch = null;
-		error = '';
 		selected = 0;
-		fetch(`/api/batch?dir=${encodeURIComponent(target)}`)
-			.then(async (response) => {
-				if (!response.ok) throw new Error((await response.json()).message);
-				batch = await response.json();
-			})
-			.catch((reason: Error) => (error = reason.message));
+		loadBatch(target).then(show).catch(fail);
 	});
-
-	function url(photo: PhotoView, size: 'preview' | 'thumb') {
-		return `/api/image?dir=${encodeURIComponent(dir)}&id=${encodeURIComponent(photo.id)}&size=${size}`;
-	}
 
 	function time(iso: string) {
 		return new Date(iso).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'medium' });
 	}
 
-	function onkeydown(event: KeyboardEvent) {
-		if (!batch) return;
-		if (event.key === 'ArrowRight') {
-			selected = Math.min(batch.photos.length - 1, selected + 1);
-		} else if (event.key === 'ArrowLeft') {
-			selected = Math.max(0, selected - 1);
-		} else if (event.key === 'Escape') {
-			goto(resolve('/'));
-			return;
-		} else {
-			return;
+	async function decide(decision: 'kept' | 'rejected' | null) {
+		if (!batch || !current || busy) return;
+		busy = true;
+		try {
+			show(await setDecision(batch.dir, current.id, decision));
+		} catch (reason) {
+			fail(reason);
+		} finally {
+			busy = false;
 		}
+	}
+
+	async function undo() {
+		if (!batch || busy) return;
+		busy = true;
+		try {
+			show(await undoChange(batch.dir));
+		} catch (reason) {
+			fail(reason);
+		} finally {
+			busy = false;
+		}
+	}
+
+	function onkeydown(event: KeyboardEvent) {
+		if (!batch || event.ctrlKey || event.metaKey || event.altKey) return;
+		const key = event.key.toLowerCase();
+		const handled: Record<string, () => void> = {
+			ArrowRight: () => (selected = Math.min(batch!.photos.length - 1, selected + 1)),
+			ArrowLeft: () => (selected = Math.max(0, selected - 1)),
+			k: () => decide('kept'),
+			x: () => decide('rejected'),
+			u: () => decide(null),
+			z: () => undo(),
+			Escape: () => goto(resolve('/'))
+		};
+		const action = handled[event.key] ?? handled[key];
+		if (!action) return;
 		event.preventDefault();
+		action();
 	}
 </script>
 
@@ -55,7 +84,11 @@
 	<a class="brand" href={resolve('/')}>[ LOUPE ]</a>
 	{#if batch}
 		<span class="name">{batch.name}</span>
-		<span class="readout">{batch.photos.length} photos</span>
+		<span class="counts readout">
+			<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
+			<span>X {String(batch.counts.rejected).padStart(3, '0')}</span>
+			<span>U {String(batch.counts.undecided).padStart(3, '0')} / {batch.counts.total}</span>
+		</span>
 	{/if}
 </header>
 
@@ -68,7 +101,7 @@
 {:else if current}
 	<section class="view">
 		<div class="frame">
-			<img src={url(current, 'preview')} alt={current.names.join(', ')} />
+			<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
 			<span class="corner tl"></span><span class="corner tr"></span>
 			<span class="corner bl"></span><span class="corner br"></span>
 		</div>
@@ -79,14 +112,16 @@
 		</p>
 		<ol class="strip">
 			{#each batch.photos as photo, index (photo.id)}
-				<li>
+				<li class:rejected={photo.decision === 'rejected'}>
 					<button
 						class="thumb"
 						class:selected={index === selected}
 						onclick={() => (selected = index)}
 						aria-label={photo.names.join(', ')}
 					>
-						<img src={url(photo, 'thumb')} alt="" loading="lazy" />
+						<img src={imageUrl(batch!.dir, photo.id, 'thumb')} alt="" loading="lazy" />
+						{#if photo.decision === 'kept'}<span class="tag keep">KEEP</span>{/if}
+						{#if photo.decision === 'rejected'}<span class="tag rej">REJ</span>{/if}
 					</button>
 					<span class="readout">{photo.frame}</span>
 				</li>
@@ -94,6 +129,10 @@
 		</ol>
 	</section>
 	<footer class="keys readout">
+		<span>[K] keep</span>
+		<span>[X] reject</span>
+		<span>[U] undecided</span>
+		<span>[Z] undo</span>
 		<span>[←→] move</span>
 		<span>[Esc] back</span>
 	</footer>
@@ -114,8 +153,10 @@
 		letter-spacing: 0.06em;
 		text-decoration: none;
 	}
-	.name {
-		color: var(--text);
+	.counts {
+		margin-left: auto;
+		display: flex;
+		gap: 16px;
 	}
 	.pad {
 		padding: 16px;
@@ -124,7 +165,7 @@
 		display: grid;
 		gap: 12px;
 		padding: 12px 16px;
-		height: calc(100vh - 48px - 48px - 130px);
+		height: calc(100vh - 48px - 40px - 130px);
 		min-height: 360px;
 		grid-template-rows: 1fr auto auto;
 	}
@@ -193,7 +234,11 @@
 		gap: 4px;
 		flex: 0 0 auto;
 	}
+	.strip li.rejected .thumb img {
+		opacity: 0.4;
+	}
 	.thumb {
+		position: relative;
 		width: 96px;
 		height: 64px;
 		padding: 0;
@@ -209,8 +254,29 @@
 		outline: 2px solid var(--amber);
 		outline-offset: 2px;
 	}
+	.tag {
+		position: absolute;
+		top: 4px;
+		left: 4px;
+		padding: 0 4px;
+		font-size: 10px;
+		letter-spacing: 0.06em;
+	}
+	.tag.keep {
+		background: var(--amber);
+		color: var(--on-amber);
+	}
+	.tag.rej {
+		top: 50%;
+		left: 4px;
+		right: 4px;
+		text-decoration: line-through;
+		color: var(--text);
+		background: var(--black);
+	}
 	.keys {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 24px;
 		padding: 8px 16px;
 		border-top: 1px solid var(--rule);

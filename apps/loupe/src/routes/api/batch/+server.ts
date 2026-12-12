@@ -1,8 +1,7 @@
 import { error, json } from '@sveltejs/kit';
-import { basename, isAbsolute } from 'node:path';
+import { isAbsolute } from 'node:path';
 import { stat } from 'node:fs/promises';
-import { scanBatch } from '$lib/server/photos';
-import type { BatchView } from '$lib/types';
+import { batchView } from '$lib/server/batch';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {
@@ -13,6 +12,5 @@ export const GET: RequestHandler = async ({ url }) => {
 	} catch {
 		error(400, 'That folder does not exist.');
 	}
-	const view: BatchView = { dir, name: basename(dir), photos: await scanBatch(dir) };
-	return json(view);
+	return json(await batchView(dir));
 };

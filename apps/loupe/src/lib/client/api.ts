@@ -1,0 +1,30 @@
+import type { BatchView, Decision } from '$lib/types';
+
+/** Calls the local server. A failed call throws with the server's message. */
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+	const response = await fetch(path, init);
+	if (!response.ok) {
+		const body = (await response.json().catch(() => ({}))) as { message?: string };
+		throw new Error(body.message ?? `Request failed (${response.status}).`);
+	}
+	return (await response.json()) as T;
+}
+
+const post = (path: string, body: unknown) =>
+	call<BatchView>(path, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify(body)
+	});
+
+export const loadBatch = (dir: string) =>
+	call<BatchView>(`/api/batch?dir=${encodeURIComponent(dir)}`);
+
+export const setDecision = (dir: string, id: string, decision: Decision | null) =>
+	post('/api/decision', { dir, id, decision });
+
+export const undoChange = (dir: string) => post('/api/undo', { dir });
+
+export function imageUrl(dir: string, id: string, size: 'preview' | 'thumb'): string {
+	return `/api/image?dir=${encodeURIComponent(dir)}&id=${encodeURIComponent(id)}&size=${size}`;
+}
