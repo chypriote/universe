@@ -1,10 +1,12 @@
 import { join } from 'node:path';
 import critiquePrompt from '../../../prompts/critique.md?raw';
 import { runClaude } from './claude';
+export { starsFor } from './stars';
 import { imageFor } from './images';
 import { cacheDir } from './paths';
 import { listPhotoFiles } from './photos';
-import { readState, writeState, type Critique } from './state';
+import { readState, type Critique } from './state';
+import { saveState } from './sidecars';
 
 const score = { type: 'integer', minimum: 1, maximum: 10 } as const;
 const criterion = {
@@ -26,11 +28,6 @@ export const CRITIQUE_SCHEMA = {
 	required: ['title', 'score', 'impact', 'composition', 'originality'],
 	additionalProperties: false
 } as const;
-
-/** Stars: the global Score divided by 2, rounded up (1 to 5). */
-export function starsFor(globalScore: number): number {
-	return Math.ceil(globalScore / 2);
-}
 
 /**
  * The Critique of one Photo: Claude reads its preview with the Sonnet model. A new Critique
@@ -60,5 +57,5 @@ export async function critiquePhoto(dir: string, id: string): Promise<void> {
 		originality: output.originality,
 		createdAt: new Date().toISOString()
 	};
-	await writeState(dir, { ...state, critiques: { ...state.critiques, [id]: critique } });
+	await saveState(dir, state, { ...state, critiques: { ...state.critiques, [id]: critique } });
 }

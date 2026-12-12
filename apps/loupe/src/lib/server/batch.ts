@@ -1,6 +1,7 @@
 import { basename, join } from 'node:path';
 import { scanBatch, type PhotoView } from './photos';
-import { readState, writeState, type BatchState, type Decision } from './state';
+import { readState, type BatchState, type Decision } from './state';
+import { saveState } from './sidecars';
 import { remember, recall } from './history';
 import { imageFor } from './images';
 import { cacheDir } from './paths';
@@ -80,7 +81,7 @@ export async function batchView(dir: string): Promise<BatchView> {
 async function change(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
 	const state = await readState(dir);
 	remember(dir, JSON.stringify({ decisions: state.decisions, links: state.links }));
-	await writeState(dir, update(state));
+	await saveState(dir, state, update(state));
 }
 
 /** Sets (or clears, with `null`) the Decision of one Photo. The change can be undone. */
@@ -113,7 +114,7 @@ export async function undo(dir: string): Promise<boolean> {
 	const saved = JSON.parse(snapshot) as Pick<BatchState, 'decisions' | 'links'>;
 	const state = await readState(dir);
 	// Only Decisions and hand links are undone; Critiques and Suggestions stay as they are.
-	await writeState(dir, { ...state, decisions: saved.decisions, links: saved.links });
+	await saveState(dir, state, { ...state, decisions: saved.decisions, links: saved.links });
 	return true;
 }
 
