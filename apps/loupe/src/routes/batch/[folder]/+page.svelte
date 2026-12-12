@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { imageUrl, loadBatch, setDecision, undoChange } from '$lib/client/api';
+	import { decodeFolder } from '$lib/folder-id';
 	import type { BatchPhoto, BatchView } from '$lib/types';
 
 	let batch = $state<BatchView | null>(null);
@@ -10,7 +11,7 @@
 	let selected = $state(0);
 	let busy = $state(false);
 
-	const dir = $derived(page.url.searchParams.get('dir') ?? '');
+	const dir = $derived(decodeFolder(page.params.folder ?? ''));
 	const current = $derived<BatchPhoto | undefined>(batch?.photos[selected]);
 
 	function show(view: BatchView) {

@@ -2,6 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { isAbsolute } from 'node:path';
 import { stat } from 'node:fs/promises';
 import { batchView } from '$lib/server/batch';
+import { rememberBatch } from '$lib/server/settings';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {
@@ -12,5 +13,7 @@ export const GET: RequestHandler = async ({ url }) => {
 	} catch {
 		error(400, 'That folder does not exist.');
 	}
-	return json(await batchView(dir));
+	const view = await batchView(dir);
+	await rememberBatch(dir);
+	return json(view);
 };
