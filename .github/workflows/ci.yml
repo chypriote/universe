@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        workspace: [packages/universe, packages/showcase, packages/owner, packages/planner-engine, packages/planner-generator, apps/planner, apps/jerseys, apps/vinyles, apps/aviary, apps/zhongguo]
+        workspace: [packages/universe, packages/showcase, packages/owner, packages/planner-engine, packages/planner-generator, apps/planner, apps/jerseys, apps/vinyles, apps/aviary, apps/zhongguo, apps/loupe]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
