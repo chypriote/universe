@@ -1,0 +1,79 @@
+/* Proofing (DESIGN.md): dark only. Tokens here; components use them, not raw values. */
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+:root {
+	--black: #000000;
+	--rule: #262626;
+	--rule-strong: #4a4a4a;
+	--text: #d6d6d6;
+	--text-soft: #b0b0b0;
+	--muted: #8c8c8c;
+	--amber: #f0a830;
+	--on-amber: #000000;
+	--meter-off: #2e2e2e;
+	--font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	background: var(--black);
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	border: 1px solid var(--rule-strong);
+	background: transparent;
+	border-radius: 0;
+	height: 32px;
+	padding: 0 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+button.primary {
+	background: var(--amber);
+	border-color: var(--amber);
+	color: var(--on-amber);
+}
+
+:focus-visible {
+	outline: 2px solid var(--amber);
+	outline-offset: 2px;
+}
+
+.readout {
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--muted);
+}
+
+.amber {
+	color: var(--amber);
+}
+
+.error {
+	color: var(--amber);
+}
