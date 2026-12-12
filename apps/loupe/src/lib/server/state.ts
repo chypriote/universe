@@ -1,5 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { Links } from './groups';
 
 export type Decision = 'kept' | 'rejected';
 
@@ -8,12 +9,14 @@ export interface BatchState {
 	version: 1;
 	/** a Photo id with no entry is Undecided */
 	decisions: Record<string, Decision>;
+	/** the Owner's hand joins and splits between neighbouring shots */
+	links: Links;
 }
 
 export const STATE_FILE = 'loupe.json';
 
 export function emptyState(): BatchState {
-	return { version: 1, decisions: {} };
+	return { version: 1, decisions: {}, links: {} };
 }
 
 export async function readState(dir: string): Promise<BatchState> {
@@ -26,7 +29,7 @@ export async function readState(dir: string): Promise<BatchState> {
 	}
 	const parsed = JSON.parse(raw) as BatchState;
 	if (parsed.version !== 1) throw new Error(`${STATE_FILE} has an unknown version.`);
-	return { version: 1, decisions: parsed.decisions ?? {} };
+	return { version: 1, decisions: parsed.decisions ?? {}, links: parsed.links ?? {} };
 }
 
 export async function writeState(dir: string, state: BatchState): Promise<void> {

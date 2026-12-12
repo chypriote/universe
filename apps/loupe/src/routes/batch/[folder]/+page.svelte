@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { imageUrl, loadBatch, setDecision, undoChange } from '#lib/client/api';
+	import { imageUrl, loadBatch, setDecision, setLink, undoChange } from '#lib/client/api';
 	import { decodeFolder } from '#lib/folder-id';
 	import type { BatchPhoto, BatchView } from '#lib/types';
 
@@ -60,6 +60,18 @@
 		}
 	}
 
+	async function link(action: 'join' | 'split') {
+		if (!batch || !current || busy) return;
+		busy = true;
+		try {
+			show(await setLink(batch.dir, current.id, action));
+		} catch (reason) {
+			fail(reason);
+		} finally {
+			busy = false;
+		}
+	}
+
 	function onkeydown(event: KeyboardEvent) {
 		if (!batch || event.ctrlKey || event.metaKey || event.altKey) return;
 		const key = event.key.toLowerCase();
@@ -69,6 +81,8 @@
 			k: () => decide('kept'),
 			x: () => decide('rejected'),
 			u: () => decide(null),
+			j: () => link('join'),
+			s: () => link('split'),
 			z: () => undo(),
 			Escape: () => goto(resolve('/'))
 		};
@@ -85,6 +99,7 @@
 	<a class="brand" href={resolve('/')}>[ LOUPE ]</a>
 	{#if batch}
 		<span class="name">{batch.name}</span>
+		<span class="readout">GRP {batch.groups}</span>
 		<span class="counts readout">
 			<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
 			<span>X {String(batch.counts.rejected).padStart(3, '0')}</span>
@@ -109,11 +124,17 @@
 		<p class="readout readline">
 			<span class="text">{current.names.join(' + ')}</span>
 			<span>{time(current.captureTime)}{current.captureFromExif ? '' : ' (file time)'}</span>
+			{#if current.group}
+				<span class="amber">
+					GRP {String(current.group.group).padStart(2, '0')} · {current.group.place}/{current.group
+						.size}
+				</span>
+			{/if}
 			<span class="amber">{selected + 1} / {batch.photos.length}</span>
 		</p>
 		<ol class="strip">
 			{#each batch.photos as photo, index (photo.id)}
-				<li class:rejected={photo.decision === 'rejected'}>
+				<li class:rejected={photo.decision === 'rejected'} class:grouped={photo.group !== null}>
 					<button
 						class="thumb"
 						class:selected={index === selected}
@@ -133,6 +154,8 @@
 		<span>[K] keep</span>
 		<span>[X] reject</span>
 		<span>[U] undecided</span>
+		<span>[J] join next</span>
+		<span>[S] split</span>
 		<span>[Z] undo</span>
 		<span>[←→] move</span>
 		<span>[Esc] back</span>
@@ -234,6 +257,9 @@
 		display: grid;
 		gap: 4px;
 		flex: 0 0 auto;
+	}
+	.strip li.grouped {
+		border-bottom: 2px solid var(--muted);
 	}
 	.strip li.rejected .thumb img {
 		opacity: 0.4;

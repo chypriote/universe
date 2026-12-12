@@ -28,3 +28,6 @@ export const undoChange = (dir: string) => post('/api/undo', { dir });
 export function imageUrl(dir: string, id: string, size: 'preview' | 'thumb'): string {
 	return `/api/image?dir=${encodeURIComponent(dir)}&id=${encodeURIComponent(id)}&size=${size}`;
 }
+
+export const setLink = (dir: string, id: string, action: 'join' | 'split') =>
+	post('/api/link', { dir, id, action });

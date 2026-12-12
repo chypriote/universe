@@ -1,15 +1,50 @@
-import { basename } from 'node:path';
-import { scanBatch } from './photos';
+import { basename, join } from 'node:path';
+import { scanBatch, type PhotoView } from './photos';
 import { readState, writeState, type BatchState, type Decision } from './state';
 import { remember, recall } from './history';
-import type { BatchView } from '#lib/types';
+import { imageFor } from './images';
+import { cacheDir } from './paths';
+import { cachedPHash } from './phash';
+import { formGroups, linkChange, type GroupMembership } from './groups';
+import type { BatchPhoto, BatchView } from '#lib/types';
 
-/** The Batch as the screen shows it: Photos in capture order, each with its Decision. */
+/** pHash of every Photo, from its preview. Four at a time; cached after the first open. */
+async function hashes(dir: string, photos: PhotoView[]): Promise<Map<string, string>> {
+	const result = new Map<string, string>();
+	for (let start = 0; start < photos.length; start += 4) {
+		const chunk = photos.slice(start, start + 4);
+		const values = await Promise.all(
+			chunk.map(async (photo) => {
+				const kind = photo.sourceKind;
+				const preview = await imageFor(
+					{ path: join(dir, photo.source), kind },
+					'preview',
+					cacheDir()
+				);
+				return [photo.id, await cachedPHash(preview)] as const;
+			})
+		);
+		for (const [id, hash] of values) result.set(id, hash);
+	}
+	return result;
+}
+
+function inGroup(member: GroupMembership | undefined): GroupMembership | null {
+	return member && member.group !== null ? member : null;
+}
+
+/** The Batch as the screen shows it: Photos in capture order, each with its Decision and Group. */
 export async function batchView(dir: string): Promise<BatchView> {
 	const [photos, state] = await Promise.all([scanBatch(dir), readState(dir)]);
-	const decided = photos.map((photo) => ({
+	const hash = await hashes(dir, photos);
+	const membership = formGroups(
+		photos.map((photo) => ({ id: photo.id, hash: hash.get(photo.id) ?? '0'.repeat(16) })),
+		state.links
+	);
+	const decided: BatchPhoto[] = photos.map((photo) => ({
 		...photo,
-		decision: state.decisions[photo.id] ?? null
+		decision: state.decisions[photo.id] ?? null,
+		group: inGroup(membership.get(photo.id))
 	}));
 	const kept = decided.filter((p) => p.decision === 'kept').length;
 	const rejected = decided.filter((p) => p.decision === 'rejected').length;
@@ -17,8 +52,20 @@ export async function batchView(dir: string): Promise<BatchView> {
 		dir,
 		name: basename(dir),
 		photos: decided,
-		counts: { kept, rejected, undecided: decided.length - kept - rejected, total: decided.length }
+		counts: { kept, rejected, undecided: decided.length - kept - rejected, total: decided.length },
+		groups: new Set(
+			[...membership.values()]
+				.filter((m): m is GroupMembership & { group: number } => m.group !== null)
+				.map((m) => m.group)
+		).size
 	};
+}
+
+/** Applies one change to the state, keeping a snapshot for undo. */
+async function change(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
+	const state = await readState(dir);
+	remember(dir, JSON.stringify(state));
+	await writeState(dir, update(state));
 }
 
 /** Sets (or clears, with `null`) the Decision of one Photo. The change can be undone. */
@@ -27,12 +74,21 @@ export async function setDecision(
 	id: string,
 	decision: Decision | null
 ): Promise<void> {
-	const state = await readState(dir);
-	remember(dir, JSON.stringify(state));
-	const next: BatchState = { ...state, decisions: { ...state.decisions } };
-	if (decision) next.decisions[id] = decision;
-	else delete next.decisions[id];
-	await writeState(dir, next);
+	await change(dir, (state) => {
+		const decisions = { ...state.decisions };
+		if (decision) decisions[id] = decision;
+		else delete decisions[id];
+		return { ...state, decisions };
+	});
+}
+
+/** Joins a Photo with the next shot, or takes it out of its Group. The change can be undone. */
+export async function setLink(dir: string, id: string, action: 'join' | 'split'): Promise<void> {
+	const photos = await scanBatch(dir);
+	const hash = await hashes(dir, photos);
+	const ordered = photos.map((photo) => ({ id: photo.id, hash: hash.get(photo.id) ?? '' }));
+	const changes = linkChange(ordered, id, action);
+	await change(dir, (state) => ({ ...state, links: { ...state.links, ...changes } }));
 }
 
 /** Undoes the last change of this Batch. Returns false when there is nothing to undo. */

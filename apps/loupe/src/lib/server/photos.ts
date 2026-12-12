@@ -18,6 +18,8 @@ export interface PhotoFiles {
 
 export interface PhotoView {
 	id: string;
+	/** file name of the JPEG, RAW or HEIC the preview is made from */
+	source: string;
 	/** `F0046`: the last four digits of the file name */
 	frame: string;
 	names: string[];
@@ -144,6 +146,7 @@ export async function scanBatch(dir: string): Promise<PhotoView[]> {
 	);
 	return withTime.map(({ photo, time, fromExif }) => ({
 		id: photo.id,
+		source: photo.source,
 		frame: frameLabel(photo.id),
 		names: photo.names,
 		sourceKind: photo.sourceKind,
