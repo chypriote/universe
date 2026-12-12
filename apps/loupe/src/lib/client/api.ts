@@ -1,4 +1,4 @@
-import type { BatchView, Decision } from '$lib/types';
+import type { BatchView, Decision } from '#lib/types';
 
 /** Calls the local server. A failed call throws with the server's message. */
 async function call<T>(path: string, init?: RequestInit): Promise<T> {

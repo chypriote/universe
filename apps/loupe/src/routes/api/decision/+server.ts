@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import { isAbsolute } from 'node:path';
-import { batchView, setDecision } from '$lib/server/batch';
-import type { Decision } from '$lib/server/state';
+import { batchView, setDecision } from '#lib/server/batch';
+import type { Decision } from '#lib/server/state';
 import type { RequestHandler } from './$types';
 
 /** Body: `{ dir, id, decision }`; `decision` is `kept`, `rejected` or `null` (Undecided). */

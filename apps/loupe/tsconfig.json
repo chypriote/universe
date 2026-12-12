@@ -3,8 +3,7 @@
 	"compilerOptions": {
 		"strict": true,
 		"paths": {
-			"$lib": ["./src/lib"],
-			"$lib/*": ["./src/lib/*"]
+			"#lib/*": ["./src/lib/*"]
 		}
 	},
 	"include": ["src", "test", "vite.config.ts", "vitest.config.ts"]

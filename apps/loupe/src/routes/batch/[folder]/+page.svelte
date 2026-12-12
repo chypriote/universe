@@ -2,9 +2,9 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { imageUrl, loadBatch, setDecision, undoChange } from '$lib/client/api';
-	import { decodeFolder } from '$lib/folder-id';
-	import type { BatchPhoto, BatchView } from '$lib/types';
+	import { imageUrl, loadBatch, setDecision, undoChange } from '#lib/client/api';
+	import { decodeFolder } from '#lib/folder-id';
+	import type { BatchPhoto, BatchView } from '#lib/types';
 
 	let batch = $state<BatchView | null>(null);
 	let error = $state('');

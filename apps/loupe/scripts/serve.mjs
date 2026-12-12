@@ -1,4 +1,4 @@
-// Starts the built server on localhost. The launcher (scripts/launch.mjs) opens the window.
+// Starts the built server on localhost. scripts/launch.mjs starts it and opens the window.
 import { createServer } from 'node:http';
 import { handler } from '../build/handler.js';
 

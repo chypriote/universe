@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import { isAbsolute } from 'node:path';
-import { batchView, undo } from '$lib/server/batch';
+import { batchView, undo } from '#lib/server/batch';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {

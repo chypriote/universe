@@ -2,7 +2,7 @@ import { basename } from 'node:path';
 import { scanBatch } from './photos';
 import { readState, writeState, type BatchState, type Decision } from './state';
 import { remember, recall } from './history';
-import type { BatchView } from '$lib/types';
+import type { BatchView } from '#lib/types';
 
 /** The Batch as the screen shows it: Photos in capture order, each with its Decision. */
 export async function batchView(dir: string): Promise<BatchView> {

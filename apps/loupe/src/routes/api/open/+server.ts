@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import { basename, join } from 'node:path';
 import { stat } from 'node:fs/promises';
-import { listPhotoFiles } from '$lib/server/photos';
-import { readSettings, listDayFolders } from '$lib/server/settings';
-import { readState } from '$lib/server/state';
+import { listPhotoFiles } from '#lib/server/photos';
+import { readSettings, listDayFolders } from '#lib/server/settings';
+import { readState } from '#lib/server/state';
 import type { RequestHandler } from './$types';
 
 export interface RecentRow {

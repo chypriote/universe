@@ -1,5 +1,5 @@
 import { error, json } from '@sveltejs/kit';
-import { checkFolder, readSettings, writeSettings } from '$lib/server/settings';
+import { checkFolder, readSettings, writeSettings } from '#lib/server/settings';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

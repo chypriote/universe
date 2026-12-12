@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { DayRow, RecentRow } from './api/open/+server';
-	import { encodeFolder } from '$lib/folder-id';
+	import { encodeFolder } from '#lib/folder-id';
 
 	let path = $state('');
 	let error = $state('');

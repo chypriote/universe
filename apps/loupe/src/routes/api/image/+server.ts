@@ -1,9 +1,9 @@
 import { error } from '@sveltejs/kit';
 import { join, isAbsolute } from 'node:path';
 import { readFile } from 'node:fs/promises';
-import { listPhotoFiles } from '$lib/server/photos';
-import { cacheDir } from '$lib/server/paths';
-import { imageFor, type ImageSize } from '$lib/server/images';
+import { listPhotoFiles } from '#lib/server/photos';
+import { cacheDir } from '#lib/server/paths';
+import { imageFor, type ImageSize } from '#lib/server/images';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {
