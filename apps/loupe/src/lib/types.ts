@@ -1,5 +1,5 @@
 import type { PhotoView } from './server/photos';
-import type { Decision } from './server/state';
+import type { Critique, Decision } from './server/state';
 import type { GroupMembership } from './server/groups';
 
 export type { PhotoView, Decision };
@@ -7,6 +7,7 @@ export type { PhotoView, Decision };
 export interface BatchPhoto extends PhotoView {
 	decision: Decision | null;
 	group: GroupMembership | null;
+	critique: Critique | null;
 }
 
 export interface BatchView {

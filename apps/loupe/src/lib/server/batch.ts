@@ -44,7 +44,8 @@ export async function batchView(dir: string): Promise<BatchView> {
 	const decided: BatchPhoto[] = photos.map((photo) => ({
 		...photo,
 		decision: state.decisions[photo.id] ?? null,
-		group: inGroup(membership.get(photo.id))
+		group: inGroup(membership.get(photo.id)),
+		critique: state.critiques[photo.id] ?? null
 	}));
 	const kept = decided.filter((p) => p.decision === 'kept').length;
 	const rejected = decided.filter((p) => p.decision === 'rejected').length;

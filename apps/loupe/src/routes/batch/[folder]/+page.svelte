@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import {
+		askCritique,
 		finishGroup,
 		imageUrl,
 		loadBatch,
@@ -10,13 +11,19 @@
 		setLink,
 		undoChange
 	} from '#lib/client/api';
+	import CritiquePanel from '#lib/client/CritiquePanel.svelte';
 	import { decodeFolder } from '#lib/folder-id';
 	import type { BatchPhoto, BatchView } from '#lib/types';
 
 	let batch = $state<BatchView | null>(null);
 	let error = $state('');
-	let selected = $state(0);
+	let selectedId = $state('');
 	let busy = $state(false);
+	/** `time`: capture order; `score`: the global Score, Photos without a Critique last */
+	let order = $state<'time' | 'score'>('time');
+	let critiquing = $state<{ id: string; started: number } | null>(null);
+	let now = $state(Date.now());
+	let critiqueError = $state('');
 	/** `batch` shows every Photo; `group` shows the shots of one Group and marks Picks */
 	let mode = $state<'batch' | 'group'>('batch');
 	let groupNumber = $state(0);
@@ -24,7 +31,21 @@
 	let picks = $state<string[]>([]);
 
 	const dir = $derived(decodeFolder(page.params.folder ?? ''));
-	const current = $derived<BatchPhoto | undefined>(batch?.photos[selected]);
+	const ordered = $derived<BatchPhoto[]>(
+		batch
+			? order === 'time'
+				? batch.photos
+				: [...batch.photos].sort(
+						(a, b) =>
+							(b.critique?.score ?? -1) - (a.critique?.score ?? -1) ||
+							batch!.photos.indexOf(a) - batch!.photos.indexOf(b)
+					)
+			: []
+	);
+	const current = $derived<BatchPhoto | undefined>(
+		ordered.find((photo) => photo.id === selectedId) ?? ordered[0]
+	);
+	const position = $derived(current ? ordered.indexOf(current) : 0);
 	const members = $derived<BatchPhoto[]>(
 		batch ? batch.photos.filter((photo) => photo.group?.group === groupNumber) : []
 	);
@@ -33,7 +54,9 @@
 	function show(view: BatchView) {
 		batch = view;
 		error = '';
-		selected = Math.min(selected, Math.max(0, view.photos.length - 1));
+		if (!view.photos.some((photo) => photo.id === selectedId)) {
+			selectedId = view.photos[0]?.id ?? '';
+		}
 	}
 
 	function fail(reason: unknown) {
@@ -44,7 +67,7 @@
 		const target = dir;
 		if (!target) return;
 		batch = null;
-		selected = 0;
+		selectedId = '';
 		mode = 'batch';
 		loadBatch(target).then(show).catch(fail);
 	});
@@ -65,6 +88,31 @@
 		} finally {
 			busy = false;
 		}
+	}
+
+	function ask() {
+		if (!batch || !current || critiquing) return;
+		const id = current.id;
+		critiquing = { id, started: Date.now() };
+		critiqueError = '';
+		askCritique(batch.dir, id)
+			.then((view) => show(view))
+			.catch((reason: unknown) => {
+				critiqueError = reason instanceof Error ? reason.message : String(reason);
+			})
+			.finally(() => (critiquing = null));
+	}
+
+	$effect(() => {
+		if (!critiquing) return;
+		now = Date.now();
+		const timer = setInterval(() => (now = Date.now()), 1000);
+		return () => clearInterval(timer);
+	});
+
+	function step(delta: number) {
+		const index = Math.min(ordered.length - 1, Math.max(0, position + delta));
+		selectedId = ordered[index]?.id ?? selectedId;
 	}
 
 	function decide(decision: 'kept' | 'rejected' | null) {
@@ -92,7 +140,7 @@
 		mode = 'batch';
 		picks = [];
 		const first = batch?.photos.findIndex((photo) => photo.group?.group === groupNumber) ?? -1;
-		if (first >= 0) selected = first;
+		if (first >= 0) selectedId = batch?.photos[first].id ?? selectedId;
 	}
 
 	function togglePick(index: number) {
@@ -115,8 +163,10 @@
 		}
 		const key = event.key.toLowerCase();
 		const handled: Record<string, () => void> = {
-			ArrowRight: () => (selected = Math.min(batch!.photos.length - 1, selected + 1)),
-			ArrowLeft: () => (selected = Math.max(0, selected - 1)),
+			ArrowRight: () => step(1),
+			ArrowLeft: () => step(-1),
+			c: () => ask(),
+			o: () => (order = order === 'time' ? 'score' : 'time'),
 			k: () => decide('kept'),
 			x: () => decide('rejected'),
 			u: () => decide(null),
@@ -220,29 +270,42 @@
 	</footer>
 {:else if current}
 	<section class="view">
-		<div class="frame">
-			<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
-			<span class="corner tl"></span><span class="corner tr"></span>
-			<span class="corner bl"></span><span class="corner br"></span>
+		<div class="stage">
+			<div class="photo">
+				<div class="frame">
+					<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
+					<span class="corner tl"></span><span class="corner tr"></span>
+					<span class="corner bl"></span><span class="corner br"></span>
+				</div>
+				<p class="readout readline">
+					<span class="text">{current.names.join(' + ')}</span>
+					<span>{time(current.captureTime)}{current.captureFromExif ? '' : ' (file time)'}</span>
+					{#if current.group}
+						<span class="amber">
+							GRP {String(current.group.group).padStart(2, '0')} · {current.group.place}/{current
+								.group.size}
+						</span>
+					{/if}
+					<span class="amber">
+						{position + 1} / {batch.photos.length}{order === 'score' ? ' · BY SCORE' : ''}
+					</span>
+				</p>
+			</div>
+			<CritiquePanel
+				critique={current.critique}
+				running={critiquing?.id === current.id
+					? Math.floor((now - critiquing.started) / 1000)
+					: null}
+				error={critiqueError}
+			/>
 		</div>
-		<p class="readout readline">
-			<span class="text">{current.names.join(' + ')}</span>
-			<span>{time(current.captureTime)}{current.captureFromExif ? '' : ' (file time)'}</span>
-			{#if current.group}
-				<span class="amber">
-					GRP {String(current.group.group).padStart(2, '0')} · {current.group.place}/{current.group
-						.size}
-				</span>
-			{/if}
-			<span class="amber">{selected + 1} / {batch.photos.length}</span>
-		</p>
 		<ol class="strip">
-			{#each batch.photos as photo, index (photo.id)}
+			{#each ordered as photo, index (photo.id)}
 				<li class:rejected={photo.decision === 'rejected'} class:grouped={photo.group !== null}>
 					<button
 						class="thumb"
-						class:selected={index === selected}
-						onclick={() => (selected = index)}
+						class:selected={index === position}
+						onclick={() => (selectedId = photo.id)}
 						aria-label={photo.names.join(', ')}
 					>
 						<img src={imageUrl(batch!.dir, photo.id, 'thumb')} alt="" loading="lazy" />
@@ -261,6 +324,8 @@
 		<span>[J] join next</span>
 		<span>[S] split</span>
 		<span>[Enter] group</span>
+		<span>[C] critique</span>
+		<span>[O] order</span>
 		<span>[Z] undo</span>
 		<span>[←→] move</span>
 		<span>[Esc] back</span>
@@ -296,7 +361,19 @@
 		padding: 12px 16px;
 		height: calc(100vh - 48px - 40px - 130px);
 		min-height: 360px;
-		grid-template-rows: 1fr auto auto;
+		grid-template-rows: 1fr auto;
+	}
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+		gap: 16px;
+		min-height: 0;
+	}
+	.photo {
+		display: grid;
+		grid-template-rows: 1fr auto;
+		gap: 12px;
+		min-height: 0;
 	}
 	.frame {
 		position: relative;
@@ -432,6 +509,9 @@
 	@media (max-width: 900px) {
 		.view {
 			height: auto;
+		}
+		.stage {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

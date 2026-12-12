@@ -34,3 +34,5 @@ export const setLink = (dir: string, id: string, action: 'join' | 'split') =>
 
 export const finishGroup = (dir: string, anchor: string, picks: string[]) =>
 	post('/api/group/finish', { dir, anchor, picks });
+
+export const askCritique = (dir: string, id: string) => post('/api/critique', { dir, id });
