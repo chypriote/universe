@@ -25,6 +25,13 @@ export interface Suggestion {
 	reason: string;
 }
 
+/** One copy of a Photo in the Selection folder, as Copy keepers wrote it. */
+export interface CopyRecord {
+	stars: number | null;
+	title: string | null;
+	files: { name: string; source: string; size: number }[];
+}
+
 export interface BatchState {
 	version: 1;
 	/** a Photo id with no entry is Undecided */
@@ -35,12 +42,14 @@ export interface BatchState {
 	critiques: Record<string, Critique>;
 	/** the Sorter's Suggestions per Group, keyed by the Group's Photo ids; [] means "asked, none" */
 	suggestions: Record<string, Suggestion[]>;
+	/** the copies of this Batch in the Selection folder, per Photo id */
+	copies: Record<string, CopyRecord>;
 }
 
 export const STATE_FILE = 'loupe.json';
 
 export function emptyState(): BatchState {
-	return { version: 1, decisions: {}, links: {}, critiques: {}, suggestions: {} };
+	return { version: 1, decisions: {}, links: {}, critiques: {}, suggestions: {}, copies: {} };
 }
 
 export async function readState(dir: string): Promise<BatchState> {
@@ -58,7 +67,8 @@ export async function readState(dir: string): Promise<BatchState> {
 		decisions: parsed.decisions ?? {},
 		links: parsed.links ?? {},
 		critiques: parsed.critiques ?? {},
-		suggestions: parsed.suggestions ?? {}
+		suggestions: parsed.suggestions ?? {},
+		copies: parsed.copies ?? {}
 	};
 }
 

@@ -4,6 +4,7 @@
 	import { goto } from '$app/navigation';
 	import {
 		askCritique,
+		copyKeepersRun,
 		finishGroup,
 		imageUrl,
 		loadBatch,
@@ -29,6 +30,8 @@
 	let critiqueError = $state('');
 	let sorter = $state<SorterProgress | null>(null);
 	let sorterError = $state('');
+	let copyMessage = $state('');
+	let copyError = $state('');
 	/** `batch` shows every Photo; `group` shows the shots of one Group and marks Picks */
 	let mode = $state<'batch' | 'group'>('batch');
 	let groupNumber = $state(0);
@@ -126,6 +129,21 @@
 		}, 1000);
 		return () => clearInterval(timer);
 	});
+
+	function copyKeepers() {
+		if (!batch || busy) return;
+		copyMessage = '';
+		copyError = '';
+		copyKeepersRun(batch.dir)
+			.then(({ result, view }) => {
+				show(view);
+				copyMessage = `Copied ${result.copied} · already there ${result.skipped} · updated ${result.updated} · removed ${result.removed}`;
+				copyError = result.warnings.join(' · ');
+			})
+			.catch((reason: unknown) => {
+				copyError = reason instanceof Error ? reason.message : String(reason);
+			});
+	}
 
 	function takeSuggestions() {
 		picks = members.filter((photo) => photo.suggestion).map((photo) => photo.id);
@@ -254,6 +272,7 @@
 	{#if batch}
 		<span class="name">{batch.name}</span>
 		<span class="readout">GRP {batch.groups}</span>
+		<button class="primary copy-button" onclick={copyKeepers}>Copy keepers</button>
 		{#if sorter?.running}
 			<span class="readout sorter">
 				SORTER <span class="meter" aria-hidden="true">
@@ -281,6 +300,10 @@
 
 {#if sorterError}
 	<p class="error pad">Sorter: {sorterError}</p>
+{/if}
+{#if copyMessage || copyError}
+	<p class="readout pad">{copyMessage}</p>
+	{#if copyError}<p class="error pad">{copyError}</p>{/if}
 {/if}
 {#if error}
 	<p class="error pad">{error}</p>
@@ -586,6 +609,10 @@
 	}
 	.meter i.on {
 		background: var(--amber);
+	}
+	.copy-button {
+		height: 28px;
+		margin-left: 8px;
 	}
 	.sorter-button {
 		height: 28px;

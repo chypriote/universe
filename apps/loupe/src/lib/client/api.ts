@@ -10,8 +10,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 	return (await response.json()) as T;
 }
 
-const post = (path: string, body: unknown) =>
-	call<BatchView>(path, {
+const post = <T = BatchView>(path: string, body: unknown) =>
+	call<T>(path, {
 		method: 'POST',
 		headers: { 'content-type': 'application/json' },
 		body: JSON.stringify(body)
@@ -53,3 +53,14 @@ export const startSorterRun = (dir: string) =>
 		headers: { 'content-type': 'application/json' },
 		body: JSON.stringify({ dir })
 	});
+
+export interface CopyResult {
+	copied: number;
+	skipped: number;
+	updated: number;
+	removed: number;
+	warnings: string[];
+}
+
+export const copyKeepersRun = (dir: string) =>
+	post<{ result: CopyResult; view: BatchView }>('/api/copy', { dir });
