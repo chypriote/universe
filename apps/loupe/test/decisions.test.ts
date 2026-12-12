@@ -72,7 +72,10 @@ describe('Decisions in loupe.json', () => {
 	});
 
 	it('reads a loupe.json written by an earlier server run', async () => {
-		await writeFile(join(dir, 'loupe.json'), JSON.stringify({ version: 1, decisions: { IMG_0003: 'kept' } }));
+		await writeFile(
+			join(dir, 'loupe.json'),
+			JSON.stringify({ version: 1, decisions: { IMG_0003: 'kept' } })
+		);
 		expect((await batchView(dir)).photos[2].decision).toBe('kept');
 	});
 });
