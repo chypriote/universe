@@ -8,6 +8,8 @@ export interface BatchPhoto extends PhotoView {
 	decision: Decision | null;
 	group: GroupMembership | null;
 	critique: Critique | null;
+	/** the Sorter's Suggestion for this Photo, if any (never a Decision) */
+	suggestion: { reason: string } | null;
 }
 
 export interface BatchView {

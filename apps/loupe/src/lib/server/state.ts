@@ -19,6 +19,12 @@ export interface Critique {
 	createdAt: string;
 }
 
+export interface Suggestion {
+	/** the Photo the Sorter suggests as a Pick */
+	id: string;
+	reason: string;
+}
+
 export interface BatchState {
 	version: 1;
 	/** a Photo id with no entry is Undecided */
@@ -27,12 +33,14 @@ export interface BatchState {
 	links: Links;
 	/** the AI Critique of a Photo, if the Owner asked for one; a new one replaces the old */
 	critiques: Record<string, Critique>;
+	/** the Sorter's Suggestions per Group, keyed by the Group's Photo ids; [] means "asked, none" */
+	suggestions: Record<string, Suggestion[]>;
 }
 
 export const STATE_FILE = 'loupe.json';
 
 export function emptyState(): BatchState {
-	return { version: 1, decisions: {}, links: {}, critiques: {} };
+	return { version: 1, decisions: {}, links: {}, critiques: {}, suggestions: {} };
 }
 
 export async function readState(dir: string): Promise<BatchState> {
@@ -49,7 +57,8 @@ export async function readState(dir: string): Promise<BatchState> {
 		version: 1,
 		decisions: parsed.decisions ?? {},
 		links: parsed.links ?? {},
-		critiques: parsed.critiques ?? {}
+		critiques: parsed.critiques ?? {},
+		suggestions: parsed.suggestions ?? {}
 	};
 }
 
@@ -58,4 +67,21 @@ export async function writeState(dir: string, state: BatchState): Promise<void> 
 	const tmp = `${target}.${process.pid}.tmp`;
 	await writeFile(tmp, JSON.stringify(state, null, '\t') + '\n');
 	await rename(tmp, target);
+}
+
+const queues = new Map<string, Promise<unknown>>();
+
+/**
+ * Updates the state of one Batch, one update at a time per folder, so two background results
+ * cannot overwrite each other.
+ */
+export function updateState(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
+	const previous = queues.get(dir) ?? Promise.resolve();
+	const next = previous
+		.catch(() => undefined)
+		.then(async () => {
+			await writeState(dir, update(await readState(dir)));
+		});
+	queues.set(dir, next);
+	return next;
 }

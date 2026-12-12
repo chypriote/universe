@@ -9,7 +9,10 @@
 		loadBatch,
 		setDecision,
 		setLink,
-		undoChange
+		sorterStatus,
+		startSorterRun,
+		undoChange,
+		type SorterProgress
 	} from '#lib/client/api';
 	import CritiquePanel from '#lib/client/CritiquePanel.svelte';
 	import { decodeFolder } from '#lib/folder-id';
@@ -24,6 +27,8 @@
 	let critiquing = $state<{ id: string; started: number } | null>(null);
 	let now = $state(Date.now());
 	let critiqueError = $state('');
+	let sorter = $state<SorterProgress | null>(null);
+	let sorterError = $state('');
 	/** `batch` shows every Photo; `group` shows the shots of one Group and marks Picks */
 	let mode = $state<'batch' | 'group'>('batch');
 	let groupNumber = $state(0);
@@ -31,6 +36,7 @@
 	let picks = $state<string[]>([]);
 
 	const dir = $derived(decodeFolder(page.params.folder ?? ''));
+	const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 	const ordered = $derived<BatchPhoto[]>(
 		batch
 			? order === 'time'
@@ -88,6 +94,41 @@
 		} finally {
 			busy = false;
 		}
+	}
+
+	/** Starts the Sorter in the background, then polls until it stops and reloads the Batch. */
+	function runSorter() {
+		if (!batch) return;
+		sorterError = '';
+		startSorterRun(batch.dir)
+			.then((progress) => (sorter = progress))
+			.catch(
+				(reason: unknown) =>
+					(sorterError = reason instanceof Error ? reason.message : String(reason))
+			);
+	}
+
+	$effect(() => {
+		const target = batch?.dir;
+		if (!target || !sorter?.running) return;
+		const timer = setInterval(async () => {
+			try {
+				const progress = await sorterStatus(target);
+				sorter = progress;
+				if (!progress.running) {
+					sorterError = progress.error;
+					show(await loadBatch(target));
+				}
+			} catch (reason) {
+				sorterError = reason instanceof Error ? reason.message : String(reason);
+				sorter = { ...sorter!, running: false };
+			}
+		}, 1000);
+		return () => clearInterval(timer);
+	});
+
+	function takeSuggestions() {
+		picks = members.filter((photo) => photo.suggestion).map((photo) => photo.id);
 	}
 
 	function ask() {
@@ -167,6 +208,7 @@
 			ArrowLeft: () => step(-1),
 			c: () => ask(),
 			o: () => (order = order === 'time' ? 'score' : 'time'),
+			r: () => runSorter(),
 			k: () => decide('kept'),
 			x: () => decide('rejected'),
 			u: () => decide(null),
@@ -189,6 +231,8 @@
 			ArrowLeft: () => (groupSelected = Math.max(0, groupSelected - 1)),
 			' ': () => togglePick(groupSelected),
 			Enter: () => finish(),
+			a: () => takeSuggestions(),
+			A: () => takeSuggestions(),
 			Escape: () => leaveGroup()
 		};
 		if (digit >= 0) {
@@ -210,6 +254,18 @@
 	{#if batch}
 		<span class="name">{batch.name}</span>
 		<span class="readout">GRP {batch.groups}</span>
+		{#if sorter?.running}
+			<span class="readout sorter">
+				SORTER <span class="meter" aria-hidden="true">
+					{#each steps as step (step)}<i
+							class:on={step <= Math.round((sorter.done / Math.max(1, sorter.total)) * 10)}
+						></i>{/each}
+				</span>
+				<span class="amber">GRP {String(sorter.done).padStart(2, '0')} / {sorter.total}</span>
+			</span>
+		{:else if mode === 'batch'}
+			<button class="sorter-button" onclick={runSorter}>Run Sorter</button>
+		{/if}
 		<span class="counts readout">
 			{#if mode === 'group'}
 				<span class="amber">GROUP {String(groupNumber).padStart(2, '0')}</span>
@@ -223,6 +279,9 @@
 	{/if}
 </header>
 
+{#if sorterError}
+	<p class="error pad">Sorter: {sorterError}</p>
+{/if}
 {#if error}
 	<p class="error pad">{error}</p>
 {:else if !batch}
@@ -262,9 +321,19 @@
 			{/each}
 		</ol>
 	</section>
+	{#if members.some((photo) => photo.suggestion)}
+		<div class="suggestions readout">
+			<span>// SORTER SUGGESTIONS</span>
+			{#each members.filter((photo) => photo.suggestion) as photo (photo.id)}
+				<span class="text">{photo.frame}: {photo.suggestion?.reason}</span>
+			{/each}
+			<span>[A] take suggestions</span>
+		</div>
+	{/if}
 	<footer class="keys readout">
 		<span>[←→] move</span>
 		<span>[Space] or [1-9] pick</span>
+		<span>[A] take suggestions</span>
 		<span>[Enter] finish group</span>
 		<span>[Esc] leave, no change</span>
 	</footer>
@@ -311,6 +380,7 @@
 						<img src={imageUrl(batch!.dir, photo.id, 'thumb')} alt="" loading="lazy" />
 						{#if photo.decision === 'kept'}<span class="tag keep">KEEP</span>{/if}
 						{#if photo.decision === 'rejected'}<span class="tag rej">REJ</span>{/if}
+						{#if photo.suggestion}<span class="tag ai">AI</span>{/if}
 					</button>
 					<span class="readout">{photo.frame}</span>
 				</li>
@@ -497,6 +567,45 @@
 		right: 4px;
 		text-decoration: line-through;
 		color: var(--text);
+		background: var(--black);
+	}
+	.sorter {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	.meter {
+		display: inline-flex;
+		gap: 2px;
+		margin-left: 4px;
+	}
+	.meter i {
+		width: 6px;
+		height: 8px;
+		background: var(--meter-off);
+	}
+	.meter i.on {
+		background: var(--amber);
+	}
+	.sorter-button {
+		height: 28px;
+		margin-left: 8px;
+	}
+	.suggestions {
+		display: grid;
+		gap: 4px;
+		padding: 8px 0 0;
+	}
+	.suggestions .text {
+		color: var(--text-soft);
+	}
+	.tag.ai {
+		top: auto;
+		bottom: 4px;
+		left: auto;
+		right: 4px;
+		border: 1px solid var(--amber);
+		color: var(--amber);
 		background: var(--black);
 	}
 	.keys {

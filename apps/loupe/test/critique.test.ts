@@ -1,37 +1,11 @@
 import { join } from 'node:path';
-import { chmod, readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { exiftool } from 'exiftool-vendored';
 import { critiquePhoto, starsFor } from '../src/lib/server/critique';
 import { batchView } from '../src/lib/server/batch';
 import { makeJpeg, removeFolder, tempFolder } from './helpers';
-
-/** A stand-in for `claude`: logs its arguments and stdin, then answers as FAKE_MODE says. */
-const FAKE_CLAUDE = `#!/usr/bin/env node
-import { appendFileSync, readFileSync } from 'node:fs';
-const log = process.env.FAKE_LOG;
-let prompt = '';
-process.stdin.on('data', (chunk) => (prompt += chunk));
-process.stdin.on('end', () => {
-	appendFileSync(log, JSON.stringify({ args: process.argv.slice(2), prompt }) + '\\n');
-	if (process.env.FAKE_MODE === 'limit') {
-		console.log(JSON.stringify({ type: 'result', is_error: true, result: 'Usage limit reached.' }));
-		process.exit(1);
-	}
-	console.log(JSON.stringify({
-		type: 'result',
-		is_error: false,
-		result: '',
-		structured_output: {
-			title: 'Still water',
-			score: Number(process.env.FAKE_SCORE ?? 8),
-			impact: { score: 8, text: 'The eye stops at the water. It stays.' },
-			composition: { score: 7, text: 'The horizon sits low. The frame is balanced.' },
-			originality: { score: 6, text: 'The subject is common. The light is not.' }
-		}
-	}));
-});
-`;
+import { installFakeClaude } from './fake-claude';
 
 let root: string;
 let folder: string;
@@ -40,10 +14,7 @@ let log: string;
 beforeAll(async () => {
 	root = await tempFolder();
 	process.env.LOUPE_DATA_DIR = join(root, 'data');
-	const fake = join(root, 'fake-claude');
-	await writeFile(fake, FAKE_CLAUDE);
-	await chmod(fake, 0o755);
-	process.env.LOUPE_CLAUDE = fake;
+	await installFakeClaude(root);
 });
 
 afterAll(async () => {

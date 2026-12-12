@@ -36,3 +36,20 @@ export const finishGroup = (dir: string, anchor: string, picks: string[]) =>
 	post('/api/group/finish', { dir, anchor, picks });
 
 export const askCritique = (dir: string, id: string) => post('/api/critique', { dir, id });
+
+export interface SorterProgress {
+	running: boolean;
+	done: number;
+	total: number;
+	error: string;
+}
+
+export const sorterStatus = (dir: string) =>
+	call<SorterProgress>(`/api/sorter?dir=${encodeURIComponent(dir)}`);
+
+export const startSorterRun = (dir: string) =>
+	call<SorterProgress>('/api/sorter', {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ dir })
+	});

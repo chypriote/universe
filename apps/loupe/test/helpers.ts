@@ -57,3 +57,21 @@ export async function makeRaw(path: string, exifTime?: string): Promise<void> {
 async function removeFile(path: string): Promise<void> {
 	await rm(path, { force: true });
 }
+
+/** A JPEG with a pattern set by `seed`: the same seed gives near-identical pHashes. */
+export async function patternJpeg(path: string, seed: number, brightness = 0, exifTime?: string) {
+	const size = 32;
+	const data = Buffer.alloc(size * size * 3);
+	let value = seed * 2654435761;
+	for (let i = 0; i < data.length; i++) {
+		value = (value * 1103515245 + 12345) & 0x7fffffff;
+		data[i] = Math.min(255, ((value >> 8) % 256) + brightness);
+	}
+	await sharp(data, { raw: { width: size, height: size, channels: 3 } })
+		.resize(320, 320, { kernel: 'nearest' })
+		.jpeg()
+		.toFile(path);
+	if (exifTime) {
+		await exiftool.write(path, { DateTimeOriginal: exifTime }, ['-overwrite_original']);
+	}
+}

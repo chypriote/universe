@@ -5,6 +5,7 @@ import { remember, recall } from './history';
 import { imageFor } from './images';
 import { cacheDir } from './paths';
 import { cachedPHash } from './phash';
+import { groupKey } from './sorter';
 import { formGroups, linkChange, type GroupMembership } from './groups';
 import type { BatchPhoto, BatchView } from '#lib/types';
 
@@ -29,8 +30,10 @@ async function hashes(dir: string, photos: PhotoView[]): Promise<Map<string, str
 	return result;
 }
 
-function inGroup(member: GroupMembership | undefined): GroupMembership | null {
-	return member && member.group !== null ? member : null;
+function inGroup(
+	member: GroupMembership | undefined
+): (GroupMembership & { group: number }) | null {
+	return member && member.group !== null ? { ...member, group: member.group } : null;
 }
 
 /** The Batch as the screen shows it: Photos in capture order, each with its Decision and Group. */
@@ -41,12 +44,23 @@ export async function batchView(dir: string): Promise<BatchView> {
 		photos.map((photo) => ({ id: photo.id, hash: hash.get(photo.id) ?? '0'.repeat(16) })),
 		state.links
 	);
-	const decided: BatchPhoto[] = photos.map((photo) => ({
-		...photo,
-		decision: state.decisions[photo.id] ?? null,
-		group: inGroup(membership.get(photo.id)),
-		critique: state.critiques[photo.id] ?? null
-	}));
+	const idsByGroup = new Map<number, string[]>();
+	for (const photo of photos) {
+		const group = inGroup(membership.get(photo.id));
+		if (group) idsByGroup.set(group.group, [...(idsByGroup.get(group.group) ?? []), photo.id]);
+	}
+	const decided: BatchPhoto[] = photos.map((photo) => {
+		const group = inGroup(membership.get(photo.id));
+		const key = group ? groupKey(idsByGroup.get(group.group) ?? []) : '';
+		const suggestion = state.suggestions[key]?.find((item) => item.id === photo.id);
+		return {
+			...photo,
+			decision: state.decisions[photo.id] ?? null,
+			group,
+			critique: state.critiques[photo.id] ?? null,
+			suggestion: suggestion ? { reason: suggestion.reason } : null
+		};
+	});
 	const kept = decided.filter((p) => p.decision === 'kept').length;
 	const rejected = decided.filter((p) => p.decision === 'rejected').length;
 	return {
@@ -65,7 +79,7 @@ export async function batchView(dir: string): Promise<BatchView> {
 /** Applies one change to the state, keeping a snapshot for undo. */
 async function change(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
 	const state = await readState(dir);
-	remember(dir, JSON.stringify(state));
+	remember(dir, JSON.stringify({ decisions: state.decisions, links: state.links }));
 	await writeState(dir, update(state));
 }
 
@@ -96,7 +110,10 @@ export async function setLink(dir: string, id: string, action: 'join' | 'split')
 export async function undo(dir: string): Promise<boolean> {
 	const snapshot = recall(dir);
 	if (snapshot === undefined) return false;
-	await writeState(dir, JSON.parse(snapshot) as BatchState);
+	const saved = JSON.parse(snapshot) as Pick<BatchState, 'decisions' | 'links'>;
+	const state = await readState(dir);
+	// Only Decisions and hand links are undone; Critiques and Suggestions stay as they are.
+	await writeState(dir, { ...state, decisions: saved.decisions, links: saved.links });
 	return true;
 }
 
