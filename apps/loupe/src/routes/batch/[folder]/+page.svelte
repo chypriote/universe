@@ -2,7 +2,14 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { imageUrl, loadBatch, setDecision, setLink, undoChange } from '#lib/client/api';
+	import {
+		finishGroup,
+		imageUrl,
+		loadBatch,
+		setDecision,
+		setLink,
+		undoChange
+	} from '#lib/client/api';
 	import { decodeFolder } from '#lib/folder-id';
 	import type { BatchPhoto, BatchView } from '#lib/types';
 
@@ -10,9 +17,18 @@
 	let error = $state('');
 	let selected = $state(0);
 	let busy = $state(false);
+	/** `batch` shows every Photo; `group` shows the shots of one Group and marks Picks */
+	let mode = $state<'batch' | 'group'>('batch');
+	let groupNumber = $state(0);
+	let groupSelected = $state(0);
+	let picks = $state<string[]>([]);
 
 	const dir = $derived(decodeFolder(page.params.folder ?? ''));
 	const current = $derived<BatchPhoto | undefined>(batch?.photos[selected]);
+	const members = $derived<BatchPhoto[]>(
+		batch ? batch.photos.filter((photo) => photo.group?.group === groupNumber) : []
+	);
+	const groupCurrent = $derived<BatchPhoto | undefined>(members[groupSelected]);
 
 	function show(view: BatchView) {
 		batch = view;
@@ -29,6 +45,7 @@
 		if (!target) return;
 		batch = null;
 		selected = 0;
+		mode = 'batch';
 		loadBatch(target).then(show).catch(fail);
 	});
 
@@ -36,11 +53,13 @@
 		return new Date(iso).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'medium' });
 	}
 
-	async function decide(decision: 'kept' | 'rejected' | null) {
-		if (!batch || !current || busy) return;
+	/** Runs one server call, then shows the Batch it returns. */
+	async function run(call: () => Promise<BatchView>, after?: () => void) {
+		if (busy) return;
 		busy = true;
 		try {
-			show(await setDecision(batch.dir, current.id, decision));
+			show(await call());
+			after?.();
 		} catch (reason) {
 			fail(reason);
 		} finally {
@@ -48,32 +67,52 @@
 		}
 	}
 
-	async function undo() {
-		if (!batch || busy) return;
-		busy = true;
-		try {
-			show(await undoChange(batch.dir));
-		} catch (reason) {
-			fail(reason);
-		} finally {
-			busy = false;
-		}
+	function decide(decision: 'kept' | 'rejected' | null) {
+		if (!batch || !current) return;
+		const id = current.id;
+		run(() => setDecision(batch!.dir, id, decision));
 	}
 
-	async function link(action: 'join' | 'split') {
-		if (!batch || !current || busy) return;
-		busy = true;
-		try {
-			show(await setLink(batch.dir, current.id, action));
-		} catch (reason) {
-			fail(reason);
-		} finally {
-			busy = false;
-		}
+	function link(action: 'join' | 'split') {
+		if (!batch || !current) return;
+		const id = current.id;
+		run(() => setLink(batch!.dir, id, action));
+	}
+
+	function enterGroup() {
+		const member = current?.group;
+		if (!member || member.group === null) return;
+		groupNumber = member.group;
+		groupSelected = member.place - 1;
+		picks = [];
+		mode = 'group';
+	}
+
+	function leaveGroup() {
+		mode = 'batch';
+		picks = [];
+		const first = batch?.photos.findIndex((photo) => photo.group?.group === groupNumber) ?? -1;
+		if (first >= 0) selected = first;
+	}
+
+	function togglePick(index: number) {
+		const photo = members[index];
+		if (!photo) return;
+		picks = picks.includes(photo.id) ? picks.filter((id) => id !== photo.id) : [...picks, photo.id];
+	}
+
+	function finish() {
+		if (!batch || !groupCurrent) return;
+		const anchor = groupCurrent.id;
+		run(() => finishGroup(batch!.dir, anchor, picks), leaveGroup);
 	}
 
 	function onkeydown(event: KeyboardEvent) {
 		if (!batch || event.ctrlKey || event.metaKey || event.altKey) return;
+		if (mode === 'group') {
+			handleGroupKey(event);
+			return;
+		}
 		const key = event.key.toLowerCase();
 		const handled: Record<string, () => void> = {
 			ArrowRight: () => (selected = Math.min(batch!.photos.length - 1, selected + 1)),
@@ -83,10 +122,31 @@
 			u: () => decide(null),
 			j: () => link('join'),
 			s: () => link('split'),
-			z: () => undo(),
+			z: () => run(() => undoChange(batch!.dir)),
+			Enter: () => enterGroup(),
 			Escape: () => goto(resolve('/'))
 		};
 		const action = handled[event.key] ?? handled[key];
+		if (!action) return;
+		event.preventDefault();
+		action();
+	}
+
+	function handleGroupKey(event: KeyboardEvent) {
+		const digit = /^[1-9]$/.test(event.key) ? Number(event.key) - 1 : -1;
+		const handled: Record<string, () => void> = {
+			ArrowRight: () => (groupSelected = Math.min(members.length - 1, groupSelected + 1)),
+			ArrowLeft: () => (groupSelected = Math.max(0, groupSelected - 1)),
+			' ': () => togglePick(groupSelected),
+			Enter: () => finish(),
+			Escape: () => leaveGroup()
+		};
+		if (digit >= 0) {
+			event.preventDefault();
+			togglePick(digit);
+			return;
+		}
+		const action = handled[event.key];
 		if (!action) return;
 		event.preventDefault();
 		action();
@@ -101,9 +161,14 @@
 		<span class="name">{batch.name}</span>
 		<span class="readout">GRP {batch.groups}</span>
 		<span class="counts readout">
-			<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
-			<span>X {String(batch.counts.rejected).padStart(3, '0')}</span>
-			<span>U {String(batch.counts.undecided).padStart(3, '0')} / {batch.counts.total}</span>
+			{#if mode === 'group'}
+				<span class="amber">GROUP {String(groupNumber).padStart(2, '0')}</span>
+				<span>PICK {picks.length} / {members.length}</span>
+			{:else}
+				<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
+				<span>X {String(batch.counts.rejected).padStart(3, '0')}</span>
+				<span>U {String(batch.counts.undecided).padStart(3, '0')} / {batch.counts.total}</span>
+			{/if}
 		</span>
 	{/if}
 </header>
@@ -114,6 +179,45 @@
 	<p class="readout pad">Reading the folder…</p>
 {:else if batch.photos.length === 0}
 	<p class="readout pad">No Photos in this folder.</p>
+{:else if mode === 'group' && groupCurrent}
+	<section class="view">
+		<div class="frame">
+			<img
+				src={imageUrl(batch.dir, groupCurrent.id, 'preview')}
+				alt={groupCurrent.names.join(', ')}
+			/>
+			<span class="corner tl"></span><span class="corner tr"></span>
+			<span class="corner bl"></span><span class="corner br"></span>
+		</div>
+		<p class="readout readline">
+			<span class="text">{groupCurrent.names.join(' + ')}</span>
+			<span>{time(groupCurrent.captureTime)}</span>
+			<span class="amber">{groupSelected + 1} / {members.length}</span>
+		</p>
+		<ol class="strip group">
+			{#each members as photo, index (photo.id)}
+				<li>
+					<button
+						class="thumb"
+						class:selected={index === groupSelected}
+						class:picked={picks.includes(photo.id)}
+						onclick={() => (groupSelected = index)}
+						aria-label={photo.names.join(', ')}
+					>
+						<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
+						{#if picks.includes(photo.id)}<span class="tag pick">PICK</span>{/if}
+					</button>
+					<span class="readout">[{index + 1}] {photo.frame}</span>
+				</li>
+			{/each}
+		</ol>
+	</section>
+	<footer class="keys readout">
+		<span>[←→] move</span>
+		<span>[Space] or [1-9] pick</span>
+		<span>[Enter] finish group</span>
+		<span>[Esc] leave, no change</span>
+	</footer>
 {:else if current}
 	<section class="view">
 		<div class="frame">
@@ -156,6 +260,7 @@
 		<span>[U] undecided</span>
 		<span>[J] join next</span>
 		<span>[S] split</span>
+		<span>[Enter] group</span>
 		<span>[Z] undo</span>
 		<span>[←→] move</span>
 		<span>[Esc] back</span>
@@ -264,6 +369,13 @@
 	.strip li.rejected .thumb img {
 		opacity: 0.4;
 	}
+	.strip.group {
+		gap: 16px;
+	}
+	.strip.group .thumb {
+		width: 144px;
+		height: 96px;
+	}
 	.thumb {
 		position: relative;
 		width: 96px;
@@ -281,6 +393,10 @@
 		outline: 2px solid var(--amber);
 		outline-offset: 2px;
 	}
+	.thumb.picked {
+		outline: 1px solid var(--amber);
+		outline-offset: -1px;
+	}
 	.tag {
 		position: absolute;
 		top: 4px;
@@ -292,6 +408,11 @@
 	.tag.keep {
 		background: var(--amber);
 		color: var(--on-amber);
+	}
+	.tag.pick {
+		border: 1px solid var(--amber);
+		color: var(--amber);
+		background: var(--black);
 	}
 	.tag.rej {
 		top: 50%;

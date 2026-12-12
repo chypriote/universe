@@ -31,3 +31,6 @@ export function imageUrl(dir: string, id: string, size: 'preview' | 'thumb'): st
 
 export const setLink = (dir: string, id: string, action: 'join' | 'split') =>
 	post('/api/link', { dir, id, action });
+
+export const finishGroup = (dir: string, anchor: string, picks: string[]) =>
+	post('/api/group/finish', { dir, anchor, picks });

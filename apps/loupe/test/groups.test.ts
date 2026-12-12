@@ -138,3 +138,36 @@ describe('Groups in a real Batch', () => {
 		expect(view.photos[1].group?.group).toBe(view.photos[0].group?.group);
 	});
 });
+
+describe('finishing a Group', () => {
+	let dir: string;
+
+	beforeEach(async () => {
+		dir = await tempFolder();
+		clearHistory();
+		const { makeJpeg } = await import('./helpers');
+		await makeJpeg(join(dir, 'IMG_0001.jpg'), '2026:12:01 10:00:01');
+		await makeJpeg(join(dir, 'IMG_0002.jpg'), '2026:12:01 10:00:02');
+	});
+
+	afterEach(() => removeFolder(dir));
+
+	it('keeps the Picks, rejects the rest of the Group, and undoes in one step', async () => {
+		const { finishGroup } = await import('../src/lib/server/batch');
+		const before = await batchView(dir);
+		expect(before.photos.map((p) => p.group?.group ?? null)).toEqual([1, 1]);
+
+		await finishGroup(dir, 'IMG_0002', ['IMG_0001']);
+		const after = await batchView(dir);
+		expect(after.photos.map((p) => p.decision)).toEqual(['kept', 'rejected']);
+
+		expect(await undo(dir)).toBe(true);
+		expect((await batchView(dir)).photos.map((p) => p.decision)).toEqual([null, null]);
+	});
+
+	it('refuses a finish with no Pick, and a Pick outside the Group', async () => {
+		const { finishGroup } = await import('../src/lib/server/batch');
+		await expect(finishGroup(dir, 'IMG_0001', [])).rejects.toThrow('Mark at least one Pick.');
+		await expect(finishGroup(dir, 'IMG_0001', ['IMG_9999'])).rejects.toThrow('not in this Group');
+	});
+});

@@ -98,3 +98,24 @@ export async function undo(dir: string): Promise<boolean> {
 	await writeState(dir, JSON.parse(snapshot) as BatchState);
 	return true;
 }
+
+/**
+ * Finishes the Group of `anchor`: the Picks become Kept and the other Photos of the Group become
+ * Rejected. One change, so Z in the Batch view undoes the whole Group.
+ */
+export async function finishGroup(dir: string, anchor: string, picks: string[]): Promise<void> {
+	const view = await batchView(dir);
+	const member = view.photos.find((photo) => photo.id === anchor);
+	if (!member?.group) throw new Error('This Photo is in no Group.');
+	const groupNumber = member.group.group;
+	const members = view.photos
+		.filter((photo) => photo.group?.group === groupNumber)
+		.map((p) => p.id);
+	if (picks.length === 0) throw new Error('Mark at least one Pick.');
+	if (!picks.every((id) => members.includes(id))) throw new Error('A Pick is not in this Group.');
+	await change(dir, (state) => {
+		const decisions = { ...state.decisions };
+		for (const id of members) decisions[id] = picks.includes(id) ? 'kept' : 'rejected';
+		return { ...state, decisions };
+	});
+}
