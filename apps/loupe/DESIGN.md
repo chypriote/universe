@@ -2,7 +2,7 @@
 
 > A tool to sort and rate the Photos of one Batch with the keyboard, on the Owner's PC.
 
-Proofing builds on the Universe layer ([packages/universe/DESIGN.md](../../packages/universe/DESIGN.md)): press and hover timings, reduced motion, Lucide icons, formats and the koala come from there and are not repeated here. Domain words are in [GLOSSARY.md](GLOSSARY.md). Build spec: issue #532. Picked from three mockups ("Viewfinder") on 2026-12-11.
+Proofing builds on the Universe layer ([packages/universe/DESIGN.md](../../packages/universe/DESIGN.md)): press and hover timings, reduced motion, Lucide icons, formats and the koala come from there and are not repeated here. Domain words are in [GLOSSARY.md](GLOSSARY.md). Build spec: issue #532. Picked from three mockups ("Viewfinder") on 2026-12-11. Screen mockups (Batch view, Group view, Open a Batch, Settings, Send page) approved on 2026-12-12.
 
 ## 1. Theme
 
@@ -42,6 +42,10 @@ The area around the Photo has no colour, so it does not change how the Photo loo
 - Critique panel (right, 320 to 380px): `// CRITIQUE`, title, global Score with Stars (`/10 · ★★★★ LR`), the Score meter, then one block per criterion (name, Score in amber, sentences). Empty until the Owner asks for a Critique.
 - Score meter: 10 equal steps, 8px high, 3px gaps; filled steps amber, others `--meter-off`; scale `1 … 5 … 10` above.
 - Strip: thumbnails 96×64, 8px apart, frame number under each (`F0046`). Selected: 2px amber ring, 2px offset. Kept: amber `KEEP` tag top left. Rejected: `REJ` tag struck through and the thumbnail at 40% opacity. Undecided: no tag. Suggestion: amber `AI` tag bottom right. A Group: a 2px grey line under its thumbnails.
+- Group view strip: only the Group's shots, thumbnails 144×96, 16px apart, the shot key under each (`[3] F0046`). Pick: `PICK` tag top left, amber 1px outline on black (not filled, so it differs from `KEEP`). The Critique panel place shows `// SORTER SUGGESTIONS`: each Suggestion with its reason, and a Take Suggestions button.
+- Progress readout: label, a 10-step meter (6×8px steps, 2px gaps), count in amber (`SORTER ▮▮▮▮ GRP 07 / 19`). It takes the place of the button that started the run. A running Critique shows `RUNNING · 00:08` in the panel head, `--` as the Score and an empty meter.
+- Lists (Open a Batch, Settings): rows split by `--rule`, key in brackets first, counts right-aligned. New Day folder: `NEW` tag with amber outline.
+- Fields: 32px high, `--rule-strong` border, square, label above in readout style, one help sentence under it in `--muted`.
 - Key bar: each key in brackets (`[K] keep`), muted text, upper case.
 - Buttons: square corners, 32px high, upper case. Focus ring: 2px amber outline, 2px offset.
 
@@ -49,7 +53,9 @@ The area around the Photo has no colour, so it does not change how the Photo loo
 
 - Full window, no maximum width: header, then Photo and Critique panel side by side, then strip, then key bar.
 - Gaps of 8, 12, 16 and 24px.
-- Under 900px the Critique panel goes under the Photo. The Send page on the phone is one column with 44px targets.
+- Keys added by the mockups: C asks for a Critique, O switches the order between capture time and Score, G opens Settings, Esc goes back (to the Batch list from a Batch, to the Batch from the Group view with no change).
+- Open a Batch and Settings: one column, max width 880px, centred, sections start with a `//` label over a rule.
+- Under 900px the Critique panel goes under the Photo. The Send page on the phone is one column with 44px targets: Choose photos, the chosen photos in 4 columns (✓ when sent), a progress meter with one step per photo, then the Day folder and counts (Saved, Already on the PC).
 
 ## 6. Depth and motion
 
