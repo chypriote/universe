@@ -6,6 +6,21 @@
 	let selectionFolder = $state('');
 	let message = $state('');
 	let error = $state('');
+	let pairing = $state<{
+		paired: boolean;
+		url: string | null;
+		qr: string | null;
+		tailscale: boolean;
+	} | null>(null);
+
+	async function loadPairing(method: 'GET' | 'POST') {
+		const response = await fetch('/api/pairing', { method });
+		pairing = await response.json();
+	}
+
+	$effect(() => {
+		loadPairing('GET');
+	});
 
 	$effect(() => {
 		fetch('/api/settings')
@@ -68,6 +83,28 @@
 			{#if error}<span class="error">{error}</span>{/if}
 		</div>
 	</form>
+
+	<section class="phone">
+		<h2 class="label">// Phone</h2>
+		{#if pairing}
+			{#if !pairing.tailscale}
+				<p class="error">Tailscale is not running on this PC. The phone cannot reach Loupe.</p>
+			{/if}
+			{#if pairing.paired && pairing.qr}
+				<!-- The QR code is an SVG the server made from our own pairing link. -->
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+				<div class="qr">{@html pairing.qr}</div>
+				<p class="readout">
+					Scan with the phone camera. Pair once; a new token unpairs the old phone.
+				</p>
+			{:else}
+				<p class="readout">No phone paired yet.</p>
+			{/if}
+			<button onclick={() => loadPairing('POST')}>
+				{pairing.paired ? 'New token (unpairs the old phone)' : 'Pair a phone'}
+			</button>
+		{/if}
+	</section>
 </main>
 
 <style>
@@ -114,6 +151,33 @@
 	.help {
 		margin: 0 0 12px;
 		color: var(--muted);
+	}
+	.phone {
+		margin-top: 32px;
+		display: grid;
+		gap: 12px;
+	}
+	.qr {
+		width: 220px;
+		background: #fff;
+		padding: 8px;
+	}
+	.qr :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.phone button {
+		justify-self: start;
+		height: 32px;
+		border: 1px solid #4a4a4a;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		padding: 0 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		font-size: 11px;
 	}
 	.actions {
 		display: flex;

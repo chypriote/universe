@@ -21,6 +21,16 @@ Loupe needs Microsoft Edge or Google Chrome. To use another browser, set `LOUPE_
 
 The console window that comes with the shortcut is the server. Close Loupe's window to stop it; closing the console also stops it.
 
+## Phone (Send)
+
+Loupe listens on the PC's Tailscale address as well as on localhost. Install Tailscale on the PC and on the phone, signed in to the same account.
+
+1. On the PC, open Settings (G). Set the Day folder root.
+2. Under Phone, click Pair a phone, then scan the QR code with the phone camera. Pair once.
+3. On the phone, open the Send page, choose photos, and send. Each photo lands unchanged in the Day folder for today (`YYYY-MM-DD`) under the Day folder root.
+
+A new token (Settings, New token) unpairs the old phone. Videos are refused.
+
 ## Settings and files
 
 - Settings and the preview cache are in the app data folder: `%APPDATA%\Loupe` on Windows. Set `LOUPE_DATA_DIR` to change it.

@@ -12,6 +12,8 @@ export interface Settings {
 	version: 1;
 	dayRoot?: string;
 	selectionFolder?: string;
+	/** the token the paired phone sends with every Send; a new one unpairs the old phone */
+	pairedToken?: string;
 	recentBatches: RecentBatch[];
 }
 
@@ -28,6 +30,7 @@ export async function readSettings(root = appDataDir()): Promise<Settings> {
 			version: 1,
 			dayRoot: parsed.dayRoot,
 			selectionFolder: parsed.selectionFolder,
+			pairedToken: parsed.pairedToken,
 			recentBatches: parsed.recentBatches ?? []
 		};
 	} catch (error) {
