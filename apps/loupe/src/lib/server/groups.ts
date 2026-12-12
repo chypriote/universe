@@ -2,9 +2,8 @@ import { hammingDistance } from './phash';
 
 /**
  * Two neighbouring shots (in capture time order) join one Group when their pHashes differ by
- * at most this many bits. Starting value: 10 of 64, the usual near-duplicate cut for a 64-bit
- * pHash. It is not yet tuned on real Batches (a camera burst and a phone Day folder): check it
- * on the next real Batch and change it here.
+ * at most this many bits. 10 of 64, the usual near-duplicate cut for a 64-bit pHash. The Owner
+ * kept this value on 2026-12-12; it is not tuned on real Batches yet.
  */
 export const GROUP_THRESHOLD = 10;
 
