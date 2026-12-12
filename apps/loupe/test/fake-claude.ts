@@ -1,4 +1,4 @@
-import { chmod, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 /**
@@ -6,8 +6,7 @@ import { join } from 'node:path';
  * FAKE_DELAY ms, then answers: with a Critique or with Sorter picks, depending on the schema it is
  * given. FAKE_MODE `limit` answers like a plan limit; FAKE_SCORE sets the Critique's global Score.
  */
-const SCRIPT = `#!/usr/bin/env node
-import { appendFileSync } from 'node:fs';
+const SCRIPT = `import { appendFileSync } from 'node:fs';
 const log = process.env.FAKE_LOG;
 let prompt = '';
 process.stdin.on('data', (chunk) => (prompt += chunk));
@@ -38,9 +37,8 @@ process.stdin.on('end', () => {
 
 /** Writes the fake into \`dir\` and points LOUPE_CLAUDE at it. */
 export async function installFakeClaude(dir: string): Promise<string> {
-	const path = join(dir, 'fake-claude');
+	const path = join(dir, 'fake-claude.mjs');
 	await writeFile(path, SCRIPT);
-	await chmod(path, 0o755);
 	process.env.LOUPE_CLAUDE = path;
 	return path;
 }

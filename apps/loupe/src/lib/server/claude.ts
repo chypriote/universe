@@ -34,7 +34,12 @@ export function runClaude(call: ClaudeCall): Promise<unknown> {
 		call.readFrom
 	];
 	return new Promise((resolve, reject) => {
-		const child = spawn(claudeCommand(), args, { stdio: ['pipe', 'pipe', 'pipe'] });
+		const command = claudeCommand();
+		// A test stand-in is a script: run it with Node, which also works on Windows.
+		const [program, leading] = /\.m?js$/.test(command)
+			? [process.execPath, [command]]
+			: [command, []];
+		const child = spawn(program, [...leading, ...args], { stdio: ['pipe', 'pipe', 'pipe'] });
 		let out = '';
 		let err = '';
 		const timer = setTimeout(() => child.kill(), call.timeoutMs ?? 240_000);
