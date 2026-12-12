@@ -10,6 +10,7 @@
 	let results = $state<
 		{
 			name: string;
+			preview: string;
 			status: 'waiting' | 'sending' | 'saved' | 'skipped' | 'refused';
 			text: string;
 		}[]
@@ -36,7 +37,12 @@
 	function choose(event: Event) {
 		const input = event.currentTarget as HTMLInputElement;
 		files = Array.from(input.files ?? []);
-		results = files.map((file) => ({ name: file.name, status: 'waiting', text: '' }));
+		results = files.map((file) => ({
+			name: file.name,
+			preview: URL.createObjectURL(file),
+			status: 'waiting',
+			text: ''
+		}));
 		day = '';
 	}
 
@@ -112,6 +118,16 @@
 						></span>
 					{/each}
 				</div>
+				<ul class="thumbs">
+					{#each results as item, index (index)}
+						<li class:sent={item.status === 'saved' || item.status === 'skipped'}>
+							<img src={item.preview} alt={item.name} />
+							{#if item.status === 'saved' || item.status === 'skipped'}<span class="check">
+									✓
+								</span>{/if}
+						</li>
+					{/each}
+				</ul>
 				<ul class="list">
 					{#each results as item, index (index)}
 						<li class:refused={item.status === 'refused'}>
@@ -154,8 +170,8 @@
 
 <style>
 	:global(body) {
-		background: #000;
-		color: #d6d6d6;
+		background: var(--black);
+		color: var(--text);
 		font-family: 'JetBrains Mono', ui-monospace, monospace;
 	}
 	main {
@@ -168,7 +184,7 @@
 	.brand {
 		margin: 0;
 		font-size: 16px;
-		color: #f0a830;
+		color: var(--amber);
 		letter-spacing: 0.06em;
 	}
 	section {
@@ -179,14 +195,14 @@
 		font-size: 11px;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
-		color: #8c8c8c;
+		color: var(--muted);
 	}
 	input[type='file'] {
-		color: #d6d6d6;
+		color: var(--text);
 	}
 	button {
 		min-height: 44px;
-		border: 1px solid #4a4a4a;
+		border: 1px solid var(--rule-strong);
 		background: transparent;
 		color: inherit;
 		font: inherit;
@@ -194,15 +210,15 @@
 		letter-spacing: 0.06em;
 	}
 	button.send {
-		background: #f0a830;
-		border-color: #f0a830;
-		color: #000;
+		background: var(--amber);
+		border-color: var(--amber);
+		color: var(--on-amber);
 	}
 	button:disabled {
 		opacity: 0.4;
 	}
 	.notice {
-		border: 1px solid #4a4a4a;
+		border: 1px solid var(--rule-strong);
 		padding: 16px;
 		margin: 0;
 	}
@@ -213,13 +229,40 @@
 	}
 	.meter span {
 		height: 8px;
-		background: #2e2e2e;
+		background: var(--meter-off);
 	}
 	.meter span.on {
-		background: #f0a830;
+		background: var(--amber);
 	}
 	.meter span.bad {
-		background: #8c8c8c;
+		background: var(--muted);
+	}
+	.thumbs {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 8px;
+	}
+	.thumbs li {
+		position: relative;
+		aspect-ratio: 1;
+		border: 1px solid var(--rule);
+	}
+	.thumbs img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.thumbs .check {
+		position: absolute;
+		right: 4px;
+		bottom: 4px;
+		background: var(--amber);
+		color: var(--on-amber);
+		padding: 0 4px;
 	}
 	.list {
 		list-style: none;
@@ -231,14 +274,14 @@
 		grid-template-columns: 20px 1fr auto;
 		gap: 8px;
 		padding: 8px 0;
-		border-bottom: 1px solid #262626;
+		border-bottom: 1px solid var(--rule);
 		font-size: 12px;
 	}
 	.list li.refused {
-		color: #8c8c8c;
+		color: var(--muted);
 	}
 	.mark {
-		color: #f0a830;
+		color: var(--amber);
 	}
 	.name {
 		overflow: hidden;
@@ -246,7 +289,7 @@
 		white-space: nowrap;
 	}
 	.state {
-		color: #8c8c8c;
+		color: var(--muted);
 		font-size: 11px;
 		text-transform: uppercase;
 	}
@@ -262,15 +305,15 @@
 	.counts dt {
 		font-size: 11px;
 		text-transform: uppercase;
-		color: #8c8c8c;
+		color: var(--muted);
 	}
 	.counts dd {
 		margin: 0;
-		color: #f0a830;
+		color: var(--amber);
 		font-size: 16px;
 	}
 	.forget {
-		color: #8c8c8c;
+		color: var(--muted);
 		font-size: 11px;
 	}
 </style>

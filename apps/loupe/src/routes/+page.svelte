@@ -116,7 +116,7 @@
 		margin: 0 auto;
 		padding: 24px 16px;
 		display: grid;
-		gap: 32px;
+		gap: 24px;
 	}
 	.label {
 		margin: 0 0 12px;

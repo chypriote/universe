@@ -13,6 +13,7 @@
 	--amber: #f0a830;
 	--on-amber: #000000;
 	--meter-off: #2e2e2e;
+	--qr-ground: #ffffff;
 	--font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 	color-scheme: dark;
 }

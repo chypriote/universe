@@ -52,18 +52,18 @@ afterEach(async () => {
 const names = async () => (await readdir(selection)).sort();
 
 describe('Copy keepers', () => {
-	it('copies every Kept Photo, with its NEF sidecar, and a second run copies nothing', async () => {
+	it('copies every Kept Photo, and a second run copies nothing', async () => {
 		await setDecision(batch, 'IMG_0001', 'kept');
 		await setDecision(batch, 'DSC_0003', 'kept');
 		await setDecision(batch, 'IMG_0002', 'rejected');
 
 		const first = await copyKeepers(batch);
-		expect(first.copied).toBe(4);
-		expect(await names()).toEqual(['DSC_0003.JPG', 'DSC_0003.NEF', 'DSC_0003.xmp', 'IMG_0001.jpg']);
+		expect(first.copied).toBe(3);
+		expect(await names()).toEqual(['DSC_0003.JPG', 'DSC_0003.NEF', 'IMG_0001.jpg']);
 
 		const second = await copyKeepers(batch);
 		expect(second.copied).toBe(0);
-		expect(second.skipped).toBe(4);
+		expect(second.skipped).toBe(3);
 	});
 
 	it('removes the copies of a Photo that is no longer Kept, and no other', async () => {
@@ -93,7 +93,7 @@ describe('Copy keepers', () => {
 		expect(after.mtimeMs).toBe(original.mtimeMs);
 	});
 
-	it('gives a clashing name the capture date, then -2 when that is taken too', async () => {
+	it('gives a clashing name the capture date, and skips a Photo when that is taken too', async () => {
 		await writeFile(join(selection, 'IMG_0002.jpg'), 'another batch, another photo');
 		await setDecision(batch, 'IMG_0002', 'kept');
 		await copyKeepers(batch);
@@ -102,7 +102,8 @@ describe('Copy keepers', () => {
 		await writeFile(join(selection, 'IMG_0001.jpg'), 'taken');
 		await writeFile(join(selection, 'IMG_0001-1201.jpg'), 'taken too');
 		await setDecision(batch, 'IMG_0001', 'kept');
-		await copyKeepers(batch);
-		expect(await names()).toContain('IMG_0001-1201-2.jpg');
+		const result = await copyKeepers(batch);
+		expect(result.copied).toBe(0);
+		expect(result.warnings.join(' ')).toContain('IMG_0001');
 	});
 });

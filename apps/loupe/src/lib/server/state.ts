@@ -81,16 +81,26 @@ export async function writeState(dir: string, state: BatchState): Promise<void> 
 
 const queues = new Map<string, Promise<unknown>>();
 
+/** Runs after a new state is written. Sidecars are written here (see sidecars.ts). */
+export type AfterWrite = (before: BatchState, after: BatchState) => Promise<void>;
+
 /**
- * Updates the state of one Batch, one update at a time per folder, so two background results
- * cannot overwrite each other.
+ * The only writer of `loupe.json`. Every update reads the state inside the queue of its folder,
+ * so no two updates (Decisions, Critiques, Suggestions, Copy keepers) can overwrite each other.
  */
-export function updateState(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
+export function updateState(
+	dir: string,
+	update: (state: BatchState) => BatchState,
+	afterWrite?: AfterWrite
+): Promise<void> {
 	const previous = queues.get(dir) ?? Promise.resolve();
 	const next = previous
 		.catch(() => undefined)
 		.then(async () => {
-			await writeState(dir, update(await readState(dir)));
+			const before = await readState(dir);
+			const after = update(before);
+			await writeState(dir, after);
+			await afterWrite?.(before, after);
 		});
 	queues.set(dir, next);
 	return next;

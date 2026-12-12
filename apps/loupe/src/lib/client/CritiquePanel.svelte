@@ -51,13 +51,13 @@
 		</div>
 	{/if}
 
+	<div class="scale readout"><span>1</span><span>5</span><span>10</span></div>
 	<div class="meter" aria-hidden="true">
 		{#each steps as step (step)}
-			<span class="step" class:on={critique !== null && running === null && step < critique.score}
+			<span class="step" class:on={critique !== null && running === null && step <= critique.score}
 			></span>
 		{/each}
 	</div>
-	<div class="scale readout"><span>1</span><span>5</span><span>10</span></div>
 
 	{#if !critique && running === null}
 		<p class="readout">No Critique yet. Press [C] to ask for one.</p>

@@ -8,6 +8,7 @@
 	let error = $state('');
 	let pairing = $state<{
 		paired: boolean;
+		token: string | null;
 		url: string | null;
 		qr: string | null;
 		tailscale: boolean;
@@ -97,6 +98,7 @@
 				<p class="readout">
 					Scan with the phone camera. Pair once; a new token unpairs the old phone.
 				</p>
+				<p class="readout token">Token <code>{pairing.token}</code></p>
 			{:else}
 				<p class="readout">No phone paired yet.</p>
 			{/if}
@@ -153,14 +155,18 @@
 		color: var(--muted);
 	}
 	.phone {
-		margin-top: 32px;
+		margin-top: 24px;
 		display: grid;
 		gap: 12px;
 	}
 	.qr {
 		width: 220px;
-		background: #fff;
+		background: var(--qr-ground);
 		padding: 8px;
+	}
+	.token code {
+		color: var(--amber);
+		word-break: break-all;
 	}
 	.qr :global(svg) {
 		display: block;
@@ -170,7 +176,7 @@
 	.phone button {
 		justify-self: start;
 		height: 32px;
-		border: 1px solid #4a4a4a;
+		border: 1px solid var(--rule-strong);
 		background: transparent;
 		color: inherit;
 		font: inherit;

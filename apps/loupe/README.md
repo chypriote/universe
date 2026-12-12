@@ -16,10 +16,10 @@ Loupe needs Microsoft Edge or Google Chrome. To use another browser, set `LOUPE_
 
 ## Desktop shortcut (Windows)
 
-1. Right-click `apps\loupe\start-loupe.cmd`, then choose Send to > Desktop (create shortcut).
+1. Right-click `apps\loupe\start-loupe.vbs`, then choose Send to > Desktop (create shortcut).
 2. Rename the shortcut to `Loupe`.
 
-The console window that comes with the shortcut is the server. Close Loupe's window to stop it; closing the console also stops it.
+The shortcut starts Loupe with no console window. Close Loupe's window to stop it. If Loupe does not start, run `apps\loupe\start-loupe.cmd`: it keeps a console open and shows the error.
 
 ## Phone (Send)
 
@@ -34,6 +34,7 @@ A new token (Settings, New token) unpairs the old phone. Videos are refused.
 ## Settings and files
 
 - Settings and the preview cache are in the app data folder: `%APPDATA%\Loupe` on Windows. Set `LOUPE_DATA_DIR` to change it.
+- Optional settings are listed in `.env.dist`.
 - Each Batch folder gets a `loupe.json` with the Decisions. Loupe never moves, edits or deletes an Original.
 
 ## Tests and CI

@@ -79,6 +79,9 @@
 		selectedId = '';
 		mode = 'batch';
 		loadBatch(target).then(show).catch(fail);
+		sorterStatus(target)
+			.then((progress) => (sorter = progress))
+			.catch(() => undefined);
 	});
 
 	function time(iso: string) {
@@ -148,6 +151,8 @@
 	function takeSuggestions() {
 		picks = members.filter((photo) => photo.suggestion).map((photo) => photo.id);
 	}
+
+	const suggested = $derived(members.filter((photo) => photo.suggestion));
 
 	function ask() {
 		if (!batch || !current || critiquing) return;
@@ -313,19 +318,37 @@
 	<p class="readout pad">No Photos in this folder.</p>
 {:else if mode === 'group' && groupCurrent}
 	<section class="view">
-		<div class="frame">
-			<img
-				src={imageUrl(batch.dir, groupCurrent.id, 'preview')}
-				alt={groupCurrent.names.join(', ')}
-			/>
-			<span class="corner tl"></span><span class="corner tr"></span>
-			<span class="corner bl"></span><span class="corner br"></span>
+		<div class="stage">
+			<div class="photo">
+				<div class="frame">
+					<img
+						src={imageUrl(batch.dir, groupCurrent.id, 'preview')}
+						alt={groupCurrent.names.join(', ')}
+					/>
+					<span class="corner tl"></span><span class="corner tr"></span>
+					<span class="corner bl"></span><span class="corner br"></span>
+				</div>
+				<p class="readout readline">
+					<span class="text">{groupCurrent.names.join(' + ')}</span>
+					<span>{time(groupCurrent.captureTime)}</span>
+					<span class="amber">{groupSelected + 1} / {members.length}</span>
+				</p>
+			</div>
+			<aside class="panel" aria-label="Sorter suggestions">
+				<div class="readout">// SORTER SUGGESTIONS</div>
+				{#if suggested.length > 0}
+					{#each suggested as photo (photo.id)}
+						<section class="criterion">
+							<div class="readout"><span>{photo.frame}</span><span class="amber">AI</span></div>
+							<p>{photo.suggestion?.reason}</p>
+						</section>
+					{/each}
+					<button class="take" onclick={takeSuggestions}>Take suggestions [A]</button>
+				{:else}
+					<p class="readout">No suggestions for this Group.</p>
+				{/if}
+			</aside>
 		</div>
-		<p class="readout readline">
-			<span class="text">{groupCurrent.names.join(' + ')}</span>
-			<span>{time(groupCurrent.captureTime)}</span>
-			<span class="amber">{groupSelected + 1} / {members.length}</span>
-		</p>
 		<ol class="strip group">
 			{#each members as photo, index (photo.id)}
 				<li>
@@ -344,15 +367,6 @@
 			{/each}
 		</ol>
 	</section>
-	{#if members.some((photo) => photo.suggestion)}
-		<div class="suggestions readout">
-			<span>// SORTER SUGGESTIONS</span>
-			{#each members.filter((photo) => photo.suggestion) as photo (photo.id)}
-				<span class="text">{photo.frame}: {photo.suggestion?.reason}</span>
-			{/each}
-			<span>[A] take suggestions</span>
-		</div>
-	{/if}
 	<footer class="keys readout">
 		<span>[←→] move</span>
 		<span>[Space] or [1-9] pick</span>
@@ -377,6 +391,9 @@
 							GRP {String(current.group.group).padStart(2, '0')} · {current.group.place}/{current
 								.group.size}
 						</span>
+					{/if}
+					{#if current.suggestion}
+						<span class="amber">▸ SORTER: {current.suggestion.reason}</span>
 					{/if}
 					<span class="amber">
 						{position + 1} / {batch.photos.length}{order === 'score' ? ' · BY SCORE' : ''}
@@ -458,7 +475,7 @@
 	}
 	.stage {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
 		gap: 16px;
 		min-height: 0;
 	}
@@ -618,13 +635,28 @@
 		height: 28px;
 		margin-left: 8px;
 	}
-	.suggestions {
+	.panel {
+		border-left: 1px solid var(--rule);
+		padding-left: 16px;
 		display: grid;
-		gap: 4px;
-		padding: 8px 0 0;
+		align-content: start;
+		gap: 8px;
+		min-height: 0;
+		overflow: auto;
 	}
-	.suggestions .text {
+	.criterion {
+		border-top: 1px solid var(--rule);
+		padding-top: 8px;
+	}
+	.criterion p {
+		margin: 4px 0 0;
 		color: var(--text-soft);
+		line-height: 1.55;
+	}
+	.take {
+		justify-self: start;
+		height: 32px;
+		padding: 0 12px;
 	}
 	.tag.ai {
 		top: auto;

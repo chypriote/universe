@@ -3,8 +3,7 @@ import { join, extname } from 'node:path';
 import { exiftool } from 'exiftool-vendored';
 import { readSettings } from './settings';
 import { listPhotoFiles, scanBatch, type PhotoFiles } from './photos';
-import { readState, type BatchState, type CopyRecord } from './state';
-import { saveState } from './sidecars';
+import { readState, updateState, type CopyRecord } from './state';
 import { starsFor } from './stars';
 import { sidecarPath, writeSidecar } from './xmp';
 
@@ -16,7 +15,7 @@ export interface CopyResult {
 	warnings: string[];
 }
 
-/** Files Loupe can write Stars and title into. NEF stays untouched: its sidecar carries them. */
+/** Files Loupe can write Stars and title into. A RAW copy gets its sidecar instead (ADR 0002). */
 const WRITABLE = new Set(['.jpg', '.jpeg', '.heic', '.dng']);
 
 interface Source {
@@ -36,12 +35,11 @@ async function sizeOf(path: string): Promise<number | null> {
 	}
 }
 
-/** The names a Photo's copies take: its own names, then with `-MMDD`, then `-MMDD-2`, `-MMDD-3`… */
+/** The names a Photo's copies take: its own names, then with the capture date `-MMDD`. */
 function suffixes(captured: Date): string[] {
 	const mm = String(captured.getMonth() + 1).padStart(2, '0');
 	const dd = String(captured.getDate()).padStart(2, '0');
-	const base = `-${mm}${dd}`;
-	return ['', base, ...Array.from({ length: 20 }, (_, index) => `${base}-${index + 2}`)];
+	return ['', `-${mm}${dd}`];
 }
 
 function withSuffix(name: string, suffix: string): string {
@@ -78,7 +76,7 @@ async function chooseNames(
 		}
 		if (free) return names;
 	}
-	throw new Error(`No free name in the Selection folder for ${photo.id}.`);
+	throw new Error(`No free name in the Selection folder for ${photo.id}: the -MMDD name is taken.`);
 }
 
 async function writeMetadata(
@@ -144,13 +142,18 @@ export async function copyKeepers(dir: string): Promise<CopyResult> {
 				sidecar: file.name.endsWith('.xmp')
 			}));
 		} else {
-			names = await chooseNames(
-				photo,
-				dir,
-				selection,
-				captured.get(photo.id) ?? new Date(),
-				sidecarSource && (await sizeOf(sidecarSource)) !== null ? sidecarSource : null
-			);
+			try {
+				names = await chooseNames(
+					photo,
+					dir,
+					selection,
+					captured.get(photo.id) ?? new Date(),
+					sidecarSource && (await sizeOf(sidecarSource)) !== null ? sidecarSource : null
+				);
+			} catch (reason) {
+				result.warnings.push((reason as Error).message);
+				continue;
+			}
 		}
 
 		const recorded: CopyRecord['files'] = [];
@@ -192,7 +195,6 @@ export async function copyKeepers(dir: string): Promise<CopyResult> {
 		copies[photo.id] = { stars, title, files: recorded };
 	}
 
-	const next: BatchState = { ...state, copies };
-	await saveState(dir, state, next);
+	await updateState(dir, (current) => ({ ...current, copies }));
 	return result;
 }

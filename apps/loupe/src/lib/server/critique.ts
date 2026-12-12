@@ -5,8 +5,8 @@ export { starsFor } from './stars';
 import { imageFor } from './images';
 import { cacheDir } from './paths';
 import { listPhotoFiles } from './photos';
-import { readState, type Critique } from './state';
-import { saveState } from './sidecars';
+import { updateState, type Critique } from './state';
+import { sidecarsAfterWrite } from './sidecars';
 
 const score = { type: 'integer', minimum: 1, maximum: 10 } as const;
 const criterion = {
@@ -48,7 +48,6 @@ export async function critiquePhoto(dir: string, id: string): Promise<void> {
 		readFrom: cacheDir()
 	})) as Omit<Critique, 'createdAt'>;
 
-	const state = await readState(dir);
 	const critique: Critique = {
 		title: output.title,
 		score: output.score,
@@ -57,5 +56,9 @@ export async function critiquePhoto(dir: string, id: string): Promise<void> {
 		originality: output.originality,
 		createdAt: new Date().toISOString()
 	};
-	await saveState(dir, state, { ...state, critiques: { ...state.critiques, [id]: critique } });
+	await updateState(
+		dir,
+		(state) => ({ ...state, critiques: { ...state.critiques, [id]: critique } }),
+		sidecarsAfterWrite(dir)
+	);
 }
