@@ -159,6 +159,20 @@
 				</svg>
 			</div>
 		</div>
+		<ul class="flex flex-wrap gap-x-4 gap-y-1 px-4 pt-2 text-sm text-muted-foreground">
+			<li class="flex items-center gap-1.5">
+				<span aria-hidden="true" class="size-3 rounded-sm bg-(--map-country-covered)"></span>
+				Covered
+			</li>
+			<li class="flex items-center gap-1.5">
+				<span aria-hidden="true" class="size-3 rounded-sm bg-(--map-country-empty)"></span>
+				No jersey yet
+			</li>
+			<li class="flex items-center gap-1.5">
+				<span aria-hidden="true" class="size-3 rounded-sm bg-(--map-country-absent)"></span>
+				Not in the collection
+			</li>
+		</ul>
 	</div>
 
 	{#if tip}
