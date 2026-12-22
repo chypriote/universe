@@ -460,7 +460,7 @@
 		top: 4px;
 		left: 4px;
 		padding: 0 4px;
-		font-size: 10px;
+		font-size: 11px;
 		letter-spacing: 0.06em;
 	}
 	.tag.keep {
