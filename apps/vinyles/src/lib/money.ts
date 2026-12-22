@@ -5,7 +5,7 @@ export function eurosToCents(text: string): number | null {
 	return Math.round(Number(cleaned) * 100);
 }
 
-/** 1250 -> "12.50", the value of a `type="number"` input. */
+/** 1250 -> "12,50", the format of every price field and error. */
 export function centsToEuros(cents: number): string {
-	return (cents / 100).toFixed(2);
+	return (cents / 100).toFixed(2).replace('.', ',');
 }

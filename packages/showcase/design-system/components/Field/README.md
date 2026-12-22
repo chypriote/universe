@@ -6,7 +6,7 @@ A labelled native input for Owner forms. Showcase `Field.svelte` over `ui/input`
 |---|---|---|
 | label | string | Above, 14px / 500 |
 | value | string | Bindable |
-| type | `text`, `password`, `number`, `date` | `date` is a text input taking `YYYY` or `YYYY-MM-DD` (native date inputs cannot hold a year only), with a round calendar button |
+| type | `text`, `password`, `number`, `price`, `date` | `price` is a text input for euros in the French format, `12,50` (it also takes `12.5`), with the decimal keyboard on phones. `date` is a text input taking `YYYY` or `YYYY-MM-DD` (native date inputs cannot hold a year only), with a round calendar button |
 | required, placeholder | | |
 | list | string | id of a `<datalist>` with suggestions |
 | error | string or null | "! {error}" under the field in `destructive`, 14px / 700, linked by `aria-describedby` |

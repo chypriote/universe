@@ -104,6 +104,7 @@
 					<div class="flex items-end gap-2">
 						<Field
 							label="Price (€), if it could not be read"
+							type="price"
 							bind:value={() => price(link.store.id), (v) => (typed[link.store.id] = v)}
 						/>
 						<Button loading={saving === link.store.id} onclick={() => savePrice(link.store.id)}>

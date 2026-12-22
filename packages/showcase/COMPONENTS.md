@@ -55,7 +55,7 @@ Native `<select>`, styled as a field pill. Optional `icon` (a Lucide component) 
 
 ### Field
 
-Visible label, native input, `error` text in `color.text.error` linked with `aria-describedby`. Types: `text`, `password`, `number`, `date`. `date` is a text input that takes `YYYY` or `YYYY-MM-DD`, with a calendar button: native date inputs cannot hold a year only. `list` links a `<datalist>`.
+Visible label, native input, `error` text in `color.text.error` linked with `aria-describedby`. Types: `text`, `password`, `number`, `price`, `date`. `price` is a text input for euros in the French format, `12,50`, with the decimal keyboard on phones. `date` is a text input that takes `YYYY` or `YYYY-MM-DD`, with a calendar button: native date inputs cannot hold a year only. `list` links a `<datalist>`.
 
 ### ToggleGroup
 

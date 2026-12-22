@@ -85,7 +85,7 @@
 		{#each quotes as quote, i (quote.key)}
 			<div class="flex flex-wrap items-end gap-2">
 				<StoreSelect bind:value={quote.storeId} {stores} onAddStore={addStore} />
-				<Field label="Price (€)" type="number" bind:value={quote.price} />
+				<Field label="Price (€)" type="price" bind:value={quote.price} />
 				<Button onclick={() => (quotes = quotes.filter((_, j) => j !== i))}>Remove</Button>
 			</div>
 		{/each}

@@ -15,6 +15,19 @@ describe('money', () => {
 		expect(eurosToCents('1.234')).toBeNull();
 	});
 	it('converts cents to an input value', () => {
-		expect(centsToEuros(1250)).toBe('12.50');
+		expect(centsToEuros(1250)).toBe('12,50');
+		expect(eurosToCents(centsToEuros(1250))).toBe(1250);
+	});
+	it('reads the price of every field the same way', () => {
+		expect(eurosToCents('12,50')).toBe(1250);
+		expect(eurosToCents('12.50')).toBe(1250);
+		expect(eurosToCents('1 234,50')).toBeNull();
+		expect(eurosToCents('')).toBeNull();
+		expect(eurosToCents('abc')).toBeNull();
+	});
+	it('saves an opened price unchanged', () => {
+		for (const cents of [0, 5, 1250, 123456]) {
+			expect(eurosToCents(centsToEuros(cents))).toBe(cents);
+		}
 	});
 });

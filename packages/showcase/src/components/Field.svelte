@@ -24,7 +24,8 @@
 		/** HTML `autocomplete` token, e.g. `current-password`. Dates always use `off`. */
 		autocomplete?: HTMLInputAttributes['autocomplete'];
 		/** `date`: a text input for `YYYY` or `YYYY-MM-DD` (native date inputs cannot hold a year only). */
-		type?: 'text' | 'password' | 'number' | 'date';
+		type?: 'text' | 'password' | 'number' | 'date' | 'price';
+		/** `price`: a text input for euros, `12,50` or `12.5`, with the decimal keyboard on phones. */
 		required?: boolean;
 		placeholder?: string;
 		error?: string | null;
@@ -32,6 +33,7 @@
 
 	const id = $props.id();
 	const isDate = $derived(type === 'date');
+	const isPrice = $derived(type === 'price');
 
 	let picker = $state<HTMLInputElement | null>(null);
 	function openPicker() {
@@ -47,7 +49,8 @@
 	<div class="relative">
 		<Input
 			{id}
-			type={isDate ? 'text' : type}
+			type={isDate || isPrice ? 'text' : type}
+			inputmode={isPrice ? 'decimal' : undefined}
 			{required}
 			{list}
 			bind:value

@@ -25,7 +25,7 @@
 />
 {#if acquisition.kind === 'purchase'}
 	<StoreSelect bind:value={acquisition.storeId} {stores} {onAddStore} />
-	<Field label="Price (€)" type="number" required bind:value={acquisition.price} />
+	<Field label="Price (€)" type="price" required bind:value={acquisition.price} />
 {:else}
 	<Field label="From" bind:value={acquisition.giver} />
 {/if}
