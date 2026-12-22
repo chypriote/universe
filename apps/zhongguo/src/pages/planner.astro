@@ -324,6 +324,13 @@ const jsonLd = {
     button.addEventListener('click', () => {
       locked = true;
       show(slug);
+      // Below lg the details sit under every lane, so bring them into view.
+      if (window.matchMedia('(max-width: 63.99rem)').matches) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document
+          .getElementById(`fares-${slug}`)
+          ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
     });
   });
   document.addEventListener('keydown', (event) => {
