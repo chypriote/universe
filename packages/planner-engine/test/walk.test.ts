@@ -12,7 +12,9 @@ import {
 	parseTrip,
 	remove,
 	replay,
+	restoreTrip,
 	serialize,
+	startTrip,
 	stayNights,
 	view,
 	type Trip
@@ -301,6 +303,77 @@ describe('the Saved trip file', () => {
 			/other/
 		);
 		expect(() => parseTrip(region, JSON.stringify({ format: 99, region: 'toy' }))).toThrow(/newer/);
+	});
+});
+
+describe('the stored Saved trip', () => {
+	it('comes back as it was, with the answers that wait after going back', () => {
+		const back = goBack(region, walk(PATH), 3);
+		expect(restoreTrip(region, JSON.parse(JSON.stringify(back)))).toEqual(back);
+	});
+
+	it('keeps everything but the answers from the first one the Region no longer has', () => {
+		const trip = {
+			...walk(PATH.slice(0, 2)),
+			ratings: { 'salt-lake': 4 },
+			removed: ['lighthouse']
+		};
+		const stored = { ...trip, answers: [...trip.answers, 'way.gone.gone.g9', PATH[3]] };
+		expect(restoreTrip(region, stored)).toEqual({ ...trip, later: ['way.gone.gone.g9', PATH[3]] });
+	});
+
+	it('drops the Places the Region no longer has, so that the Configuration stays valid', () => {
+		const stored = {
+			...newTrip('toy'),
+			configuration: { interests: [], famous: { gone: 'must', lighthouse: 'must' } },
+			ratings: { gone: 4 },
+			removed: ['gone'],
+			skipped: { gone: 'remove' }
+		};
+		expect(restoreTrip(region, stored)).toEqual({
+			...newTrip('toy'),
+			configuration: { interests: [], famous: { lighthouse: 'must' } }
+		});
+	});
+
+	it('keeps an answer that a Removed Place took out of the offer', () => {
+		const trip = PATH.slice(1, 5).reduce(
+			(current, key) => answer(region, current, key),
+			walk([gatesKey('harbor', 'harbor')])
+		);
+		const again = walk(['stay.peak-city.night-bazaar', 'way.peak-city.harbor.direct'], trip);
+		const removed = region.places.reduce((current, { id }) => remove(region, current, id), again);
+		expect(restoreTrip(region, removed)).toEqual(removed);
+		expect(parseTrip(region, serialize(removed))).toEqual({ trip: removed });
+	});
+
+	it('refuses what is not a Saved trip of this Region', () => {
+		for (const stored of [undefined, 'nope', {}, newTrip('other')])
+			expect(restoreTrip(region, stored)).toBeUndefined();
+	});
+});
+
+describe('a Region with one Gate', () => {
+	const single = { ...region, tree: { ...region.tree, gates: ['harbor'] } };
+	const gates = gatesKey('harbor', 'harbor');
+
+	it('starts after the Gates, with nothing to go back to', () => {
+		const trip = startTrip(single, { interests: ['nature'] });
+		expect(trip.answers).toEqual([gates]);
+		expect(trip.configuration.interests).toEqual(['nature']);
+		expect(view(single, trip).decision?.kind).toBe('stay');
+		expect(view(single, trip).history).toEqual([]);
+	});
+
+	it('answers its Gates again for a stored trip, a file and after going back', () => {
+		expect(restoreTrip(single, newTrip('toy'))?.answers).toEqual([gates]);
+		expect(parseTrip(single, serialize(newTrip('toy'))).trip.answers).toEqual([gates]);
+		const back = goBack(single, walk([PATH[1]], startTrip(single), single), 0);
+		expect(back).toMatchObject({ answers: [gates], later: [PATH[1]] });
+	});
+
+	it('leaves the Gates to the Visitor when there are more', () => {
+		expect(startTrip(region)).toEqual(newTrip('toy'));
 	});
 });
 

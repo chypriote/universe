@@ -87,7 +87,7 @@ describe('storage', () => {
 		);
 		saveTrip(store, trip);
 		saveLang(store, 'local');
-		expect(loadTrip(store, region.id)).toEqual(trip);
+		expect(loadTrip(store, region)).toEqual(trip);
 		expect(loadLang(store)).toBe('local');
 	});
 
@@ -102,7 +102,7 @@ describe('storage', () => {
 				famous: { x: 'must' }
 			}
 		});
-		const next = loadTrip(store, 'two');
+		const next = loadTrip(store, { ...region, id: 'two' });
 		expect(next.regionId).toBe('two');
 		expect(next.configuration).toEqual({
 			interests: ['nature'],
@@ -114,24 +114,34 @@ describe('storage', () => {
 	it('ignores a broken or foreign save', () => {
 		const store = memory();
 		store.setItem('planner.trip.toy', '{broken');
-		expect(loadTrip(store, 'toy')).toEqual(newTrip('toy'));
+		expect(loadTrip(store, region)).toEqual(newTrip('toy'));
 		store.setItem('planner.trip.toy', JSON.stringify(newTrip('other')));
-		expect(loadTrip(store, 'toy').regionId).toBe('toy');
+		expect(loadTrip(store, region).regionId).toBe('toy');
 	});
 
-	it('starts a new trip when a save holds an answer the Region no longer has', () => {
+	it('keeps the Ratings and the first answers when the Region no longer has an answer', () => {
 		const store = memory();
-		const old = { ...newTrip(region.id), answers: ['gates:old', 'stay-that-no-longer-exists'] };
+		const gates = gatesKey(region.tree.gates[0], region.tree.gates[0]);
+		const [place] = region.places;
+		const old = {
+			...newTrip(region.id),
+			ratings: { [place.id]: 4 },
+			answers: [gates, 'stay-that-no-longer-exists']
+		};
 		saveTrip(store, old);
 		expect(() => view(region, old)).toThrow();
-		expect(loadTrip(store, region.id, region)).toEqual(newTrip(region.id));
+		expect(loadTrip(store, region)).toEqual({
+			...old,
+			answers: [gates],
+			later: ['stay-that-no-longer-exists']
+		});
 		const trip = answer(
 			region,
 			newTrip(region.id),
 			gatesKey(region.tree.gates[0], region.tree.gates[0])
 		);
 		saveTrip(store, trip);
-		expect(loadTrip(store, region.id, region)).toEqual(trip);
+		expect(loadTrip(store, region)).toEqual(trip);
 	});
 });
 

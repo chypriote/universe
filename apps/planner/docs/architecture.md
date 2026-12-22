@@ -36,7 +36,7 @@ Turns the research files into `region.json`. It runs on a developer machine, nev
 
 All rules of planning, as pure synchronous TypeScript. No Region file, UI framework, storage, fetch or platform API. It runs in the browser, in Node and in a Worker.
 
-- Owns: the Region and Saved trip types and their parsing (`parseRegion`, `parseResearch`, `parseTrip`, `serialize`); what each Decision offers (`view`, `answer`, `goBack`); Ratings, Removed Places and Must-sees; the Itinerary (Days, Half days, Night stops, Day trips); Score; timing flags and Best period; Fixes.
+- Owns: the Region and Saved trip types and their parsing (`parseRegion`, `parseResearch`, `parseTrip`, `restoreTrip`, `serialize`); what each Decision offers (`view`, `answer`, `goBack`); Ratings, Removed Places and Must-sees; the Itinerary (Days, Half days, Night stops, Day trips); Score; timing flags and Best period; Fixes.
 - State: the Saved trip is the only state. The same Region and Saved trip always give the same result.
 - Does not own: how anything looks, where a Saved trip is kept, how texts are chosen or merged.
 
@@ -54,7 +54,3 @@ The pages, the Worker and the admin. React with React Router on Cloudflare.
 - It changes which Hubs, Stays or Ways exist in a Region: the generator.
 - It changes what a Visitor sees or reads, or where data is kept: the app.
 - It is a fact about a Place, Transfer or Route guide: a research file.
-
-## Known gaps
-
-- The app skips the Arrival and exit step when a Region has one Gate (`routes/plan.tsx`). This is a planning rule that sits in the app, not the engine.
