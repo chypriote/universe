@@ -31,6 +31,8 @@
 	import Select from '@universe/showcase/components/Select.svelte';
 	import StickyBar from '@universe/showcase/components/StickyBar.svelte';
 	import { lists } from '#lib/lists';
+	import { page } from '$app/state';
+	import { syncQueryState } from '@universe/showcase/url-state';
 
 	type Row = WithCoverUrl<WishlistItemView>;
 
@@ -53,12 +55,23 @@
 		added: 'desc'
 	};
 
-	// Filters are page state, not in the URL. The Catalog applies them, through /api/wishlist.
-	let search = $state('');
-	let selectedArtists = $state<string[]>([]);
-	let sort = $state('desire');
-	let direction = $derived(usualDirection[sort]);
-	let desires = $state<Desire[]>([]);
+	// Search, artists, desires and sort are in the URL, so Back and a reload keep them. The Catalog applies them, through /api/wishlist.
+	const params = page.url.searchParams;
+	let search = $state(params.get('search') ?? '');
+	let selectedArtists = $state<string[]>(params.getAll('artist'));
+	let sort = $state(params.get('sort') ?? 'desire');
+	let direction = $state(params.get('direction') ?? usualDirection[params.get('sort') ?? 'desire']);
+	let desires = $state<Desire[]>(
+		(params.get('desires') ?? '').split(',').filter(Boolean).map(Number) as Desire[]
+	);
+
+	syncQueryState(() => ({
+		search: search.trim(),
+		artist: selectedArtists,
+		desires: desires.join(','),
+		sort: sort === 'desire' ? '' : sort,
+		direction: direction === usualDirection[sort] ? '' : direction
+	}));
 	let filtered = $state<Row[] | null>(null);
 
 	const artistNames = $derived(
@@ -253,7 +266,17 @@
 			label="Artists"
 			groups={[{ options: artistNames.map((name) => ({ value: name, label: name })) }]}
 		/>
-		<Select bind:value={sort} label="Sort by" options={sorts} />
+		<Select
+			bind:value={
+				() => sort,
+				(next) => {
+					sort = next;
+					direction = usualDirection[next];
+				}
+			}
+			label="Sort by"
+			options={sorts}
+		/>
 		<SortDirection bind:value={direction} />
 		<DesireSelect
 			label="Filter by desire"
