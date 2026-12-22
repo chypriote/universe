@@ -131,7 +131,20 @@ export function ItineraryView(props: {
 								</span>
 								<h3>
 									{day.places.length > 0
-										? day.places.map(name).join(', ')
+										? day.places.map((id, at) => (
+												<span key={id} className="day-place">
+													{at > 0 && ', '}
+													{name(id)}
+													<button
+														type="button"
+														className="btn btn-small day-remove"
+														aria-label={`Remove ${name(id)}`}
+														onClick={() => run((t) => remove(region, t, id))}
+													>
+														×
+													</button>
+												</span>
+											))
 										: dayLabel(region, day, lang)}
 								</h3>
 								{transfers.map((transfer) => (
@@ -151,18 +164,6 @@ export function ItineraryView(props: {
 										</p>
 									))}
 								<p className="muted">Sleep in {name(day.sleeps)}.</p>
-								<div className="row">
-									{day.places.map((id) => (
-										<button
-											key={id}
-											type="button"
-											className="btn btn-small"
-											onClick={() => run((t) => remove(region, t, id))}
-										>
-											Remove {name(id)}
-										</button>
-									))}
-								</div>
 							</div>
 						</article>
 					)}

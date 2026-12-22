@@ -699,6 +699,17 @@ select {
 	object-fit: cover;
 }
 
+.day-place {
+	white-space: nowrap;
+}
+
+.day-remove {
+	min-width: 36px;
+	margin-left: 6px;
+	padding: 0 8px;
+	vertical-align: middle;
+}
+
 .day-card .body {
 	padding: 10px 14px;
 	display: flex;
