@@ -58,9 +58,14 @@
 	let kitType = $state<KitType>(start?.kit.kitType ?? 'home');
 	let comment = $state(start?.kit.comment ?? '');
 	let version = $state<Version>(start?.version ?? 'fan');
-	// Imported Jerseys may have no Size or Fit: the form then asks for one.
-	let size = $state<Size>(start?.size ?? 'M');
-	let fit = $state<Fit>(start?.fit ?? 'good');
+	// An imported Jersey may have no Size or Fit, and may keep it so.
+	let size = $state<Size | 'unknown'>(start ? (start.size ?? 'unknown') : 'M');
+	let fit = $state<Fit | 'unknown'>(start ? (start.fit ?? 'unknown') : 'good');
+	const unknown = { value: 'unknown' as const, label: 'Unknown' };
+	const sizes = (['S', 'M', 'L'] as const).map((s) => ({ value: s, label: s }));
+	const sizeOptions = start && !start.size ? [unknown, ...sizes] : sizes;
+	const fits = labelOptions(fitLabels);
+	const fitOptions = start && !start.fit ? [unknown, ...fits] : fits;
 	let print = $state(start?.print ?? '');
 	// The form is Owner only: a Visitor never gets the acquisition to edit.
 	let acquisition = $state(
@@ -92,8 +97,8 @@
 			{
 				id: jersey?.id,
 				version,
-				size,
-				fit,
+				size: size === 'unknown' ? null : size,
+				fit: fit === 'unknown' ? null : fit,
 				print: print.trim() || null,
 				acquisition: acquisitionInput
 			}
@@ -121,12 +126,8 @@
 		{teamError}
 	/>
 	<ToggleGroup label="Version" bind:value={version} options={labelOptions(versionLabels)} />
-	<ToggleGroup
-		label="Size"
-		bind:value={size}
-		options={(['S', 'M', 'L'] as const).map((s) => ({ value: s, label: s }))}
-	/>
-	<ToggleGroup label="Fit" bind:value={fit} options={labelOptions(fitLabels)} />
+	<ToggleGroup label="Size" bind:value={size} options={sizeOptions} />
+	<ToggleGroup label="Fit" bind:value={fit} options={fitOptions} />
 	<Field label="Print" bind:value={print} />
 	<AcquisitionFields bind:acquisition {stores} onAddStore={addStore} />
 	{#if error}

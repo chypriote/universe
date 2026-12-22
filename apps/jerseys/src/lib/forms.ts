@@ -87,6 +87,9 @@ export interface AcquisitionState {
 	/** The number input may give a number. */
 	price: string;
 	giver: string;
+	/** The stored Jersey has no Store, or no price: the form may leave it so. */
+	unknownStore: boolean;
+	unknownPrice: boolean;
 }
 
 export function emptyAcquisition(): AcquisitionState {
@@ -97,7 +100,9 @@ export function emptyAcquisition(): AcquisitionState {
 		received: '',
 		storeId: '',
 		price: '',
-		giver: ''
+		giver: '',
+		unknownStore: false,
+		unknownPrice: false
 	};
 }
 
@@ -112,7 +117,9 @@ export function acquisitionState(a: Acquisition): AcquisitionState {
 		received: a.received ?? '',
 		storeId: a.store ? String(a.store.id) : '',
 		price: a.priceCents === null ? '' : centsToEuros(a.priceCents),
-		giver: ''
+		giver: '',
+		unknownStore: a.store === null,
+		unknownPrice: a.priceCents === null
 	};
 }
 
@@ -129,10 +136,11 @@ export function toAcquisitionInput(a: AcquisitionState): AcquisitionInput | stri
 	}
 	if (a.kind === 'gift')
 		return { kind: 'gift', date: a.date.trim(), giver: a.giver.trim() || null };
-	const storeId = Number(a.storeId);
-	if (!a.storeId || !Number.isInteger(storeId)) return 'Pick a store';
-	const priceCents = eurosToCents(String(a.price));
-	if (priceCents === null) return 'Price must be an amount in euros';
+	const storeId = a.storeId ? Number(a.storeId) : null;
+	if (storeId === null ? !a.unknownStore : !Number.isInteger(storeId)) return 'Pick a store';
+	const price = String(a.price).trim();
+	const priceCents = price ? eurosToCents(price) : null;
+	if (priceCents === null && (price || !a.unknownPrice)) return 'Price must be an amount in euros';
 	return {
 		kind: 'purchase',
 		storeId,
