@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChevronDownIcon from '@lucide/svelte/icons/chevron-down';
 	import { Button } from './ui/button/index.js';
 
 	type Group = { label?: string; options: { value: string; label: string }[] };
@@ -40,9 +41,12 @@
 <details bind:this={details} onkeydown={closeOnEscape} class="relative">
 	<summary
 		bind:this={summary}
-		class="flex min-h-11 cursor-pointer list-none items-center rounded-control bg-card px-4 text-sm font-bold text-foreground shadow-(--shadow-raised) outline-ring focus-visible:outline-3 focus-visible:outline-solid [&::-webkit-details-marker]:hidden"
+		class="relative flex min-h-11 cursor-pointer list-none items-center rounded-control border-2 border-field-border bg-field ps-4 pe-10 text-sm font-bold text-foreground shadow-(--shadow-raised) outline-ring focus-visible:outline-3 focus-visible:outline-solid [&::-webkit-details-marker]:hidden"
 	>
 		{value.length ? `${label} (${value.length})` : `All ${label.toLowerCase()} (${total})`}
+		<ChevronDownIcon
+			class="text-muted-foreground pointer-events-none absolute end-4 top-1/2 size-4 -translate-y-1/2"
+		/>
 	</summary>
 	<div
 		class="absolute start-0 top-full z-(--layer-sticky) mt-2 max-h-[60vh] w-[min(320px,calc(100vw-2rem))] overflow-y-auto rounded-md bg-card shadow-(--shadow-raised)"
