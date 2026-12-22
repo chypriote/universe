@@ -171,7 +171,7 @@
 	{#snippet details()}
 		<form class="flex flex-col gap-4" onsubmit={save}>
 			<div class="flex flex-col gap-1.5">
-				<span class="text-sm font-bold">Season</span>
+				<span class="text-sm font-medium">Season</span>
 				<div class="flex">
 					<Select label="Season" bind:value={season} options={seasonOptions} />
 				</div>
