@@ -219,7 +219,10 @@ function Planner({ region }: { region: Region }) {
 							losesMustSee={decision.losesMustSee}
 							previous={decision.previous}
 							go={go}
-							onPick={(arrival, exit) => run((t) => answer(region, t, gatesKey(arrival, exit)))}
+							onPick={(arrival, exit) => {
+								run((t) => answer(region, t, gatesKey(arrival, exit)));
+								window.scrollTo({ top: 0 });
+							}}
 						/>
 					)}
 					{decision && decision.kind !== 'gates' && (
@@ -229,7 +232,10 @@ function Planner({ region }: { region: Region }) {
 							itinerary={itinerary}
 							decision={decision}
 							lang={lang}
-							onPick={(key) => run((t) => answer(region, t, key))}
+							onPick={(key) => {
+								run((t) => answer(region, t, key));
+								window.scrollTo({ top: 0 });
+							}}
 						/>
 					)}
 					{current.complete && (
