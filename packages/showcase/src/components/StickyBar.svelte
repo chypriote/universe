@@ -46,6 +46,29 @@
 	function toggle(next: 'search' | 'filters') {
 		panel = panel === next ? null : next;
 	}
+
+	// The bar height depends on wrapping and breakpoint, so measure the row that sticks (the whole header from `sm` up, the tabs row below).
+	let header = $state<HTMLElement>();
+	let tabsRow = $state<HTMLElement>();
+
+	$effect(() => {
+		const root = document.documentElement;
+		const fromSm = matchMedia('(min-width: 40rem)');
+		const update = () => {
+			const sticky = fromSm.matches ? header : tabsRow;
+			root.style.setProperty('--sticky-bar-height', `${sticky?.offsetHeight ?? 0}px`);
+		};
+		const observer = new ResizeObserver(update);
+		if (header) observer.observe(header);
+		if (tabsRow) observer.observe(tabsRow);
+		fromSm.addEventListener('change', update);
+		update();
+		return () => {
+			observer.disconnect();
+			fromSm.removeEventListener('change', update);
+			root.style.removeProperty('--sticky-bar-height');
+		};
+	});
 </script>
 
 {#snippet toggleButton(key: 'search' | 'filters', label: string, active: boolean)}
@@ -71,6 +94,7 @@
 
 <!-- Below `sm` the header has no box, so the tabs row sticks within the page, not within this bar. From `sm` up the whole bar sticks. -->
 <header
+	bind:this={header}
 	class="contents sm:sticky sm:top-0 sm:z-(--layer-sticky) sm:flex sm:flex-col sm:bg-background"
 >
 	<div
@@ -86,6 +110,7 @@
 		</div>
 	</div>
 	<div
+		bind:this={tabsRow}
 		class="flex flex-wrap items-center gap-2 bg-background pe-[max(1rem,env(safe-area-inset-right))] pb-3 ps-[max(1rem,env(safe-area-inset-left))] max-sm:sticky max-sm:top-0 max-sm:z-(--layer-sticky)"
 	>
 		<Tabs {current} {links} />
