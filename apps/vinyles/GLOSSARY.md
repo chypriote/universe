@@ -63,16 +63,30 @@ _Avoid_: WL
 An Album that Nico wants, maybe in a given Variant, with a Desire.
 
 **Desire**:
-How much Nico wants a Wishlist Item, from 1 to 3, where 3 is the most.
+How much Nico wants a Wishlist Item, from 1 to 5, where 5 is the most.
 _Avoid_: Priority, rating
 
 **Price Quote**:
 The price, in euros, that one Store asks for a Wishlist Item.
+
+**Product Link**:
+The address of a Store page for one Wishlist Item. The Refresh reads that page and does not search the Store.
+
+**Refresh**:
+A read of the prices of a Wishlist Item at the automatic Stores and its Product Links. It replaces the Price Quotes that it finds and keeps the others, and the prices that Nico typed. Nico starts it, or a schedule does.
 
 **Got it**:
 Nico gets a Wishlist Item: it leaves the Wishlist and becomes a Record.
 _Avoid_: Buy, convert, move
 
 **Drop**:
-Nico no longer wants a Wishlist Item: it leaves the Wishlist and does not become a Record.
+Nico no longer wants a Wishlist Item: it leaves the Wishlist, does not become a Record, and its Album is Discarded.
 _Avoid_: Delete, remove
+
+**Discarded**:
+An Album that Nico said no to, with a Drop or on a Suggestion. It is not suggested again. It stops being Discarded when Nico undoes it, puts the Album on the Wishlist, or gets it.
+
+### Suggestions
+
+**Suggestion**:
+An Album that the app proposes to Nico, with a reason. Nico puts it on the Wishlist with a Desire, or discards it.
