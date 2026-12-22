@@ -121,7 +121,15 @@
 		</button>
 	</h2>
 	<div id={panelId} hidden={!open}>
-		<div bind:this={scroller} class="max-h-[min(40vh,20rem)] overflow-x-auto overscroll-x-contain">
+		<!-- The map scrolls sideways on phones, so the keyboard must reach it (axe scrollable-region-focusable). -->
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div
+			bind:this={scroller}
+			tabindex="0"
+			role="region"
+			aria-label="Coverage map, scrolls sideways"
+			class="max-h-[min(40vh,20rem)] overflow-x-auto overscroll-x-contain"
+		>
 			<div class="min-w-(--map-width-min)" bind:clientWidth={drawnWidth}>
 				<!-- A pointer shortcut: the Country filter does the same by keyboard. -->
 				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
