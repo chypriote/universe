@@ -261,9 +261,11 @@ function Planner({ region }: { region: Region }) {
 					)}
 				</>
 			)}
-			<DebugState
-				state={{ step, decision: decision?.kind ?? null, complete: current.complete, trip }}
-			/>
+			{import.meta.env.DEV && (
+				<DebugState
+					state={{ step, decision: decision?.kind ?? null, complete: current.complete, trip }}
+				/>
+			)}
 		</Frame>
 	);
 }
