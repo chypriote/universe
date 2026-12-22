@@ -1,6 +1,5 @@
 import { listPhotoFiles } from './photos';
-import { starsFor } from './stars';
-import { sidecarPath, writeSidecar } from './xmp';
+import { editorFields, sidecarPath, writeSidecar } from './xmp';
 import type { BatchState } from './state';
 
 /** The Photos whose Decision or Critique is not the same in the two states. */
@@ -15,31 +14,17 @@ function changedPhotos(before: BatchState, after: BatchState): string[] {
 	return [...changed];
 }
 
-/**
- * Writes the XMP sidecar of each changed Photo that has a RAW file, NEF or DNG (ADR 0002).
- * Rejected: rating -1. Otherwise, with a Critique: the Stars and its title. Otherwise no sidecar
- * is written; an old one loses the two fields Loupe writes.
- */
+/** Writes the XMP sidecar of each changed Photo that has a RAW file, NEF or DNG (ADR 0002). */
 export async function syncSidecars(
 	dir: string,
 	before: BatchState,
-	state: BatchState
+	after: BatchState
 ): Promise<void> {
-	const ids = changedPhotos(before, state);
+	const ids = changedPhotos(before, after);
 	if (ids.length === 0) return;
 	const files = await listPhotoFiles(dir);
 	for (const id of ids) {
 		const raw = files.find((photo) => photo.id === id)?.raw;
-		if (!raw) continue;
-		const decision = state.decisions[id];
-		const critique = state.critiques[id];
-		const path = sidecarPath(dir, raw);
-		if (decision === 'rejected') {
-			await writeSidecar(path, { rating: -1, title: critique?.title });
-		} else if (critique) {
-			await writeSidecar(path, { rating: starsFor(critique.score), title: critique.title });
-		} else {
-			await writeSidecar(path, { clear: true });
-		}
+		if (raw) await writeSidecar(sidecarPath(dir, raw), editorFields(after, id));
 	}
 }

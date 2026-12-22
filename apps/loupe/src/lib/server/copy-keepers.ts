@@ -1,11 +1,10 @@
 import { stat, copyFile, unlink } from 'node:fs/promises';
-import { join, extname } from 'node:path';
+import { basename, join, extname } from 'node:path';
 import { exiftool } from 'exiftool-vendored';
 import { readSettings } from './settings';
 import { listPhotoFiles, scanBatch, type PhotoFiles } from './photos';
 import { readState, updateState, type CopyRecord } from './state';
-import { starsFor } from './stars';
-import { sidecarPath, writeSidecar } from './xmp';
+import { editorFields, sidecarPath, writeSidecar } from './xmp';
 
 export interface CopyResult {
 	copied: number;
@@ -42,41 +41,58 @@ function suffixes(captured: Date): string[] {
 	return ['', `-${mm}${dd}`];
 }
 
-function withSuffix(name: string, suffix: string): string {
-	const dot = name.lastIndexOf('.');
-	return `${name.slice(0, dot)}${suffix}${name.slice(dot)}`;
+function stemOf(name: string): string {
+	return name.slice(0, name.lastIndexOf('.'));
 }
 
-/** Names for each file of one Photo. A file of another Photo with the same name and another size blocks the name. */
-async function chooseNames(
-	photo: PhotoFiles,
-	dir: string,
-	selection: string,
-	captured: Date,
-	sidecarSource: string | null
-): Promise<Source[]> {
+function withSuffix(name: string, suffix: string): string {
+	const stem = stemOf(name);
+	return `${stem}${suffix}${name.slice(stem.length)}`;
+}
+
+/** The files of one Photo that belong in the Selection folder: its own and, once there is one, its RAW sidecar. */
+async function sourcesOf(photo: PhotoFiles, dir: string): Promise<Source[]> {
 	const sources: Source[] = [];
 	for (const name of photo.names) {
 		sources.push({ source: name, name, size: (await stat(join(dir, name))).size, sidecar: false });
 	}
-	if (photo.raw && sidecarSource) {
-		const size = (await stat(sidecarSource)).size;
-		const rawStem = photo.raw.slice(0, photo.raw.lastIndexOf('.'));
-		sources.push({ source: `${rawStem}.xmp`, name: `${rawStem}.xmp`, size, sidecar: true });
+	if (photo.raw) {
+		const path = sidecarPath(dir, photo.raw);
+		const size = await sizeOf(path);
+		const name = basename(path);
+		if (size !== null) sources.push({ source: name, name, size, sidecar: true });
 	}
+	return sources;
+}
+
+/** A file of another Photo with the same name and another size blocks the name. */
+async function isFree(selection: string, item: Source): Promise<boolean> {
+	const existing = await sizeOf(join(selection, item.name));
+	return existing === null || existing === item.size;
+}
+
+/** Names for each file of a Photo that has no copy yet. */
+async function chooseNames(
+	id: string,
+	sources: Source[],
+	selection: string,
+	captured: Date
+): Promise<Source[]> {
 	for (const suffix of suffixes(captured)) {
 		const names = sources.map((item) => ({ ...item, name: withSuffix(item.name, suffix) }));
-		let free = true;
-		for (const item of names) {
-			const existing = await sizeOf(join(selection, item.name));
-			if (existing !== null && existing !== item.size) {
-				free = false;
-				break;
-			}
-		}
-		if (free) return names;
+		const free = await Promise.all(names.map((item) => isFree(selection, item)));
+		if (free.every(Boolean)) return names;
 	}
-	throw new Error(`No free name in the Selection folder for ${photo.id}: the -MMDD name is taken.`);
+	throw new Error(`No free name in the Selection folder for ${id}: the -MMDD name is taken.`);
+}
+
+/** The sources that came after the last copy, such as a first sidecar, named like its files. */
+function lateSources(previous: CopyRecord, sources: Source[]): Source[] {
+	const [first] = previous.files;
+	const suffix = first ? stemOf(first.name).slice(stemOf(first.source).length) : '';
+	return sources
+		.filter((item) => !previous.files.some((file) => file.source === item.source))
+		.map((item) => ({ ...item, name: withSuffix(item.name, suffix) }));
 }
 
 async function writeMetadata(
@@ -128,27 +144,24 @@ export async function copyKeepers(dir: string): Promise<CopyResult> {
 
 	for (const photo of files) {
 		if (!kept.has(photo.id)) continue;
-		const sidecarSource = photo.raw ? sidecarPath(dir, photo.raw) : null;
-		const critique = state.critiques[photo.id];
-		const stars = critique ? starsFor(critique.score) : null;
-		const title = critique?.title ?? null;
+		const sources = await sourcesOf(photo, dir);
+		const { rating: stars = null, title = null } = editorFields(state, photo.id);
 		const previous = state.copies[photo.id];
 		let names: Source[];
 		if (previous) {
-			names = previous.files.map((file) => ({
-				source: file.source,
-				name: file.name,
-				size: file.size,
-				sidecar: file.name.endsWith('.xmp')
-			}));
+			names = previous.files.map((file) => ({ ...file, sidecar: file.name.endsWith('.xmp') }));
+			for (const item of lateSources(previous, sources)) {
+				if (await isFree(selection, item)) names.push(item);
+				else
+					result.warnings.push(`${item.name}: another file in the Selection folder has this name.`);
+			}
 		} else {
 			try {
 				names = await chooseNames(
-					photo,
-					dir,
+					photo.id,
+					sources,
 					selection,
-					captured.get(photo.id) ?? new Date(),
-					sidecarSource && (await sizeOf(sidecarSource)) !== null ? sidecarSource : null
+					captured.get(photo.id) ?? new Date()
 				);
 			} catch (reason) {
 				result.warnings.push((reason as Error).message);
@@ -173,8 +186,11 @@ export async function copyKeepers(dir: string): Promise<CopyResult> {
 		}
 
 		const metadataChanged = !previous || previous.stars !== stars || previous.title !== title;
-		if (metadataChanged && (stars !== null || title !== null)) {
-			for (const file of recorded) {
+		const isNew = (file: { source: string }) =>
+			!previous?.files.some((item) => item.source === file.source);
+		const outdated = metadataChanged ? recorded : recorded.filter(isNew);
+		if (outdated.length > 0 && (stars !== null || title !== null)) {
+			for (const file of outdated) {
 				const extension = extname(file.name).toLowerCase();
 				if (!file.name.endsWith('.xmp') && !WRITABLE.has(extension)) continue;
 				const target = join(selection, file.name);

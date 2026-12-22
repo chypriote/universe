@@ -1,6 +1,6 @@
 import critiquePrompt from '../../../prompts/critique.md?raw';
 import { runClaude } from './claude';
-export { starsFor } from './stars';
+export { starsFor } from '../stars';
 import { photoImage } from './images';
 import { cacheDir } from './paths';
 import { listPhotoFiles } from './photos';
