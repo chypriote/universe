@@ -504,6 +504,12 @@ li {
   overflow-wrap: break-word;
 }
 
+/* Centred text keeps its words whole: automatic hyphens split them ("pay-ment"). */
+.text-center :is(p, li),
+:is(p, li).text-center {
+  hyphens: manual;
+}
+
 /* Hero Pure CSS Animations */
 @keyframes fadeUp {
   from {
