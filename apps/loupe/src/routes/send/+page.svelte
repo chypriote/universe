@@ -115,7 +115,14 @@
 
 		{#if results.length > 0}
 			<section>
-				<div class="meter" aria-label="Progress">
+				<div
+					class="meter"
+					role="progressbar"
+					aria-label="Progress"
+					aria-valuemin="0"
+					aria-valuemax={results.length}
+					aria-valuenow={counts.done}
+				>
 					{#each results as item, index (index)}
 						<span
 							class:on={item.status === 'saved' || item.status === 'skipped'}
