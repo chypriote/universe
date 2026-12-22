@@ -163,7 +163,9 @@
 	{#snippet chips()}
 		<div class="flex flex-wrap gap-1.5 sm:gap-2">
 			<Chip tone="highlight" label="jerseys" value={String(jerseys.length)} icon={ShirtIcon} />
-			<Chip tone="success" label="spent" value={formatCents(totalSpentCents)} icon={WalletIcon} />
+			{#if data.isOwner}
+				<Chip tone="success" label="spent" value={formatCents(totalSpentCents)} icon={WalletIcon} />
+			{/if}
 		</div>
 	{/snippet}
 	{#snippet login()}
@@ -306,8 +308,10 @@
 					{@render row('Size', selected.size)}
 					{@render row('Fit', selected.fit && fitLabels[selected.fit])}
 					{#if a.kind === 'purchase'}
-						{@render row('Store', a.store?.name)}
-						{@render row('Price', a.priceCents === null ? null : formatCents(a.priceCents))}
+						{#if data.isOwner}
+							{@render row('Store', a.store?.name)}
+							{@render row('Price', a.priceCents === null ? null : formatCents(a.priceCents))}
+						{/if}
 						{@render row('Bought', formatDate(a.bought))}
 						{@render row('Sent', a.sent && formatDate(a.sent))}
 						{@render row('Received', a.received && formatDate(a.received))}
