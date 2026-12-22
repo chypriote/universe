@@ -124,6 +124,31 @@ describe('the Batch view', () => {
 		expect(server.setDecision.mock.calls).toEqual([[DIR, 'a', 'kept']]);
 	});
 
+	it('goes to the next undecided Photo after a keep or a reject', async () => {
+		server.setDecision.mockImplementation(async (_dir, id, decision) => {
+			batch.photos.find((photo) => photo.id === id)!.decision = decision;
+			return batch;
+		});
+		batch.photos[2].decision = 'kept';
+		await sorting.decide('rejected');
+		expect(screen.current?.id).toBe('b');
+		await sorting.decide('kept');
+		expect(screen.current?.id).toBe('d');
+	});
+
+	it('stays on the last Photo when no undecided Photo comes after it, and after Undecided', async () => {
+		server.setDecision.mockImplementation(async (_dir, id, decision) => {
+			batch.photos.find((photo) => photo.id === id)!.decision = decision;
+			return batch;
+		});
+		sorting.select('d');
+		await sorting.decide('kept');
+		expect(screen.current?.id).toBe('d');
+		sorting.select('a');
+		await sorting.decide(null);
+		expect(screen.current?.id).toBe('a');
+	});
+
 	it('says why a Batch cannot be read', async () => {
 		server.loadBatch.mockRejectedValue(new Error('That folder does not exist.'));
 		await open();
