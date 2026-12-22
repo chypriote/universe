@@ -6,6 +6,7 @@ import { cacheDir } from './paths';
 import { listPhotoFiles } from './photos';
 import { readState, updateState, type Suggestion } from './state';
 import { batchView } from './batch';
+import type { BatchGroup } from '#lib/types';
 
 const CONCURRENCY = 3;
 
@@ -29,11 +30,6 @@ export const SORTER_SCHEMA = {
 	required: ['picks'],
 	additionalProperties: false
 } as const;
-
-/** Identifies a Group by its Photos, so its Suggestions go stale when the Group changes. */
-export function groupKey(ids: string[]): string {
-	return ids.join('|');
-}
 
 export interface SorterProgress {
 	running: boolean;
@@ -67,22 +63,16 @@ async function run(dir: string, progress: SorterProgress): Promise<void> {
 	try {
 		const view = await batchView(dir);
 		const state = await readState(dir);
-		const byGroup = new Map<number, string[]>();
-		for (const photo of view.photos) {
-			const number = photo.group?.group;
-			if (number === undefined || number === null) continue;
-			byGroup.set(number, [...(byGroup.get(number) ?? []), photo.id]);
-		}
-		const todo = [...byGroup.values()].filter((ids) => !(groupKey(ids) in state.suggestions));
+		const todo = view.groups.filter((group) => !(group.key in state.suggestions));
 		progress.total = todo.length;
 
 		let next = 0;
 		let stopped = false;
 		const worker = async () => {
 			while (!stopped && next < todo.length) {
-				const ids = todo[next++];
+				const group = todo[next++];
 				try {
-					await sortGroup(dir, ids);
+					await sortGroup(dir, group);
 				} catch (reason) {
 					stopped = true;
 					progress.error = reason instanceof Error ? reason.message : String(reason);
@@ -96,21 +86,21 @@ async function run(dir: string, progress: SorterProgress): Promise<void> {
 	}
 }
 
-async function sortGroup(dir: string, ids: string[]): Promise<void> {
+async function sortGroup(dir: string, group: BatchGroup): Promise<void> {
 	const files = await listPhotoFiles(dir);
-	const previews: string[] = [];
-	for (const id of ids) {
+	// The numbers Claude answers with count these shots; a Photo whose file is gone is not one.
+	const shots: { id: string; preview: string }[] = [];
+	for (const id of group.photos) {
 		const photo = files.find((p) => p.id === id);
 		if (!photo) continue;
-		previews.push(
-			await imageFor(
-				{ path: join(dir, photo.source), kind: photo.sourceKind },
-				'preview',
-				cacheDir()
-			)
+		const preview = await imageFor(
+			{ path: join(dir, photo.source), kind: photo.sourceKind },
+			'preview',
+			cacheDir()
 		);
+		shots.push({ id, preview });
 	}
-	const list = previews.map((path, index) => `${index + 1}. ${path}`).join('\n');
+	const list = shots.map((shot, index) => `${index + 1}. ${shot.preview}`).join('\n');
 	const output = (await runClaude({
 		model: 'haiku',
 		prompt: `${sorterPrompt}${list}\n`,
@@ -119,11 +109,11 @@ async function sortGroup(dir: string, ids: string[]): Promise<void> {
 	})) as { picks: { photo: number; reason: string }[] };
 
 	const suggestions: Suggestion[] = output.picks
-		.filter((pick) => pick.photo >= 1 && pick.photo <= ids.length)
+		.filter((pick) => pick.photo >= 1 && pick.photo <= shots.length)
 		.slice(0, 2)
-		.map((pick) => ({ id: ids[pick.photo - 1], reason: pick.reason }));
+		.map((pick) => ({ id: shots[pick.photo - 1].id, reason: pick.reason }));
 	await updateState(dir, (state) => ({
 		...state,
-		suggestions: { ...state.suggestions, [groupKey(ids)]: suggestions }
+		suggestions: { ...state.suggestions, [group.key]: suggestions }
 	}));
 }

@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { readFile } from 'node:fs/promises';
+import { readFile, rm } from 'node:fs/promises';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { exiftool } from 'exiftool-vendored';
 import { batchView } from '../src/lib/server/batch';
@@ -121,6 +121,20 @@ describe('the Sorter', () => {
 		await untilStopped(folder);
 		expect(sorterProgress(folder).error).toBe('');
 		expect((await batchView(folder)).photos.filter((p) => p.suggestion).length).toBe(8);
+	});
+
+	it('gives a Suggestion to the right Photo when a file of the Group goes during the run', async () => {
+		startSorter(folder);
+		// The fourth Group waits for a free call; its first Photo goes before its turn.
+		while (!(await calls().catch(() => [])).length)
+			await new Promise((done) => setTimeout(done, 5));
+		await rm(join(folder, 'IMG_0007.jpg'));
+		await untilStopped(folder);
+
+		const stored = JSON.parse(await readFile(join(folder, 'loupe.json'), 'utf8'));
+		expect(stored.suggestions['IMG_0007|IMG_0008']).toEqual([
+			{ id: 'IMG_0008', reason: 'Better light' }
+		]);
 	});
 
 	it('skips Groups that already have Suggestions', async () => {

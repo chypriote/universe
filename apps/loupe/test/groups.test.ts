@@ -116,7 +116,10 @@ describe('Groups in a real Batch', () => {
 		const view = await batchView(dir);
 		expect(view.photos.map((p) => p.group?.group ?? null)).toEqual([1, 1, 2, 2]);
 		expect(view.photos.map((p) => p.group?.size)).toEqual([2, 2, 2, 2]);
-		expect(view.groups).toBe(2);
+		expect(view.groups.map((g) => g.photos)).toEqual([
+			['IMG_0001', 'IMG_0002'],
+			['IMG_0003', 'IMG_0004']
+		]);
 	});
 
 	it('keeps hand joins after a restart and for a Photo added later, and undoes a split', async () => {
