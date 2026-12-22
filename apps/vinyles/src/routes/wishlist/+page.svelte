@@ -73,6 +73,7 @@
 		direction: direction === usualDirection[sort] ? '' : direction
 	}));
 	let filtered = $state<Row[] | null>(null);
+	let filterError = $state('');
 
 	const artistNames = $derived(
 		[...new Set(data.items.map((i) => i.album.artist))].sort((a, b) =>
@@ -101,6 +102,7 @@
 		void data.items; // refetch the filtered list after a change
 		if (!isFiltering && sort === 'desire' && direction === 'desc') {
 			filtered = null;
+			filterError = '';
 			return;
 		}
 		const query = new SvelteURLSearchParams({ sort, direction, desires: desires.join(',') });
@@ -108,11 +110,15 @@
 		for (const name of selectedArtists) query.append('artist', name);
 		const controller = new AbortController();
 		const timer = setTimeout(async () => {
+			filterError = '';
 			try {
 				const response = await fetch(`/api/wishlist?${query}`, { signal: controller.signal });
-				if (response.ok) filtered = ((await response.json()) as { items: Row[] }).items;
+				if (!response.ok) throw new Error(`Filter failed: ${response.status}`);
+				filtered = ((await response.json()) as { items: Row[] }).items;
 			} catch {
-				// Aborted by a newer filter, or offline: keep what is shown.
+				// Aborted by a newer filter: the newer request sets the state.
+				if (controller.signal.aborted) return;
+				filterError = 'Could not filter the list. Try again.';
 			}
 		}, 150);
 		return () => {
@@ -153,15 +159,19 @@
 
 	let discarding = $state(false);
 	let refreshing = $state(false);
-	let refreshError = $state('');
+	// The error of a Drop or a price Refresh, and of a Desire change.
+	let actionError = $state('');
+	let desireError = $state('');
 	let settingDesire = $state(false);
 	let selecting = $state(false);
 	let checked = $state<number[]>([]);
 
 	async function setDesire(ids: number[], desire: Desire) {
 		settingDesire = true;
+		desireError = '';
 		const outcome = await postAction('?/setDesire', { ids, desire });
 		settingDesire = false;
+		if (!outcome.ok) desireError = outcome.error;
 		return outcome.ok;
 	}
 
@@ -173,23 +183,26 @@
 	function toggleSelecting() {
 		selecting = !selecting;
 		checked = [];
+		desireError = '';
 	}
 
 	async function refreshPrices() {
 		if (!selected) return;
 		refreshing = true;
-		refreshError = '';
+		actionError = '';
 		const outcome = await postAction('?/refreshPrices', { id: selected.id });
 		refreshing = false;
-		if (!outcome.ok) refreshError = outcome.error;
+		if (!outcome.ok) actionError = outcome.error;
 	}
 
 	async function discard() {
 		if (!selected) return;
 		discarding = true;
+		actionError = '';
 		const outcome = await postAction('?/discard', { id: selected.id });
 		discarding = false;
 		if (outcome.ok) open = false;
+		else actionError = outcome.error;
 	}
 
 	// The row can disappear after a change (deleted, got, discarded): close its Popups.
@@ -211,6 +224,8 @@
 				: [...checked, item.id];
 			return;
 		}
+		actionError = '';
+		desireError = '';
 		selectedId = item.id;
 		anchor = el;
 		open = true;
@@ -250,6 +265,7 @@
 						onPick={setChecked}
 					/>
 				{/if}
+				{#if desireError}<ErrorMessage message={desireError} />{/if}
 			{/if}
 		{/if}
 	{/snippet}
@@ -288,6 +304,7 @@
 </StickyBar>
 
 <main id="main">
+	{#if filterError}<ErrorMessage message={filterError} />{/if}
 	{#if data.items.length === 0}
 		<EmptyState message="Nothing on the wishlist" />
 	{:else if items.length === 0}
@@ -348,6 +365,7 @@
 					</dd>
 				{/if}
 			</dl>
+			{#if desireError}<ErrorMessage message={desireError} />{/if}
 		{/snippet}
 		{#snippet below()}
 			{#if selected}
@@ -438,8 +456,8 @@
 				>
 					Product links
 				</Button>
-				{#if refreshError}
-					<ErrorMessage message={refreshError} />
+				{#if actionError}
+					<ErrorMessage message={actionError} />
 				{/if}
 			{/if}
 		{/snippet}
