@@ -2,8 +2,9 @@
 // instead of a token. Token values live in src/showcase.css.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const dir = new URL('../src/components/', import.meta.url).pathname;
+const dir = fileURLToPath(new URL('../src/components/', import.meta.url));
 
 const rules = [
 	[/(?:\[|:\s*)#[0-9a-fA-F]{3,8}\b/, 'hex colour'],
