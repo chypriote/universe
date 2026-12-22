@@ -51,22 +51,13 @@
 			class="hidden"
 			onchange={chooseFile}
 		/>
-		<IconButton
-			variant="neutral"
-			size="icon"
-			aria-label="Upload a picture"
-			onclick={() => fileInput?.click()}
-		>
+		<IconButton variant="neutral" onclick={() => fileInput?.click()}>
 			<UploadIcon class="size-5" />
+			Upload a picture
 		</IconButton>
-		<IconButton
-			variant="neutral"
-			size="icon"
-			aria-label="Use an image address"
-			aria-expanded={urlOpen}
-			onclick={toggleUrl}
-		>
+		<IconButton variant="neutral" aria-expanded={urlOpen} onclick={toggleUrl}>
 			<LinkIcon class="size-5" />
+			Use an image address
 		</IconButton>
 		{#if file}
 			<span class="min-w-0 truncate text-sm text-muted-foreground">{file.name}</span>
