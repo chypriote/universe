@@ -146,7 +146,7 @@ Placement: a detail Popup (`media` set, not `wide`) opens over `anchor`, clamped
 
 ### StickyBar
 
-The top of every list page, sticky at `layer.sticky` on `color.bg.page`. Title row: the `title` snippet in the `<h1>`, then Chips, LoginAction and ThemeToggle. Tabs row: Tabs and the Owner's `action`, then below `sm` the search and filter icon toggles (an `icon-accent` dot marks a set search or filter). Third row: `searchBox` and `controls`, each behind its toggle below `sm`. Icon Buttons are `icon-sm`; the title row never wraps on a phone.
+The top of every list page, sticky at `layer.sticky` on `color.bg.page`. Below `sm` only the Tabs row sticks; the title row scrolls away. Title row: the `title` snippet in the `<h1>`, then Chips, LoginAction and ThemeToggle. Tabs row: Tabs and the Owner's `action`, then below `sm` the search and filter icon toggles (an `icon-accent` dot marks a set search or filter). Third row: `searchBox` and `controls`, each behind its toggle below `sm`. Icon Buttons are `icon-sm`; the title row never wraps on a phone.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
