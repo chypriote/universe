@@ -9,10 +9,17 @@ import equipmentLyon from './fixtures/thesportsdb/lookupequipment-lyon.json';
 import equipmentJapan from './fixtures/thesportsdb/lookupequipment-japan.json';
 import equipmentNone from './fixtures/thesportsdb/lookupequipment-none.json';
 
+async function ownerLogin() {
+	const result = await createCatalog(env).login('test-password');
+	if (!result.ok) throw new Error('login failed');
+	return result.token;
+}
+
 describe('Catalog', () => {
 	it('has the Official Store from day one', async () => {
 		const catalog = createCatalog(env);
-		expect(await catalog.listStores()).toEqual([{ id: 1, name: 'Official Store' }]);
+		const token = await ownerLogin();
+		expect(await catalog.listStores(token)).toEqual([{ id: 1, name: 'Official Store' }]);
 	});
 });
 
@@ -180,12 +187,12 @@ describe('Stores', () => {
 		const fnac = await catalog.addStore(token, '  Classic Football Shirts ');
 		expect(fnac.name).toBe('Classic Football Shirts');
 		await catalog.addStore(token, 'adidas');
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual([
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
 			'adidas',
 			'Classic Football Shirts',
 			'Official Store'
 		]);
-		expect(await catalog.listStores()).toContainEqual(fnac);
+		expect(await catalog.listStores(token)).toContainEqual(fnac);
 	});
 
 	it('refuses a Store name that exists, in any case, with a readable error', async () => {
@@ -196,7 +203,10 @@ describe('Stores', () => {
 		await expect(catalog.addStore(token, 'official store')).rejects.toThrow(
 			'A store named “official store” already exists'
 		);
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Kitbag', 'Official Store']);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
+			'Kitbag',
+			'Official Store'
+		]);
 	});
 
 	it('refuses an empty Store name', async () => {
@@ -210,7 +220,7 @@ describe('Stores', () => {
 			name: 'Kitbag'
 		});
 		await catalog.renameStore(token, shop.id, 'Subside Sports');
-		expect(await catalog.listStores()).toEqual([
+		expect(await catalog.listStores(token)).toEqual([
 			{ id: 1, name: 'Official Store' },
 			{ id: shop.id, name: 'Subside Sports' }
 		]);
@@ -222,7 +232,10 @@ describe('Stores', () => {
 			'A store named “Official store” already exists'
 		);
 		await expect(catalog.renameStore(token, 9999, 'Elsewhere')).rejects.toThrow('Unknown store');
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Kitbag', 'Official Store']);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
+			'Kitbag',
+			'Official Store'
+		]);
 	});
 });
 
@@ -258,7 +271,7 @@ describe('Countries', () => {
 			leagueName: 'Brasileirão',
 			seasonFormat: 'calendar'
 		});
-		const listed = await catalog.listCountries();
+		const listed = await catalog.listCountries(token);
 		expect(listed.map((c) => c.name)).toEqual(['Brazil', 'France']);
 		expect(listed).toContainEqual(france);
 		expect(listed[0].league).toMatchObject({ name: 'Brasileirão', seasonFormat: 'calendar' });
@@ -273,7 +286,7 @@ describe('Countries', () => {
 				seasonFormat: 'split'
 			})
 		).rejects.toThrow('“Atlantis” is not a country');
-		expect(await catalog.listCountries()).toEqual([]);
+		expect(await catalog.listCountries(token)).toEqual([]);
 	});
 
 	it('refuses a Country name that exists, in any case, with a readable error', async () => {
@@ -291,7 +304,7 @@ describe('Countries', () => {
 				seasonFormat: 'split'
 			})
 		).rejects.toThrow('A country named “japan” already exists');
-		const listed = await catalog.listCountries();
+		const listed = await catalog.listCountries(token);
 		expect(listed.map((c) => c.league.name)).toEqual(['J1 League']);
 	});
 
@@ -315,7 +328,7 @@ describe('Countries', () => {
 			continent: 'asia-oceania',
 			league: { id: added.league.id, name: 'A-League Men', seasonFormat: 'split' }
 		});
-		expect(await catalog.listCountries()).toEqual([edited]);
+		expect(await catalog.listCountries(token)).toEqual([edited]);
 	});
 
 	it('refuses an edit to a name another Country has, or of an unknown Country', async () => {
@@ -328,7 +341,7 @@ describe('Countries', () => {
 		await expect(catalog.editCountry(token, { ...input, id: 9999, name: 'Wales' })).rejects.toThrow(
 			'Unknown country'
 		);
-		expect((await catalog.listCountries()).map((c) => c.name)).toEqual(['Italy', 'Spain']);
+		expect((await catalog.listCountries(token)).map((c) => c.name)).toEqual(['Italy', 'Spain']);
 	});
 
 	it('refuses an unknown Continent or Season Format, and empty names', async () => {
@@ -355,7 +368,7 @@ describe('Countries', () => {
 		await expect(
 			catalog.editCountry(token, bad({ id: spain.id, continent: 'oceania' }))
 		).rejects.toThrow('Continent must be one of');
-		expect(await catalog.listCountries()).toEqual([spain]);
+		expect(await catalog.listCountries(token)).toEqual([spain]);
 	});
 });
 
@@ -1152,8 +1165,10 @@ async function insertJersey(
 
 describe('Collection', () => {
 	const catalog = createCatalog(env);
+	let token: string;
 
 	beforeEach(async () => {
+		token = await ownerLogin();
 		await env.DB.batch([
 			env.DB.prepare('DELETE FROM wishlist_item'),
 			env.DB.prepare('DELETE FROM jersey'),
@@ -1165,7 +1180,7 @@ describe('Collection', () => {
 	});
 
 	it('is empty with no Jerseys', async () => {
-		expect(await catalog.listCollection()).toEqual([]);
+		expect(await catalog.listCollection(token)).toEqual([]);
 	});
 
 	it('lists Jerseys with their Kit, Team, Country and Acquisition, newest first', async () => {
@@ -1199,10 +1214,12 @@ describe('Collection', () => {
 			giver: 'Mum'
 		});
 
-		const collection = await catalog.listCollection();
+		const collection = await catalog.listCollection(token);
 
 		expect(collection.map((j) => j.id)).toEqual([gift, bought]);
-		const country = (await catalog.listCountries()).find((c) => c.name === 'Country of Lille')!;
+		const country = (await catalog.listCountries(token)).find(
+			(c) => c.name === 'Country of Lille'
+		)!;
 		expect(collection[1]).toEqual({
 			id: bought,
 			version: 'player',
@@ -1244,7 +1261,7 @@ describe('Collection', () => {
 		await insertJersey(kit, { date: '2023-10-02', priceCents: 2096, storeId: 1 });
 		await insertJersey(kit, { version: 'player', date: '2024-04-26' });
 
-		const collection = await catalog.listCollection();
+		const collection = await catalog.listCollection(token);
 
 		expect(collection).toHaveLength(2);
 		expect(collection[0].kit).toEqual(collection[1].kit);
@@ -1253,6 +1270,67 @@ describe('Collection', () => {
 			store: null,
 			priceCents: null
 		});
+	});
+});
+
+describe('Visitor and Owner reads', () => {
+	const catalog = createCatalog(env);
+	const bad = 'not-a-token';
+	let token: string;
+
+	beforeEach(async () => {
+		token = await ownerLogin();
+		await env.DB.batch([
+			env.DB.prepare('DELETE FROM wishlist_item'),
+			env.DB.prepare('DELETE FROM jersey'),
+			env.DB.prepare('DELETE FROM kit'),
+			env.DB.prepare('DELETE FROM team'),
+			env.DB.prepare('DELETE FROM country'),
+			env.DB.prepare('DELETE FROM league')
+		]);
+		const kit = await insertKit({ team: 'Lyon', start: 2024, end: 2025, kitType: 'home' });
+		await insertJersey(kit, { date: '2024-01-01', priceCents: 4999, storeId: 1 });
+		await insertJersey(kit, { kind: 'gift', date: '2024-02-02', giver: 'Mum' });
+	});
+
+	it('gives the Owner every Acquisition in full', async () => {
+		expect((await catalog.listCollection(token)).map((j) => j.acquisition)).toMatchObject([
+			{ kind: 'gift', date: '2024-02-02', giver: 'Mum' },
+			{ kind: 'purchase', priceCents: 4999, store: { name: 'Official Store' } }
+		]);
+	});
+
+	it.each(['', bad])(
+		'gives the Acquisition date only, with no kind, Store, price or giver, for the token "%s"',
+		async (visitor) => {
+			const owned = await catalog.listCollection(token);
+			const seen = await catalog.listCollection(visitor);
+			expect(seen.map((j) => j.acquisition)).toEqual([
+				{ kind: 'hidden', date: '2024-02-02' },
+				{ kind: 'hidden', date: '2024-01-01' }
+			]);
+			expect(seen.map((j) => j.kit)).toEqual(owned.map((j) => j.kit));
+			const text = JSON.stringify(seen);
+			for (const secret of ['4999', 'Official Store', 'Mum', 'purchase', 'gift', 'sent']) {
+				expect(text).not.toContain(secret);
+			}
+		}
+	);
+
+	const ownerReads = [
+		'listStores',
+		'listCountries',
+		'jerseyCounts',
+		'listTeams',
+		'listKits',
+		'listPicturedKits'
+	] as const;
+
+	it.each(ownerReads)('%s answers the Owner only', async (read) => {
+		await expect(catalog[read](token)).resolves.toBeDefined();
+		for (const visitor of ['', bad]) {
+			await expect(catalog[read](visitor)).rejects.toMatchObject({ name: 'UnauthorizedError' });
+		}
 	});
 });
 
@@ -1267,8 +1345,10 @@ async function insertWishlistItem(kitId: number, item: { version?: string }) {
 
 describe('Wishlist', () => {
 	const catalog = createCatalog(env);
+	let token: string;
 
 	beforeEach(async () => {
+		token = await ownerLogin();
 		await env.DB.batch([
 			env.DB.prepare('DELETE FROM wishlist_item'),
 			env.DB.prepare('DELETE FROM jersey'),
@@ -1303,7 +1383,9 @@ describe('Wishlist', () => {
 		const wishlist = await catalog.listWishlist();
 
 		expect(wishlist.map((item) => item.id)).toEqual([any, player]);
-		const country = (await catalog.listCountries()).find((c) => c.name === 'Country of Milan')!;
+		const country = (await catalog.listCountries(token)).find(
+			(c) => c.name === 'Country of Milan'
+		)!;
 		expect(wishlist[0]).toEqual({
 			id: any,
 			version: null,
@@ -1521,8 +1603,8 @@ describe('Add and edit a Jersey', () => {
 				received: null
 			}
 		});
-		expect(await catalog.listCollection()).toEqual([added]);
-		expect(await catalog.listTeams()).toEqual([
+		expect(await catalog.listCollection(token)).toEqual([added]);
+		expect(await catalog.listTeams(token)).toEqual([
 			{
 				id: added.kit.team.id,
 				name: 'Lyon',
@@ -1561,7 +1643,7 @@ describe('Add and edit a Jersey', () => {
 		expect(second.kit).toEqual(first.kit);
 		expect(away.kit.id).not.toBe(first.kit.id);
 		expect(await kitCount()).toBe(2);
-		expect(await catalog.listTeams()).toHaveLength(1);
+		expect(await catalog.listTeams(token)).toHaveLength(1);
 	});
 
 	it('refuses a new Team whose name another Team has, in any case', async () => {
@@ -1621,7 +1703,7 @@ describe('Add and edit a Jersey', () => {
 		await expect(catalog.addJersey(token, { ...club, season: '2024-26' })).rejects.toThrow(
 			'Season must be two years in a row, like 2024-25'
 		);
-		expect(await catalog.listTeams()).toEqual([]);
+		expect(await catalog.listTeams(token)).toEqual([]);
 
 		const national = { ...club, team: { name: 'France', kind: 'national', countryId: france } };
 		await expect(
@@ -1715,7 +1797,7 @@ describe('Add and edit a Jersey', () => {
 		await expect(add({ kind: 'swap', date: '2024' })).rejects.toThrow(
 			'Acquisition must be a Purchase or a Gift'
 		);
-		expect(await catalog.listTeams()).toEqual([]);
+		expect(await catalog.listTeams(token)).toEqual([]);
 	});
 
 	it('refuses a bad Kit Type, Version, Size or Fit', async () => {
@@ -1781,7 +1863,7 @@ describe('Add and edit a Jersey', () => {
 		});
 		expect(moved.kit).toMatchObject({ season: '2024', team: { name: 'France', kind: 'national' } });
 		expect(moved.acquisition).toMatchObject({ kind: 'purchase', priceCents: 8990 });
-		expect((await catalog.listCollection()).map((j) => j.kit.team.name).sort()).toEqual([
+		expect((await catalog.listCollection(token)).map((j) => j.kit.team.name).sort()).toEqual([
 			'France',
 			'Lyon'
 		]);
@@ -1797,7 +1879,7 @@ describe('Add and edit a Jersey', () => {
 				kitType: 'home'
 			})
 		).rejects.toThrow('Unknown jersey');
-		expect(await catalog.listTeams()).toEqual([]);
+		expect(await catalog.listTeams(token)).toEqual([]);
 	});
 
 	it('lists Teams by name, a National Team with the Calendar format', async () => {
@@ -1807,14 +1889,14 @@ describe('Add and edit a Jersey', () => {
 			leagueName: 'J1 League',
 			seasonFormat: 'calendar'
 		});
-		const japan = (await catalog.listCountries()).find((c) => c.name === 'Japan')!.id;
+		const japan = (await catalog.listCountries(token)).find((c) => c.name === 'Japan')!.id;
 		const add = (team: object, season: string) =>
 			catalog.addJersey(token, { ...jersey, team, season, kitType: 'home' } as never);
 		await add({ name: 'Vissel Kobe', kind: 'club', countryId: japan }, '2024');
 		await add({ name: 'France', kind: 'national', countryId: france }, '2024');
 		await add({ name: 'ajaccio', kind: 'club', countryId: france }, '2024-25');
 
-		expect((await catalog.listTeams()).map((t) => [t.name, t.seasonFormat])).toEqual([
+		expect((await catalog.listTeams(token)).map((t) => [t.name, t.seasonFormat])).toEqual([
 			['ajaccio', 'split'],
 			['France', 'calendar'],
 			['Vissel Kobe', 'calendar']
@@ -1877,7 +1959,7 @@ describe('Add a Wishlist Item', () => {
 		});
 		if (result.status !== 'added') throw new Error('not added');
 		expect(await catalog.listWishlist()).toEqual([result.item]);
-		expect((await catalog.listTeams()).map((t) => t.name)).toEqual(['Lyon']);
+		expect((await catalog.listTeams(token)).map((t) => t.name)).toEqual(['Lyon']);
 	});
 
 	it('refuses a second Wishlist Item for one Kit, and writes nothing', async () => {
@@ -1931,7 +2013,7 @@ describe('Add a Wishlist Item', () => {
 		await expect(
 			catalog.addWishlistItem(token, { ...input, version: 'retro' } as never)
 		).rejects.toThrow('Version must be Any, Fan, Player or Tracksuit');
-		expect(await catalog.listTeams()).toEqual([]);
+		expect(await catalog.listTeams(token)).toEqual([]);
 		expect(await catalog.listWishlist()).toEqual([]);
 	});
 });
@@ -2001,7 +2083,7 @@ describe('Got it and Drop', () => {
 			acquisition: { kind: 'gift', date: '2024-12-25', giver: 'Léa' }
 		});
 		expect(jersey.kit).toEqual(item.kit);
-		expect(await catalog.listCollection()).toEqual([jersey]);
+		expect(await catalog.listCollection(token)).toEqual([jersey]);
 		expect(await catalog.listWishlist()).toEqual([]);
 	});
 
@@ -2021,7 +2103,7 @@ describe('Got it and Drop', () => {
 			catalog.gotIt(token, { wishlistItemId: item.id, jersey: { ...jersey, size: 'XL' } as never })
 		).rejects.toThrow('Size must be S, M or L');
 		expect(await catalog.listWishlist()).toEqual([item]);
-		expect(await catalog.listCollection()).toEqual([]);
+		expect(await catalog.listCollection(token)).toEqual([]);
 	});
 
 	it('Got it on an unknown Wishlist Item adds nothing', async () => {
@@ -2036,7 +2118,7 @@ describe('Got it and Drop', () => {
 				}
 			})
 		).rejects.toThrow('Unknown wishlist item');
-		expect(await catalog.listCollection()).toEqual([]);
+		expect(await catalog.listCollection(token)).toEqual([]);
 	});
 
 	it('Drop removes the Wishlist Item and keeps the Kit', async () => {
@@ -2150,7 +2232,7 @@ describe('Main Picture of a new Kit', () => {
 		it(`saves the Jersey and the Wishlist Item when TheSportsDB fails (${failure})`, async () => {
 			sportsDb = failure;
 			const added = await catalog.addJersey(token, { ...jersey, ...lyonKit() });
-			expect(await catalog.listCollection()).toEqual([added]);
+			expect(await catalog.listCollection(token)).toEqual([added]);
 			expect((await mainPictureOf(added.kit.id))?.main_picture_key).toBe(null);
 
 			const result = await catalog.addWishlistItem(token, {
@@ -2234,8 +2316,8 @@ describe('Main Picture of a new Kit', () => {
 				catalog.addWishlistItem(token, { ...lyonKit(), ...wish, mainPicture })
 			).rejects.toThrow(message);
 		}
-		expect(await catalog.listTeams()).toEqual([]);
-		expect(await catalog.listCollection()).toEqual([]);
+		expect(await catalog.listTeams(token)).toEqual([]);
+		expect(await catalog.listCollection(token)).toEqual([]);
 		expect(await catalog.listWishlist()).toEqual([]);
 		expect((await env.COVERS.list()).objects).toEqual([]);
 		expect(calls).toEqual([]);
@@ -2250,7 +2332,7 @@ describe('Main Picture of a new Kit', () => {
 			team: { teamId: added.kit.team.id },
 			kitType: 'away'
 		});
-		expect(await catalog.listPicturedKits()).toEqual([
+		expect(await catalog.listPicturedKits(token)).toEqual([
 			{ teamId: added.kit.team.id, season: '2023-24', kitType: 'home' }
 		]);
 	});
@@ -2481,7 +2563,7 @@ describe('Teams and Kits admin', () => {
 		});
 		const lyonHome = await insertKit({ team: 'Lyon', start: 2023, end: 2024, kitType: 'home' });
 		const lyonOld = await insertKit({ team: 'Lyon', start: 2021, end: 2022, kitType: 'third' });
-		const kits = await catalog.listKits();
+		const kits = await catalog.listKits(token);
 		expect(kits.map((k) => [k.id, k.team.name, k.season, k.kitType])).toEqual([
 			[japan, 'Japan', '2022', 'home'],
 			[lyonOld, 'Lyon', '2021-22', 'third'],
@@ -2502,7 +2584,7 @@ describe('Teams and Kits admin', () => {
 		});
 
 	const teamNamed = async (name: string) =>
-		(await catalog.listTeams()).find((t) => t.name === name)!;
+		(await catalog.listTeams(token)).find((t) => t.name === name)!;
 
 	it('renames a Team and changes its kind and Country', async () => {
 		await insertKit({ team: 'Lyonn', start: 2023, end: 2024, kitType: 'home', country: 'France' });
@@ -2683,7 +2765,7 @@ describe('Teams and Kits admin', () => {
 				seasonFormat
 			});
 		const seasons = async () =>
-			(await catalog.listKits()).map((k) => `${k.team.name} ${k.season}`).sort();
+			(await catalog.listKits(token)).map((k) => `${k.team.name} ${k.season}`).sort();
 		expect((await edit('calendar')).league.seasonFormat).toBe('calendar');
 		expect(await seasons()).toEqual(['France 2024', 'Lyon 2023', 'Lyon 2024']);
 		expect((await edit('split')).league.seasonFormat).toBe('split');
@@ -2697,8 +2779,8 @@ describe('Teams and Kits admin', () => {
 		const item = await insertWishlistItem(kitId, {});
 		const edited = await catalog.editKit(token, { kitId, season: ' 2022-23 ', kitType: 'away' });
 		expect(edited).toMatchObject({ id: kitId, season: '2022-23', kitType: 'away' });
-		expect((await catalog.listKits())[0]).toEqual(edited);
-		const [owned] = await catalog.listCollection();
+		expect((await catalog.listKits(token))[0]).toEqual(edited);
+		const [owned] = await catalog.listCollection(token);
 		expect(owned).toMatchObject({ id: jersey, kit: { id: kitId, season: '2022-23' } });
 		const [wanted] = await catalog.listWishlist();
 		expect(wanted).toMatchObject({ id: item, kit: { id: kitId, kitType: 'away' } });
@@ -2762,7 +2844,10 @@ describe('Teams and Kits admin', () => {
 				mainPicture: { body: new ArrayBuffer(10), contentType: 'image/gif' }
 			})
 		).rejects.toThrow('Use a JPEG, PNG or WebP image');
-		expect((await catalog.listKits())[0]).toMatchObject({ season: '2023-24', kitType: 'home' });
+		expect((await catalog.listKits(token))[0]).toMatchObject({
+			season: '2023-24',
+			kitType: 'home'
+		});
 	});
 
 	it('adds a Kit to a Team, with its Main Picture, and refuses one that exists', async () => {
@@ -2826,7 +2911,7 @@ describe('Teams and Kits admin', () => {
 		await expect(
 			catalog.editKit(token, { kitId: 999999, season: '2023-24', kitType: 'home' })
 		).rejects.toThrow('Unknown kit');
-		expect((await catalog.listKits()).map((k) => k.season)).toEqual(['2024', '2023-24']);
+		expect((await catalog.listKits(token)).map((k) => k.season)).toEqual(['2024', '2023-24']);
 	});
 });
 
@@ -2935,7 +3020,7 @@ describe('Import the sheet rows', () => {
 		});
 		expect(calls).toEqual([]);
 
-		expect(await catalog.listCountries()).toMatchObject([
+		expect(await catalog.listCountries(token)).toMatchObject([
 			{ name: 'France', continent: 'europe', league: { name: 'Ligue 1', seasonFormat: 'split' } },
 			{
 				name: 'Japan',
@@ -2943,14 +3028,17 @@ describe('Import the sheet rows', () => {
 				league: { name: 'J1 League', seasonFormat: 'calendar' }
 			}
 		]);
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Official Store', 'Taobao']);
-		expect((await catalog.listTeams()).map((t) => [t.name, t.kind, t.country.name])).toEqual([
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
+			'Official Store',
+			'Taobao'
+		]);
+		expect((await catalog.listTeams(token)).map((t) => [t.name, t.kind, t.country.name])).toEqual([
 			['Japan', 'national', 'Japan'],
 			['Lyon', 'club', 'France'],
 			['Marseille', 'club', 'France']
 		]);
 
-		const collection = await catalog.listCollection();
+		const collection = await catalog.listCollection(token);
 		const bought = collection.find((j) => j.print === 'NICOLAS 4')!;
 		expect(bought).toMatchObject({
 			version: 'fan',
@@ -3003,11 +3091,14 @@ describe('Import the sheet rows', () => {
 		input.countries[0].name = 'france';
 		const result = await catalog.importRows(token, input);
 		expect(result).toMatchObject({ countries: 1, stores: 0, teams: 3 });
-		expect((await catalog.listCountries()).map((c) => [c.name, c.league.name])).toEqual([
+		expect((await catalog.listCountries(token)).map((c) => [c.name, c.league.name])).toEqual([
 			['France', 'Ligue 1 Uber Eats'],
 			['Japan', 'J1 League']
 		]);
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Official Store', 'TAOBAO']);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
+			'Official Store',
+			'TAOBAO'
+		]);
 	});
 
 	it('names the bad row and saves nothing', async () => {
@@ -3026,9 +3117,9 @@ describe('Import the sheet rows', () => {
 		await expect(catalog.importRows(token, unknown)).rejects.toThrow(
 			'jerseys[0]: Unknown country: Portugal'
 		);
-		expect(await catalog.listCountries()).toEqual([]);
-		expect(await catalog.listTeams()).toEqual([]);
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Official Store']);
+		expect(await catalog.listCountries(token)).toEqual([]);
+		expect(await catalog.listTeams(token)).toEqual([]);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual(['Official Store']);
 	});
 
 	it('checks the rows as the Jersey form does', async () => {
@@ -3055,7 +3146,7 @@ describe('Import the sheet rows', () => {
 			spoil(input);
 			await expect(catalog.importRows(token, input)).rejects.toThrow(message);
 		}
-		expect(await catalog.listCountries()).toEqual([]);
+		expect(await catalog.listCountries(token)).toEqual([]);
 	});
 
 	it('keeps a Purchase whose Store is unknown', async () => {
@@ -3067,7 +3158,7 @@ describe('Import the sheet rows', () => {
 			bought: '2018-07-12'
 		};
 		await catalog.importRows(token, input);
-		const jersey = (await catalog.listCollection()).find((j) => j.print === 'NICOLAS 4')!;
+		const jersey = (await catalog.listCollection(token)).find((j) => j.print === 'NICOLAS 4')!;
 		expect(jersey.acquisition).toMatchObject({ kind: 'purchase', store: null, priceCents: null });
 	});
 
@@ -3082,26 +3173,26 @@ describe('Import the sheet rows', () => {
 		await expect(catalog.importRows(token, input)).rejects.toThrow(
 			'jerseys[1]: A Purchase with a price needs a Store'
 		);
-		expect(await catalog.listCountries()).toEqual([]);
+		expect(await catalog.listCountries(token)).toEqual([]);
 	});
 
 	it('is refused when the Collection already has a Jersey', async () => {
 		await catalog.importRows(token, { ...rows(), wishlist: [] });
 		await expect(catalog.importRows(token, rows())).rejects.toThrow('already has entries');
-		expect(await catalog.listCollection()).toHaveLength(3);
+		expect(await catalog.listCollection(token)).toHaveLength(3);
 	});
 
 	it('is refused when the Wishlist already has an Item', async () => {
 		await catalog.importRows(token, { ...rows(), jerseys: [] });
 		await expect(catalog.importRows(token, rows())).rejects.toThrow('already has entries');
-		expect(await catalog.listCollection()).toEqual([]);
+		expect(await catalog.listCollection(token)).toEqual([]);
 	});
 
 	it('is refused without a valid token', async () => {
 		await expect(catalog.importRows('not-a-token', rows())).rejects.toMatchObject({
 			name: 'UnauthorizedError'
 		});
-		expect(await catalog.listCountries()).toEqual([]);
+		expect(await catalog.listCountries(token)).toEqual([]);
 	});
 });
 
@@ -3109,8 +3200,10 @@ describe('Import the sheet rows', () => {
 
 describe('Jersey counts', () => {
 	const catalog = createCatalog(env);
+	let token: string;
 
 	beforeEach(async () => {
+		token = await ownerLogin();
 		await env.DB.batch([
 			env.DB.prepare('DELETE FROM jersey'),
 			env.DB.prepare('DELETE FROM kit'),
@@ -3140,9 +3233,9 @@ describe('Jersey counts', () => {
 		await insertJersey(home, { date: '2023', storeId: 1 });
 		await insertJersey(away, { kind: 'gift', date: '2024' });
 
-		const counts = await catalog.jerseyCounts();
-		const [france] = await catalog.listCountries();
-		const lyon = (await catalog.listTeams()).find((t) => t.name === 'Lyon')!;
+		const counts = await catalog.jerseyCounts(token);
+		const [france] = await catalog.listCountries(token);
+		const lyon = (await catalog.listTeams(token)).find((t) => t.name === 'Lyon')!;
 		expect(counts.countries).toEqual({ [france.id]: 3 });
 		expect(counts.teams).toEqual({ [lyon.id]: 3 });
 		expect(counts.stores).toEqual({ 1: 2 });
@@ -3182,17 +3275,17 @@ describe('Delete', () => {
 		const twice = await insertJersey(kitId, { date: '2024', storeId: 1 });
 		const kept = await insertJersey(kitId, { date: '2023', storeId: 1 });
 		await catalog.deleteJersey(token, twice);
-		expect((await catalog.listCollection()).map((j) => j.id)).toEqual([kept]);
+		expect((await catalog.listCollection(token)).map((j) => j.id)).toEqual([kept]);
 		await catalog.deleteJersey(token, kept);
-		expect(await catalog.listCollection()).toEqual([]);
-		expect((await catalog.listKits()).map((k) => k.id)).toEqual([kitId]);
+		expect(await catalog.listCollection(token)).toEqual([]);
+		expect((await catalog.listKits(token)).map((k) => k.id)).toEqual([kitId]);
 		await expect(catalog.deleteJersey(token, kept)).rejects.toThrow('Unknown jersey');
 	});
 
 	it('deletes a Store no Purchase uses', async () => {
 		const shop = await catalog.addStore(token, 'Kitbag');
 		await catalog.deleteStore(token, shop.id);
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Official Store']);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual(['Official Store']);
 		await expect(catalog.deleteStore(token, shop.id)).rejects.toThrow('Unknown store');
 	});
 
@@ -3210,7 +3303,10 @@ describe('Delete', () => {
 		await expect(catalog.deleteStore(token, 1)).rejects.toThrow(
 			'The Official Store cannot be deleted'
 		);
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Kitbag', 'Official Store']);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
+			'Kitbag',
+			'Official Store'
+		]);
 	});
 
 	const leagueCount = async () =>
@@ -3224,7 +3320,7 @@ describe('Delete', () => {
 			seasonFormat: 'split'
 		});
 		await catalog.deleteCountry(token, wales.id);
-		expect(await catalog.listCountries()).toEqual([]);
+		expect(await catalog.listCountries(token)).toEqual([]);
 		expect(await leagueCount()).toBe(0);
 		await expect(catalog.deleteCountry(token, wales.id)).rejects.toThrow('Unknown country');
 	});
@@ -3232,24 +3328,24 @@ describe('Delete', () => {
 	it('refuses to delete a Country that Teams use', async () => {
 		await insertKit({ team: 'Lyon', start: 2023, end: 2024, kitType: 'home', country: 'France' });
 		await insertKit({ team: 'Paris', start: 2023, end: 2024, kitType: 'home', country: 'France' });
-		const [france] = await catalog.listCountries();
+		const [france] = await catalog.listCountries(token);
 		await expect(catalog.deleteCountry(token, france.id)).rejects.toThrow(
 			'France is still used by 2 Teams'
 		);
-		expect(await catalog.listCountries()).toEqual([france]);
+		expect(await catalog.listCountries(token)).toEqual([france]);
 	});
 
 	it('deletes a Team with no Kit, and refuses one with Kits', async () => {
 		await insertKit({ team: 'Lyon', start: 2023, end: 2024, kitType: 'home', country: 'France' });
 		await insertKit({ team: 'Lyon', start: 2023, end: 2024, kitType: 'away', country: 'France' });
-		const [lyon] = await catalog.listTeams();
+		const [lyon] = await catalog.listTeams(token);
 		await expect(catalog.deleteTeam(token, lyon.id)).rejects.toThrow(
 			'Lyon is still used by 2 Kits'
 		);
 		await env.DB.prepare('DELETE FROM kit').run();
 		await catalog.deleteTeam(token, lyon.id);
-		expect(await catalog.listTeams()).toEqual([]);
-		expect((await catalog.listCountries()).map((c) => c.name)).toEqual(['France']);
+		expect(await catalog.listTeams(token)).toEqual([]);
+		expect((await catalog.listCountries(token)).map((c) => c.name)).toEqual(['France']);
 		await expect(catalog.deleteTeam(token, lyon.id)).rejects.toThrow('Unknown team');
 	});
 
@@ -3279,7 +3375,7 @@ describe('Delete', () => {
 			contentType: 'image/png'
 		});
 		await catalog.deleteKit(token, kitId);
-		expect((await catalog.listKits()).map((k) => k.id)).toEqual([other]);
+		expect((await catalog.listKits(token)).map((k) => k.id)).toEqual([other]);
 		expect(await catalog.listPictures(kitId)).toEqual([]);
 		expect(await catalog.getMainPicture(kitId)).toBeNull();
 		const left = await r2Keys();
@@ -3303,7 +3399,7 @@ describe('Delete', () => {
 		await expect(catalog.deleteKit(token, wanted)).rejects.toThrow(
 			'Lyon 2023-24 Away is still used by 1 Jersey and 1 Wishlist Item'
 		);
-		expect((await catalog.listKits()).map((k) => k.id)).toEqual([kitId, wanted]);
+		expect((await catalog.listKits(token)).map((k) => k.id)).toEqual([kitId, wanted]);
 		expect(await r2Keys()).toEqual([`main-pictures/${kitId}`]);
 	});
 
@@ -3345,7 +3441,7 @@ describe('Delete', () => {
 			contentType: 'image/png'
 		});
 		const shop = await catalog.addStore(token, 'Kitbag');
-		const [team] = await catalog.listTeams();
+		const [team] = await catalog.listTeams(token);
 		const bad = 'not-a-token';
 		const calls = [
 			() => catalog.deleteJersey(bad, jersey),
@@ -3358,8 +3454,8 @@ describe('Delete', () => {
 		for (const call of calls) {
 			await expect(call()).rejects.toMatchObject({ name: 'UnauthorizedError' });
 		}
-		expect(await catalog.listCollection()).toHaveLength(1);
+		expect(await catalog.listCollection(token)).toHaveLength(1);
 		expect(await catalog.listPictures(kitId)).toEqual([picture]);
-		expect(await catalog.listStores()).toHaveLength(2);
+		expect(await catalog.listStores(token)).toHaveLength(2);
 	});
 });

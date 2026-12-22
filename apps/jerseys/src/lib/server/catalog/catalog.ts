@@ -126,6 +126,12 @@ function kitView(
 const acquiredOn = (j: CollectionJersey) =>
 	j.acquisition.kind === 'purchase' ? j.acquisition.bought : j.acquisition.date;
 
+/** Only the Owner gets how a Jersey was acquired: purchase or gift, Store, price, giver. Visitors get the date. */
+const forVisitor = (j: CollectionJersey): CollectionJersey => ({
+	...j,
+	acquisition: { kind: 'hidden', date: acquiredOn(j) }
+});
+
 /** By Acquisition date as stored: a year sorts before the full dates of that year. */
 const compareDates = (a: CollectionJersey, b: CollectionJersey) =>
 	acquiredOn(a) < acquiredOn(b) ? -1 : acquiredOn(a) > acquiredOn(b) ? 1 : 0;
@@ -539,8 +545,13 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 	}
 
 	return {
-		listCountries: readCountries,
-		async jerseyCounts() {
+		async listCountries(token) {
+			await requireOwner(token);
+			return readCountries();
+		},
+
+		async jerseyCounts(token) {
+			await requireOwner(token);
 			const rows = await db
 				.select({ teamId: kits.teamId, countryId: teams.countryId, storeId: jerseys.storeId })
 				.from(jerseys)
@@ -558,11 +569,18 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			return result;
 		},
 
-		listCollection: () => readCollection(),
+		async listCollection(token) {
+			const all = await readCollection();
+			return (await verifyToken(env, token)) ? all : all.map(forVisitor);
+		},
 
-		listTeams: readTeams,
+		async listTeams(token) {
+			await requireOwner(token);
+			return readTeams();
+		},
 
-		async listPicturedKits() {
+		async listPicturedKits(token) {
+			await requireOwner(token);
 			const rows = await db
 				.select({
 					teamId: kits.teamId,
@@ -735,7 +753,8 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			return countryById(input.id);
 		},
 
-		async listStores() {
+		async listStores(token) {
+			await requireOwner(token);
 			const all = await db.select().from(stores);
 			return all.sort((a, b) => compare(a.name, b.name));
 		},
@@ -761,7 +780,10 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 
 		// --- Teams and Kits admin ---
 
-		listKits: () => readKits(),
+		async listKits(token) {
+			await requireOwner(token);
+			return readKits();
+		},
 
 		async addKit(token, input) {
 			await requireOwner(token);

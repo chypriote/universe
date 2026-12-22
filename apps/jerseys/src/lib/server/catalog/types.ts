@@ -385,18 +385,15 @@ export interface AddPictureInput {
  */
 export interface Catalog {
 	// Reads (Viewer and Owner)
-	listStores(): Promise<Store[]>;
-	listCountries(): Promise<Country[]>;
-	/** How many Jerseys each Country, Team and Store has, by id. An id with none is absent. */
-	jerseyCounts(): Promise<JerseyCounts>;
-	/** Every Jersey with its Kit, Team, Country and Acquisition, newest Acquisition first. */
-	listCollection(): Promise<CollectionJersey[]>;
+	/**
+	 * Every Jersey with its Kit, Team, Country and Acquisition, newest Acquisition first. Without a
+	 * valid Owner token, the Acquisition is its date only.
+	 */
+	listCollection(token: string): Promise<CollectionJersey[]>;
 	/** Every Country by name, covered when Nico owns a Jersey of its National Team or of a Club in its League. */
 	listCoverage(): Promise<CoverageCountry[]>;
 	/** Every Wishlist Item with its Kit, Team and Country, most wanted first. */
 	listWishlist(): Promise<WishlistItem[]>;
-	/** Kits that have a Main Picture: the forms hide their "Main picture" input for these. */
-	listPicturedKits(): Promise<KitKey[]>;
 	/** The Main Picture image of a Kit, or null when it has none. */
 	getMainPicture(kitId: number): Promise<MainPictureImage | null>;
 	/** The small copy of a Main Picture version (`version` is the version the tile asks for). */
@@ -410,6 +407,14 @@ export interface Catalog {
 		contentType: string
 	): Promise<void>;
 
+	// Form and admin reads (Owner)
+	listStores(token: string): Promise<Store[]>;
+	listCountries(token: string): Promise<Country[]>;
+	/** How many Jerseys each Country, Team and Store has, by id. An id with none is absent. */
+	jerseyCounts(token: string): Promise<JerseyCounts>;
+	/** Kits that have a Main Picture: the forms hide their "Main picture" input for these. */
+	listPicturedKits(token: string): Promise<KitKey[]>;
+
 	// Countries (Owner). A Country and its League are written together.
 	// A name another Country has (any case) is refused.
 	addCountry(token: string, input: CountryInput): Promise<Country>;
@@ -421,7 +426,7 @@ export interface Catalog {
 
 	// Teams and Kits admin (Owner). The forms and the import create them; these fix them.
 	/** Every Kit with its Team and Country, by Team, then Season, then Kit Type. */
-	listKits(): Promise<KitView[]>;
+	listKits(token: string): Promise<KitView[]>;
 	/** Adds a Team with no Kit. Same checks as `editTeam`. */
 	addTeam(token: string, input: TeamInput): Promise<TeamView>;
 	/** Renames a Team or changes its kind or Country. Its Kits keep their Seasons. */
@@ -454,7 +459,7 @@ export interface Catalog {
 
 	// Jerseys (Owner). The Kit is found by Team + Season + Kit Type, or created.
 	/** Every Team by name. */
-	listTeams(): Promise<TeamView[]>;
+	listTeams(token: string): Promise<TeamView[]>;
 	addJersey(token: string, input: JerseyInput): Promise<CollectionJersey>;
 	/** Changing the Team, Season or Kit Type moves the Jersey to that Kit. */
 	editJersey(token: string, input: JerseyInput & { id: number }): Promise<CollectionJersey>;
