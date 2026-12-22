@@ -129,26 +129,28 @@ function Planner({ region }: { region: Region }) {
 							{length && <progress value={days} max={length.max} aria-label="Days used" />}
 						</div>
 					)}
-					<div className="seg" role="group" aria-label="Language">
-						<button type="button" aria-pressed={lang === 'en'} onClick={() => changeLang('en')}>
-							EN
-						</button>
-						<button
-							type="button"
-							aria-pressed={lang === 'local'}
-							onClick={() => changeLang('local')}
-						>
-							{region.localLanguage.toUpperCase()}
-						</button>
+					<div className="bar-actions">
+						<div className="seg" role="group" aria-label="Language">
+							<button type="button" aria-pressed={lang === 'en'} onClick={() => changeLang('en')}>
+								EN
+							</button>
+							<button
+								type="button"
+								aria-pressed={lang === 'local'}
+								onClick={() => changeLang('local')}
+							>
+								{region.localLanguage.toUpperCase()}
+							</button>
+						</div>
+						{step === 'plan' && (
+							<button type="button" className="btn" onClick={() => setStep('trip')}>
+								Configuration
+							</button>
+						)}
+						{step === 'plan' && current.complete && (
+							<PdfButton region={region} trip={trip} view={current} lang={lang} />
+						)}
 					</div>
-					{step === 'plan' && (
-						<button type="button" className="btn" onClick={() => setStep('trip')}>
-							Configuration
-						</button>
-					)}
-					{step === 'plan' && current.complete && (
-						<PdfButton region={region} trip={trip} view={current} lang={lang} />
-					)}
 				</>
 			}
 		>
