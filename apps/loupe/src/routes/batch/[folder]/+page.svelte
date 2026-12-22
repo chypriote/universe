@@ -410,7 +410,7 @@
 		overflow-x: auto;
 		list-style: none;
 		margin: 0;
-		padding: 0 0 4px;
+		padding: 4px;
 	}
 	.strip li {
 		display: grid;
