@@ -368,7 +368,7 @@
 										Found {formatDate(row.quote.foundAt)}
 									</span>
 								{/if}
-								{#if row.quote && !row.quote.url}
+								{#if data.isOwner && row.quote && !row.quote.url}
 									<span class="text-xs text-muted-foreground">Typed by you (italic)</span>
 								{/if}
 							</span>

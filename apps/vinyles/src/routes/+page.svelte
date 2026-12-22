@@ -5,7 +5,7 @@
 	import { SvelteURLSearchParams } from 'svelte/reactivity';
 	import type { PageProps } from './$types';
 	import type { WithCoverUrl } from '#lib/covers';
-	import type { Acquisition, HiddenAcquisition, RecordView } from '#lib/server/catalog/types';
+	import type { Acquisition, ListedRecord } from '#lib/server/catalog/types';
 	import { formatCents, formatDate } from '@universe/universe/format';
 	import MultiSelectFilter from '@universe/showcase/components/MultiSelectFilter.svelte';
 	import Button from '@universe/showcase/components/Button.svelte';
@@ -27,9 +27,7 @@
 	import { page } from '$app/state';
 	import { syncQueryState } from '@universe/showcase/url-state';
 
-	type Row = WithCoverUrl<
-		Omit<RecordView, 'acquisition'> & { acquisition: Acquisition | HiddenAcquisition }
-	>;
+	type Row = WithCoverUrl<ListedRecord>;
 
 	let { data }: PageProps = $props();
 
