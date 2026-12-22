@@ -388,7 +388,7 @@
 					>
 						Got it
 					</Button>
-					<Button loading={discarding} onclick={discard}>Discard</Button>
+					<Button loading={discarding} onclick={discard}>Drop</Button>
 				</div>
 				<Button
 					onclick={() => {
