@@ -43,7 +43,7 @@
 	{#if sightings.length}
 		<ul class="flex flex-col gap-1">
 			{#each sightings as sighting (sighting.id)}
-				<li class="relative flex items-center gap-2">
+				<li class="relative flex items-center gap-3">
 					<span class="min-w-0 flex-1 font-bold text-foreground">
 						{sighting.day ? formatDate(sighting.day) : label(labels, 'SightingNoDay')}
 					</span>
@@ -57,13 +57,13 @@
 						onchange={(e) =>
 							run({ op: 'day', id: sighting.id, day: e.currentTarget.value || null })}
 					/>
-					<Button size="icon-sm" onclick={() => pickers[sighting.id]?.showPicker()}>
+					<Button size="icon" onclick={() => pickers[sighting.id]?.showPicker()}>
 						<CalendarIcon class="size-4" aria-hidden="true" />
 						<span class="sr-only">{label(labels, 'SightingDay')}</span>
 					</Button>
 					<Button
 						intent="danger"
-						size="icon-sm"
+						size="icon"
 						onclick={() => {
 							deleting = sighting;
 							confirming = true;
