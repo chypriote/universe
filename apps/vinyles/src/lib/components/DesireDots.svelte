@@ -23,7 +23,7 @@
 				{disabled}
 				aria-label="Set desire to {level}"
 				aria-pressed={level === value}
-				class="flex h-11 w-5 cursor-pointer items-center justify-center rounded-full outline-ring focus-visible:outline-3 focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-50"
+				class="flex h-11 w-6 cursor-pointer items-center justify-center rounded-full outline-ring focus-visible:outline-3 focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-50"
 				onmouseenter={() => (hover = level)}
 				onclick={() => level !== value && onPick(level)}
 			>
