@@ -145,8 +145,10 @@
 >
 	{#snippet title()}Jerseys{/snippet}
 	{#snippet chips()}
-		<Chip tone="highlight" label="jerseys" value={String(data.jerseys.length)} icon={ShirtIcon} />
-		<Chip tone="success" label="spent" value={formatCents(totalSpentCents)} icon={WalletIcon} />
+		<div class="flex flex-wrap gap-1.5 sm:gap-2">
+			<Chip tone="highlight" label="jerseys" value={String(data.jerseys.length)} icon={ShirtIcon} />
+			<Chip tone="success" label="spent" value={formatCents(totalSpentCents)} icon={WalletIcon} />
+		</div>
 	{/snippet}
 	{#snippet login()}
 		<LoginAction isOwner={data.isOwner} adminHref={resolve('/admin')} />
