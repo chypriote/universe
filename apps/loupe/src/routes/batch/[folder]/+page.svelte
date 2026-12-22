@@ -5,6 +5,7 @@
 	import * as server from '#lib/client/api';
 	import CritiquePanel from '#lib/client/CritiquePanel.svelte';
 	import { sortBatch, type Screen } from '#lib/client/sorting';
+	import { pressesFocusedControl } from '#lib/client/keys';
 	import { scrollToReveal } from '#lib/client/strip';
 	import { decodeFolder } from '#lib/folder-id';
 
@@ -90,6 +91,7 @@
 
 	function onkeydown(event: KeyboardEvent) {
 		if (!sorting || !batch || event.ctrlKey || event.metaKey || event.altKey) return;
+		if (pressesFocusedControl(event.target, event.key)) return;
 		const keys = inGroup ? groupKeys(sorting) : batchKeys(sorting);
 		const action = keys[event.key.toLowerCase()];
 		if (!action) return;
