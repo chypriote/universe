@@ -1,6 +1,7 @@
 ---
 import { Menu, X } from '@lucide/astro';
 import Container from '@/components/Container.astro';
+import { navSectionPath } from '@/lib/nav-section';
 
 const links = [
   { href: '/trips', label: 'Journeys' },
@@ -9,7 +10,7 @@ const links = [
   { href: '/gallery', label: 'Photography' },
 ];
 
-const path = Astro.url.pathname;
+const path = navSectionPath(Astro.url.pathname);
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
