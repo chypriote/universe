@@ -45,7 +45,7 @@
 
 <form class="flex flex-col gap-4" onsubmit={submit}>
 	<Field label="Variant" bind:value={variant} />
-	<Field label="Date" type="date" required bind:value={acquisition.date} />
+	<Field label="Date" type="date" required placeholder="2024-05-12" bind:value={acquisition.date} />
 	<AcquisitionFields bind:acquisition {stores} onAddStore={addStore} />
 	{#if error}<ErrorMessage message={error} />{/if}
 	<FormActions {busy} onCancel={onDone} />

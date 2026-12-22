@@ -102,7 +102,7 @@
 	</div>
 	<Field label="Album" required bind:value={album} />
 	<Field label="Variant" bind:value={variant} />
-	<Field label="Date" type="date" required bind:value={acquisition.date} />
+	<Field label="Date" type="date" required placeholder="2024-05-12" bind:value={acquisition.date} />
 	<AcquisitionFields bind:acquisition {stores} onAddStore={addStore} />
 	{#if error}<ErrorMessage message={error} />{/if}
 	<FormActions busy={busy && !removing} disabled={removing} onCancel={onDone}>
