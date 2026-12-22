@@ -180,8 +180,10 @@
 			label="Artists"
 			groups={[{ options: artistNames.map((name) => ({ value: name, label: name })) }]}
 		/>
-		<Select bind:value={sort} label="Sort by" options={sorts} />
-		<SortDirection bind:value={direction} />
+		<div class="flex items-center gap-2">
+			<Select bind:value={sort} label="Sort by" options={sorts} />
+			<SortDirection bind:value={direction} />
+		</div>
 	{/snippet}
 </StickyBar>
 
