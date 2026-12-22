@@ -180,8 +180,11 @@
 {/if}
 
 <main id="main">
+	<!-- On phones the map folds away while a search or filter is on, so the results start at the top. -->
 	<div
-		class="ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] pb-4"
+		class="ps-[max(1rem,env(safe-area-inset-left))] pe-[max(1rem,env(safe-area-inset-right))] pb-4 {isFiltering
+			? 'max-sm:hidden'
+			: ''}"
 	>
 		<CoverageMap countries={data.coverage} jerseys={data.jerseys} onSelect={filterByCountry} />
 	</div>
