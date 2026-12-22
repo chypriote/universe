@@ -29,7 +29,7 @@ const jerseys = [
 			store: { id: 1, name: 'Shop' },
 			priceCents: 4999,
 			bought: '2024-01-01',
-			sent: null,
+			sent: '2024-01-03',
 			received: null
 		}
 	},
@@ -49,18 +49,16 @@ describe('forViewer', () => {
 		expect(forViewer(jerseys, true)).toEqual(jerseys);
 	});
 
-	it('gives a Viewer no Store and no price, and keeps the rest', () => {
+	it('gives a Viewer the acquisition date only, with no kind, Store, price or giver', () => {
 		const viewer = forViewer(jerseys, false);
-		expect(viewer[0].acquisition).toEqual({
-			kind: 'purchase',
-			store: null,
-			priceCents: null,
-			bought: '2024-01-01',
-			sent: null,
-			received: null
-		});
-		expect(viewer[1]).toEqual(jerseys[1]);
+		expect(viewer.map((j) => j.acquisition)).toEqual([
+			{ kind: 'hidden', date: '2024-01-01' },
+			{ kind: 'hidden', date: '2024-02-02' }
+		]);
+		expect(viewer[0].kit).toEqual(jerseys[0].kit);
 		const text = JSON.stringify(viewer);
-		for (const secret of ['4999', 'Shop']) expect(text).not.toContain(secret);
+		for (const secret of ['4999', 'Shop', 'Mum', 'purchase', 'gift', 'sent']) {
+			expect(text).not.toContain(secret);
+		}
 	});
 });

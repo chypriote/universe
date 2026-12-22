@@ -115,6 +115,12 @@ export type Acquisition =
 	  }
 	| { kind: 'gift'; date: string; giver: string | null };
 
+/** What a Visitor gets: the date only. Kind, Store, price and giver stay with the Owner. */
+export interface HiddenAcquisition {
+	kind: 'hidden';
+	date: string;
+}
+
 /** A Kit with its Team and the Team's Country (a Club's League is its Country's League). */
 export interface KitView {
 	id: number;
@@ -140,7 +146,7 @@ export interface CollectionJersey {
 	fit: Fit | null;
 	print: string | null;
 	kit: KitView;
-	acquisition: Acquisition;
+	acquisition: Acquisition | HiddenAcquisition;
 }
 
 // --- Wishlist ----------------------------------------------------------------

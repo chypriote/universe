@@ -124,7 +124,7 @@ function kitView(
 }
 
 const acquiredOn = (j: CollectionJersey) =>
-	j.acquisition.kind === 'gift' ? j.acquisition.date : j.acquisition.bought;
+	j.acquisition.kind === 'purchase' ? j.acquisition.bought : j.acquisition.date;
 
 /** By Acquisition date as stored: a year sorts before the full dates of that year. */
 const compareDates = (a: CollectionJersey, b: CollectionJersey) =>
