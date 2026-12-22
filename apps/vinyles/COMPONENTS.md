@@ -12,9 +12,9 @@ Shared components (Button, Chip, Field, SearchField, Select, ToggleGroup, Tabs, 
 | --------- | --------------------------------------------------------------------------- |
 | Primitive | DesireDots                                                                  |
 | Component | Cover, DesireSelect, Popup, StoreSelect                                     |
-| Pattern   | StickyBar, RecordForm, WishlistItemForm, GotItForm, ImportReview            |
+| Pattern   | StickyBar, RecordForm, WishlistItemForm, GotItForm                          |
 
-Nico accepted the Owner UI, EmptyState and ImportReview sections on 2026-11-20. They add no token: they reuse the tokens above.
+Nico accepted the Owner UI and EmptyState sections on 2026-11-20. They add no token: they reuse the tokens above.
 
 ## DesireDots
 
@@ -159,17 +159,6 @@ Opens from the "Got it" Button. Same Acquisition fields as RecordForm. Save remo
 ### EmptyState
 
 Showcase EmptyState. Three cases: empty Collection ("No records yet"), empty Wishlist ("Nothing on the wishlist"), no match for the search or filters ("No match", with a "Clear filters" Button). Owner only: an "Add" Button on an empty list.
-
-### ImportReview
-
-**Hierarchy:** Pattern
-**Purpose:** The one-time import screen. Owner only, route `/import`.
-
-1. One `success` Button "Import from the sheet". While it runs, text shows the count: "Imported 40 of 96".
-2. After it, a list of the albums with no MusicBrainz match: artist, album, and a Field "Release year" per row. A Cover in the initials tile shows if no cover was found.
-3. A `success` Button "Save years" stores the typed years and ends the review.
-
-The route is removed from the app once the sheet is retired.
 
 ---
 
