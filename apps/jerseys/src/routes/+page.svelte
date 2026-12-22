@@ -66,7 +66,7 @@
 	const compareText = (a: string, b: string) =>
 		a.localeCompare(b, undefined, { sensitivity: 'base' });
 	const acquiredOn = (j: CollectionJersey) =>
-		j.acquisition.kind === 'gift' ? j.acquisition.date : j.acquisition.bought;
+		j.acquisition.kind === 'purchase' ? j.acquisition.bought : j.acquisition.date;
 	const sortKeys: Record<string, (a: CollectionJersey, b: CollectionJersey) => number> = {
 		acquired: (a, b) =>
 			acquiredOn(a) < acquiredOn(b) ? -1 : acquiredOn(a) > acquiredOn(b) ? 1 : 0,
@@ -308,17 +308,17 @@
 					{@render row('Size', selected.size)}
 					{@render row('Fit', selected.fit && fitLabels[selected.fit])}
 					{#if a.kind === 'purchase'}
-						{#if data.isOwner}
-							{@render row('Store', a.store?.name)}
-							{@render row('Price', a.priceCents === null ? null : formatCents(a.priceCents))}
-						{/if}
+						{@render row('Store', a.store?.name)}
+						{@render row('Price', a.priceCents === null ? null : formatCents(a.priceCents))}
 						{@render row('Bought', formatDate(a.bought))}
 						{@render row('Sent', a.sent && formatDate(a.sent))}
 						{@render row('Received', a.received && formatDate(a.received))}
-					{:else}
+					{:else if a.kind === 'gift'}
 						{@render row('Acquired', 'Gift')}
 						{@render row('Date', formatDate(a.date))}
 						{@render row('From', a.giver)}
+					{:else}
+						{@render row('Date', formatDate(a.date))}
 					{/if}
 				</dl>
 			{/if}

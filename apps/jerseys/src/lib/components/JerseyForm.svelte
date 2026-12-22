@@ -62,7 +62,12 @@
 	let size = $state<Size>(start?.size ?? 'M');
 	let fit = $state<Fit>(start?.fit ?? 'good');
 	let print = $state(start?.print ?? '');
-	let acquisition = $state(start ? acquisitionState(start.acquisition) : emptyAcquisition());
+	// The form is Owner only: a Visitor never gets the acquisition to edit.
+	let acquisition = $state(
+		start && start.acquisition.kind !== 'hidden'
+			? acquisitionState(start.acquisition)
+			: emptyAcquisition()
+	);
 	let mainPicture = $state<File | null>(null);
 	let mainPictureUrl = $state('');
 	let error = $state<string | null>(null);
