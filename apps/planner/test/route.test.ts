@@ -22,6 +22,11 @@ describe('routeOf', () => {
 		expect(route.nights.flatMap((n) => n.days).sort()).toEqual(itinerary.days.map((d) => d.number));
 	});
 
+	it('counts the nights at each stop, none for the last Day', () => {
+		const { nights } = routeOf(region, itinerary, trip);
+		expect(nights.reduce((sum, stop) => sum + stop.nights, 0)).toBe(itinerary.days.length - 1);
+	});
+
 	it('marks a rated Place the route misses apart from the Places it sees', () => {
 		const route = routeOf(region, itinerary, trip);
 		for (const place of route.places.filter((p) => p.kind === 'seen'))

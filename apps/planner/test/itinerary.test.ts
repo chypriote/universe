@@ -1,7 +1,16 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { fixes, parseRegion, parseTrip, serialize, view, newTrip } from '@universe/planner-engine';
+import {
+	fixes,
+	gatesKey,
+	parseRegion,
+	parseTrip,
+	remove,
+	serialize,
+	view,
+	newTrip
+} from '@universe/planner-engine';
 import toy from '../../../packages/planner-engine/test/toy/region.json';
 import { ItineraryView } from '../app/components/Itinerary';
 import { warningText } from '../app/lib/texts';
@@ -46,6 +55,29 @@ describe('ItineraryView', () => {
 			);
 		expect(render('en')).toContain('Written stay');
 		expect(render('local')).toContain('Local stay');
+	});
+
+	it('names the Place a Fix avoids', () => {
+		const answers = [
+			gatesKey('harbor', 'peak-city'),
+			'stay.harbor.lighthouse',
+			'way.harbor.inland-town.cliff-path.fishing-village',
+			'stay.inland-town.salt-lake',
+			'way.inland-town.peak-city.mountain-pass',
+			'stay.peak-city.night-bazaar',
+			'finish'
+		];
+		const trip = remove(region, { ...newTrip(region.id), answers }, 'cliff-path');
+		const html = renderToStaticMarkup(
+			createElement(ItineraryView, {
+				region,
+				trip,
+				view: view(region, trip),
+				lang: 'en',
+				run: () => {}
+			})
+		);
+		expect(html).toContain('<b>Avoid Cliff path</b>');
 	});
 
 	it('flags a removed Place as put back later', () => {

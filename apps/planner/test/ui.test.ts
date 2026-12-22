@@ -7,6 +7,7 @@ import {
 	parseRegion,
 	rate,
 	ratingOf,
+	remove,
 	view
 } from '@universe/planner-engine';
 import toy from '../../../packages/planner-engine/test/toy/region.json';
@@ -66,6 +67,18 @@ describe('texts', () => {
 			current.decision && current.decision.kind !== 'gates' ? current.decision.options : [];
 		const titles = options.map((option) => textFor(region, option, 'en').title);
 		expect(titles).toEqual(['Back in Peak city: go on', 'Back in Peak city: + Glass temple']);
+	});
+
+	it('promises no Day trip to a Removed Place', () => {
+		const town = [
+			gatesKey('harbor', 'peak-city'),
+			'stay.harbor.lighthouse',
+			'way.harbor.inland-town.direct'
+		].reduce((trip, key) => answer(region, trip, key), newTrip(region.id));
+		const { decision } = view(region, remove(region, town, 'salt-lake'));
+		const options = decision && decision.kind !== 'gates' ? decision.options : [];
+		const bodies = options.map((option) => textFor({ ...region, texts: {} }, option, 'en').body);
+		expect(bodies.at(-1)).toBe('Day trips to Canyon.');
 	});
 
 	it('counts Days by Area', () => {

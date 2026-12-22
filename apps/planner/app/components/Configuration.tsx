@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
 	INTERESTS,
 	gatesKey,
+	gatesOf,
 	ratingOf,
 	type Configuration,
 	type Famous,
@@ -126,15 +127,21 @@ type Props = {
 	go: (step: Step) => void;
 };
 
+const NO_DAYS = { min: 0, max: 0 };
+
 /** Step 1: the questions about the Visitor. */
 export function TripQuestions({ region, trip, onChange, go }: Props) {
 	const config = trip.configuration;
 	const length = config.tripLength;
 	const preset = LENGTHS.find((l) => l.min === length?.min && l.max === length?.max);
 	const [exact, setExact] = useState(length !== undefined && !preset);
+	// The exact Days as typed: half-typed numbers are often not a range yet, and only a range is kept.
+	const [typed, setTyped] = useState(length ?? NO_DAYS);
+	const isRange = ({ min, max }: typeof NO_DAYS) => min >= 0 && max > 0 && min <= max;
 	const setLength = (key: 'min' | 'max', value: string) => {
-		const next = { min: length?.min ?? 0, max: length?.max ?? 0, [key]: Number(value) };
-		onChange({ tripLength: next.min === 0 && next.max === 0 ? undefined : next });
+		const next = { ...typed, [key]: Number(value) };
+		setTyped(next);
+		onChange({ tripLength: isRange(next) ? next : undefined });
 	};
 	return (
 		<>
@@ -195,10 +202,10 @@ export function TripQuestions({ region, trip, onChange, go }: Props) {
 								type="button"
 								aria-pressed={!exact && preset?.label === label}
 								onClick={() => {
+									const next = !exact && preset?.label === label ? undefined : { min, max };
 									setExact(false);
-									onChange({
-										tripLength: !exact && preset?.label === label ? undefined : { min, max }
-									});
+									setTyped(next ?? NO_DAYS);
+									onChange({ tripLength: next });
 								}}
 							>
 								{label}
@@ -216,7 +223,7 @@ export function TripQuestions({ region, trip, onChange, go }: Props) {
 									className="field"
 									type="number"
 									min={0}
-									value={length?.min || ''}
+									value={typed.min || ''}
 									onChange={(e) => setLength('min', e.target.value)}
 								/>
 							</label>
@@ -226,11 +233,14 @@ export function TripQuestions({ region, trip, onChange, go }: Props) {
 									className="field"
 									type="number"
 									min={0}
-									value={length?.max || ''}
+									value={typed.max || ''}
 									onChange={(e) => setLength('max', e.target.value)}
 								/>{' '}
 								Days
 							</label>
+							{typed.min > 0 && !isRange(typed) && (
+								<span className="muted">Fill in the most Days too, {typed.min} or more.</span>
+							)}
 						</p>
 					)}
 				</fieldset>
@@ -477,10 +487,10 @@ export function Gates(props: {
 	onPick: (arrival: string, exit: string) => void;
 }) {
 	const { region, lang, arrivals, exits, losesMustSee, previous, go, onPick } = props;
-	const [saved] = (previous ?? '').split('>');
-	const [arrival, setArrival] = useState(saved || arrivals[0]);
+	const before = gatesOf(previous);
+	const [arrival, setArrival] = useState(before?.arrival ?? arrivals[0]);
 	const options = exits[arrival] ?? [];
-	const [exit, setExit] = useState(previous?.split('>')[1] ?? '');
+	const [exit, setExit] = useState(before?.exit ?? '');
 	const chosen = options.includes(exit) ? exit : options[0];
 	const lost = chosen ? (losesMustSee[gatesKey(arrival, chosen)] ?? []) : [];
 	const name = (id: string) => nameOf(region, id, lang);

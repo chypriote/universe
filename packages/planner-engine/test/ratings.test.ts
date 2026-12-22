@@ -104,6 +104,9 @@ describe('Configuration', () => {
 		expect(() => configure(region, newTrip('toy'), { tripLength: { min: 9, max: 5 } })).toThrow(
 			TripError
 		);
+		expect(() => configure(region, newTrip('toy'), { tripLength: { min: -1, max: 5 } })).toThrow(
+			TripError
+		);
 	});
 });
 

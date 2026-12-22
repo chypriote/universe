@@ -98,7 +98,7 @@ export function FinishCard(props: {
 						<dt className="label">Days</dt>
 					</div>
 					<div>
-						<dd>{Math.max(0, itinerary.days.length - 1)}</dd>
+						<dd>{itinerary.nights.length}</dd>
 						<dt className="label">Nights</dt>
 					</div>
 					<div>

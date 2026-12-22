@@ -1,6 +1,7 @@
 import { formatDayMonth } from '@universe/universe/format';
 import {
 	FINISH,
+	gatesOf,
 	type DayPlan,
 	type DayTransfer,
 	type FixKind,
@@ -25,7 +26,7 @@ export function nameOf(region: Region, placeId: string, lang: Lang): string {
 	return place ? pick(place.name, lang) : placeId;
 }
 
-function list(names: string[]): string {
+export function list(names: string[]): string {
 	return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 }
 
@@ -47,15 +48,13 @@ export function textFor(
 	}
 	if (option.kind === 'stay') {
 		const nights = `${option.nights} night${option.nights === 1 ? '' : 's'} in ${name(option.hub)}`;
-		const stay = region.tree.stays.find((s) => s.key === option.key);
-		const trips = (stay?.places ?? []).map(name);
+		const trips = option.route.slice(1).map(name);
 		return {
 			title: nights,
 			body: written || (trips.length > 0 ? `Day trips to ${list(trips)}.` : '')
 		};
 	}
-	const way = region.tree.ways.find((w) => w.key === option.key);
-	const via = (way?.places ?? []).filter((id) => id !== option.from && id !== option.to).map(name);
+	const via = option.route.filter((id) => id !== option.from && id !== option.to).map(name);
 	return {
 		title: `${name(option.from)} to ${name(option.to)}`,
 		body: written || (via.length > 0 ? `Via ${list([...new Set(via)])}.` : 'Direct.')
@@ -78,8 +77,8 @@ export const areaName = (region: Region, areaId: string, lang: Lang) => {
 };
 
 export function answerLabel(region: Region, key: string, lang: Lang): string {
-	const [arrival, exit] = key.split('>');
-	if (exit) return `${nameOf(region, arrival, lang)} to ${nameOf(region, exit, lang)}`;
+	const gates = gatesOf(key);
+	if (gates) return `${nameOf(region, gates.arrival, lang)} to ${nameOf(region, gates.exit, lang)}`;
 	if (key === FINISH) return 'Finish';
 	const stay = region.tree.stays.find((s) => s.key === key);
 	if (stay) return `${stay.nights} night(s) in ${nameOf(region, stay.hub, lang)}`;

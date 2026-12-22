@@ -148,10 +148,16 @@ describe('Fixes', () => {
 		const routes = fixes(region, trip);
 		expect(routes.map((fix) => fix.kind)).toEqual(['avoid', 'avoid']);
 		expect(routes.map((fix) => fix.changed)).toEqual([1, 1]);
+		expect(routes.map((fix) => fix.avoids)).toEqual([['cliff-path'], ['cliff-path']]);
 		expect(routes[0].answers).toContain('way.harbor.inland-town.direct');
 		expect(routes[0].lost).toEqual(['fishing-village']);
 		for (const fix of routes)
 			expect(fix.answers).not.toContain('way.harbor.inland-town.cliff-path.fishing-village');
+	});
+
+	it('names only the Removed Places on the route', () => {
+		const trip = remove(region, remove(region, walk(SHORT), 'glass-temple'), 'cliff-path');
+		for (const fix of fixes(region, trip)) expect(fix.avoids).toEqual(['cliff-path']);
 	});
 
 	it('offers no other route when no Removed Place is on the route', () => {

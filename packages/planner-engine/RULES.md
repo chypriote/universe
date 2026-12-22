@@ -17,7 +17,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Rule | Where |
 |---|---|
 | A start date must be a real date (YYYY-MM-DD). | `config.ts` `configure` |
-| Trip length: the fewest Days cannot be more than the most Days. | `config.ts` `configure` |
+| Trip length: the fewest Days cannot be less than 0, nor more than the most Days. | `config.ts` `configure` |
 | Only a Famous sight of the Region can be Must-see, Open or Excluded. | `config.ts` `configure` |
 | Changing the Configuration keeps Ratings, answers and Removed Places. | `config.ts` `configure` |
 | A Removed Place leaves the count of Days, and `putBack` returns it. It is not refused: another route can offer it again. | `config.ts` `remove`, `putBack` |
@@ -61,6 +61,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 |---|---|
 | A Place can still be seen "later" only when a chain of Ways that the "Which way?" Decisions will offer reaches it. The misses, the Must-sees an Option loses and the Must-see rule all use this one search. | `state.ts` `laterPlaces` |
 | Each Option adds Half days and Places, and shows the Places it gains (best Rating first), the Places the other Options gain and it does not (misses), the Must-sees it loses, and its change of Score. | `options.ts` `optionViews` |
+| Each Option says where it goes: a Stay only to Places not seen yet and not Removed, a Way to every Place and Hub it passes. The text and the map use this. | `options.ts` `OptionView.route` |
 | Each Option shows the Days of the shortest full trip after it, or nothing when no trip can finish. | `options.ts` `completeTrip` |
 | The shortest trip avoids Excluded Famous sights when it can (cost 1000 each). | `options.ts` `EXCLUDED_COST` |
 | With a start date, a gain on a Degraded or Closed date is flagged. | `options.ts`, `timing.ts` |
@@ -79,6 +80,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | A Day trip is the hours of the way out, the visit and the way back. A Stay does its Day trips one after another and goes back to the Hub only when that is quicker. A Place chains from the one before when a Transfer links them or both are car trips. | `itinerary.ts` `stayRoute` |
 | A Stay has at least one night. Its nights are its Days in the Itinerary, rounded up: the evening rule counts for both. | `itinerary.ts` `stayNights` |
 | During a Stay the Visitor sleeps at the Hub. On a Way, at the last Place reached. | `itinerary.ts` (`sleeps`) |
+| The last Day of the Itinerary has no night: the route ends there. | `itinerary.ts` `nights` |
 | A Hub on a Way is passed with no visit: only a Stay visits a Hub. The Way does not count it as a new Place. | `tree.ts` `visits`, `itinerary.ts` `wayItems` |
 
 ## Transfers
@@ -113,6 +115,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | A Fix is one of: add a missed rated Place, take another route without a Removed Place, or make a Stay shorter or longer (or remove one Place) to fit the Trip length. | `fixes.ts` |
 | An "add" Fix is offered for a missed Must-see, and for a missed Place the Visitor rated 3 or 4 themselves. A Suggested rating gives no Fix. The map of the app marks a missed Place from a Rating of 3, own or Suggested, so it can show a missed Place that has no Fix. | `fixes.ts` `fixes`; `apps/planner/app/lib/route.ts` `MISSED_FROM` |
 | Each Fix shows the Days it adds or frees, what it gains and loses, and the route before and after. | `fixes.ts` `Fix` |
+| A route without a Removed Place names the Removed Places it avoids. | `fixes.ts` `Fix.avoids` |
 | Applying a Fix keeps Ratings and Configuration. | `fixes.ts` `applyFix` |
 
 ## Saved trip

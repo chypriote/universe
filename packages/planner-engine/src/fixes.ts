@@ -12,6 +12,8 @@ export type Fix = {
 	kind: FixKind;
 	/** The Place a Fix adds or removes. */
 	place?: string;
+	/** `avoid`: the Removed Places on the route now, which the new route does not pass. */
+	avoids?: string[];
 	/** What the Saved trip holds after the Fix. */
 	answers: string[];
 	removed: string[];
@@ -114,14 +116,17 @@ function alternatives(region: Region, trip: Trip, step: number, target?: string)
 		);
 }
 
-function touches(region: Region, answers: string[], places: Set<string>): boolean {
+/** Those of `places` that the answers go to, seen there or only passed. */
+function touched(region: Region, answers: string[], places: string[]): string[] {
 	const index = indexOf(region);
-	return answers.some((key) => {
-		const stay = index.stays.get(key);
-		const way = index.ways.get(key);
-		const used = stay ? [stay.hub, ...stay.places] : way ? [way.from, ...way.places, way.to] : [];
-		return used.some((id) => places.has(id));
-	});
+	const used = new Set(
+		answers.flatMap((key) => {
+			const stay = index.stays.get(key);
+			const way = index.ways.get(key);
+			return stay ? [stay.hub, ...stay.places] : way ? [way.from, ...way.places, way.to] : [];
+		})
+	);
+	return places.filter((id) => used.has(id));
 }
 
 const same = (a: Candidate, b: string[]) => a.answers.join() === b.join();
@@ -163,14 +168,16 @@ export function fixes(region: Region, trip: Trip): Fix[] {
 	}
 
 	// Another route without a Removed Place, the smallest change first.
-	const gone = new Set(trip.removed);
-	if (gone.size > 0 && touches(region, trip.answers, gone)) {
+	const avoids = touched(region, trip.answers, trip.removed);
+	if (avoids.length > 0) {
 		const seen = new Set<string>();
 		const routes = Array.from({ length: Math.max(trip.answers.length - 1, 0) }, (_, n) => n + 1)
 			.flatMap((step) => alternatives(region, trip, step))
-			.filter((c) => !touches(region, c.answers, gone) && !same(c, trip.answers))
+			.filter(
+				(c) => touched(region, c.answers, trip.removed).length === 0 && !same(c, trip.answers)
+			)
 			.filter((c) => !seen.has(c.answers.join()) && !!seen.add(c.answers.join()))
-			.map((c) => make('avoid', c))
+			.map((c) => ({ ...make('avoid', c), avoids }))
 			.sort((a, b) => a.changed - b.changed || Math.abs(a.days) - Math.abs(b.days));
 		out.push(...routes.slice(0, MAX_AVOID));
 	}

@@ -23,6 +23,11 @@ export type Miss = { place: string; rating: number | undefined; note: Note; must
 type Common = {
 	key: string;
 	days: number;
+	/**
+	 * Where this Option goes, from its Hub, in route order. A Stay: only the Places not seen yet. A
+	 * Way: every Place and Hub it passes, seen or not.
+	 */
+	route: string[];
 	/** Must-sees this Option makes impossible to see later. Shown first. */
 	losesMustSee: string[];
 	/** Places not seen yet that this Option visits, best Rating first. */
@@ -221,7 +226,9 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 			}))
 			.sort((a, b) => Number(b.mustSee) - Number(a.mustSee) || (b.rating ?? 0) - (a.rating ?? 0));
 		const shortest = shortestHalfDays(region, me.next);
-		const common: Common = {
+		const stay = index.stays.get(key);
+		const way = index.ways.get(key);
+		const common = {
 			key,
 			days: daysOf(me.after.halfDays - before.halfDays),
 			losesMustSee: must.filter((p) => !mine.has(p) && !me.later.has(p)),
@@ -230,18 +237,19 @@ export function optionViews(region: Region, trip: Trip, before: Itinerary): Opti
 			scoreChange: scoreOf(region, me.next, me.after) - scoreBefore,
 			shortestTrip: shortest === undefined ? undefined : daysOf(shortest)
 		};
-		const stay = index.stays.get(key);
 		if (stay)
 			return {
 				...common,
 				kind: 'stay',
+				route: [stay.hub, ...me.gained.filter((place) => place !== stay.hub)],
 				textKey: stay.textKey,
 				hub: stay.hub,
 				nights: stay.nights,
 				back: stateOf(region, trip).stayedHubs.has(stay.hub)
 			};
-		const way = index.ways.get(key)!;
-		return { ...common, kind: 'way', textKey: way.key, from: way.from, to: way.to };
+		const { from, places, to } = way!;
+		const route = [from, ...places, to].filter((place, at, all) => place !== all[at - 1]);
+		return { ...common, kind: 'way', textKey: key, from, to, route };
 	});
 	return views;
 }
