@@ -69,10 +69,13 @@
 	</Button>
 {/snippet}
 
+<!-- Below `sm` the header has no box, so the tabs row sticks within the page, not within this bar. From `sm` up the whole bar sticks. -->
 <header
-	class="sticky top-0 z-(--layer-sticky) flex flex-col gap-3 bg-background pt-[max(0.75rem,env(safe-area-inset-top))] pe-[max(1rem,env(safe-area-inset-right))] pb-3 ps-[max(1rem,env(safe-area-inset-left))]"
+	class="contents sm:sticky sm:top-0 sm:z-(--layer-sticky) sm:flex sm:flex-col sm:bg-background"
 >
-	<div class="flex items-center justify-between gap-2 sm:flex-wrap sm:gap-x-3">
+	<div
+		class="flex items-center justify-between gap-2 pt-[max(0.75rem,env(safe-area-inset-top))] pe-[max(1rem,env(safe-area-inset-right))] pb-3 ps-[max(1rem,env(safe-area-inset-left))] sm:flex-wrap sm:gap-x-3"
+	>
 		<h1>{@render title()}</h1>
 		<div class="flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
 			<div class="flex gap-1.5 sm:gap-2" aria-live="polite">
@@ -82,7 +85,9 @@
 			<ThemeToggle />
 		</div>
 	</div>
-	<div class="flex flex-wrap items-center gap-2">
+	<div
+		class="flex flex-wrap items-center gap-2 bg-background pe-[max(1rem,env(safe-area-inset-right))] pb-3 ps-[max(1rem,env(safe-area-inset-left))] max-sm:sticky max-sm:top-0 max-sm:z-(--layer-sticky)"
+	>
 		<Tabs {current} {links} />
 		{@render action?.()}
 		{@render count?.()}
@@ -91,7 +96,11 @@
 			{@render toggleButton('filters', 'Filters and sort', filtersActive)}
 		</div>
 	</div>
-	<div class="{panel ? 'flex' : 'hidden'} flex-wrap items-center gap-2 sm:flex">
+	<div
+		class="{panel
+			? 'flex'
+			: 'hidden'} flex-wrap items-center gap-2 pe-[max(1rem,env(safe-area-inset-right))] pb-3 ps-[max(1rem,env(safe-area-inset-left))] sm:flex"
+	>
 		<div class={panel === 'search' ? 'contents' : 'hidden sm:contents'}>
 			{@render searchBox?.()}
 		</div>

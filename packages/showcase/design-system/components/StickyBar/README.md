@@ -1,6 +1,6 @@
 # StickyBar
 
-The top of every list page, sticky at `layer-sticky` on `background`. Showcase `StickyBar.svelte`: the app gives the `title`, its `links` and the `chips`, `login`, `action`, `count`, `searchBox` and `controls` snippets.
+The top of every list page, sticky at `layer-sticky` on `background`. Below 640px only the Tabs row sticks; the title row scrolls away. Showcase `StickyBar.svelte`: the app gives the `title`, its `links` and the `chips`, `login`, `action`, `count`, `searchBox` and `controls` snippets.
 
 - Row 1: the page title (`--heading-page-size`, display face), then on the right the Chips, LoginAction and ThemeToggle.
 - Row 2: Tabs, the Owner's Add Button, the optional `count` Chip, and below 640px the search and filter icon toggles (an `icon-accent` dot marks a set search or filter).
