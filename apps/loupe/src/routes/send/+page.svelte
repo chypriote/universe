@@ -192,15 +192,33 @@
 	section {
 		display: grid;
 		gap: 12px;
+		position: relative;
 	}
 	.choose {
-		font-size: 11px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		border: 1px solid var(--rule-strong);
+		color: var(--text);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
-		color: var(--muted);
+		cursor: pointer;
 	}
 	input[type='file'] {
-		color: var(--text);
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+		overflow: hidden;
+	}
+	section:has(#photos:focus-visible) .choose {
+		outline: 2px solid var(--amber);
+		outline-offset: 2px;
+	}
+	section:has(#photos:disabled) .choose {
+		opacity: 0.4;
+		cursor: default;
 	}
 	button {
 		min-height: 44px;
