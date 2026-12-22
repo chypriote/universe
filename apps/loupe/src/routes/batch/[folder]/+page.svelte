@@ -65,6 +65,7 @@
 			c: sort.critique,
 			o: sort.toggleOrder,
 			r: sort.runSorter,
+			g: () => goto(resolve('/settings')),
 			k: () => sort.decide('kept'),
 			x: () => sort.decide('rejected'),
 			u: () => sort.decide(null),
@@ -281,8 +282,10 @@
 				<span>[S] split</span>
 				<span>[Enter] group</span>
 				<span>[C] critique</span>
+				<span>[R] run Sorter</span>
 				<span>[O] order</span>
 				<span>[Z] undo</span>
+				<span>[G] settings</span>
 				<span>[←→] move</span>
 				<span>[Esc] back</span>
 			</footer>
