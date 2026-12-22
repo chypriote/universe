@@ -48,6 +48,8 @@ export type TripCard = {
   route: Route;
   /** Thumbnail of the Trip Cover (landscape). */
   cover: string | null;
+  /** Full-size Trip Cover (landscape), for the Trip page header. */
+  coverFull: string | null;
   /** Focal point of the Trip Cover in percent, for `object-position`. */
   coverFocus: FocalPoint;
   /** Thumbnails of the Highlight Photos after the Trip Cover, in order, up to 4 (portrait). */
