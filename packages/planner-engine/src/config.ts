@@ -6,6 +6,8 @@ export function configure(region: Region, trip: Trip, change: Partial<Configurat
 	const next: Configuration = { ...trip.configuration, ...change };
 	if (next.startDate !== undefined && !isDate(next.startDate))
 		throw new TripError('A start date is a real date, YYYY-MM-DD');
+	if (next.tripLength && next.tripLength.min < 0)
+		throw new TripError('The fewest Days cannot be less than 0');
 	if (next.tripLength && next.tripLength.min > next.tripLength.max)
 		throw new TripError('The fewest Days cannot be more than the most Days');
 	for (const id of Object.keys(next.famous)) {

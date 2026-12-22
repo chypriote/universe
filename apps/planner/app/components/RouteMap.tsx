@@ -71,7 +71,12 @@ export function RouteMap(props: {
 				bounds.extend(place.point);
 			}
 			for (const stop of route.nights) {
-				L.marker(stop.point, { interactive: false, icon: badge(L, String(stop.days.length)) })
+				// The route can end where the Visitor does not sleep: a name with no badge.
+				const icon =
+					stop.nights > 0
+						? badge(L, String(stop.nights))
+						: L.divIcon({ className: '', iconSize: [0, 0] });
+				L.marker(stop.point, { interactive: false, icon })
 					.bindTooltip(name(stop.place), {
 						permanent: true,
 						direction: 'right',

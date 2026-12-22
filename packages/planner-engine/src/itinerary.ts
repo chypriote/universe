@@ -2,7 +2,7 @@ import { bestTransfer, transferOrEstimate, type Leg } from './transfers';
 import { DAY_HOURS, EVENING_HOURS, halfDaysOf, HUB_VISIT_MAX_HOURS, LONG_DAY_HOURS } from './time';
 import { addDays } from './timing';
 import type { Place, Region, Transfer, Way } from './schema';
-import { GATES_SEPARATOR, type Trip } from './trip';
+import { gatesOf, type Trip } from './trip';
 import { indexOf } from './tree';
 
 export type Item = ({ kind: 'transfer' } & Leg) | { kind: 'visit'; place: string; hours: number };
@@ -40,6 +40,8 @@ export type Itinerary = {
 	/** Length in Half days, the hours rounded up once; the Visitor sees `halfDays / 2` Days. */
 	halfDays: number;
 	days: DayPlan[];
+	/** Where the Visitor sleeps each night, in order. The last Day has no night: the route ends. */
+	nights: string[];
 	/** Places seen, in route order. */
 	places: string[];
 	/** The Hub the route stands at, when there is one. */
@@ -231,9 +233,9 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	const seen = new Set<string>();
 	const removed = new Set(trip.removed);
 	const segments: Segment[] = [];
-	let hub: string | undefined;
+	const arrival = gatesOf(trip.answers[0])?.arrival;
+	let hub = arrival;
 	for (const answer of trip.answers) {
-		if (answer.includes(GATES_SEPARATOR)) hub = answer.split(GATES_SEPARATOR)[0];
 		const stay = index.stays.get(answer);
 		const way = index.ways.get(answer);
 		if (stay) {
@@ -272,7 +274,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 	);
 	const { starts, lengths, halfDays } = line;
 
-	const start = trip.answers[0]?.split(GATES_SEPARATOR)[0] ?? '';
+	const start = arrival ?? '';
 	const days: DayPlan[] = Array.from({ length: Math.ceil(halfDays / 2) }, (_, n) => ({
 		number: n + 1,
 		items: [],
@@ -329,6 +331,7 @@ export function itineraryOf(region: Region, trip: Trip): Itinerary {
 		lastDayHours: line.lastDayHours,
 		halfDays,
 		days,
+		nights: days.slice(0, -1).map((day) => day.sleeps),
 		places: [...seen],
 		hub
 	};

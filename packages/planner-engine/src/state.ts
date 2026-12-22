@@ -1,7 +1,7 @@
 import { itineraryOf } from './itinerary';
 import type { Region, Way } from './schema';
 import { indexOf } from './tree';
-import { GATES_SEPARATOR, gatesKey, mustSeesLeft, type Trip } from './trip';
+import { gatesKey, gatesOf, mustSeesLeft, type Trip } from './trip';
 
 export const FINISH = 'finish';
 
@@ -26,7 +26,9 @@ export function stateOf(region: Region, trip: Trip): State {
 	};
 	for (const answer of trip.answers) {
 		if (state.stage === 'gates') {
-			[state.hub, state.exit] = answer.split(GATES_SEPARATOR);
+			const gates = gatesOf(answer);
+			state.hub = gates?.arrival ?? '';
+			state.exit = gates?.exit ?? '';
 			state.stage = 'stay';
 		} else if (answer === FINISH) state.stage = 'done';
 		else if (index.stays.has(answer)) {

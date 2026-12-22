@@ -15,6 +15,7 @@ import {
 	dayDate,
 	dayLabel,
 	daysByArea,
+	list,
 	nameOf,
 	pick,
 	transferLine,
@@ -30,7 +31,7 @@ function fixLabel(region: Region, fix: Fix, lang: Lang): string {
 	const place = fix.place ? nameOf(region, fix.place, lang) : '';
 	return {
 		add: `Add ${place}`,
-		avoid: `Avoid ${place}`,
+		avoid: `Avoid ${list((fix.avoids ?? []).map((id) => nameOf(region, id, lang)))}`,
 		remove: `Remove ${place}`,
 		shorter: 'Make the trip shorter',
 		longer: 'Make the trip longer'

@@ -10,7 +10,7 @@ import {
 export type LatLng = [number, number];
 
 export type MapLeg = { from: string; to: string; mode: Mode; line: [LatLng, LatLng] };
-export type NightStop = { place: string; point: LatLng; days: number[] };
+export type NightStop = { place: string; point: LatLng; days: number[]; nights: number };
 export type MapPlace = {
 	id: string;
 	point: LatLng;
@@ -50,7 +50,8 @@ export function routeOf(region: Region, itinerary: Itinerary, trip: Trip) {
 		const stop = nights.get(day.sleeps) ?? {
 			place: day.sleeps,
 			point: pointOf(region, day.sleeps),
-			days: []
+			days: [],
+			nights: itinerary.nights.filter((place) => place === day.sleeps).length
 		};
 		stop.days.push(day.number);
 		nights.set(day.sleeps, stop);
@@ -69,21 +70,14 @@ export function routeOf(region: Region, itinerary: Itinerary, trip: Trip) {
 	return { legs, nights: [...nights.values()], places };
 }
 
-/** What the map draws for an Option: the line of a Way, and the Places a Way or a Stay visits. */
+/** What the map draws for an Option: the line of a Way, and the Places a Way or a Stay goes to. */
 export function optionShape(
 	region: Region,
 	option: OptionView
 ): { line: LatLng[]; places: string[] } {
-	if (option.kind === 'stay') {
-		const stay = region.tree.stays.find((s) => s.key === option.key);
-		return { line: [], places: [option.hub, ...(stay?.places ?? [])] };
-	}
-	if (option.kind !== 'way') return { line: [], places: [] };
-	const way = region.tree.ways.find((w) => w.key === option.key);
-	const stops = [option.from, ...(way?.places ?? []), option.to].filter(
-		(id, at, all) => id !== all[at - 1]
-	);
-	return { line: stops.map((id) => pointOf(region, id)), places: stops };
+	if (option.kind === 'finish') return { line: [], places: [] };
+	const line = option.kind === 'way' ? option.route.map((id) => pointOf(region, id)) : [];
+	return { line, places: option.route };
 }
 
 /** The direction of a leg in degrees clockwise from north, to turn its arrow. */

@@ -43,11 +43,17 @@ export function mustSeesLeft(trip: Trip, seen: Iterable<string>): string[] {
 	return mustSees(trip).filter((place) => !done.has(place));
 }
 
-export const GATES_SEPARATOR = '>';
+const GATES_SEPARATOR = '>';
 
 /** The answer that picks the arrival and the exit Gate. */
 export function gatesKey(arrival: string, exit: string): string {
 	return `${arrival}${GATES_SEPARATOR}${exit}`;
+}
+
+/** The Gates in an answer of `gatesKey`; undefined for any other answer. */
+export function gatesOf(answer: string | undefined): { arrival: string; exit: string } | undefined {
+	const [arrival, exit] = answer?.split(GATES_SEPARATOR) ?? [];
+	return arrival && exit ? { arrival, exit } : undefined;
 }
 
 export function newTrip(regionId: string): Trip {
@@ -116,14 +122,12 @@ export const storedTripSchema = z.object({
 /** The Saved trip as a versioned file, as it is now: answers waiting to be replayed are left out. */
 export function serialize(trip: Trip): string {
 	const [gates, ...choices] = trip.answers;
-	const [arrival, exit] = gates?.split(GATES_SEPARATOR) ?? [];
 	return JSON.stringify({
 		format: TRIP_FORMAT,
 		region: trip.regionId,
 		configuration: trip.configuration,
 		ratings: trip.ratings,
-		arrival,
-		exit,
+		...gatesOf(gates),
 		choices,
 		removed: trip.removed,
 		skipped: trip.skipped

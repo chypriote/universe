@@ -6,6 +6,7 @@ import {
 	TripError,
 	answer,
 	gatesKey,
+	gatesOf,
 	goBack,
 	newTrip,
 	parseRegion,
@@ -65,6 +66,46 @@ describe('walking the Tree', () => {
 			'night-bazaar'
 		]);
 		expect(done.itinerary.days.at(-1)?.sleeps).toBe('peak-city');
+	});
+
+	it('says where each Option goes: new Places for a Stay, every stop for a Way', () => {
+		const at = walk(PATH.slice(0, 2));
+		const way = options(at).find((option) => option.key === PATH[2]);
+		expect(way).toMatchObject({
+			route: ['harbor', 'cliff-path', 'fishing-village', 'inland-town']
+		});
+		const stays = (trip: Trip, toy = region) =>
+			options(trip, toy).flatMap((option) => (option.kind === 'stay' ? [option.route] : []));
+		const town = walk([PATH[2]], at);
+		expect(stays(town)).toEqual([
+			['inland-town', 'salt-lake'],
+			['inland-town', 'salt-lake', 'canyon']
+		]);
+		expect(stays(remove(region, town, 'salt-lake')).at(-1)).toEqual(['inland-town', 'canyon']);
+		// A Day trip to a Place already seen on the Way.
+		const again = {
+			...region,
+			tree: {
+				...region.tree,
+				stays: region.tree.stays.map((stay) =>
+					stay.key === 'stay.inland-town.canyon'
+						? { ...stay, places: ['cliff-path', ...stay.places] }
+						: stay
+				)
+			}
+		};
+		expect(stays(town, again).at(-1)).toEqual(['inland-town', 'salt-lake', 'canyon']);
+	});
+
+	it('gives a night to every Day but the last', () => {
+		const { days, nights } = view(region, walk(PATH)).itinerary;
+		expect(nights).toEqual(days.slice(0, -1).map((day) => day.sleeps));
+		expect(view(region, newTrip('toy')).itinerary.nights).toEqual([]);
+	});
+
+	it('reads the Gates back from their answer only', () => {
+		expect(gatesOf(PATH[0])).toEqual({ arrival: 'harbor', exit: 'peak-city' });
+		for (const answer of [undefined, '', FINISH, PATH[1]]) expect(gatesOf(answer)).toBeUndefined();
 	});
 
 	it('refuses an answer the Decision does not offer', () => {

@@ -6,7 +6,6 @@ import type {
 	Region,
 	Trip
 } from '@universe/planner-engine';
-import { optionShape } from '../lib/route';
 import { nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
 import { FinishCard } from './FinishCard';
@@ -92,13 +91,12 @@ function Option(props: {
 	const { title, body } = textFor(region, option, lang);
 	const letter = optionLetter(index);
 	const place = (id: string) => nameOf(region, id, lang);
-	const shown = optionShape(region, option).places;
 	return (
 		<article className="card option">
 			{marked && <span className="earlier">Your earlier answer</span>}
 			<Photo
 				region={region}
-				places={[...option.gains.map((gain) => gain.place), ...shown.reverse()]}
+				places={[...option.gains.map((gain) => gain.place), ...[...option.route].reverse()]}
 			/>
 			<div className="body">
 				<h3>
