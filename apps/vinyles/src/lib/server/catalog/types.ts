@@ -91,6 +91,8 @@ export interface RecordView {
 export interface PriceQuote {
 	store: Store;
 	priceCents: number;
+	/** The Owner typed the price. A Refresh keeps it. */
+	typed: boolean;
 	/** Page the Refresh read the price from. Missing for a price the Owner typed. */
 	url?: string;
 	/** ISO time the Refresh found the price. Missing for a price the Owner typed. */
@@ -464,6 +466,7 @@ export interface Catalog {
 	 */
 	refreshOldest(input: { size: number; olderThanDays: number }): Promise<{ refreshed: number }>;
 	setProductLink(token: string, input: SetProductLinkInput): Promise<WishlistItemView>;
+	/** Removes the link and the price read at its Store. A typed price stays. */
 	removeProductLink(
 		token: string,
 		input: { wishlistItemId: number; storeId: number }

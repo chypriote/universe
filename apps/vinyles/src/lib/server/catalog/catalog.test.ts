@@ -719,8 +719,8 @@ describe('Wishlist', () => {
 		expect(result.item).toMatchObject({ variant: 'Orange', desire: 3 });
 		expect(result.item.album).toMatchObject({ artist: 'Air', title: 'Talkie Walkie' });
 		expect(result.item.priceQuotes).toEqual([
-			{ store: fnac, priceCents: 3000 },
-			{ store: { id: await storeId(OFFICIAL), name: OFFICIAL }, priceCents: 3500 }
+			{ store: fnac, priceCents: 3000, typed: true },
+			{ store: { id: await storeId(OFFICIAL), name: OFFICIAL }, priceCents: 3500, typed: true }
 		]);
 		expect((await catalog.listWishlist()).items).toEqual([result.item]);
 	});

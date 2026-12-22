@@ -295,6 +295,29 @@ describe('Product Link', () => {
 		expect(removed.productLinks).toEqual([]);
 	});
 
+	const linked = async () => {
+		const item = await addItem();
+		const store = await storeId('Official Store');
+		await link(store, item.id, 'https://x.test/a');
+		return { wishlistItemId: item.id, storeId: store };
+	};
+
+	it('takes the price read from it away when removed', async () => {
+		const input = await linked();
+		pages.set('x.test', html({ name: 'Air', price: '30.00' }));
+		const refreshed = await catalog.refreshPrices(token, input.wishlistItemId);
+		expect(refreshed.priceQuotes).toMatchObject([{ priceCents: 3000, typed: false }]);
+		expect((await catalog.removeProductLink(token, input)).priceQuotes).toEqual([]);
+	});
+
+	it('leaves a price the Owner typed when removed', async () => {
+		const input = await linked();
+		await catalog.setManualPrice(token, { ...input, priceCents: 2590 });
+		const removed = await catalog.removeProductLink(token, input);
+		expect(removed.productLinks).toEqual([]);
+		expect(removed.priceQuotes).toMatchObject([{ priceCents: 2590, typed: true }]);
+	});
+
 	it('refuses a bad address, an unknown Store or Item, and a Viewer', async () => {
 		const item = await addItem();
 		const store = await storeId('Official Store');
@@ -521,7 +544,7 @@ describe('Manual price', () => {
 			priceCents: 2590
 		});
 		expect(saved.priceQuotes).toEqual([
-			{ store: { id: store, name: 'Official Store' }, priceCents: 2590 }
+			{ store: { id: store, name: 'Official Store' }, priceCents: 2590, typed: true }
 		]);
 	});
 
@@ -536,7 +559,8 @@ describe('Manual price', () => {
 		});
 		expect(saved.priceQuotes[0]).toEqual({
 			store: { id: store, name: 'Official Store' },
-			priceCents: 2590
+			priceCents: 2590,
+			typed: true
 		});
 	});
 
