@@ -127,6 +127,12 @@
 			{:else if !inGroup}
 				<button class="sorter-button" onclick={sorting?.runSorter}>Run Sorter</button>
 			{/if}
+			{#if screen?.copyMessage || screen?.copyError}
+				<span class="readout copy-note">
+					{screen.copyMessage}
+					{#if screen.copyError}<span class="error">{screen.copyError}</span>{/if}
+				</span>
+			{/if}
 			<span class="counts readout">
 				{#if inGroup}
 					<span class="amber">GROUP {String(current?.group?.group).padStart(2, '0')}</span>
@@ -143,10 +149,6 @@
 	<main class="body">
 		{#if screen?.sorterError}
 			<p class="error pad">Sorter: {screen.sorterError}</p>
-		{/if}
-		{#if screen?.copyMessage || screen?.copyError}
-			<p class="readout pad">{screen.copyMessage}</p>
-			{#if screen.copyError}<p class="error pad">{screen.copyError}</p>{/if}
 		{/if}
 		{#if screen?.error}
 			<p class="error pad">{screen.error}</p>
@@ -501,6 +503,9 @@
 	.sorter-button {
 		height: 28px;
 		margin-left: 8px;
+	}
+	.copy-note {
+		white-space: normal;
 	}
 	.panel {
 		border-left: 1px solid var(--rule);
