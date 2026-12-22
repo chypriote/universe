@@ -10,6 +10,6 @@ One count or total in the StickyBar, on a sun, mint or sky pill. Showcase `Chip.
 | icon | component | Shown in place of the label below 640px |
 | compact | boolean | Hide the label below 640px, keep the value |
 
-Text is always `on-chip` (navy-800) in every theme: value in 800, label in 700. Chips sit in an `aria-live="polite"` group. Not interactive: no hover, no focus.
+Text is always `on-chip` (navy-800) in every theme: value in 800, label in 700. Chips sit in an `aria-live="polite"` group. Not interactive: no hover, no focus. Flat: no raised shadow, so it does not read as a Button.
 
 Aviary does not use the StickyBar `chips` slot: its sun Chip (the Birds shown, with the tab name) uses the `count` slot: it sits in the tabs row, after the Add button.

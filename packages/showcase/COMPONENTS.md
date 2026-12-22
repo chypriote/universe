@@ -36,7 +36,7 @@ States: default, hover (8% state layer of the text colour), focus, pressed (shad
 
 ### Chip
 
-A count or total in the StickyBar. Not interactive. Built on the `badge` part.
+A count or total in the StickyBar. Not interactive, and flat (no raised shadow). Built on the `badge` part.
 
 | Prop    | Type                                 | Default | Description                               |
 | ------- | ------------------------------------ | ------- | ----------------------------------------- |
