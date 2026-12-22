@@ -56,7 +56,9 @@
 </script>
 
 <section class="flex flex-col gap-3" aria-labelledby="{kind}-heading">
-	<h2 id="{kind}-heading">{heading}</h2>
+	<h2 id="{kind}-heading" class="display-type text-heading-popup font-extrabold tracking-heading">
+		{heading}
+	</h2>
 
 	{#if error}<ErrorMessage message={label(labels, error)} />{/if}
 
