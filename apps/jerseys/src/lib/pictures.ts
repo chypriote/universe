@@ -1,3 +1,4 @@
+import { thumbUrl } from '@universe/showcase/thumbnail';
 import { removeBackground } from './background';
 import type { KitKey, KitType, TeamChoice } from '#lib/server/catalog/types';
 
@@ -12,6 +13,10 @@ export function mainPictureUrl(kit: {
 
 /** The URL of an extra Picture of a Kit, on the `/pictures` route. */
 export const pictureUrl = (picture: { id: number }) => `/pictures/${picture.id}`;
+
+/** The URL of the small copy of a picture, or null: only Main Pictures have one. */
+export const smallCopyUrl = (url: string) =>
+	url.startsWith('/pictures/main/') ? thumbUrl(url) : null;
 
 /** Whether the Kit of these form fields exists and has a Main Picture. A new Team has no Kit yet. */
 export function kitHasMainPicture(
