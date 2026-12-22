@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import type { DayRow, RecentRow } from './api/open/+server';
 	import { encodeFolder } from '#lib/folder-id';
+	import { checkFolder } from '#lib/client/api';
 
 	let path = $state('');
 	let error = $state('');
@@ -19,12 +20,19 @@
 			.catch(() => (error = 'Could not read the recent Batches.'));
 	});
 
-	function open(event: SubmitEvent) {
+	async function open(event: SubmitEvent) {
 		event.preventDefault();
 		if (!path.trim()) {
 			error = 'Paste the full path of a folder.';
 			return;
 		}
+		try {
+			await checkFolder(path.trim());
+		} catch (reason) {
+			error = reason instanceof Error ? reason.message : String(reason);
+			return;
+		}
+		error = '';
 		goto(resolve('/batch/[folder]', { folder: encodeFolder(path.trim()) }));
 	}
 
