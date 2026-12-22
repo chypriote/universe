@@ -96,8 +96,12 @@ export const continuedText = (transfer: DayTransfer) => (transfer.continued ? ',
 
 export function transferLine(region: Region, transfer: DayTransfer, lang: Lang): string {
 	const name = (id: string) => nameOf(region, id, lang);
-	return `${transfer.mode} ${name(transfer.from)} to ${name(transfer.to)} (${hoursText(transfer)}${continuedText(transfer)})`;
+	const mode = transfer.mode[0].toUpperCase() + transfer.mode.slice(1);
+	return `${mode} ${name(transfer.from)} to ${name(transfer.to)} (${hoursText(transfer)}${continuedText(transfer)})`;
 }
+
+/** "1 Day", "2 Days". */
+export const daysText = (count: number) => `${count} ${count === 1 ? 'Day' : 'Days'}`;
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
