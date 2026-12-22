@@ -85,10 +85,8 @@ const jsonLd = {
                           <span
                             lang="zh"
                             aria-hidden="true"
-                            class:list={[
-                              'absolute right-0 top-1/2 -z-10 -translate-y-1/2 whitespace-nowrap font-brush leading-none text-gold-ink/25',
-                              city.main ? 'text-[4rem]' : 'text-[2.7rem]',
-                            ]}
+                            class="absolute right-0 top-1/2 -z-10 -translate-y-1/2 whitespace-nowrap font-brush leading-none text-gold-ink/25"
+                            style={`font-size: min(${city.main ? 4 : 2.7}rem, ${12 / Math.max(city.nameZh.length, 1)}rem)`}
                           >
                             {city.nameZh}
                           </span>
