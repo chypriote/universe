@@ -10,7 +10,7 @@ import {
 	type Region,
 	type Trip
 } from '@universe/planner-engine';
-import { areaName, nameOf, pick, type Lang } from '../lib/texts';
+import { areaName, langTag, nameOf, pick, type Lang } from '../lib/texts';
 import { Photo } from './Photo';
 
 export type Step = 'trip' | 'sights' | 'rate' | 'plan';
@@ -289,12 +289,14 @@ export function FamousSights({ region, trip, lang, onChange, go }: Props) {
 						<article key={place.id} className="card sight">
 							<Photo region={region} places={[place.id]} />
 							<div className="body">
-								<h3>
-									{pick(place.name, lang)}{' '}
+								<h2>
+									<span lang={langTag(region, lang)}>{pick(place.name, lang)}</span>{' '}
 									{place.name.en !== place.name.local && (
-										<span className="muted">{pick(place.name, other)}</span>
+										<span className="muted" lang={langTag(region, other)}>
+											{pick(place.name, other)}
+										</span>
 									)}
-								</h3>
+								</h2>
 								<p className="muted">{pick(place.summary, lang)}</p>
 								<div className="seg" role="group" aria-label={pick(place.name, lang)}>
 									{FAMOUS.map(([value, label]) => (
@@ -405,11 +407,13 @@ export function RatePlaces(props: {
 						{areaName(region, place.area ?? '', lang)} · Place {at + 1} of {places.length}
 					</p>
 					<div>
-						<h2 ref={question} tabIndex={-1}>
+						<h2 ref={question} tabIndex={-1} lang={langTag(region, lang)}>
 							{pick(place.name, lang)}
 						</h2>
 						{place.name.en !== place.name.local && (
-							<p className="muted">{pick(place.name, other)}</p>
+							<p className="muted" lang={langTag(region, other)}>
+								{pick(place.name, other)}
+							</p>
 						)}
 					</div>
 					<p>{pick(place.summary, lang)}</p>
@@ -483,9 +487,11 @@ function GateCards(props: {
 								checked={id === value}
 								onChange={() => onChange(id)}
 							/>
-							<b>{nameOf(region, id, lang)}</b>
+							<b lang={langTag(region, lang)}>{nameOf(region, id, lang)}</b>
 							{nameOf(region, id, other) !== nameOf(region, id, lang) && (
-								<span className="muted">{nameOf(region, id, other)}</span>
+								<span className="muted" lang={langTag(region, other)}>
+									{nameOf(region, id, other)}
+								</span>
 							)}
 						</span>
 					</label>

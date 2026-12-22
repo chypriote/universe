@@ -21,6 +21,10 @@ export function pick(text: Text | undefined, lang: Lang): string {
 	return (lang === 'local' ? text.local : text.en) || text.en;
 }
 
+/** The language tag of a text shown in `lang`: the Region's local language, or English. */
+export const langTag = (region: Region, lang: Lang): string =>
+	lang === 'local' ? region.localLanguage : 'en';
+
 export function nameOf(region: Region, placeId: string, lang: Lang): string {
 	const place = region.places.find((p) => p.id === placeId);
 	return place ? pick(place.name, lang) : placeId;

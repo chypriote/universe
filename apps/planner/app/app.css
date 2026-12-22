@@ -634,7 +634,13 @@ select {
 	flex: 1;
 }
 
-.option h3 {
+.option h2,
+.day-card h2,
+.sight h2 {
+	font-size: 17px;
+}
+
+.option h2 {
 	display: flex;
 	align-items: center;
 	gap: 8px;

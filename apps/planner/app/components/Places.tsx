@@ -1,6 +1,6 @@
 import { rate, ratingOf, type Itinerary, type Region, type Trip } from '@universe/planner-engine';
 import { placesByArea, timingText } from '../lib/places';
-import { areaName, pick, type Lang } from '../lib/texts';
+import { areaName, langTag, pick, type Lang } from '../lib/texts';
 
 export function Places(props: {
 	region: Region;
@@ -15,14 +15,16 @@ export function Places(props: {
 			<h2>Places</h2>
 			{placesByArea(region, itinerary).map(({ area, places }) => (
 				<div key={area}>
-					<h3 className="label">{areaName(region, area, lang)}</h3>
+					<h3 className="label" lang={langTag(region, lang)}>
+						{areaName(region, area, lang)}
+					</h3>
 					{places.map((place) => {
 						const rated = ratingOf(region, trip, place.id);
 						const timing = timingText(region, place.id, lang);
 						return (
 							<details key={place.id} className="place">
 								<summary>
-									{pick(place.name, lang)}{' '}
+									<span lang={langTag(region, lang)}>{pick(place.name, lang)}</span>{' '}
 									{rated.value !== undefined &&
 										`${rated.value}${rated.suggested ? ' (suggested)' : ''}`}
 								</summary>

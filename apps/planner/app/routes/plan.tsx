@@ -29,7 +29,7 @@ import { PdfButton } from '../components/PdfButton';
 import { TripFile } from '../components/TripFile';
 import { Places } from '../components/Places';
 import { shareMeta } from '../lib/share';
-import { answerLabel, pick, type Lang } from '../lib/texts';
+import { answerLabel, langTag, pick, type Lang } from '../lib/texts';
 import type { Route } from './+types/plan';
 
 export async function loader({ params, request, context }: Route.LoaderArgs) {
@@ -112,9 +112,13 @@ function Planner({ region }: { region: Region }) {
 			bar={
 				<>
 					<span className="muted">/</span>
-					<span className="brand">{pick(region.name, lang)}</span>
+					<span className="brand" lang={langTag(region, lang)}>
+						{pick(region.name, lang)}
+					</span>
 					{region.name.en !== region.name.local && (
-						<span className="muted">{pick(region.name, other)}</span>
+						<span className="muted" lang={langTag(region, other)}>
+							{pick(region.name, other)}
+						</span>
 					)}
 					<span className="grow" />
 					{step === 'plan' && decision?.kind !== 'gates' && (
