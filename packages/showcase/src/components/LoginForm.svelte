@@ -31,6 +31,13 @@
 		};
 	}}
 >
-	<Field label="Password" type="password" required bind:value={password} {error} />
+	<Field
+		label="Password"
+		type="password"
+		required
+		autocomplete="current-password"
+		bind:value={password}
+		{error}
+	/>
 	<Button intent="success" type="submit" loading={busy}>Log in</Button>
 </form>

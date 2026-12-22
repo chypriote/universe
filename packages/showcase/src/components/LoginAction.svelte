@@ -1,4 +1,6 @@
 <script lang="ts">
+	import LockIcon from '@lucide/svelte/icons/lock';
+	import SettingsIcon from '@lucide/svelte/icons/settings';
 	import Button from './Button.svelte';
 	import LoginForm from './LoginForm.svelte';
 	import { Button as UiButton } from './ui/button/index.js';
@@ -18,38 +20,12 @@
 
 {#if isOwner}
 	<UiButton variant="neutral" size="icon-sm" href={adminHref}>
-		<svg
-			aria-hidden="true"
-			viewBox="0 0 24 24"
-			class="size-4"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		>
-			<path
-				d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
-			/>
-			<circle cx="12" cy="12" r="3" />
-		</svg>
+		<SettingsIcon aria-hidden="true" class="size-4" />
 		<span class="sr-only">Admin</span>
 	</UiButton>
 {:else}
 	<Button intent="neutral" size="icon-sm" onclick={() => (loginOpen = true)}>
-		<svg
-			aria-hidden="true"
-			viewBox="0 0 24 24"
-			class="size-4"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="2"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		>
-			<rect x="4" y="11" width="16" height="10" rx="2" />
-			<path d="M8 11V7a4 4 0 0 1 8 0v4" />
-		</svg>
+		<LockIcon aria-hidden="true" class="size-4" />
 		<span class="sr-only">Owner login</span>
 	</Button>
 
