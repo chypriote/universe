@@ -7,7 +7,7 @@ import type {
 	Trip
 } from '@universe/planner-engine';
 import { useEffect, useRef } from 'react';
-import { nameOf, textFor, type Lang } from '../lib/texts';
+import { daysText, nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
 import { FinishCard } from './FinishCard';
 import { OptionsMap, optionLetter } from './OptionsMap';
@@ -110,7 +110,7 @@ function Option(props: {
 					{title}
 				</h3>
 				<p>
-					{body} <b>{option.days} Days.</b>
+					{body} <b>{daysText(option.days)}.</b>
 				</p>
 				{option.losesMustSee.length > 0 && (
 					<p role="alert" className="notice">
@@ -151,7 +151,7 @@ function Option(props: {
 					<span className="muted">
 						{option.shortestTrip === undefined
 							? 'No full trip after this.'
-							: `Shortest full trip after this: ${option.shortestTrip} Days.`}
+							: `Shortest full trip after this: ${daysText(option.shortestTrip)}.`}
 					</span>
 					<button type="button" className="btn btn-primary" onClick={onPick}>
 						Choose {letter}
