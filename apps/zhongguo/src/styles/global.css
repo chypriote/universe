@@ -216,6 +216,33 @@
   mask-image: linear-gradient(to bottom, black 96%, transparent);
 }
 
+/* Ink over a cover photo, behind paper-coloured text: from the bottom on phones, from the left on `lg`. */
+@utility ink-shade {
+  &::after {
+    --ink: var(--color-dark-background);
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      --alpha(var(--ink) / 68%),
+      --alpha(var(--ink) / 62%) 50%,
+      --alpha(var(--ink) / 48%) 72%,
+      transparent
+    );
+    @variant lg {
+      background: linear-gradient(
+        to right,
+        --alpha(var(--ink) / 66%),
+        --alpha(var(--ink) / 64%) 38%,
+        --alpha(var(--ink) / 52%) 56%,
+        --alpha(var(--ink) / 12%) 78%,
+        transparent 90%
+      );
+    }
+  }
+}
+
 /* Vertical calligraphy, read top to bottom. */
 @utility vertical {
   writing-mode: vertical-rl;
