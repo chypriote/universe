@@ -108,7 +108,7 @@
 			onclick={toggle}
 			aria-expanded={open}
 			aria-controls={panelId}
-			class="flex w-full cursor-pointer items-center justify-between gap-2 px-4 pb-2 text-start"
+			class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 px-4 pb-2 text-start"
 		>
 			<span>
 				<b class="font-extrabold tabular-nums">{coveredNames.length}</b> of
