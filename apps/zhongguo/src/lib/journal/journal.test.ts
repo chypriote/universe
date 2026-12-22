@@ -301,6 +301,7 @@ describe('Trip Card', () => {
     const [card] = await journal.listTripCards();
 
     expect(card.cover).toBe('https://photos.test/thumbs/sichuan/cover.jpg.webp');
+    expect(card.coverFull).toBe('https://photos.test/trips/sichuan/cover.jpg');
     expect(card.highlights).toEqual([
       'https://photos.test/thumbs/sichuan/tall.jpg.webp',
       'https://photos.test/thumbs/sichuan/taller.jpg.webp',

@@ -371,6 +371,7 @@ export function buildJournal(env: JournalEnv): Journal {
     );
 
     return trips.map((trip) => {
+      const coverPhoto = trip.photos.find((candidate) => candidate.id === trip.cover_photo_id);
       const thumb = (photoId: number | null) => {
         const photo = trip.photos.find((candidate) => candidate.id === photoId);
         return photo ? thumbUrl(trip.slug, photo.name, photo.version) : null;
@@ -396,6 +397,7 @@ export function buildJournal(env: JournalEnv): Journal {
         provinces: [...new Set(trip.days.map((day) => day.province))],
         route: buildRoute(trip),
         cover: thumb(trip.cover_photo_id),
+        coverFull: coverPhoto ? photoUrl(trip.slug, coverPhoto.name, coverPhoto.version) : null,
         coverFocus: { x: trip.cover_focus_x, y: trip.cover_focus_y },
         highlights: highlights
           .filter((row) => row.trip_id === trip.id)

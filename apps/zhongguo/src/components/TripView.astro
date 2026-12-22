@@ -20,7 +20,7 @@ interface Props {
 
 const { trip, card, others, base } = Astro.props;
 const plan = card.type === 'plan';
-const cover = card.cover;
+const cover = card.coverFull;
 const otherTrips = others
   .filter((other) => other.slug !== trip.slug)
   .sort(() => Math.random() - 0.5)
