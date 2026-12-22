@@ -33,6 +33,9 @@
 		refused: results.filter((r) => r.status === 'refused').length,
 		done: results.filter((r) => r.status !== 'waiting' && r.status !== 'sending').length
 	});
+	const allSent = $derived(
+		files.length > 0 && counts.saved + counts.skipped === files.length && !sending
+	);
 
 	function choose(event: Event) {
 		const input = event.currentTarget as HTMLInputElement;
@@ -105,8 +108,8 @@
 				onchange={choose}
 				disabled={sending}
 			/>
-			<button class="send" onclick={send} disabled={files.length === 0 || sending}>
-				{sending ? 'Sending…' : `Send ${files.length || ''}`.trim()}
+			<button class="send" onclick={send} disabled={files.length === 0 || sending || allSent}>
+				{sending ? 'Sending…' : allSent ? 'Done' : `Send ${files.length || ''}`.trim()}
 			</button>
 		</section>
 
