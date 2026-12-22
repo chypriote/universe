@@ -190,7 +190,7 @@ The first focusable element of every page, in the app's root layout: "Skip to co
 
 ### Signature
 
-The line at the bottom of every page: the koala (`packages/universe/COMPONENTS.md`) and the app's name, "Nico's jerseys". Muted, centred, after the last tile.
+The line at the bottom of every page: the koala (`packages/universe/COMPONENTS.md`) and the app's name, "Nico's jerseys". Muted, centred, after the last tile. It renders as a `<footer>` landmark.
 
 ### LoginAction
 
