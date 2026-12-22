@@ -193,7 +193,7 @@
 
 	function enterGroup() {
 		const member = current?.group;
-		if (!member || member.group === null) return;
+		if (!member) return;
 		groupNumber = member.group;
 		groupSelected = member.place - 1;
 		picks = [];
@@ -276,7 +276,7 @@
 	<a class="brand" href={resolve('/')}>[ LOUPE ]</a>
 	{#if batch}
 		<span class="name">{batch.name}</span>
-		<span class="readout">GRP {batch.groups}</span>
+		<span class="readout">GRP {batch.groups.length}</span>
 		<button class="primary copy-button" onclick={copyKeepers}>Copy keepers</button>
 		{#if sorter?.running}
 			<span class="readout sorter">

@@ -6,9 +6,8 @@ import { remember, recall } from './history';
 import { imageFor } from './images';
 import { cacheDir } from './paths';
 import { cachedPHash } from './phash';
-import { groupKey } from './sorter';
-import { formGroups, linkChange, type GroupMembership } from './groups';
-import type { BatchPhoto, BatchView } from '#lib/types';
+import { formGroups, groupKey, linkChange } from './groups';
+import type { BatchGroup, BatchPhoto, BatchView } from '#lib/types';
 
 /** pHash of every Photo, from its preview. Four at a time; cached after the first open. */
 async function hashes(dir: string, photos: PhotoView[]): Promise<Map<string, string>> {
@@ -31,12 +30,6 @@ async function hashes(dir: string, photos: PhotoView[]): Promise<Map<string, str
 	return result;
 }
 
-function inGroup(
-	member: GroupMembership | undefined
-): (GroupMembership & { group: number }) | null {
-	return member && member.group !== null ? { ...member, group: member.group } : null;
-}
-
 /** The Batch as the screen shows it: Photos in capture order, each with its Decision and Group. */
 export async function batchView(dir: string): Promise<BatchView> {
 	const [photos, state] = await Promise.all([scanBatch(dir), readState(dir)]);
@@ -45,15 +38,17 @@ export async function batchView(dir: string): Promise<BatchView> {
 		photos.map((photo) => ({ id: photo.id, hash: hash.get(photo.id) ?? '0'.repeat(16) })),
 		state.links
 	);
-	const idsByGroup = new Map<number, string[]>();
+	const members: string[][] = [];
 	for (const photo of photos) {
-		const group = inGroup(membership.get(photo.id));
-		if (group) idsByGroup.set(group.group, [...(idsByGroup.get(group.group) ?? []), photo.id]);
+		const number = membership.get(photo.id)?.group;
+		if (number) (members[number - 1] ??= []).push(photo.id);
 	}
+	const groups: BatchGroup[] = members.map((ids) => ({ key: groupKey(ids), photos: ids }));
 	const decided: BatchPhoto[] = photos.map((photo) => {
-		const group = inGroup(membership.get(photo.id));
-		const key = group ? groupKey(idsByGroup.get(group.group) ?? []) : '';
-		const suggestion = state.suggestions[key]?.find((item) => item.id === photo.id);
+		const member = membership.get(photo.id);
+		const group = member?.group ? { ...member, group: member.group } : null;
+		const suggestion =
+			group && state.suggestions[groups[group.group - 1].key]?.find((item) => item.id === photo.id);
 		return {
 			...photo,
 			decision: state.decisions[photo.id] ?? null,
@@ -69,11 +64,7 @@ export async function batchView(dir: string): Promise<BatchView> {
 		name: basename(dir),
 		photos: decided,
 		counts: { kept, rejected, undecided: decided.length - kept - rejected, total: decided.length },
-		groups: new Set(
-			[...membership.values()]
-				.filter((m): m is GroupMembership & { group: number } => m.group !== null)
-				.map((m) => m.group)
-		).size
+		groups
 	};
 }
 
@@ -132,12 +123,8 @@ export async function undo(dir: string): Promise<boolean> {
  */
 export async function finishGroup(dir: string, anchor: string, picks: string[]): Promise<void> {
 	const view = await batchView(dir);
-	const member = view.photos.find((photo) => photo.id === anchor);
-	if (!member?.group) throw new Error('This Photo is in no Group.');
-	const groupNumber = member.group.group;
-	const members = view.photos
-		.filter((photo) => photo.group?.group === groupNumber)
-		.map((p) => p.id);
+	const members = view.groups.find((group) => group.photos.includes(anchor))?.photos;
+	if (!members) throw new Error('This Photo is in no Group.');
 	if (picks.length === 0) throw new Error('Mark at least one Pick.');
 	if (!picks.every((id) => members.includes(id))) throw new Error('A Pick is not in this Group.');
 	await change(dir, (state) => {

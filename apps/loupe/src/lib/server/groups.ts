@@ -23,6 +23,11 @@ export interface GroupMembership {
 	size: number;
 }
 
+/** Names a Group by its Photos, so what is kept under it (Suggestions) goes stale when the Group changes. */
+export function groupKey(ids: string[]): string {
+	return ids.join('|');
+}
+
 /**
  * Whether shot `i` and shot `i + 1` are in one Group. The Owner's hand link wins over the
  * pHash distance.
