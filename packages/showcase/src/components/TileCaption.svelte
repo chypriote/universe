@@ -6,5 +6,5 @@
 	<span class="truncate display-type text-sm leading-snug font-extrabold tracking-caption">
 		{title}
 	</span>
-	<span class="truncate text-2xs leading-snug font-medium text-muted-foreground">{subtitle}</span>
+	<span class="truncate text-xs leading-snug font-medium text-muted-foreground">{subtitle}</span>
 </span>
