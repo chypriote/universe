@@ -1,16 +1,18 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { storeThumb, thumbUrl } from '@universe/showcase/thumbnail';
+	import { storeThumb } from '@universe/showcase/thumbnail';
+	import { smallCopyUrl } from '#lib/pictures';
 	import ShirtOutline from './ShirtOutline.svelte';
 
 	let { url = null }: { url?: string | null } = $props();
 
-	// The tile asks for the small copy first, then the Main Picture. Only the Owner stores a missing copy.
+	// The tile asks for the small copy first, then the Main Picture. An extra Picture has no copy.
+	// Only the Owner stores a missing copy.
 	let copyFailed = $state(false);
 	let failed = $state(false);
 	let img = $state<HTMLImageElement | null>(null);
-	const copyUrl = $derived(url ? thumbUrl(url) : null);
-	const src = $derived(copyFailed ? url : copyUrl);
+	const copyUrl = $derived(url ? smallCopyUrl(url) : null);
+	const src = $derived(copyFailed ? url : (copyUrl ?? url));
 
 	$effect(() => {
 		void url;
@@ -20,7 +22,7 @@
 
 	// A failed request: the copy falls back to the Main Picture, and a failed picture shows the outline.
 	function fallback() {
-		if (copyFailed) failed = true;
+		if (copyFailed || !copyUrl) failed = true;
 		else copyFailed = true;
 	}
 

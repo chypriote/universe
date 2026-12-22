@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kitHasMainPicture, mainPictureUrl } from './pictures';
+import { kitHasMainPicture, mainPictureUrl, pictureUrl, smallCopyUrl } from './pictures';
 
 describe('mainPictureUrl', () => {
 	it('points at the Main Picture route with the Main Picture version, so a new Main Picture gets a new URL', () => {
@@ -13,6 +13,16 @@ describe('mainPictureUrl', () => {
 
 	it('is null for a Kit with no Main Picture', () => {
 		expect(mainPictureUrl({ id: 7, mainPictureKey: null, mainPictureVersion: 0 })).toBeNull();
+	});
+});
+
+describe('smallCopyUrl', () => {
+	it('is the thumb URL of a Main Picture', () => {
+		expect(smallCopyUrl('/pictures/main/7?v=2')).toBe('/pictures/main/7?v=2&size=thumb');
+	});
+
+	it('is null for an extra Picture, which has no small copy', () => {
+		expect(smallCopyUrl(pictureUrl({ id: 5 }))).toBeNull();
 	});
 });
 
