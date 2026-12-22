@@ -25,6 +25,8 @@
 	import SortDirection from '@universe/showcase/components/SortDirection.svelte';
 	import StickyBar from '@universe/showcase/components/StickyBar.svelte';
 	import { lists } from '#lib/lists';
+	import { page } from '$app/state';
+	import { syncQueryState } from '@universe/showcase/url-state';
 	import Tile from '#lib/components/Tile.svelte';
 	import TileGrid from '@universe/showcase/components/TileGrid.svelte';
 	import WishlistItemForm from '#lib/components/WishlistItemForm.svelte';
@@ -39,11 +41,19 @@
 	// The usual direction of each sort: the latest Season first.
 	const usualDirection: Record<string, string> = { team: 'asc', season: 'desc' };
 
-	// Filters are page state, not in the URL. They run here, over the loaded list.
-	let search = $state('');
-	let selectedCountries = $state<string[]>([]);
-	let sort = $state('season');
-	let direction = $derived(usualDirection[sort]);
+	// Search, Countries and sort are in the URL, so Back and a reload keep them. They run here, over the loaded list.
+	const params = page.url.searchParams;
+	let search = $state(params.get('search') ?? '');
+	let selectedCountries = $state<string[]>(params.getAll('country'));
+	let sort = $state(params.get('sort') ?? 'season');
+	let direction = $state(params.get('direction') ?? usualDirection[params.get('sort') ?? 'season']);
+
+	syncQueryState(() => ({
+		search: search.trim(),
+		country: selectedCountries,
+		sort: sort === 'season' ? '' : sort,
+		direction: direction === usualDirection[sort] ? '' : direction
+	}));
 
 	const compareText = (a: string, b: string) =>
 		a.localeCompare(b, undefined, { sensitivity: 'base' });
@@ -157,7 +167,17 @@
 	{/snippet}
 	{#snippet controls()}
 		<MultiSelectFilter bind:value={selectedCountries} label="Countries" groups={countryGroups} />
-		<Select bind:value={sort} label="Sort by" options={sorts} />
+		<Select
+			bind:value={
+				() => sort,
+				(next) => {
+					sort = next;
+					direction = usualDirection[next];
+				}
+			}
+			label="Sort by"
+			options={sorts}
+		/>
 		<SortDirection bind:value={direction} />
 	{/snippet}
 </StickyBar>

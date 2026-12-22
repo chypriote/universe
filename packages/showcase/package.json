@@ -8,6 +8,7 @@
 		"./thumbnail": "./src/thumbnail.ts",
 		"./utils": "./src/utils.ts",
 		"./ui-labels": "./src/ui-labels.ts",
+		"./url-state": "./src/url-state.svelte.ts",
 		"./components/*": "./src/components/*",
 		"./ui/*": "./src/components/ui/*/index.ts"
 	},
