@@ -184,6 +184,10 @@ An `icon-sm` Button that switches light and dark and saves the choice.
 
 A short message, and an optional action ("Clear filters"). No illustration.
 
+### ErrorPage
+
+The page for an unknown address or a server error: `+error.svelte` in each collection app renders it with `status`. A 404 says "Page not found", any other status "Something went wrong". A "Home" Button links to `/`. Title in the page heading style.
+
 ### SkipLink
 
 The first focusable element of every page, in the app's root layout: "Skip to content", visually hidden until focused, then a pill at the top start corner above the StickyBar. It jumps to `<main id="main">`, so every page's `<main>` has that id.
