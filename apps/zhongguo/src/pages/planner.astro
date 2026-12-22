@@ -135,6 +135,7 @@ const jsonLd = {
                   data-plan={plan.slug}
                   aria-pressed={index === 0 ? 'true' : 'false'}
                   aria-controls={`fares-${plan.slug}`}
+                  aria-label={`${plan.title}, ${plan.days} days, ${plan.windows.length > 0 ? `from ${euros(plan.windows[0].price)}` : 'no prices yet'}`}
                   class="group grid lg:grid-cols-[13rem_1fr] w-full text-left border-b border-border border-l-2 border-l-transparent aria-pressed:border-l-primary hover:bg-surface/50 aria-pressed:bg-surface/70 transition-colors"
                 >
                   <span class="relative overflow-hidden pt-4 pb-2 lg:py-4 pl-4 pr-3">
@@ -173,14 +174,11 @@ const jsonLd = {
                         title={`${day(window.outbound, true)} – ${day(window.return)} · ${euros(window.price)}`}
                         style={`left:${x(window.outbound)}%;width:${x(window.return) - x(window.outbound)}%;top:${6 + row * ROW}px`}
                       >
-                        <span
-                          class:list={[
-                            'block text-[11px] leading-[13px] tabular-nums whitespace-nowrap',
-                            window.price === cheapest.get(plan.slug) ? 'font-bold' : 'font-medium',
-                          ]}
-                        >
-                          {euros(window.price)}
-                        </span>
+                        {window.price === cheapest.get(plan.slug) && (
+                          <span class="block text-[11px] leading-[13px] font-bold tabular-nums whitespace-nowrap">
+                            {euros(window.price)}
+                          </span>
+                        )}
                         <span
                           class:list={[
                             'mt-0.5 block h-[5px] opacity-60 group-aria-pressed:opacity-100 transition-opacity',
