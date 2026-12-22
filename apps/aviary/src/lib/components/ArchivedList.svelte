@@ -32,7 +32,9 @@
 </script>
 
 <section class="flex flex-col gap-3" aria-labelledby="archived-heading">
-	<h2 id="archived-heading">{label(labels, 'Archived')}</h2>
+	<h2 id="archived-heading" class="display-type text-heading-popup font-extrabold tracking-heading">
+		{label(labels, 'Archived')}
+	</h2>
 
 	{#if error}<ErrorMessage message={label(labels, error)} />{/if}
 

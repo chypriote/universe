@@ -133,7 +133,9 @@
 </script>
 
 <section class="flex flex-col gap-3" aria-labelledby="batch-heading">
-	<h2 id="batch-heading">{label(labels, 'BatchEdit')}</h2>
+	<h2 id="batch-heading" class="display-type text-heading-popup font-extrabold tracking-heading">
+		{label(labels, 'BatchEdit')}
+	</h2>
 
 	{#if error}<ErrorMessage message={label(labels, error)} />{/if}
 
