@@ -1,4 +1,5 @@
 import { catalogFromPlatform } from '#lib/server/catalog';
+import { forViewer } from '#lib/server/viewer';
 import { ownerActions } from '#lib/server/owner-actions';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -7,7 +8,7 @@ export const load: PageServerLoad = async ({ parent }) => {
 	const { isOwner } = await parent();
 	// The JerseyForm lists: Owner only.
 	const [jerseys, coverage, form] = await Promise.all([
-		catalog.listCollection(),
+		catalog.listCollection().then((all) => forViewer(all, isOwner)),
 		catalog.listCoverage(),
 		isOwner
 			? Promise.all([
