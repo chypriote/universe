@@ -23,7 +23,8 @@ export function Places(props: {
 							<details key={place.id} className="place">
 								<summary>
 									{pick(place.name, lang)}{' '}
-									{rated.value !== undefined && `${rated.value}${rated.suggested ? '?' : ''}`}
+									{rated.value !== undefined &&
+										`${rated.value}${rated.suggested ? ' (suggested)' : ''}`}
 								</summary>
 								{!place.city && (
 									<p className="row">
