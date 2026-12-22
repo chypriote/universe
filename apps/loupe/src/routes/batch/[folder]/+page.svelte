@@ -5,6 +5,7 @@
 	import * as server from '#lib/client/api';
 	import CritiquePanel from '#lib/client/CritiquePanel.svelte';
 	import { sortBatch, type Screen } from '#lib/client/sorting';
+	import { scrollToReveal } from '#lib/client/strip';
 	import { decodeFolder } from '#lib/folder-id';
 
 	const { imageUrl } = server;
@@ -28,6 +29,20 @@
 	const picks = $derived(screen?.picks ?? []);
 	const inGroup = $derived(screen?.mode === 'group');
 	const critiquing = $derived(screen?.critiquing);
+
+	/** Keeps the selected thumbnail of the Batch strip in view, without animation. */
+	$effect(() => {
+		if (!current) return;
+		const strip = document.querySelector<HTMLElement>('ol.strip');
+		const thumb = strip?.querySelector<HTMLElement>('.thumb.selected');
+		if (!strip || !thumb) return;
+		const item = thumb.getBoundingClientRect();
+		const view = strip.getBoundingClientRect();
+		strip.scrollLeft += scrollToReveal(
+			{ left: item.left, right: item.right },
+			{ left: view.left, right: view.right }
+		);
+	});
 
 	$effect(() => {
 		if (!critiquing) return;
