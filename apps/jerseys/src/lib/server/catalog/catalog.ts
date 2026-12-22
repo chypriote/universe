@@ -44,7 +44,7 @@ import {
 } from './checks';
 import { kitLabel } from '../../labels';
 import { importRows } from './import';
-import { kitSeasonFirst } from './matching';
+import { kitSeasonFirst, matchTeam } from './matching';
 import {
 	fetchKitPicture,
 	isKitPictureUrl,
@@ -462,8 +462,11 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 	}
 
 	/** Checks the whole input, then creates the new Team and the Kit if needed. Returns the jersey row. */
-	async function jerseyRow(input: JerseyInput) {
+	async function jerseyRow(input: JerseyInput, editedKitId?: number) {
 		const kit = await checkKit(input);
+		// On an edit, a blank Comment clears only when the Jersey stays on its Kit.
+		if (editedKitId !== undefined && !kit.comment)
+			kit.comment = kit.existingId === editedKitId ? null : undefined;
 		const fields = await checkJerseyFields(input);
 		return { kitId: await writeKit(kit), ...fields };
 	}
@@ -608,8 +611,9 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 		async editJersey(token, input) {
 			await requireOwner(token);
 			const id = Number(input.id);
-			if (!(await readCollection(id)).length) throw new Error('Unknown jersey');
-			const row = await jerseyRow(input);
+			const [found] = await readCollection(id);
+			if (!found) throw new Error('Unknown jersey');
+			const row = await jerseyRow(input, found.kit.id);
 			await db.update(jerseys).set(row).where(eq(jerseys.id, id));
 			return (await readCollection(id))[0];
 		},
@@ -929,6 +933,18 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			return hits
 				.filter((hit) => hit.soccer)
 				.map(({ id, name, country, league }) => ({ id, name, country, league }));
+		},
+
+		async isKnownTeam(token, input) {
+			await requireOwner(token);
+			const { league, name: country } = await countryById(Number(input.countryId));
+			const team = {
+				name: input.name,
+				national: input.kind === 'national',
+				country,
+				league: league.name
+			};
+			return !!matchTeam(team, await searchTeams(sportsDb, input.name));
 		},
 
 		async setTeamSource(token, input) {
