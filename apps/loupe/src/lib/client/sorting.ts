@@ -145,6 +145,14 @@ export function sortBatch(dir: string, server: BatchServer, show: (screen: Scree
 		}, POLL_MS);
 	}
 
+	/** Selects the next undecided Photo after `from`, in the order on screen. Stays put when there is none. */
+	function selectNextUndecided(from: string) {
+		const ordered = screenOf(state).ordered;
+		const at = ordered.findIndex((photo) => photo.id === from);
+		const next = ordered.slice(at + 1).find((photo) => photo.decision === null);
+		if (next) set({ selectedId: next.id, error: '' });
+	}
+
 	function leaveGroup() {
 		const selectedId = screen.members[0]?.id ?? state.selectedId;
 		set({ mode: 'batch', picks: [], error: '', selectedId });
@@ -177,9 +185,13 @@ export function sortBatch(dir: string, server: BatchServer, show: (screen: Scree
 			set({ order: state.order === 'time' ? 'score' : 'time' });
 		},
 
+		/** Keeps or rejects the selected Photo; K and X then go to the next undecided Photo. */
 		decide(decision: Decision | null) {
 			const id = state.selectedId;
-			return change(() => server.setDecision(dir, id, decision));
+			return change(
+				() => server.setDecision(dir, id, decision),
+				decision === null ? undefined : () => selectNextUndecided(id)
+			);
 		},
 
 		link(action: 'join' | 'split') {
