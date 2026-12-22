@@ -388,7 +388,7 @@
 					>
 						Got it
 					</Button>
-					<Button intent="danger" loading={discarding} onclick={discard}>Discard</Button>
+					<Button loading={discarding} onclick={discard}>Discard</Button>
 				</div>
 				<Button
 					onclick={() => {
