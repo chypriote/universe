@@ -1,6 +1,8 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Links } from './groups';
+import { FolderMap } from './paths';
+import { syncSidecars } from './sidecars';
 
 export type Decision = 'kept' | 'rejected';
 
@@ -79,20 +81,14 @@ export async function writeState(dir: string, state: BatchState): Promise<void> 
 	await rename(tmp, target);
 }
 
-const queues = new Map<string, Promise<unknown>>();
-
-/** Runs after a new state is written. Sidecars are written here (see sidecars.ts). */
-export type AfterWrite = (before: BatchState, after: BatchState) => Promise<void>;
+const queues = new FolderMap<Promise<unknown>>();
 
 /**
  * The only writer of `loupe.json`. Every update reads the state inside the queue of its folder,
  * so no two updates (Decisions, Critiques, Suggestions, Copy keepers) can overwrite each other.
+ * It also writes the XMP sidecar of each Photo whose Decision or Critique changed (ADR 0002).
  */
-export function updateState(
-	dir: string,
-	update: (state: BatchState) => BatchState,
-	afterWrite?: AfterWrite
-): Promise<void> {
+export function updateState(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
 	const previous = queues.get(dir) ?? Promise.resolve();
 	const next = previous
 		.catch(() => undefined)
@@ -100,7 +96,7 @@ export function updateState(
 			const before = await readState(dir);
 			const after = update(before);
 			await writeState(dir, after);
-			await afterWrite?.(before, after);
+			await syncSidecars(dir, before, after);
 		});
 	queues.set(dir, next);
 	return next;

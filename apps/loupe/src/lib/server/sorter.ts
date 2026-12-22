@@ -1,8 +1,7 @@
-import { join } from 'node:path';
 import sorterPrompt from '../../../prompts/sorter.md?raw';
 import { runClaude } from './claude';
-import { imageFor } from './images';
-import { cacheDir } from './paths';
+import { photoImage } from './images';
+import { cacheDir, FolderMap } from './paths';
 import { listPhotoFiles } from './photos';
 import { readState, updateState, type Suggestion } from './state';
 import { batchView } from './batch';
@@ -38,7 +37,7 @@ export interface SorterProgress {
 	error: string;
 }
 
-const jobs = new Map<string, SorterProgress>();
+const jobs = new FolderMap<SorterProgress>();
 
 export function sorterProgress(dir: string): SorterProgress {
 	return jobs.get(dir) ?? { running: false, done: 0, total: 0, error: '' };
@@ -93,12 +92,7 @@ async function sortGroup(dir: string, group: BatchGroup): Promise<void> {
 	for (const id of group.photos) {
 		const photo = files.find((p) => p.id === id);
 		if (!photo) continue;
-		const preview = await imageFor(
-			{ path: join(dir, photo.source), kind: photo.sourceKind },
-			'preview',
-			cacheDir()
-		);
-		shots.push({ id, preview });
+		shots.push({ id, preview: await photoImage(dir, photo) });
 	}
 	const list = shots.map((shot, index) => `${index + 1}. ${shot.preview}`).join('\n');
 	const output = (await runClaude({

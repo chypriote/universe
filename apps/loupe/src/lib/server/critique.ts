@@ -1,12 +1,10 @@
-import { join } from 'node:path';
 import critiquePrompt from '../../../prompts/critique.md?raw';
 import { runClaude } from './claude';
 export { starsFor } from './stars';
-import { imageFor } from './images';
+import { photoImage } from './images';
 import { cacheDir } from './paths';
 import { listPhotoFiles } from './photos';
 import { updateState, type Critique } from './state';
-import { sidecarsAfterWrite } from './sidecars';
 
 const score = { type: 'integer', minimum: 1, maximum: 10 } as const;
 const criterion = {
@@ -36,11 +34,7 @@ export const CRITIQUE_SCHEMA = {
 export async function critiquePhoto(dir: string, id: string): Promise<void> {
 	const photo = (await listPhotoFiles(dir)).find((p) => p.id === id);
 	if (!photo) throw new Error('No such Photo in this Batch.');
-	const preview = await imageFor(
-		{ path: join(dir, photo.source), kind: photo.sourceKind },
-		'preview',
-		cacheDir()
-	);
+	const preview = await photoImage(dir, photo);
 	const output = (await runClaude({
 		model: 'sonnet',
 		prompt: `${critiquePrompt}${preview}\n`,
@@ -56,9 +50,8 @@ export async function critiquePhoto(dir: string, id: string): Promise<void> {
 		originality: output.originality,
 		createdAt: new Date().toISOString()
 	};
-	await updateState(
-		dir,
-		(state) => ({ ...state, critiques: { ...state.critiques, [id]: critique } }),
-		sidecarsAfterWrite(dir)
-	);
+	await updateState(dir, (state) => ({
+		...state,
+		critiques: { ...state.critiques, [id]: critique }
+	}));
 }
