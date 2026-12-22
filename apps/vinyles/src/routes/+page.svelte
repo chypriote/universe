@@ -140,12 +140,7 @@
 >
 	{#snippet title()}Vinyles<span class="text-icon-accent">.</span>{/snippet}
 	{#snippet chips()}
-		<Chip
-			tone="highlight"
-			label="records"
-			value={String(data.totals.recordCount)}
-			icon={DiscIcon}
-		/>
+		<Chip tone="highlight" label="records" value={String(records.length)} icon={DiscIcon} />
 		{#if data.totals.totalSpentCents !== undefined}
 			<Chip
 				tone="success"
