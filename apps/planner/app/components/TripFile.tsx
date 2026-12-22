@@ -36,8 +36,8 @@ export function TripFile(props: {
 					</button>
 				)}
 				{only !== 'export' && (
-					<label>
-						Import a Saved trip file (replaces the trip in this browser){' '}
+					<label className="btn file-btn">
+						Import a Saved trip file (replaces the trip in this browser)
 						<input
 							type="file"
 							accept="application/json,.json"
