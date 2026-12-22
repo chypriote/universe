@@ -1,7 +1,8 @@
 import { deserialize } from '$app/forms';
 import { invalidateAll } from '$app/navigation';
 import type { AcquisitionInput, Store } from '#lib/server/catalog/types';
-import { eurosToCents } from '#lib/money';
+import { isRealDate } from './date';
+import { eurosToCents } from './money';
 
 export type Outcome = { ok: true; alreadyOwned: boolean } | { ok: false; error: string };
 
@@ -65,6 +66,7 @@ export function emptyAcquisition(): AcquisitionState {
 /** The form state as Catalog input, or an error message to show. */
 export function toAcquisitionInput(a: AcquisitionState): AcquisitionInput | string {
 	if (!a.date) return 'Date is required';
+	if (!isRealDate(a.date)) return 'Date must be a real date, like 2024-05-12';
 	if (a.kind === 'gift') return { kind: 'gift', date: a.date, giver: a.giver.trim() || null };
 	const priceCents = eurosToCents(a.price);
 	const storeId = Number(a.storeId);

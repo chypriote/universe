@@ -25,6 +25,7 @@ import {
 	suggestions,
 	wishlistItems
 } from '../db/schema';
+import { isRealDate } from '../../date';
 import { checkCoverImage } from './cover-check';
 import {
 	AUTOMATIC_STORES,
@@ -117,7 +118,6 @@ const UPLOAD_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 const CANDIDATE_SOURCES: string[] = ['release', 'release-group', 'discogs', 'deezer'];
 const MAX_PAGE_BYTES = 5 * 1024 * 1024;
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** Browser-like: some Stores refuse a script. */
 const PAGE_USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:130.0) Gecko/20100101 Firefox/130.0';
 const PAGE_TIMEOUT_MS = 8000;
@@ -125,13 +125,6 @@ const PAGE_TIMEOUT_MS = 8000;
 const NO_MATCH = '';
 /** Similar Artists tried for one seed Artist, until one has an Album to propose. */
 const MAX_SIMILAR_TRIES = 3;
-
-/** True for a real calendar date written YYYY-MM-DD (2024-02-31 is not one). */
-function isRealDate(value: unknown): boolean {
-	if (typeof value !== 'string' || !ISO_DATE.test(value)) return false;
-	const date = new Date(`${value}T00:00:00Z`);
-	return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
-}
 
 const clean = (value: string) => value.trim();
 const cleanOrNull = (value: string | null | undefined) => clean(value ?? '') || null;
