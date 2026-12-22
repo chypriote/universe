@@ -43,6 +43,9 @@ export async function loadRegion(
 
 /** What the home page shows for one Region: its names and the first photo of its Places. */
 export function homeCard(region: Region) {
-	const photo = coverOf(region, region.places.map((place) => place.id));
+	const photo = coverOf(
+		region,
+		region.places.map((place) => place.id)
+	);
 	return { id: region.id, name: region.name.en, local: region.name.local, photo };
 }
