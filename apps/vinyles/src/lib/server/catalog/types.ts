@@ -367,6 +367,16 @@ export interface Catalog {
 	listArtists(): Promise<Artist[]>;
 	/** The Cover image of an Album, or null when it has none. */
 	getCover(albumId: number): Promise<CoverImage | null>;
+	/** The small copy of a Cover version (`version` is the Cover version the tile asks for). */
+	getCoverThumb(albumId: number, version: number): Promise<CoverImage | null>;
+	/** Owner: stores the small copy of a Cover version. */
+	putCoverThumb(
+		token: string,
+		albumId: number,
+		version: number,
+		body: ArrayBuffer,
+		contentType: string
+	): Promise<void>;
 
 	// Owner login
 	login(password: string): Promise<LoginResult>;

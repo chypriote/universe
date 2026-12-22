@@ -5,6 +5,7 @@
 	"type": "module",
 	"exports": {
 		"./showcase.css": "./src/showcase.css",
+		"./thumbnail": "./src/thumbnail.ts",
 		"./utils": "./src/utils.ts",
 		"./ui-labels": "./src/ui-labels.ts",
 		"./components/*": "./src/components/*",

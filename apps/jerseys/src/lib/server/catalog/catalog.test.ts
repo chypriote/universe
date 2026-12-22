@@ -2359,6 +2359,25 @@ describe('Kit Pictures', () => {
 		expect(next?.position).toBe(1);
 	});
 
+	it('stores the small copy of a Main Picture version, read back by that version only', async () => {
+		await catalog.uploadMainPicture(token, {
+			kitId: kit,
+			body: image(10),
+			contentType: 'image/png'
+		});
+		const version = (await mainPictureOf(kit))!.main_picture_version as number;
+		const small = new TextEncoder().encode('small').buffer;
+		expect(await catalog.getMainPictureThumb(kit, version)).toBeNull();
+		await catalog.putMainPictureThumb(token, kit, version, small, 'image/webp');
+		const copy = await catalog.getMainPictureThumb(kit, version);
+		expect(await new Response(copy?.body).text()).toBe('small');
+		expect(copy?.contentType).toBe('image/webp');
+		expect(await catalog.getMainPictureThumb(kit, version + 1)).toBeNull();
+		await expect(
+			catalog.putMainPictureThumb('not-a-token', kit, version, small, 'image/webp')
+		).rejects.toThrow();
+	});
+
 	it('serves a Picture image by its id', async () => {
 		const added = await catalog.addPicture(token, {
 			kitId: kit,
