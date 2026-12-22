@@ -974,6 +974,16 @@ select {
 	.question .exact {
 		padding-left: 0;
 	}
+
+	.seg {
+		flex-wrap: wrap;
+		max-width: 100%;
+	}
+
+	.seg button {
+		flex: 1 1 auto;
+		white-space: normal;
+	}
 }
 
 .rate .body div p {
