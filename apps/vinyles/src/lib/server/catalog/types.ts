@@ -298,16 +298,6 @@ export interface LookupBatchInput {
 	after?: number;
 }
 
-export interface UnmatchedAlbum {
-	albumId: number;
-	artist: string;
-	title: string;
-}
-
-export interface SaveYearsInput {
-	years: { albumId: number; releaseYear: number }[];
-}
-
 // --- Suggestions (Owner) -----------------------------------------------------
 
 export type SuggestionSource = 'musicbrainz' | 'lastfm';
@@ -475,9 +465,6 @@ export interface Catalog {
 	importRows(token: string, input: ImportRowsInput): Promise<ImportRowsResult>;
 	/** Looks up the next batch of Albums: those not looked up yet, or with `rerun` every Album after `after`. */
 	lookupNext(token: string, input: LookupBatchInput): Promise<ImportProgress>;
-	importProgress(token: string): Promise<ImportProgress>;
-	listUnmatchedAlbums(token: string): Promise<UnmatchedAlbum[]>;
-	saveYears(token: string, input: SaveYearsInput): Promise<void>;
 }
 
 /** Thrown by every Owner-only operation when the token is missing or invalid. */

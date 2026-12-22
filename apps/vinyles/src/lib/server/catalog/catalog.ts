@@ -1537,39 +1537,6 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 				inCollection: Boolean(row.inCollection),
 				inWishlist: Boolean(row.inWishlist)
 			}));
-		},
-
-		async importProgress(token) {
-			await owner(token);
-			return progress();
-		},
-
-		async listUnmatchedAlbums(token) {
-			await owner(token);
-			return db
-				.select({ albumId: albums.id, artist: artists.name, title: albums.title })
-				.from(albums)
-				.innerJoin(artists, eq(albums.artistId, artists.id))
-				.where(and(eq(albums.musicbrainzId, NO_MATCH), sql`${albums.releaseYear} IS NULL`))
-				.orderBy(albums.id);
-		},
-
-		async saveYears(token, input) {
-			await owner(token);
-			for (const { releaseYear } of input.years) {
-				if (!Number.isInteger(releaseYear) || releaseYear < 1000 || releaseYear > 9999) {
-					throw new Error('A release year has 4 digits');
-				}
-			}
-			const ids = input.years.map((y) => y.albumId);
-			if (!ids.length) return;
-			const known = await db.select({ id: albums.id }).from(albums).where(inArray(albums.id, ids));
-			if (known.length !== new Set(ids).size) throw new Error('Album not found');
-			await run(
-				input.years.map((y) =>
-					db.update(albums).set({ releaseYear: y.releaseYear }).where(eq(albums.id, y.albumId))
-				)
-			);
 		}
 	};
 }

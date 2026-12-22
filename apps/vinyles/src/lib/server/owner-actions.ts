@@ -8,7 +8,6 @@ import type {
 	EditRecordInput,
 	EditWishlistItemInput,
 	GotItInput,
-	SaveYearsInput,
 	SetManualPriceInput,
 	SetProductLinkInput
 } from '#lib/server/catalog';
@@ -92,10 +91,6 @@ export const ownerActions = {
 	setDesire: (event: RequestEvent) =>
 		run<{ ids: number[]; desire: Desire }>(event, async (catalog, token, { ids, desire }) => {
 			await catalog.setDesire(token, ids, desire);
-		}),
-	saveYears: (event: RequestEvent) =>
-		run<SaveYearsInput>(event, async (catalog, token, input) => {
-			await catalog.saveYears(token, input);
 		})
 };
 
