@@ -14,6 +14,7 @@
 	import PictureCleaner from '#lib/components/PictureCleaner.svelte';
 	import AddPictures from '#lib/components/AddPictures.svelte';
 	import { kitArchiveUrl } from '#lib/kit-archive';
+	import { scrollBehavior } from '#lib/scroll-behavior';
 	import AddAction from '@universe/showcase/components/AddAction.svelte';
 	import Button from '@universe/showcase/components/Button.svelte';
 	import DeleteAction from '#lib/components/DeleteAction.svelte';
@@ -113,7 +114,10 @@
 		search = '';
 		selectedCountries = [String(countryId)];
 		await tick();
-		results?.querySelector('li')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		results
+			?.querySelector('li')
+			?.scrollIntoView({ behavior: scrollBehavior(reduced), block: 'start' });
 	}
 
 	const caption = (j: CollectionJersey) => `${j.kit.season} · ${kitTypeText(j.kit)}`;
