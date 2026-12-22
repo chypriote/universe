@@ -1,7 +1,7 @@
 import { daysOf, type Itinerary, type Region, type Trip } from '@universe/planner-engine';
 import { coverOf } from '../lib/places';
 import { routeOf, type LatLng } from '../lib/route';
-import { areaName, daysByArea, nameOf, type Lang } from '../lib/texts';
+import { areaName, daysByArea, langTag, nameOf, type Lang } from '../lib/texts';
 
 const WIDTH = 386;
 const HEIGHT = 130;
@@ -91,7 +91,9 @@ export function FinishCard(props: {
 				)}
 			</div>
 			<div className="body">
-				<h3>Finish the trip in {nameOf(region, hub, lang)}</h3>
+				<h2>
+					Finish the trip in <span lang={langTag(region, lang)}>{nameOf(region, hub, lang)}</span>
+				</h2>
 				<dl className="finish-stats">
 					<div>
 						<dd>{daysOf(itinerary.halfDays)}</dd>

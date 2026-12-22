@@ -7,7 +7,7 @@ import type {
 	Trip
 } from '@universe/planner-engine';
 import { useEffect, useRef } from 'react';
-import { daysText, nameOf, textFor, type Lang } from '../lib/texts';
+import { daysText, langTag, nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
 import { FinishCard } from './FinishCard';
 import { OptionsMap, optionLetter } from './OptionsMap';
@@ -44,7 +44,7 @@ export function Decision(props: {
 					: decision.options.some((option) => option.kind === 'way')
 						? 'Where to stay in or go from '
 						: 'Where to stay in '}
-				{nameOf(region, decision.hub, lang)}
+				<span lang={langTag(region, lang)}>{nameOf(region, decision.hub, lang)}</span>
 			</h1>
 			<OptionsMap
 				region={region}
@@ -103,12 +103,12 @@ function Option(props: {
 				places={[...option.gains.map((gain) => gain.place), ...[...option.route].reverse()]}
 			/>
 			<div className="body">
-				<h3>
+				<h2>
 					<span className="badge" style={{ background: optionColor(index) }}>
 						{letter}
 					</span>
 					{title}
-				</h3>
+				</h2>
 				<p>
 					{body} <b>{daysText(option.days)}.</b>
 				</p>

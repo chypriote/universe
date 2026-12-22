@@ -17,6 +17,7 @@ import {
 	daysByArea,
 	list,
 	nameOf,
+	langTag,
 	pick,
 	transferLine,
 	warningText,
@@ -129,10 +130,10 @@ export function ItineraryView(props: {
 									<b>Day {day.number}</b>
 									{day.date && ` · ${dayDate(day.date)}`}
 								</span>
-								<h3>
+								<h2>
 									{day.places.length > 0
 										? day.places.map((id, at) => (
-												<span key={id} className="day-place">
+												<span key={id} className="day-place" lang={langTag(region, lang)}>
 													{at > 0 && ', '}
 													{name(id)}
 													<button
@@ -146,7 +147,7 @@ export function ItineraryView(props: {
 												</span>
 											))
 										: dayLabel(region, day, lang)}
-								</h3>
+								</h2>
 								{transfers.map((transfer) => (
 									<p key={transferLine(region, transfer, lang)} className="muted">
 										{transferLine(region, transfer, lang)}
