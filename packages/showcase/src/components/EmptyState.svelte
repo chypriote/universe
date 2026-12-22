@@ -5,6 +5,6 @@
 </script>
 
 <div class="flex flex-col items-center gap-4 px-4 py-16 text-center">
-	<p class="text-sm font-bold text-foreground">{message}</p>
+	<p class="text-sm font-bold text-foreground" role="status">{message}</p>
 	{@render action?.()}
 </div>

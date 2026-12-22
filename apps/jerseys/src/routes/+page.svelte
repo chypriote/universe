@@ -146,7 +146,7 @@
 	{#snippet title()}Jerseys{/snippet}
 	{#snippet chips()}
 		<div class="flex flex-wrap gap-1.5 sm:gap-2">
-			<Chip tone="highlight" label="jerseys" value={String(data.jerseys.length)} icon={ShirtIcon} />
+			<Chip tone="highlight" label="jerseys" value={String(jerseys.length)} icon={ShirtIcon} />
 			<Chip tone="success" label="spent" value={formatCents(totalSpentCents)} icon={WalletIcon} />
 		</div>
 	{/snippet}
