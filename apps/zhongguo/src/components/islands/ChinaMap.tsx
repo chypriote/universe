@@ -78,6 +78,11 @@ function zoomBox(boxes: DOMRect[]): Box {
 /** Label font size in map units; keep in step with the text-[…px] class on the label. */
 const LABEL_SIZE = 22;
 
+/** A region whose shape is smaller than this (map units) gets a larger tap target. */
+const SMALL_REGION = 60;
+/** Radius of that target in map units, scaled with the map like the City dots. */
+const HIT_RADIUS = 40;
+
 /** Labels at a fixed point in map units. Hong Kong and Macao are too small to hover, so their labels sit offshore on a leader line. */
 const PINNED_LABELS: Record<string, { at: [number, number]; leader?: boolean }> = {
   Guangdong: { at: [712, 712] },
@@ -140,14 +145,21 @@ export function ChinaMap({
   const [labelPos, setLabelPos] = useState<
     Record<string, { x: number; y: number; cx: number; cy: number }>
   >({});
+  const [hitTargets, setHitTargets] = useState<Record<string, { cx: number; cy: number }>>({});
 
   // Touch screens have no hover, so each clickable region carries its name, centred on its shape unless pinned.
   useLayoutEffect(() => {
     const centres: [string, number, number][] = [];
+    const hits: Record<string, { cx: number; cy: number }> = {};
     svgRef.current?.querySelectorAll<SVGPathElement>('path[data-region]').forEach((path) => {
       const box = path.getBBox();
-      centres.push([path.dataset.region as string, box.x + box.width / 2, box.y + box.height / 2]);
+      const name = path.dataset.region as string;
+      const cx = box.x + box.width / 2;
+      const cy = box.y + box.height / 2;
+      centres.push([name, cx, cy]);
+      if (Math.max(box.width, box.height) < SMALL_REGION) hits[name] = { cx, cy };
     });
+    setHitTargets(hits);
     // Small neighbouring regions would print on top of each other, so push a label down until it is clear.
     const width = (name: string) => name.length * LABEL_SIZE * 0.6;
     const placed: { x: number; y: number; w: number }[] = [];
@@ -358,6 +370,35 @@ export function ChinaMap({
                 {...regionHandlers(region)}
               >
                 {label}
+              </g>
+            );
+          })}
+
+          {/* A small region gets a larger transparent target on top of its shape, so a finger or pointer can reach it. */}
+          {regions.map((region) => {
+            const hit = hitTargets[region.name];
+            if (!hit) return null;
+            const target = (
+              <circle cx={hit.cx} cy={hit.cy} r={HIT_RADIUS * k} className="fill-transparent" />
+            );
+            return region.href ? (
+              <a
+                key={region.name}
+                href={region.href}
+                tabIndex={-1}
+                aria-hidden="true"
+                {...regionHandlers(region)}
+              >
+                {target}
+              </a>
+            ) : (
+              <g
+                key={region.name}
+                aria-hidden="true"
+                className="cursor-pointer"
+                {...regionHandlers(region)}
+              >
+                {target}
               </g>
             );
           })}
