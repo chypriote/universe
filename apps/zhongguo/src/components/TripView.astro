@@ -43,20 +43,24 @@ const jsonLd = {
   <article>
     <header class="snap-start relative isolate flex min-h-[30rem] items-end overflow-hidden lg:min-h-[33rem]">
       {cover && (
-        <img
-          src={cover}
-          alt=""
-          class="absolute inset-0 -z-10 h-full w-full object-cover mist-bottom"
-          style={`object-position: ${card.coverFocus.x}% ${card.coverFocus.y}%`}
-        />
+        <div class="absolute inset-0 -z-10 mist-bottom ink-shade">
+          <img
+            src={cover}
+            alt=""
+            class="h-full w-full object-cover"
+            style={`object-position: ${card.coverFocus.x}% ${card.coverFocus.y}%`}
+          />
+        </div>
       )}
       <Container class="pt-14 pb-12 lg:pt-20 lg:pb-14">
-        <div class="mx-auto max-w-6xl">
+        <div class:list={['mx-auto max-w-6xl', cover && 'text-dark-foreground']}>
           <h1 class="max-w-[48rem] text-balance pb-[0.2em] font-script text-5xl leading-[0.98] lg:text-[5.5rem] animate-fade-in">
             {trip.title}
           </h1>
-          {trip.dates && <p class="eyebrow mt-3 text-foreground">{trip.dates}</p>}
-          <p class="mt-4 max-w-xl leading-relaxed text-foreground/85">{trip.description}</p>
+          {trip.dates && <p class="eyebrow mt-3 text-current">{trip.dates}</p>}
+          <p class:list={['mt-4 max-w-xl leading-relaxed', !cover && 'text-foreground/85']}>
+            {trip.description}
+          </p>
         </div>
       </Container>
     </header>
