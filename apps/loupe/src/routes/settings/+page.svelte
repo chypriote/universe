@@ -55,6 +55,8 @@
 	}
 </script>
 
+<svelte:head><title>Settings · Loupe</title></svelte:head>
+
 <svelte:window {onkeydown} />
 
 <header class="top">
