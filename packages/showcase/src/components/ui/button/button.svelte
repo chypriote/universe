@@ -2,6 +2,7 @@
 	import { type VariantProps, tv } from 'tailwind-variants';
 	import { cn, type WithElementRef } from '../../../utils.js';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
+	import LoaderCircleIcon from '@lucide/svelte/icons/loader-circle';
 
 	export const buttonVariants = tv({
 		base: 'relative inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-control px-5 text-sm font-extrabold whitespace-nowrap shadow-(--shadow-raised) outline-ring before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-current before:opacity-0 hover:before:opacity-[.08] focus-visible:outline-3 focus-visible:outline-solid active:translate-y-[3px] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none aria-busy:disabled:opacity-100 motion-safe:transition-[transform,box-shadow] motion-safe:duration-80 motion-safe:ease-out [&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -58,17 +59,11 @@
 	<!-- The label stays in the layout (hidden) so the button keeps its size. -->
 	<span class={loading ? 'invisible contents' : 'contents'}>{@render children?.()}</span>
 	{#if loading}
-		<svg
+		<LoaderCircleIcon
 			aria-hidden="true"
-			viewBox="0 0 24 24"
 			class="absolute size-4 motion-safe:animate-spin"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="3"
-			stroke-linecap="round"
-		>
-			<path d="M12 3a9 9 0 1 0 9 9" />
-		</svg>
+			strokeWidth={3}
+		/>
 	{/if}
 {/snippet}
 
