@@ -26,6 +26,7 @@ import {
 	wishlistItems
 } from '../db/schema';
 import { isRealDate } from '../../date';
+import { buildAlbums, sameName } from './albums';
 import { checkCoverImage } from './cover-check';
 import {
 	AUTOMATIC_STORES,
@@ -496,69 +497,12 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			.where(eq(albums.id, albumId));
 	}
 
-	/** Existing Album, or a new one that is looked up at once. A failing lookup never blocks the Owner. */
-	async function ensureAlbum(artistName: string, albumTitle: string): Promise<number> {
-		const artist = required(artistName, 'Artist');
-		const title = required(albumTitle, 'Album');
-		await db.insert(artists).values({ name: artist }).onConflictDoNothing();
-		const [{ id: artistId }] = await db
-			.select({ id: artists.id })
-			.from(artists)
-			.where(eq(artists.name, artist));
-		const created = await db
-			.insert(albums)
-			.values({ artistId, title })
-			.onConflictDoNothing()
-			.returning({ id: albums.id });
-		if (created.length) {
-			try {
-				await lookUpAlbum(created[0].id, artist, title);
-			} catch {
-				// Left as not looked up: the import batches can retry it.
-			}
-			return created[0].id;
-		}
-		const [existing] = await db
-			.select({ id: albums.id })
-			.from(albums)
-			.where(and(eq(albums.artistId, artistId), eq(albums.title, title)));
-		return existing.id;
-	}
+	const albumRule = buildAlbums(db, lookUpAlbum);
 
-	/**
-	 * Gives the Wishlist Item's Album its new Artist and title when nothing else uses that Album,
-	 * so its Cover stays and the lookup runs again. Otherwise the same as `ensureAlbum`.
-	 */
-	async function renameOrEnsureAlbum(oldAlbumId: number, artistName: string, albumTitle: string) {
-		const artist = required(artistName, 'Artist');
-		const title = required(albumTitle, 'Album');
-		await db.insert(artists).values({ name: artist }).onConflictDoNothing();
-		const [{ id: artistId }] = await db
-			.select({ id: artists.id })
-			.from(artists)
-			.where(eq(artists.name, artist));
-		const [[target], [{ uses }]] = (await db.batch([
-			db
-				.select({ id: albums.id })
-				.from(albums)
-				.where(and(eq(albums.artistId, artistId), eq(albums.title, title))),
-			db
-				.select({
-					uses: sql<number>`(select count(*) from ${records} where ${records.albumId} = ${oldAlbumId}) + (select count(*) from ${wishlistItems} where ${wishlistItems.albumId} = ${oldAlbumId})`
-				})
-				.from(sql`(select 1)`)
-		])) as unknown as [{ id: number }[], { uses: number }[]];
-		if (target || uses !== 1) return ensureAlbum(artist, title);
-		await db
-			.update(albums)
-			.set({ artistId, title, releaseYear: null, musicbrainzId: null })
-			.where(eq(albums.id, oldAlbumId));
-		try {
-			await lookUpAlbum(oldAlbumId, artist, title);
-		} catch {
-			// Left as not looked up: the import batches can retry it.
-		}
-		return oldAlbumId;
+	/** The Records of this Artist and Album, for the "already owned" notice. */
+	async function ownedRecords(artist: string, title: string) {
+		const same = await albumRule.ids(artist, title);
+		return (await loadRecords()).filter((r) => same.includes(r.album.id));
 	}
 
 	async function checkQuotes(quotes: PriceQuoteInput[]) {
@@ -919,23 +863,32 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 		async addRecord(token, input) {
 			await owner(token);
 			const acquisition = await checkAcquisition(input.acquisition);
-			const albumId = await ensureAlbum(input.artist, input.album);
-			const [{ id }] = await db
-				.insert(records)
-				.values({ albumId, variant: cleanOrNull(input.variant), ...acquisition })
-				.returning({ id: records.id });
+			const albumId = await albumRule.findOrCreate(input.artist, input.album);
+			const [undiscard] = await albumRule.undiscard(albumId);
+			const [[{ id }]] = await db.batch([
+				db
+					.insert(records)
+					.values({ albumId, variant: cleanOrNull(input.variant), ...acquisition })
+					.returning({ id: records.id }),
+				undiscard
+			]);
 			return oneRecord(id);
 		},
 
 		async editRecord(token, input) {
 			await owner(token);
-			if (!(await oneRecord(input.id))) throw new Error('Record not found');
+			const record = await oneRecord(input.id);
+			if (!record) throw new Error('Record not found');
 			const acquisition = await checkAcquisition(input.acquisition);
-			const albumId = await ensureAlbum(input.artist, input.album);
-			await db
-				.update(records)
-				.set({ albumId, variant: cleanOrNull(input.variant), ...acquisition })
-				.where(eq(records.id, input.id));
+			const albumId = await albumRule.rename(record.album.id, input.artist, input.album);
+			const [undiscard] = await albumRule.undiscard(albumId);
+			await db.batch([
+				db
+					.update(records)
+					.set({ albumId, variant: cleanOrNull(input.variant), ...acquisition })
+					.where(eq(records.id, input.id)),
+				undiscard
+			]);
 			return oneRecord(input.id);
 		},
 
@@ -964,19 +917,18 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			const quotes = input.priceQuotes ?? [];
 			await checkQuotes(quotes);
 			if (!input.addAnyway) {
-				const owned = (await loadRecords()).filter(
-					(r) => r.album.artist === clean(input.artist) && r.album.title === clean(input.album)
-				);
+				const owned = await ownedRecords(input.artist, input.album);
 				if (owned.length) return { status: 'already-owned', records: owned };
 			}
-			const albumId = await ensureAlbum(input.artist, input.album);
-			const [[{ id }]] = (await db.batch([
+			const albumId = await albumRule.findOrCreate(input.artist, input.album);
+			const [undiscard] = await albumRule.undiscard(albumId);
+			const [[{ id }]] = await db.batch([
 				db
 					.insert(wishlistItems)
 					.values({ albumId, variant: cleanOrNull(input.variant), desire: input.desire })
 					.returning({ id: wishlistItems.id }),
-				db.delete(discardedAlbums).where(eq(discardedAlbums.albumId, albumId))
-			])) as unknown as [{ id: number }[], unknown];
+				undiscard
+			]);
 			if (quotes.length) {
 				await db.insert(priceQuotes).values(quotes.map((q) => ({ wishlistItemId: id, ...q })));
 			}
@@ -987,17 +939,13 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			await owner(token);
 			const [item] = await loadWishlist(input.id);
 			if (!item) throw new Error('Wishlist Item not found');
-			const changed =
-				item.album.artist !== clean(input.artist) || item.album.title !== clean(input.album);
+			const changed = !sameName(item.album, { artist: input.artist, title: input.album });
 			if (changed && !input.addAnyway) {
-				const owned = (await loadRecords()).filter(
-					(r) => r.album.artist === clean(input.artist) && r.album.title === clean(input.album)
-				);
+				const owned = await ownedRecords(input.artist, input.album);
 				if (owned.length) return { status: 'already-owned', records: owned };
 			}
-			const albumId = changed
-				? await renameOrEnsureAlbum(item.album.id, input.artist, input.album)
-				: item.album.id;
+			const albumId = await albumRule.rename(item.album.id, input.artist, input.album);
+			const [undiscard] = await albumRule.undiscard(albumId);
 			const update = db
 				.update(wishlistItems)
 				.set({
@@ -1011,10 +959,10 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 					update,
 					db.delete(priceQuotes).where(eq(priceQuotes.wishlistItemId, input.id)),
 					db.delete(productLinks).where(eq(productLinks.wishlistItemId, input.id)),
-					db.delete(discardedAlbums).where(eq(discardedAlbums.albumId, albumId))
+					undiscard
 				]);
 			} else {
-				await update;
+				await db.batch([update, undiscard]);
 			}
 			return { status: 'edited', item: (await loadWishlist(input.id))[0] };
 		},
@@ -1027,7 +975,8 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 				.where(eq(wishlistItems.id, input.wishlistItemId));
 			if (!item) throw new Error('Wishlist Item not found');
 			const acquisition = await checkAcquisition(input.acquisition);
-			const [[{ id }]] = (await db.batch([
+			const [undiscard] = await albumRule.undiscard(item.albumId);
+			const [[{ id }]] = await db.batch([
 				db
 					.insert(records)
 					.values({
@@ -1037,8 +986,8 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 					})
 					.returning({ id: records.id }),
 				db.delete(wishlistItems).where(eq(wishlistItems.id, item.id)),
-				db.delete(discardedAlbums).where(eq(discardedAlbums.albumId, item.albumId))
-			])) as unknown as [{ id: number }[], unknown, unknown];
+				undiscard
+			]);
 			return oneRecord(id);
 		},
 
@@ -1297,10 +1246,11 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 				await db.delete(suggestions).where(eq(suggestions.id, id));
 				return;
 			}
-			const albumId = await ensureAlbum(suggestion.artist, suggestion.title);
+			const albumId = await albumRule.findOrCreate(suggestion.artist, suggestion.title);
+			const [undiscard] = await albumRule.undiscard(albumId);
 			await db.batch([
 				db.insert(wishlistItems).values({ albumId, desire }),
-				db.delete(discardedAlbums).where(eq(discardedAlbums.albumId, albumId)),
+				undiscard,
 				db.delete(suggestions).where(eq(suggestions.id, id))
 			]);
 		},
@@ -1308,7 +1258,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 		async discardSuggestion(token, id) {
 			await owner(token);
 			const suggestion = await findSuggestion(id);
-			const albumId = await ensureAlbum(suggestion.artist, suggestion.title);
+			const albumId = await albumRule.findOrCreate(suggestion.artist, suggestion.title);
 			await db.batch([
 				db
 					.insert(discardedAlbums)
