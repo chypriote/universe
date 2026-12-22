@@ -55,7 +55,7 @@
 </script>
 
 <div class="flex flex-col gap-1.5">
-	<span class="text-sm font-bold">{label}</span>
+	<span class="text-sm font-medium">{label}</span>
 	<div class="flex">
 		<Select bind:value {label} {options} />
 	</div>

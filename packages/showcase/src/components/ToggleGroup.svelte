@@ -12,7 +12,7 @@
 
 <!-- Radio pills: one is always picked, so pressing the picked pill keeps it. -->
 <div class="flex flex-col gap-1.5">
-	<span class="text-sm font-bold" id={labelId}>{label}</span>
+	<span class="text-sm font-medium" id={labelId}>{label}</span>
 	<ToggleGroup
 		type="single"
 		aria-labelledby={labelId}
