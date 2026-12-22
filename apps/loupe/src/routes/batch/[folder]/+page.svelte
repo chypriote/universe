@@ -2,170 +2,32 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import {
-		askCritique,
-		copyKeepersRun,
-		finishGroup,
-		imageUrl,
-		loadBatch,
-		setDecision,
-		setLink,
-		sorterStatus,
-		startSorterRun,
-		undoChange,
-		type SorterProgress
-	} from '#lib/client/api';
+	import * as server from '#lib/client/api';
 	import CritiquePanel from '#lib/client/CritiquePanel.svelte';
+	import { sortBatch, type Screen } from '#lib/client/sorting';
 	import { decodeFolder } from '#lib/folder-id';
-	import type { BatchPhoto, BatchView } from '#lib/types';
 
-	let batch = $state<BatchView | null>(null);
-	let error = $state('');
-	let selectedId = $state('');
-	let busy = $state(false);
-	/** `time`: capture order; `score`: the global Score, Photos without a Critique last */
-	let order = $state<'time' | 'score'>('time');
-	let critiquing = $state<{ id: string; started: number } | null>(null);
-	let now = $state(Date.now());
-	let critiqueError = $state('');
-	let sorter = $state<SorterProgress | null>(null);
-	let sorterError = $state('');
-	let copyMessage = $state('');
-	let copyError = $state('');
-	/** `batch` shows every Photo; `group` shows the shots of one Group and marks Picks */
-	let mode = $state<'batch' | 'group'>('batch');
-	let groupNumber = $state(0);
-	let groupSelected = $state(0);
-	let picks = $state<string[]>([]);
-
-	const dir = $derived(decodeFolder(page.params.folder ?? ''));
+	const { imageUrl } = server;
 	const steps = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-	const ordered = $derived<BatchPhoto[]>(
-		batch
-			? order === 'time'
-				? batch.photos
-				: [...batch.photos].sort(
-						(a, b) =>
-							(b.critique?.score ?? -1) - (a.critique?.score ?? -1) ||
-							batch!.photos.indexOf(a) - batch!.photos.indexOf(b)
-					)
-			: []
-	);
-	const current = $derived<BatchPhoto | undefined>(
-		ordered.find((photo) => photo.id === selectedId) ?? ordered[0]
-	);
-	const position = $derived(current ? ordered.indexOf(current) : 0);
-	const members = $derived<BatchPhoto[]>(
-		batch ? batch.photos.filter((photo) => photo.group?.group === groupNumber) : []
-	);
-	const groupCurrent = $derived<BatchPhoto | undefined>(members[groupSelected]);
+	const dir = $derived(decodeFolder(page.params.folder ?? ''));
 
-	function show(view: BatchView) {
-		batch = view;
-		error = '';
-		if (!view.photos.some((photo) => photo.id === selectedId)) {
-			selectedId = view.photos[0]?.id ?? '';
-		}
-	}
-
-	function fail(reason: unknown) {
-		error = reason instanceof Error ? reason.message : String(reason);
-	}
+	let sorting = $state.raw<ReturnType<typeof sortBatch>>();
+	let screen = $state.raw<Screen>();
+	let now = $state(Date.now());
 
 	$effect(() => {
-		const target = dir;
-		if (!target) return;
-		batch = null;
-		selectedId = '';
-		mode = 'batch';
-		loadBatch(target).then(show).catch(fail);
-		sorterStatus(target)
-			.then((progress) => (sorter = progress))
-			.catch(() => undefined);
+		if (!dir) return;
+		const opened = sortBatch(dir, server, (next) => (screen = next));
+		sorting = opened;
+		return () => opened.close();
 	});
 
-	function time(iso: string) {
-		return new Date(iso).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'medium' });
-	}
-
-	/** Runs one server call, then shows the Batch it returns. */
-	async function run(call: () => Promise<BatchView>, after?: () => void) {
-		if (busy) return;
-		busy = true;
-		try {
-			show(await call());
-			after?.();
-		} catch (reason) {
-			fail(reason);
-		} finally {
-			busy = false;
-		}
-	}
-
-	/** Starts the Sorter in the background, then polls until it stops and reloads the Batch. */
-	function runSorter() {
-		if (!batch) return;
-		sorterError = '';
-		startSorterRun(batch.dir)
-			.then((progress) => (sorter = progress))
-			.catch(
-				(reason: unknown) =>
-					(sorterError = reason instanceof Error ? reason.message : String(reason))
-			);
-	}
-
-	$effect(() => {
-		const target = batch?.dir;
-		if (!target || !sorter?.running) return;
-		const timer = setInterval(async () => {
-			try {
-				const progress = await sorterStatus(target);
-				sorter = progress;
-				if (!progress.running) {
-					sorterError = progress.error;
-					show(await loadBatch(target));
-				}
-			} catch (reason) {
-				sorterError = reason instanceof Error ? reason.message : String(reason);
-				sorter = { ...sorter!, running: false };
-			}
-		}, 1000);
-		return () => clearInterval(timer);
-	});
-
-	function copyKeepers() {
-		if (!batch || busy) return;
-		copyMessage = '';
-		copyError = '';
-		copyKeepersRun(batch.dir)
-			.then(({ result, view }) => {
-				show(view);
-				copyMessage = `Copied ${result.copied} · already there ${result.skipped} · updated ${result.updated} · removed ${result.removed}`;
-				copyError = result.warnings.join(' · ');
-			})
-			.catch((reason: unknown) => {
-				copyError = reason instanceof Error ? reason.message : String(reason);
-			});
-	}
-
-	function takeSuggestions() {
-		picks = members.filter((photo) => photo.suggestion).map((photo) => photo.id);
-	}
-
-	const suggested = $derived(members.filter((photo) => photo.suggestion));
-
-	function ask() {
-		if (!batch || !current || critiquing) return;
-		const id = current.id;
-		critiquing = { id, started: Date.now() };
-		critiqueError = '';
-		askCritique(batch.dir, id)
-			.then((view) => show(view))
-			.catch((reason: unknown) => {
-				critiqueError = reason instanceof Error ? reason.message : String(reason);
-			})
-			.finally(() => (critiquing = null));
-	}
+	const batch = $derived(screen?.batch);
+	const current = $derived(screen?.current);
+	const members = $derived(screen?.members ?? []);
+	const picks = $derived(screen?.picks ?? []);
+	const inGroup = $derived(screen?.mode === 'group');
+	const critiquing = $derived(screen?.critiquing);
 
 	$effect(() => {
 		if (!critiquing) return;
@@ -174,96 +36,47 @@
 		return () => clearInterval(timer);
 	});
 
-	function step(delta: number) {
-		const index = Math.min(ordered.length - 1, Math.max(0, position + delta));
-		selectedId = ordered[index]?.id ?? selectedId;
+	function time(iso: string) {
+		return new Date(iso).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'medium' });
 	}
 
-	function decide(decision: 'kept' | 'rejected' | null) {
-		if (!batch || !current) return;
-		const id = current.id;
-		run(() => setDecision(batch!.dir, id, decision));
+	type Keys = Record<string, () => void>;
+
+	function batchKeys(sort: NonNullable<typeof sorting>): Keys {
+		return {
+			arrowright: () => sort.step(1),
+			arrowleft: () => sort.step(-1),
+			c: sort.critique,
+			o: sort.toggleOrder,
+			r: sort.runSorter,
+			k: () => sort.decide('kept'),
+			x: () => sort.decide('rejected'),
+			u: () => sort.decide(null),
+			j: () => sort.link('join'),
+			s: () => sort.link('split'),
+			z: sort.undo,
+			enter: sort.enterGroup,
+			escape: () => goto(resolve('/'))
+		};
 	}
 
-	function link(action: 'join' | 'split') {
-		if (!batch || !current) return;
-		const id = current.id;
-		run(() => setLink(batch!.dir, id, action));
-	}
-
-	function enterGroup() {
-		const member = current?.group;
-		if (!member) return;
-		groupNumber = member.group;
-		groupSelected = member.place - 1;
-		picks = [];
-		mode = 'group';
-	}
-
-	function leaveGroup() {
-		mode = 'batch';
-		picks = [];
-		const first = batch?.photos.findIndex((photo) => photo.group?.group === groupNumber) ?? -1;
-		if (first >= 0) selectedId = batch?.photos[first].id ?? selectedId;
-	}
-
-	function togglePick(index: number) {
-		const photo = members[index];
-		if (!photo) return;
-		picks = picks.includes(photo.id) ? picks.filter((id) => id !== photo.id) : [...picks, photo.id];
-	}
-
-	function finish() {
-		if (!batch || !groupCurrent) return;
-		const anchor = groupCurrent.id;
-		run(() => finishGroup(batch!.dir, anchor, picks), leaveGroup);
+	function groupKeys(sort: NonNullable<typeof sorting>): Keys {
+		const keys: Keys = {
+			arrowright: () => sort.step(1),
+			arrowleft: () => sort.step(-1),
+			' ': () => sort.togglePick(current?.id),
+			enter: sort.finishGroup,
+			a: sort.takeSuggestions,
+			escape: sort.leaveGroup
+		};
+		for (let n = 1; n <= 9; n++) keys[n] = () => sort.togglePick(members[n - 1]?.id);
+		return keys;
 	}
 
 	function onkeydown(event: KeyboardEvent) {
-		if (!batch || event.ctrlKey || event.metaKey || event.altKey) return;
-		if (mode === 'group') {
-			handleGroupKey(event);
-			return;
-		}
-		const key = event.key.toLowerCase();
-		const handled: Record<string, () => void> = {
-			ArrowRight: () => step(1),
-			ArrowLeft: () => step(-1),
-			c: () => ask(),
-			o: () => (order = order === 'time' ? 'score' : 'time'),
-			r: () => runSorter(),
-			k: () => decide('kept'),
-			x: () => decide('rejected'),
-			u: () => decide(null),
-			j: () => link('join'),
-			s: () => link('split'),
-			z: () => run(() => undoChange(batch!.dir)),
-			Enter: () => enterGroup(),
-			Escape: () => goto(resolve('/'))
-		};
-		const action = handled[event.key] ?? handled[key];
-		if (!action) return;
-		event.preventDefault();
-		action();
-	}
-
-	function handleGroupKey(event: KeyboardEvent) {
-		const digit = /^[1-9]$/.test(event.key) ? Number(event.key) - 1 : -1;
-		const handled: Record<string, () => void> = {
-			ArrowRight: () => (groupSelected = Math.min(members.length - 1, groupSelected + 1)),
-			ArrowLeft: () => (groupSelected = Math.max(0, groupSelected - 1)),
-			' ': () => togglePick(groupSelected),
-			Enter: () => finish(),
-			a: () => takeSuggestions(),
-			A: () => takeSuggestions(),
-			Escape: () => leaveGroup()
-		};
-		if (digit >= 0) {
-			event.preventDefault();
-			togglePick(digit);
-			return;
-		}
-		const action = handled[event.key];
+		if (!sorting || !batch || event.ctrlKey || event.metaKey || event.altKey) return;
+		const keys = inGroup ? groupKeys(sorting) : batchKeys(sorting);
+		const action = keys[event.key.toLowerCase()];
 		if (!action) return;
 		event.preventDefault();
 		action();
@@ -277,8 +90,11 @@
 	{#if batch}
 		<span class="name">{batch.name}</span>
 		<span class="readout">GRP {batch.groups.length}</span>
-		<button class="primary copy-button" onclick={copyKeepers}>Copy keepers</button>
-		{#if sorter?.running}
+		<button class="primary copy-button" onclick={sorting?.copyKeepers} disabled={screen?.copying}>
+			Copy keepers
+		</button>
+		{#if screen?.sorter?.running}
+			{@const sorter = screen.sorter}
 			<span class="readout sorter">
 				SORTER <span class="meter" aria-hidden="true">
 					{#each steps as step (step)}<i
@@ -287,12 +103,12 @@
 				</span>
 				<span class="amber">GRP {String(sorter.done).padStart(2, '0')} / {sorter.total}</span>
 			</span>
-		{:else if mode === 'batch'}
-			<button class="sorter-button" onclick={runSorter}>Run Sorter</button>
+		{:else if !inGroup}
+			<button class="sorter-button" onclick={sorting?.runSorter}>Run Sorter</button>
 		{/if}
 		<span class="counts readout">
-			{#if mode === 'group'}
-				<span class="amber">GROUP {String(groupNumber).padStart(2, '0')}</span>
+			{#if inGroup}
+				<span class="amber">GROUP {String(current?.group?.group).padStart(2, '0')}</span>
 				<span>PICK {picks.length} / {members.length}</span>
 			{:else}
 				<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
@@ -303,47 +119,45 @@
 	{/if}
 </header>
 
-{#if sorterError}
-	<p class="error pad">Sorter: {sorterError}</p>
+{#if screen?.sorterError}
+	<p class="error pad">Sorter: {screen.sorterError}</p>
 {/if}
-{#if copyMessage || copyError}
-	<p class="readout pad">{copyMessage}</p>
-	{#if copyError}<p class="error pad">{copyError}</p>{/if}
+{#if screen?.copyMessage || screen?.copyError}
+	<p class="readout pad">{screen.copyMessage}</p>
+	{#if screen.copyError}<p class="error pad">{screen.copyError}</p>{/if}
 {/if}
-{#if error}
-	<p class="error pad">{error}</p>
-{:else if !batch}
-	<p class="readout pad">Reading the folder…</p>
+{#if screen?.error}
+	<p class="error pad">{screen.error}</p>
+{/if}
+{#if !screen || !batch}
+	{#if !screen?.error}<p class="readout pad">Reading the folder…</p>{/if}
 {:else if batch.photos.length === 0}
 	<p class="readout pad">No Photos in this folder.</p>
-{:else if mode === 'group' && groupCurrent}
+{:else if inGroup && current}
 	<section class="view">
 		<div class="stage">
 			<div class="photo">
 				<div class="frame">
-					<img
-						src={imageUrl(batch.dir, groupCurrent.id, 'preview')}
-						alt={groupCurrent.names.join(', ')}
-					/>
+					<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
 					<span class="corner tl"></span><span class="corner tr"></span>
 					<span class="corner bl"></span><span class="corner br"></span>
 				</div>
 				<p class="readout readline">
-					<span class="text">{groupCurrent.names.join(' + ')}</span>
-					<span>{time(groupCurrent.captureTime)}</span>
-					<span class="amber">{groupSelected + 1} / {members.length}</span>
+					<span class="text">{current.names.join(' + ')}</span>
+					<span>{time(current.captureTime)}</span>
+					<span class="amber">{members.indexOf(current) + 1} / {members.length}</span>
 				</p>
 			</div>
 			<aside class="panel" aria-label="Sorter suggestions">
 				<div class="readout">// SORTER SUGGESTIONS</div>
-				{#if suggested.length > 0}
-					{#each suggested as photo (photo.id)}
+				{#if screen.suggested.length > 0}
+					{#each screen.suggested as photo (photo.id)}
 						<section class="criterion">
 							<div class="readout"><span>{photo.frame}</span><span class="amber">AI</span></div>
 							<p>{photo.suggestion?.reason}</p>
 						</section>
 					{/each}
-					<button class="take" onclick={takeSuggestions}>Take suggestions [A]</button>
+					<button class="take" onclick={sorting?.takeSuggestions}>Take suggestions [A]</button>
 				{:else}
 					<p class="readout">No suggestions for this Group.</p>
 				{/if}
@@ -354,9 +168,9 @@
 				<li>
 					<button
 						class="thumb"
-						class:selected={index === groupSelected}
+						class:selected={photo.id === current.id}
 						class:picked={picks.includes(photo.id)}
-						onclick={() => (groupSelected = index)}
+						onclick={() => sorting?.select(photo.id)}
 						aria-label={photo.names.join(', ')}
 					>
 						<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
@@ -396,7 +210,9 @@
 						<span class="amber">▸ SORTER: {current.suggestion.reason}</span>
 					{/if}
 					<span class="amber">
-						{position + 1} / {batch.photos.length}{order === 'score' ? ' · BY SCORE' : ''}
+						{screen.ordered.indexOf(current) + 1} / {batch.photos.length}{screen.order === 'score'
+							? ' · BY SCORE'
+							: ''}
 					</span>
 				</p>
 			</div>
@@ -405,19 +221,19 @@
 				running={critiquing?.id === current.id
 					? Math.floor((now - critiquing.started) / 1000)
 					: null}
-				error={critiqueError}
+				error={screen.critiqueError?.id === current.id ? screen.critiqueError.message : ''}
 			/>
 		</div>
 		<ol class="strip">
-			{#each ordered as photo, index (photo.id)}
+			{#each screen.ordered as photo (photo.id)}
 				<li class:rejected={photo.decision === 'rejected'} class:grouped={photo.group !== null}>
 					<button
 						class="thumb"
-						class:selected={index === position}
-						onclick={() => (selectedId = photo.id)}
+						class:selected={photo.id === current.id}
+						onclick={() => sorting?.select(photo.id)}
 						aria-label={photo.names.join(', ')}
 					>
-						<img src={imageUrl(batch!.dir, photo.id, 'thumb')} alt="" loading="lazy" />
+						<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
 						{#if photo.decision === 'kept'}<span class="tag keep">KEEP</span>{/if}
 						{#if photo.decision === 'rejected'}<span class="tag rej">REJ</span>{/if}
 						{#if photo.suggestion}<span class="tag ai">AI</span>{/if}
