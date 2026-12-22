@@ -6,6 +6,7 @@ import type {
 	Region,
 	Trip
 } from '@universe/planner-engine';
+import { useEffect, useRef } from 'react';
 import { nameOf, textFor, type Lang } from '../lib/texts';
 import { optionColor } from './leaflet';
 import { FinishCard } from './FinishCard';
@@ -32,9 +33,12 @@ export function Decision(props: {
 	onPick: (key: string) => void;
 }) {
 	const { region, trip, itinerary, decision, lang, onPick } = props;
+	const question = useRef<HTMLHeadingElement>(null);
+	// A new question takes focus, so a keyboard user does not start again from the top.
+	useEffect(() => question.current?.focus(), []);
 	return (
 		<>
-			<h1>
+			<h1 ref={question} tabIndex={-1}>
 				{decision.kind === 'way'
 					? 'Where to go from '
 					: decision.options.some((option) => option.kind === 'way')

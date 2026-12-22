@@ -227,6 +227,7 @@ function Planner({ region }: { region: Region }) {
 					)}
 					{decision && decision.kind !== 'gates' && (
 						<Decision
+							key={current.history.length}
 							region={region}
 							trip={trip}
 							itinerary={itinerary}

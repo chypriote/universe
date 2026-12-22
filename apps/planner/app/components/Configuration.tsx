@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
 	INTERESTS,
 	gatesKey,
@@ -82,11 +82,16 @@ function Head(props: {
 	onNext?: () => void;
 }) {
 	const { region, current, title, go, back, skip, next, nextLabel = 'Next', onNext } = props;
+	const heading = useRef<HTMLHeadingElement>(null);
+	// Each step mounts its own Head, so focus lands on the new title after a step change.
+	useEffect(() => heading.current?.focus(), []);
 	return (
 		<>
 			<Steps region={region} current={current} go={go} />
 			<div className="row">
-				<h1 className="grow">{title}</h1>
+				<h1 className="grow" ref={heading} tabIndex={-1}>
+					{title}
+				</h1>
 				<div className="step-nav">
 					{back && (
 						<button type="button" className="btn back" onClick={() => go(back)}>
@@ -335,7 +340,14 @@ export function RatePlaces(props: {
 	const [at, setAt] = useState(0);
 	const [asking, setAsking] = useState(false);
 	const place = places[at];
+	const question = useRef<HTMLHeadingElement>(null);
+	const warning = useRef<HTMLDivElement>(null);
 	const unrated = places.filter((p) => trip.ratings[p.id] === undefined).length;
+	// Each Place is a new question: focus its name. The warning takes focus when it opens.
+	useEffect(() => question.current?.focus(), [at]);
+	useEffect(() => {
+		if (asking) warning.current?.focus();
+	}, [asking]);
 	const other = lang === 'en' ? 'local' : 'en';
 	const next = () => (at + 1 < places.length ? setAt(at + 1) : go('plan'));
 	const choose = (value: number) => {
@@ -363,7 +375,13 @@ export function RatePlaces(props: {
 				onNext={() => (unrated > 0 ? setAsking(true) : go('plan'))}
 			/>
 			{asking && (
-				<div className="card confirm" role="alertdialog" aria-labelledby="confirm-title">
+				<div
+					ref={warning}
+					tabIndex={-1}
+					className="card confirm"
+					role="alertdialog"
+					aria-labelledby="confirm-title"
+				>
 					<p id="confirm-title">
 						<b>
 							{unrated} of {places.length} Places {unrated === 1 ? 'is' : 'are'} not rated.
@@ -387,7 +405,9 @@ export function RatePlaces(props: {
 						{areaName(region, place.area ?? '', lang)} · Place {at + 1} of {places.length}
 					</p>
 					<div>
-						<h2>{pick(place.name, lang)}</h2>
+						<h2 ref={question} tabIndex={-1}>
+							{pick(place.name, lang)}
+						</h2>
 						{place.name.en !== place.name.local && (
 							<p className="muted">{pick(place.name, other)}</p>
 						)}
