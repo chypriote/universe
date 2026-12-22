@@ -393,6 +393,7 @@ select {
 }
 
 .steps button {
+	min-height: 44px;
 	border: 0;
 	padding: 0;
 	background: none;
@@ -522,6 +523,13 @@ select {
 	filter: sepia(0.35) saturate(0.85);
 }
 
+.map .leaflet-bar a,
+.map .leaflet-touch .leaflet-bar a {
+	width: 44px;
+	height: 44px;
+	line-height: 44px;
+}
+
 .map-band {
 	height: 300px;
 }
@@ -647,6 +655,12 @@ select {
 	flex: 1;
 }
 
+details > summary {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+}
+
 .answers {
 	margin: 0;
 	padding: 0;
@@ -704,7 +718,8 @@ select {
 }
 
 .day-remove {
-	min-width: 36px;
+	min-width: 44px;
+	min-height: 44px;
 	margin-left: 6px;
 	padding: 0 8px;
 	vertical-align: middle;
