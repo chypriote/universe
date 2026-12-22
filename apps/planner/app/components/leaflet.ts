@@ -13,7 +13,17 @@ export const MAP_COLORS = {
 	before: '#8c8676',
 	ink: '#1d2b27',
 	surface: '#fffcf5',
-	options: ['#b4541a', '#1f6f8b', '#6d4c9c', '#5f6b1e', '#a3305f', '#3d4a8f']
+	options: [
+		'#b4541a',
+		'#1f6f8b',
+		'#6d4c9c',
+		'#5f6b1e',
+		'#a3305f',
+		'#3d4a8f',
+		'#2f7d4a',
+		'#8a6312',
+		'#4f5b66'
+	]
 };
 
 export const optionColor = (index: number) => MAP_COLORS.options[index % MAP_COLORS.options.length];
