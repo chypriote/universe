@@ -17,7 +17,7 @@
 	} = $props();
 </script>
 
-<Badge variant={tone}>
+<Badge variant={tone} class="shadow-none">
 	{#if Icon}
 		<Icon aria-hidden="true" class="size-4 sm:hidden" />
 	{/if}
