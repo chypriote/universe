@@ -213,3 +213,8 @@
 [data-slot='dialog-content'] [data-slot='button'].bg-card {
 	background-color: var(--background);
 }
+
+/* Unpicked ToggleGroup pills are card-colored too; the picked one keeps --theme-selected. */
+[data-slot='dialog-content'] [data-slot='toggle-group-item'].bg-card:not([data-state='on']) {
+	background-color: var(--background);
+}
