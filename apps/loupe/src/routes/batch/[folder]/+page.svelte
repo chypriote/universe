@@ -307,12 +307,16 @@
 		height: 100vh;
 	}
 	.top {
-		height: 48px;
+		min-height: 48px;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 16px;
-		padding: 0 16px;
+		gap: 8px 16px;
+		padding: 8px 16px;
 		border-bottom: 1px solid var(--rule);
+	}
+	.top > * {
+		white-space: nowrap;
 	}
 	.brand {
 		color: var(--amber);
