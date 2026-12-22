@@ -122,24 +122,13 @@
 			class="hidden"
 			onchange={chooseFiles}
 		/>
-		<IconButton
-			variant="neutral"
-			size="icon"
-			aria-label="Upload pictures"
-			loading={busy}
-			onclick={() => fileInput?.click()}
-		>
+		<IconButton variant="neutral" loading={busy} onclick={() => fileInput?.click()}>
 			<UploadIcon class="size-5" />
+			Upload pictures
 		</IconButton>
-		<IconButton
-			variant="neutral"
-			size="icon"
-			aria-label="Use an image address"
-			aria-expanded={urlOpen}
-			disabled={busy}
-			onclick={toggleUrl}
-		>
+		<IconButton variant="neutral" aria-expanded={urlOpen} disabled={busy} onclick={toggleUrl}>
 			<LinkIcon class="size-5" />
+			Use an image address
 		</IconButton>
 	</div>
 	{#if findUrl}
