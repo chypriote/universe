@@ -1,10 +1,8 @@
-import { basename, join } from 'node:path';
-import { scanBatch, type PhotoView } from './photos';
+import { basename } from 'node:path';
+import { listPhotoFiles, scanBatch, type PhotoView } from './photos';
 import { readState, updateState, type BatchState, type Decision } from './state';
-import { sidecarsAfterWrite } from './sidecars';
 import { remember, recall } from './history';
-import { imageFor } from './images';
-import { cacheDir } from './paths';
+import { photoImage } from './images';
 import { cachedPHash } from './phash';
 import { formGroups, groupKey, linkChange } from './groups';
 import type { BatchGroup, BatchPhoto, BatchView } from '#lib/types';
@@ -16,13 +14,7 @@ async function hashes(dir: string, photos: PhotoView[]): Promise<Map<string, str
 		const chunk = photos.slice(start, start + 4);
 		const values = await Promise.all(
 			chunk.map(async (photo) => {
-				const kind = photo.sourceKind;
-				const preview = await imageFor(
-					{ path: join(dir, photo.source), kind },
-					'preview',
-					cacheDir()
-				);
-				return [photo.id, await cachedPHash(preview)] as const;
+				return [photo.id, await cachedPHash(await photoImage(dir, photo))] as const;
 			})
 		);
 		for (const [id, hash] of values) result.set(id, hash);
@@ -70,14 +62,10 @@ export async function batchView(dir: string): Promise<BatchView> {
 
 /** Applies one change to the state, keeping a snapshot for undo. */
 async function change(dir: string, update: (state: BatchState) => BatchState): Promise<void> {
-	await updateState(
-		dir,
-		(state) => {
-			remember(dir, JSON.stringify({ decisions: state.decisions, links: state.links }));
-			return update(state);
-		},
-		sidecarsAfterWrite(dir)
-	);
+	await updateState(dir, (state) => {
+		remember(dir, JSON.stringify({ decisions: state.decisions, links: state.links }));
+		return update(state);
+	});
 }
 
 /** Sets (or clears, with `null`) the Decision of one Photo. The change can be undone. */
@@ -86,6 +74,9 @@ export async function setDecision(
 	id: string,
 	decision: Decision | null
 ): Promise<void> {
+	if (!(await listPhotoFiles(dir)).some((photo) => photo.id === id)) {
+		throw new Error('No such Photo in this Batch.');
+	}
 	await change(dir, (state) => {
 		const decisions = { ...state.decisions };
 		if (decision) decisions[id] = decision;
@@ -109,11 +100,11 @@ export async function undo(dir: string): Promise<boolean> {
 	if (snapshot === undefined) return false;
 	const saved = JSON.parse(snapshot) as Pick<BatchState, 'decisions' | 'links'>;
 	// Only Decisions and hand links are undone; Critiques and Suggestions stay as they are.
-	await updateState(
-		dir,
-		(state) => ({ ...state, decisions: saved.decisions, links: saved.links }),
-		sidecarsAfterWrite(dir)
-	);
+	await updateState(dir, (state) => ({
+		...state,
+		decisions: saved.decisions,
+		links: saved.links
+	}));
 	return true;
 }
 

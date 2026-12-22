@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import convertHeic from 'heic-convert';
 import sharp from 'sharp';
 import { exiftool } from 'exiftool-vendored';
+import { cacheDir } from './paths';
 import type { Kind } from './photos';
 
 export type ImageSize = 'preview' | 'thumb';
@@ -58,6 +59,15 @@ export async function imageFor(
 	} finally {
 		inflight.delete(target);
 	}
+}
+
+/** Path of the JPEG of a Photo in a Batch folder, in Loupe's own cache. */
+export function photoImage(
+	dir: string,
+	photo: { source: string; sourceKind: Kind },
+	size: ImageSize = 'preview'
+): Promise<string> {
+	return imageFor({ path: join(dir, photo.source), kind: photo.sourceKind }, size, cacheDir());
 }
 
 /** The bytes sharp can read: a JPEG as is, a HEIC decoded, a RAW's embedded JPEG. */
