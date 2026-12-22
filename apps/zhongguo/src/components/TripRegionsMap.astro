@@ -138,103 +138,132 @@ const labels = [...visited]
     }
     const fits = (box: Box) =>
       box[0] > x0 && box[2] < x0 + width && box[1] > y0 && box[3] < y0 + height;
-    const [x, y] =
-      spots.find(
-        ([x, y]) => fits(boxAt(x, y)) && !placed.some((other) => hit(other, boxAt(x, y))),
-      ) ?? region.c;
+    const free = spots.find(
+      ([x, y]) => fits(boxAt(x, y)) && !placed.some((other) => hit(other, boxAt(x, y))),
+    );
+    // No free spot: leave the name off rather than let it cover another.
+    if (!free) return null;
+    const [x, y] = free;
     placed.push(boxAt(x, y));
     return { region, x, y };
-  });
+  })
+  .filter((label): label is NonNullable<typeof label> => label !== null);
+
+// Labels are HTML over the map, sized in container units, so no name drops below a readable size on screen.
+const MIN_ZH_PX = 16;
+const MIN_EN_PX = 11;
+const cqw = (size: number) => `${((size / width) * 100).toFixed(3)}cqw`;
+const place = (px: number, py: number) =>
+  `left: ${(((px - x0) / width) * 100).toFixed(3)}%; top: ${(((py - y0) / height) * 100).toFixed(3)}%; transform: translate(-50%, -50%)`;
+
+// A major City whose name would cover an earlier one keeps its dot; its name shows only when the City is lit.
+const cityFont = unit * (compact ? 2.8 : 1.5);
+const placedCities: Box[] = [];
+const crowded = new Set<number>();
+route.cities.forEach((city, index) => {
+  if (!city.major) return;
+  const [x, y] = projectLngLat(city.lng, city.lat);
+  const cjk = /[\u3400-\u9fff]/.test(city.name);
+  const half = (city.name.length * cityFont * (cjk ? 1 : 0.55)) / 2;
+  const box: Box = [
+    x - half,
+    y - unit * 1.3 - cityFont * 0.8,
+    x + half,
+    y - unit * 1.3 + cityFont * 0.2,
+  ];
+  if (placedCities.some((other) => hit(other, box))) crowded.add(index);
+  else placedCities.push(box);
+});
 ---
 
-<svg
-  viewBox={`${x0} ${y0} ${width} ${height}`}
-  class:list={['block h-auto', className]}
-  role="img"
-  aria-label={`Map of the provinces: ${regions.join(', ')}`}
->
-  <defs>
-    <filter id="ink-wash-provinces" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.02"
-        numOctaves="3"
-        seed="5"
-        result="noise"
+<div class:list={['relative', className]} style="container-type: inline-size">
+  <svg
+    viewBox={`${x0} ${y0} ${width} ${height}`}
+    class="block h-auto w-full"
+    role="img"
+    aria-label={`Map of the provinces: ${regions.join(', ')}`}
+  >
+    <defs>
+      <filter id="ink-wash-provinces" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.02"
+          numOctaves="3"
+          seed="5"
+          result="noise"
+        />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale={unit * 1.2} />
+        <feGaussianBlur stdDeviation={unit * 0.35} />
+      </filter>
+    </defs>
+    {CHINA_MAP.regions.map((region) => (
+      <path
+        d={region.d}
+        class="fill-none stroke-foreground/15"
+        stroke-width="1"
+        vector-effect="non-scaling-stroke"
       />
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale={unit * 1.2} />
-      <feGaussianBlur stdDeviation={unit * 0.35} />
-    </filter>
-  </defs>
-  {CHINA_MAP.regions.map((region) => (
+    ))}
+    <g filter="url(#ink-wash-provinces)">
+      {visited.map((region) => (
+        <path d={region.d} class="fill-foreground/[0.13]" />
+      ))}
+    </g>
     <path
-      d={region.d}
-      class="fill-none stroke-foreground/15"
-      stroke-width="1"
+      d={curve}
+      fill="none"
+      class="stroke-primary/80"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      stroke-dasharray="1 4"
       vector-effect="non-scaling-stroke"
     />
-  ))}
-  <g filter="url(#ink-wash-provinces)">
-    {visited.map((region) => (
-      <path d={region.d} class="fill-foreground/[0.13]" />
-    ))}
-  </g>
+    {route.cities.map((city, index) => {
+      const [x, y] = projectLngLat(city.lng, city.lat);
+      return (
+        <g data-route-city={city.name} class="route-pin">
+          <circle cx={x} cy={y} r={unit * 1.6} class="fill-transparent" />
+          <circle
+            cx={x}
+            cy={y}
+            r={unit * (city.major ? 0.8 : 0.35)}
+            class="route-dot fill-primary"
+          />
+          <text
+            x={x}
+            y={y - unit * 1.3}
+            text-anchor="middle"
+            font-size={unit * (compact ? 2.8 : 1.5)}
+            data-minor={city.major && !crowded.has(index) ? undefined : ''}
+            class="route-name font-serif fill-foreground"
+          >
+            {city.name}
+          </text>
+        </g>
+      );
+    })}
+  </svg>
   {labels.map(({ region, x, y }) => (
-    <g>
-      <text
+    <>
+      <span
         lang="zh"
-        x={x}
-        y={y}
-        text-anchor="middle"
-        dominant-baseline="central"
-        font-size={zhSize}
-        class="font-brush fill-foreground/25"
+        aria-hidden="true"
+        class="font-brush pointer-events-none absolute leading-none whitespace-nowrap text-foreground/25"
+        style={`${place(x, y)}; font-size: max(${MIN_ZH_PX}px, ${cqw(zhSize)});`}
       >
         {region.zh}
-      </text>
-      <text
-        x={x}
-        y={y + zhSize * 0.85}
-        text-anchor="middle"
-        dominant-baseline="central"
-        font-size={enSize}
-        letter-spacing={enSize * 0.2}
-        class="font-serif fill-foreground/80"
+      </span>
+      <span
+        aria-hidden="true"
+        class="font-serif pointer-events-none absolute leading-none whitespace-nowrap text-foreground/80"
+        style={`${place(x, y + zhSize * 0.85)}; font-size: max(${MIN_EN_PX}px, ${cqw(enSize)}); letter-spacing: 0.2em;`}
       >
         {region.name.toUpperCase()}
-      </text>
-    </g>
+      </span>
+    </>
   ))}
-  <path
-    d={curve}
-    fill="none"
-    class="stroke-primary/80"
-    stroke-width="1.6"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-    stroke-dasharray="1 4"
-    vector-effect="non-scaling-stroke"
-  />
-  {route.cities.map((city) => {
-    const [x, y] = projectLngLat(city.lng, city.lat);
-    return (
-      <g data-route-city={city.name} class="route-pin">
-        <circle cx={x} cy={y} r={unit * 1.6} class="fill-transparent" />
-        <circle cx={x} cy={y} r={unit * (city.major ? 0.8 : 0.35)} class="route-dot fill-primary" />
-        <text
-          x={x}
-          y={y - unit * 1.3}
-          text-anchor="middle"
-          font-size={unit * (compact ? 2.8 : 1.5)}
-          data-minor={city.major ? undefined : ''}
-          class="route-name font-serif fill-foreground"
-        >
-          {city.name}
-        </text>
-      </g>
-    );
-  })}
-</svg>
+</div>
 
 <style is:global>
   /* Only major Cities keep a name; the others show it when lit (see TripRouteSection). */
