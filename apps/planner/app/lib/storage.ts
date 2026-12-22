@@ -1,6 +1,6 @@
 import {
-	newTrip,
-	view,
+	restoreTrip,
+	startTrip,
 	type Configuration,
 	type Region,
 	type Trip
@@ -31,41 +31,12 @@ function write(store: Store | undefined, key: string, value: unknown) {
 	}
 }
 
-const isTrip = (value: unknown, regionId: string): value is Trip => {
-	const trip = value as Trip | undefined;
+/** The Saved trip of a Region, or a new one that starts from the general answers. */
+export function loadTrip(store: Store | undefined, region: Region): Trip {
 	return (
-		!!trip &&
-		trip.regionId === regionId &&
-		Array.isArray(trip.answers) &&
-		Array.isArray(trip.later) &&
-		Array.isArray(trip.removed) &&
-		typeof trip.ratings === 'object' &&
-		typeof trip.configuration === 'object'
+		restoreTrip(region, read<unknown>(store, tripKey(region.id))) ??
+		startTrip(region, read<General>(store, 'planner.general'))
 	);
-};
-
-/** A save from before the Region's Keys changed holds answers the engine cannot read. */
-const readable = (region: Region, trip: Trip) => {
-	try {
-		view(region, trip);
-		return true;
-	} catch {
-		return false;
-	}
-};
-
-/**
- * The Saved trip of a Region, or a new one that starts from the general answers. With the Region,
- * a save the Region can no longer read is dropped too.
- */
-export function loadTrip(store: Store | undefined, regionId: string, region?: Region): Trip {
-	const saved = read<unknown>(store, tripKey(regionId));
-	if (isTrip(saved, regionId) && (!region || readable(region, saved))) return saved;
-	const trip = newTrip(regionId);
-	const general = read<General>(store, 'planner.general');
-	return general
-		? { ...trip, configuration: { ...trip.configuration, ...general, famous: {} } }
-		: trip;
 }
 
 export function saveTrip(store: Store | undefined, trip: Trip) {

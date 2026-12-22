@@ -40,7 +40,7 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 | Way | "Finish" is offered only at the exit Gate. | `state.ts` `choices` |
 | Any | A Place is new when the Itinerary did not visit it and the Visitor did not remove it. This holds for a Hub too. Stays and Ways use this one test. | `state.ts` `seenPlaces` |
 | Any | Coming back to a Hub gives its Stays again. | `state.ts` `openStays` |
-| Gates | A Region with one Gate skips the choice and uses it for both arrival and exit. This is done in the app, not the engine. | `apps/planner/app/routes/plan.tsx` |
+| Gates | A Region with one Gate skips the choice and uses it for both arrival and exit. The Visitor cannot go back to it. | `walk.ts` `answerOnlyGate`, `view` |
 | Gates | The exit Gate limits the Ways to those that can still reach it. | `state.ts` `toExit` |
 | Any | Answers a Saved trip or Route guide may give also include the Stays not asked at a Hub already stayed in, so every Route guide stays a full path. | `state.ts` `accepted` |
 
@@ -121,8 +121,9 @@ The rules the engine plays, in one table per topic. Words are defined in [GLOSSA
 |---|---|
 | The Saved trip is the engine's only state. The same Region and Saved trip always give the same result. | `trip.ts` |
 | The file carries a format version. A file with a newer format is refused. Export is offered only once the trip is finished. It leaves out answers waiting to be replayed. | `trip.ts` `serialize`, `walk.ts` `parseTrip` |
-| An older Saved trip is not kept compatible: a Stay Key or a Way Key can change when the Route guides change. | `walk.ts` `parseTrip` |
-| Reading a file replays its answers in order and stops at the first one that no longer fits. | `walk.ts` `parseTrip` |
+| A Saved trip is read the same way from a file and from browser storage. Ratings, Removed Places and Famous sights of a Place the Region no longer has are dropped. | `walk.ts` `restore` |
+| The answers are not kept compatible: a Stay Key or a Way Key can change when the Route guides change. Reading replays them in order and stops at the first one that no longer fits; the rest wait. Ratings, Removed Places and Configuration stay. | `walk.ts` `restore` |
+| An answer fits when it starts at the Hub where the route is and the exit Gate can still be reached, also when the Decision no longer offers it (a Removed Place can take a Way out of the offer). | `state.ts` `follows` |
 | Going back keeps the later answers waiting. Replay matches them by Stay and Way: each Decision takes the first waiting answer that fits it and drops the ones before it. | `walk.ts` `goBack`, `replay` |
 
 ## Tree (built by the generator)

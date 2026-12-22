@@ -182,6 +182,24 @@ export function accepted(region: Region, trip: Trip): string[] {
 	return [...new Set([...choices(region, trip), ...hidden])];
 }
 
+/**
+ * Whether an answer given before can still follow this trip: it starts at the Hub where the route is,
+ * and the exit Gate can still be reached. Less strict than `accepted`: the answer may be one that the
+ * Decision no longer offers, because nothing on it is new any more.
+ */
+export function follows(region: Region, trip: Trip, key: string): boolean {
+	const index = indexOf(region);
+	const state = stateOf(region, trip);
+	if (state.stage === 'gates') return choices(region, trip).includes(key);
+	if (state.stage === 'done') return false;
+	if (key === FINISH) return state.hub === state.exit;
+	const stay = index.stays.get(key);
+	if (stay) return state.stage === 'stay' && stay.hub === state.hub;
+	const way = index.ways.get(key);
+	if (!way || way.from !== state.hub || state.usedWays.has(key)) return false;
+	return toExit(region, state.exit, new Set([...state.usedWays, key])).has(way.to);
+}
+
 /** States the search for later Places looks at, at most: past it, the list may miss a Place. */
 const LATER_CAP = 5000;
 /** Results of the search kept for each Region, at most. */

@@ -3,7 +3,7 @@ import { optionViews, type OptionView } from './options';
 import { scoreOf } from './score';
 import { bestPeriod, flagsOf, type BestPeriod, type Flag } from './timing';
 import type { FixKind } from './fixes';
-import { accepted, exitGates, laterPlaces, stageOf, stateOf } from './state';
+import { accepted, exitGates, follows, laterPlaces, stageOf, stateOf } from './state';
 import type { Region } from './schema';
 import {
 	TRIP_FORMAT,
@@ -11,7 +11,10 @@ import {
 	gatesKey,
 	mustSees,
 	mustSeesLeft,
+	newTrip,
+	storedTripSchema,
 	tripFileSchema,
+	type Configuration,
 	type Trip
 } from './trip';
 
@@ -54,7 +57,10 @@ export type View = {
 	warnings: (
 		{ kind: 'excluded'; place: string } | { kind: 'must-see'; place: string; fix?: FixKind }
 	)[];
-	/** The answers so far, to go back to: `goBack(region, trip, step)`. */
+	/**
+	 * The answers so far, to go back to: `goBack(region, trip, step)`. The Gates are not in it when the
+	 * Region has only one: nobody chose them.
+	 */
 	history: { step: number; answer: string }[];
 };
 
@@ -71,7 +77,9 @@ export function view(region: Region, trip: Trip): View {
 		warnings: itinerary.places
 			.filter((place) => trip.configuration.famous[place] === 'excluded')
 			.map((place) => ({ kind: 'excluded' as const, place })),
-		history: trip.answers.map((answer, at) => ({ step: at, answer }))
+		history: trip.answers
+			.map((answer, at) => ({ step: at, answer }))
+			.filter(({ step }) => step > 0 || !onlyGate(region))
 	};
 	if (stage === 'done') {
 		const period = trip.configuration.startDate ? undefined : bestPeriod(region, itinerary);
@@ -119,15 +127,35 @@ export function answer(region: Region, trip: Trip, key: string): Trip {
 	return { ...trip, answers: [...trip.answers, key], later: trip.later.slice(1) };
 }
 
+/** The Gate of a Region with one Gate. */
+function onlyGate(region: Region): string | undefined {
+	return region.tree.gates.length === 1 ? region.tree.gates[0] : undefined;
+}
+
+/** With one Gate there is nothing to choose: the route arrives and leaves there. */
+function answerOnlyGate(region: Region, trip: Trip): Trip {
+	const gate = onlyGate(region);
+	return gate && trip.answers.length === 0 ? answer(region, trip, gatesKey(gate, gate)) : trip;
+}
+
+/** A new Saved trip at its first Decision. */
+export function startTrip(region: Region, configuration: Partial<Configuration> = {}): Trip {
+	const trip = newTrip(region.id);
+	return answerOnlyGate(region, {
+		...trip,
+		configuration: { ...trip.configuration, ...configuration }
+	});
+}
+
 /** Go back to a Decision (0 is the Gates). The later answers wait for `replay`; the first stays marked. */
-export function goBack(_region: Region, trip: Trip, step: number): Trip {
+export function goBack(region: Region, trip: Trip, step: number): Trip {
 	if (step < 0 || step > trip.answers.length)
 		throw new TripError(`No Decision ${step} to go back to`);
-	return {
+	return answerOnlyGate(region, {
 		...trip,
 		answers: trip.answers.slice(0, step),
 		later: [...trip.answers.slice(step), ...trip.later]
-	};
+	});
 }
 
 export type Replay = { trip: Trip; stoppedAt?: { step: number; answer: string } };
@@ -138,36 +166,68 @@ export type Replay = { trip: Trip; stoppedAt?: { step: number; answer: string } 
  * answer fits.
  */
 export function replay(region: Region, trip: Trip): Replay {
-	return replayFrom(region, trip, true);
-}
-
-function replayFrom(region: Region, trip: Trip, match: boolean): Replay {
 	let current = trip;
 	while (current.later.length > 0) {
 		const fits = accepted(region, current);
-		const at = match
-			? current.later.findIndex((key) => fits.includes(key))
-			: fits.includes(current.later[0])
-				? 0
-				: -1;
-		if (at < 0)
-			return {
-				trip: current,
-				stoppedAt: { step: current.answers.length, answer: current.later[0] }
-			};
-		current = {
-			...current,
-			answers: [...current.answers, current.later[at]],
-			later: current.later.slice(at + 1)
-		};
+		const at = current.later.findIndex((key) => fits.includes(key));
+		if (at < 0) return stopped(current);
+		current = take(current, at);
 	}
 	return { trip: current };
 }
 
+const stopped = (trip: Trip): Replay => ({
+	trip,
+	stoppedAt: { step: trip.answers.length, answer: trip.later[0] }
+});
+
+/** Give the waiting answer `at` and drop the ones before it. */
+const take = (trip: Trip, at: number): Trip => ({
+	...trip,
+	answers: [...trip.answers, trip.later[at]],
+	later: trip.later.slice(at + 1)
+});
+
 /**
- * Read a Saved trip file and replay its answers in order. It stops at the first answer that no
- * longer fits (an older Region, say); the rest stay in `later`.
+ * Read a trip that was kept somewhere: what this Region no longer has is dropped, and the answers
+ * stop at the first one that can no longer follow; the rest waits in `later`. The Visitor gave these
+ * answers, so one that a later change (a Removed Place, say) took out of the offer still stands.
  */
+function restore(region: Region, kept: Trip): Replay {
+	const places = new Map(region.places.map((place) => [place.id, place]));
+	const known = <T>(byPlace: Record<string, T>, keep = (id: string) => places.has(id)) =>
+		Object.fromEntries(Object.entries(byPlace).filter(([id]) => keep(id)));
+	let current: Trip = {
+		...kept,
+		configuration: {
+			...kept.configuration,
+			famous: known(kept.configuration.famous, (id) => !!places.get(id)?.famous)
+		},
+		ratings: known(kept.ratings),
+		removed: kept.removed.filter((id) => places.has(id)),
+		skipped: known(kept.skipped),
+		answers: [],
+		later: kept.answers
+	};
+	while (current.later.length > 0 && follows(region, current, current.later[0]))
+		current = take(current, 0);
+	const result = current.later.length > 0 ? stopped(current) : { trip: current };
+	const trip = { ...current, later: [...current.later, ...kept.later] };
+	return { ...result, trip: answerOnlyGate(region, trip) };
+}
+
+/**
+ * The Saved trip an app stored for this Region. Undefined when it is not one, or is for another
+ * Region.
+ */
+export function restoreTrip(region: Region, stored: unknown): Trip | undefined {
+	const parsed = storedTripSchema.safeParse(stored);
+	return parsed.success && parsed.data.regionId === region.id
+		? restore(region, parsed.data).trip
+		: undefined;
+}
+
+/** Read a Saved trip file. `stoppedAt` names the first answer that no longer fits, if any. */
 export function parseTrip(region: Region, file: string | unknown): Replay {
 	let json: unknown;
 	try {
@@ -183,23 +243,13 @@ export function parseTrip(region: Region, file: string | unknown): Replay {
 	if (data.region !== region.id)
 		throw new TripError(`This Saved trip is for Region "${data.region}"`);
 	const gates = data.arrival && data.exit ? [gatesKey(data.arrival, data.exit)] : [];
-	// A Famous sight the Region no longer has is dropped, so that the Configuration stays valid.
-	const famous = Object.fromEntries(
-		Object.entries(data.configuration.famous).filter(([id]) =>
-			region.places.some((place) => place.id === id && place.famous)
-		)
-	);
-	return replayFrom(
-		region,
-		{
-			regionId: data.region,
-			configuration: { ...data.configuration, famous },
-			ratings: data.ratings,
-			answers: [],
-			later: [...gates, ...data.choices],
-			removed: data.removed,
-			skipped: data.skipped
-		},
-		false
-	);
+	return restore(region, {
+		regionId: data.region,
+		configuration: data.configuration,
+		ratings: data.ratings,
+		answers: [...gates, ...data.choices],
+		later: [],
+		removed: data.removed,
+		skipped: data.skipped
+	});
 }

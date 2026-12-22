@@ -24,7 +24,7 @@ export { daysOf, itineraryOf, stayNights } from './itinerary';
 export type { DayPlan, DayTransfer, Item, Itinerary, Segment } from './itinerary';
 export { GATES_SEPARATOR, TRIP_FORMAT, TripError, gatesKey, newTrip, serialize } from './trip';
 export type { Configuration, Famous, Trip } from './trip';
-export { answer, goBack, parseTrip, replay, view } from './walk';
+export { answer, goBack, parseTrip, replay, restoreTrip, startTrip, view } from './walk';
 export type { DecisionView, Replay, View } from './walk';
 export { INTERESTS, MODES } from './schema';
 export type {

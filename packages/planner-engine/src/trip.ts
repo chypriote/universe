@@ -78,9 +78,7 @@ export function isDate(text: string): boolean {
 	return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === text;
 }
 
-export const tripFileSchema = z.object({
-	format: z.number().int(),
-	region: id,
+const kept = {
 	configuration: z
 		.object({
 			firstTime: z.boolean().optional(),
@@ -94,11 +92,25 @@ export const tripFileSchema = z.object({
 		})
 		.default({ interests: [], famous: {} }),
 	ratings: z.record(id, z.number().int().min(1).max(4)).default({}),
-	arrival: id.optional(),
-	exit: id.optional(),
-	choices: z.array(id).default([]),
 	removed: z.array(id).default([]),
 	skipped: z.record(id, z.enum(['add', 'avoid', 'shorter', 'longer', 'remove'])).default({})
+};
+
+export const tripFileSchema = z.object({
+	format: z.number().int(),
+	region: id,
+	...kept,
+	arrival: id.optional(),
+	exit: id.optional(),
+	choices: z.array(id).default([])
+});
+
+/** A `Trip` as an app stored it. */
+export const storedTripSchema = z.object({
+	regionId: id,
+	...kept,
+	answers: z.array(id),
+	later: z.array(id).default([])
 });
 
 /** The Saved trip as a versioned file, as it is now: answers waiting to be replayed are left out. */

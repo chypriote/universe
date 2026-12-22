@@ -61,21 +61,12 @@ function Planner({ region }: { region: Region }) {
 	const current = useMemo(() => (trip ? view(region, trip) : null), [region, trip]);
 
 	useEffect(() => {
-		const saved = loadTrip(localStorage, region.id, region);
+		const saved = loadTrip(localStorage, region);
 		setTrip(saved);
 		setLang(loadLang(localStorage));
-		setStep(saved.answers.length === 0 ? 'trip' : 'plan');
+		// A trip with no answer yet starts at the questions about the Visitor.
+		setStep(view(region, saved).history.length === 0 ? 'trip' : 'plan');
 	}, [region.id]);
-
-	// With one Gate there is nothing to choose: arrive and leave there.
-	const [onlyGate] = region.tree.gates.length === 1 ? region.tree.gates : [];
-	const gatesPending = current?.decision?.kind === 'gates';
-	useEffect(() => {
-		if (!trip || !onlyGate || !gatesPending) return;
-		const next = answer(region, trip, gatesKey(onlyGate, onlyGate));
-		setTrip(next);
-		saveTrip(localStorage, next);
-	}, [trip, onlyGate, gatesPending, region]);
 
 	if (!trip || !current) return <Frame narrow>Loading</Frame>;
 
@@ -219,7 +210,7 @@ function Planner({ region }: { region: Region }) {
 							</ol>
 						</details>
 					)}
-					{decision?.kind === 'gates' && !onlyGate && (
+					{decision?.kind === 'gates' && (
 						<Gates
 							region={region}
 							lang={lang}
