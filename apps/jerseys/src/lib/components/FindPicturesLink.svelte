@@ -10,7 +10,7 @@
 	target="_blank"
 	rel="noreferrer"
 	onclick={onOpen}
-	class="text-sm font-bold text-primary underline outline-ring focus-visible:outline-3 focus-visible:outline-solid"
+	class="text-sm font-bold text-foreground underline decoration-icon-accent outline-ring focus-visible:outline-3 focus-visible:outline-solid"
 >
 	Find pictures on Football Kit Archive
 </a>
