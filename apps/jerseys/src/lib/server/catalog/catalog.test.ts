@@ -1873,16 +1873,12 @@ describe('Add and edit a Jersey', () => {
 	it('keeps a Gift without Store or price, with an optional giver', async () => {
 		const gift = await catalog.addJersey(token, {
 			...jersey,
-			size: null,
-			fit: null,
 			team: lyon(),
 			season: '2023-24',
 			kitType: 'home',
 			acquisition: { kind: 'gift', date: '2015', giver: ' Mum ' }
 		});
 		expect(gift).toMatchObject({
-			size: null,
-			fit: null,
 			print: null,
 			acquisition: { kind: 'gift', date: '2015', giver: 'Mum' }
 		});
@@ -2003,6 +1999,63 @@ describe('Add and edit a Jersey', () => {
 			'France',
 			'Lyon'
 		]);
+	});
+
+	/** As the import leaves one: no Size, Fit, Store or price. */
+	async function importedJersey() {
+		const kitId = await insertKit({ team: 'Lyon', start: 2023, end: 2024, kitType: 'home' });
+		const id = await insertJersey(kitId, { date: '2024' });
+		const [{ kit }] = await catalog.listCollection(token);
+		return { id, team: { teamId: kit.team.id }, season: '2023-24', kitType: 'home' } as const;
+	}
+
+	const unknown = {
+		version: 'fan',
+		size: null,
+		fit: null,
+		acquisition: { kind: 'purchase', storeId: null, priceCents: null, bought: '2024' }
+	} as const;
+
+	it('keeps each unknown value of an imported Jersey on an edit', async () => {
+		const edited = await catalog.editJersey(token, {
+			...(await importedJersey()),
+			...unknown,
+			print: 'NICOLAS 4'
+		});
+
+		expect(edited).toMatchObject({ print: 'NICOLAS 4', size: null, fit: null });
+		expect(edited.acquisition).toMatchObject({ store: null, priceCents: null });
+	});
+
+	it('fills each unknown value on an edit, and then refuses to empty it', async () => {
+		const imported = await importedJersey();
+		const edited = await catalog.editJersey(token, { ...imported, ...jersey });
+
+		expect(edited).toMatchObject({ size: 'M', fit: 'good' });
+		expect(edited.acquisition).toMatchObject({ store: { id: 1 }, priceCents: 8990 });
+		await expect(catalog.editJersey(token, { ...imported, ...unknown })).rejects.toThrow(
+			'Size must be S, M or L'
+		);
+	});
+
+	it('refuses a new Jersey without a Size, Fit, Store or price', async () => {
+		const add = (extra: object) =>
+			catalog.addJersey(token, {
+				...jersey,
+				team: lyon(),
+				season: '2023-24',
+				kitType: 'home',
+				...extra
+			} as never);
+		await expect(add({ size: null })).rejects.toThrow('Size must be S, M or L');
+		await expect(add({ fit: null })).rejects.toThrow('Fit must be Too small, Good or Too big');
+		await expect(add({ acquisition: { ...purchase, storeId: null } })).rejects.toThrow(
+			'A Purchase needs a Store'
+		);
+		await expect(add({ acquisition: { ...purchase, priceCents: null } })).rejects.toThrow(
+			'A Purchase needs a price in euros'
+		);
+		expect(await catalog.listTeams(token)).toEqual([]);
 	});
 
 	it('refuses to edit an unknown Jersey', async () => {

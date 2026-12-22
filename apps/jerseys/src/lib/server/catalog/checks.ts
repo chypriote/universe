@@ -95,16 +95,15 @@ const versionNames = VERSIONS.map((v) => versionLabels[v]);
 export const isCents = (value: unknown): value is number =>
 	Number.isInteger(value) && (value as number) >= 0;
 
+export const sizeMessage = 'Size must be S, M or L';
+export const fitMessage = 'Fit must be Too small, Good or Too big';
+
 /** Version, Size, Fit and Print of a Jersey. */
 export function checkCut(input: Pick<JerseyInput, 'version' | 'size' | 'fit' | 'print'>) {
 	return {
 		version: oneOf(input.version, VERSIONS, `Version must be ${orList(versionNames)}`),
-		size: nullableOneOf(input.size, ['S', 'M', 'L'], 'Size must be S, M or L'),
-		fit: nullableOneOf(
-			input.fit,
-			['too-small', 'good', 'too-big'],
-			'Fit must be Too small, Good or Too big'
-		),
+		size: nullableOneOf(input.size, ['S', 'M', 'L'], sizeMessage),
+		fit: nullableOneOf(input.fit, ['too-small', 'good', 'too-big'], fitMessage),
 		print: cleanOrNull(input.print)
 	};
 }

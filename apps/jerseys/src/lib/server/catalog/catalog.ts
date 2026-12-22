@@ -40,6 +40,8 @@ import {
 	oneOf,
 	parseSeason,
 	purchaseDates,
+	fitMessage,
+	sizeMessage,
 	required
 } from './checks';
 import { kitLabel } from '../../labels';
@@ -357,17 +359,23 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 		return { name, kind, country, seasonFormat };
 	}
 
-	async function checkAcquisition(input: AcquisitionInput) {
+	/** `stored` is the Jersey edited: only a value it already has unknown may stay unknown. */
+	async function checkAcquisition(input: AcquisitionInput, stored?: CollectionJersey) {
 		if (input?.kind === 'purchase') {
-			const store = (
-				await db
+			const was = stored?.acquisition.kind === 'purchase' ? stored.acquisition : undefined;
+			let storeId: number | null = null;
+			if (input.storeId !== null || was?.store !== null) {
+				const [store] = await db
 					.select()
 					.from(stores)
-					.where(eq(stores.id, Number(input.storeId)))
-			)[0];
-			if (!store) throw new Error('A Purchase needs a Store');
-			if (!isCents(input.priceCents)) throw new Error('A Purchase needs a price in euros');
-			return { ...purchaseDates(input), storeId: store.id, priceCents: input.priceCents };
+					.where(eq(stores.id, Number(input.storeId)));
+				if (!store) throw new Error('A Purchase needs a Store');
+				storeId = store.id;
+			}
+			const keepsUnknownPrice = input.priceCents === null && was?.priceCents === null;
+			if (!keepsUnknownPrice && !isCents(input.priceCents))
+				throw new Error('A Purchase needs a price in euros');
+			return { ...purchaseDates(input), storeId, priceCents: input.priceCents };
 		}
 		if (input?.kind === 'gift') return giftFields(input);
 		throw new Error('Acquisition must be a Purchase or a Gift');
@@ -457,17 +465,19 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 	}
 
 	/** Checks the Jersey fields that are not the Kit, writing nothing. */
-	async function checkJerseyFields(input: GotItInput['jersey']) {
-		return { ...checkCut(input), ...(await checkAcquisition(input.acquisition)) };
+	async function checkJerseyFields(input: GotItInput['jersey'], stored?: CollectionJersey) {
+		const cut = checkCut(input);
+		if (cut.size === null && stored?.size !== null) throw new Error(sizeMessage);
+		if (cut.fit === null && stored?.fit !== null) throw new Error(fitMessage);
+		return { ...cut, ...(await checkAcquisition(input.acquisition, stored)) };
 	}
 
 	/** Checks the whole input, then creates the new Team and the Kit if needed. Returns the jersey row. */
-	async function jerseyRow(input: JerseyInput, editedKitId?: number) {
+	async function jerseyRow(input: JerseyInput, edited?: CollectionJersey) {
 		const kit = await checkKit(input);
 		// On an edit, a blank Comment clears only when the Jersey stays on its Kit.
-		if (editedKitId !== undefined && !kit.comment)
-			kit.comment = kit.existingId === editedKitId ? null : undefined;
-		const fields = await checkJerseyFields(input);
+		if (edited && !kit.comment) kit.comment = kit.existingId === edited.kit.id ? null : undefined;
+		const fields = await checkJerseyFields(input, edited);
 		return { kitId: await writeKit(kit), ...fields };
 	}
 
@@ -613,7 +623,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			const id = Number(input.id);
 			const [found] = await readCollection(id);
 			if (!found) throw new Error('Unknown jersey');
-			const row = await jerseyRow(input, found.kit.id);
+			const row = await jerseyRow(input, found);
 			await db.update(jerseys).set(row).where(eq(jerseys.id, id));
 			return (await readCollection(id))[0];
 		},

@@ -208,8 +208,9 @@ export type TeamChoice = { teamId: number } | { name: string; kind: TeamKind; co
 export type AcquisitionInput =
 	| {
 			kind: 'purchase';
-			storeId: number;
-			priceCents: number;
+			/** Null (unknown) only when the edited Jersey has it unknown. So for `priceCents`. */
+			storeId: number | null;
+			priceCents: number | null;
 			bought: string;
 			sent?: string | null;
 			received?: string | null;
