@@ -1149,6 +1149,101 @@ describe('Wishlist', () => {
 	});
 });
 
+describe('The same Album', () => {
+	const cover = () => ({ body: new Uint8Array(10).fill(7).buffer, contentType: 'image/png' });
+
+	async function want(artist: string, album: string) {
+		const added = await catalog.addWishlistItem(token, { artist, album, desire: 2 });
+		if (added.status !== 'added') throw new Error();
+		return added.item;
+	}
+
+	async function edit(record: RecordView, artist: string, album: string) {
+		return catalog.editRecord(token, {
+			id: record.id,
+			artist,
+			album,
+			acquisition: await purchase(2000)
+		});
+	}
+
+	it('keeps the Album and its Cover when the only Record of it is renamed', async () => {
+		const record = await addRecord({ artist: 'Air', album: 'Moon Safarii' });
+		await catalog.uploadCover(token, { albumId: record.album.id, ...cover() });
+		const edited = await edit(record, 'Air', 'Moon Safari');
+		expect(edited.album).toMatchObject({
+			id: record.album.id,
+			title: 'Moon Safari',
+			coverChosen: true
+		});
+	});
+
+	it('gives a new Album to one of two Records of an Album when it is renamed', async () => {
+		const first = await addRecord({ artist: 'Air', album: 'Moon Safari' });
+		const second = await addRecord({ artist: 'Air', album: 'Moon Safari' });
+		const edited = await edit(second, 'Air', 'Talkie Walkie');
+		expect(edited.album.id).not.toBe(first.album.id);
+		const { records } = await catalog.listRecords(token);
+		expect(records.find((r) => r.id === first.id)?.album.title).toBe('Moon Safari');
+	});
+
+	it('ignores case and extra spaces', async () => {
+		const record = await addRecord({ artist: 'Air', album: 'Moon Safari' });
+		const again = await addRecord({ artist: ' air ', album: 'moon   safari' });
+		expect(again.album).toEqual(record.album);
+		const wanted = await catalog.addWishlistItem(token, {
+			artist: 'AIR',
+			album: 'moon safari',
+			desire: 2
+		});
+		expect(wanted.status).toBe('already-owned');
+		expect((await catalog.listArtists()).map((a) => a.name)).toEqual(['Air']);
+	});
+
+	it('saves the new text of a case-only rename on the same Album', async () => {
+		const record = await addRecord({ artist: 'air', album: 'moon safari' });
+		await catalog.uploadCover(token, { albumId: record.album.id, ...cover() });
+		const edited = await edit(record, 'Air', 'Moon Safari');
+		expect(edited.album).toMatchObject({
+			id: record.album.id,
+			artist: 'Air',
+			title: 'Moon Safari',
+			coverChosen: true
+		});
+		expect((await catalog.listArtists()).map((a) => a.name)).toEqual(['Air']);
+	});
+
+	it('keeps the quotes of a Wishlist Item on a case-only rename', async () => {
+		const item = await want('air', 'moon safari');
+		await catalog.setManualPrice(token, {
+			wishlistItemId: item.id,
+			storeId: await storeId(OFFICIAL),
+			priceCents: 3000
+		});
+		const edited = await catalog.editWishlistItem(token, {
+			id: item.id,
+			artist: 'Air',
+			album: 'Moon Safari'
+		});
+		if (edited.status !== 'edited') throw new Error();
+		expect(edited.item.album).toMatchObject({ id: item.album.id, title: 'Moon Safari' });
+		expect(edited.item.priceQuotes).toHaveLength(1);
+	});
+
+	it('takes a Discarded Album off the list when a Record of it is added', async () => {
+		await catalog.discard(token, (await want('Air', 'Moon Safari')).id);
+		await addRecord({ artist: 'air', album: 'moon safari' });
+		expect(await catalog.listDiscarded(token)).toEqual([]);
+	});
+
+	it('takes a Discarded Album off the list when a Record is edited to it', async () => {
+		await catalog.discard(token, (await want('Air', 'Moon Safari')).id);
+		const record = await addRecord({ artist: 'Air', album: 'Talkie Walkie' });
+		await edit(record, 'Air', 'Moon Safari');
+		expect(await catalog.listDiscarded(token)).toEqual([]);
+	});
+});
+
 describe('Import', () => {
 	const rows = () => ({
 		collection: [
