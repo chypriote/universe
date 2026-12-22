@@ -12,7 +12,7 @@
 		toAcquisitionInput
 	} from '#lib/forms';
 	import { fitLabels, labelOptions, versionLabels } from '#lib/labels';
-	import { newTeamName, unknownTeamMessage } from '#lib/team-name';
+	import { createKitSave } from '#lib/kit-save';
 	import type {
 		CollectionJersey,
 		Country,
@@ -73,51 +73,32 @@
 	let error = $state<string | null>(null);
 	let teamError = $state<string | null>(null);
 	let busy = $state(false);
-	/** The new Team name already checked on TheSportsDB: a second Save adds it anyway. */
-	let warned = '';
+	const saveKit = createKitSave({ upload: mainPictureUpload, post: postAction });
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
 		teamError = teamProblem(team);
 		if (!team || teamError) return;
 		error = null;
-		const newName = newTeamName(team);
-		if (newName && newName !== warned) {
-			warned = newName;
-			const message = await unknownTeamMessage(newName);
-			if (message) {
-				error = message;
-				return;
-			}
-		}
 		const acquisitionInput = toAcquisitionInput(acquisition);
 		if (typeof acquisitionInput === 'string') {
 			error = acquisitionInput;
 			return;
 		}
 		busy = true;
-		const upload = await mainPictureUpload(mainPicture);
-		if (typeof upload === 'string') {
-			busy = false;
-			error = upload;
-			return;
-		}
-		const input = {
-			team,
-			season,
-			kitType,
-			// Editing a Jersey clears a blank Comment; adding one keeps the Comment of an existing Kit.
-			comment: comment.trim() || (jersey ? null : undefined),
-			mainPictureUrl: mainPictureUrl.trim() || undefined,
-			version,
-			size,
-			fit,
-			print: print.trim() || null,
-			acquisition: acquisitionInput
-		};
-		const outcome = jersey
-			? await postAction('?/editJersey', { ...input, id: jersey.id }, upload)
-			: await postAction('?/addJersey', input, upload);
+		const outcome = await saveKit(
+			jersey ? '?/editJersey' : '?/addJersey',
+			{ team, season, kitType, comment, mainPicture, mainPictureUrl },
+			{
+				id: jersey?.id,
+				version,
+				size,
+				fit,
+				print: print.trim() || null,
+				acquisition: acquisitionInput
+			}
+		);
+		if (!outcome) return;
 		busy = false;
 		if (outcome.ok) onDone();
 		else error = outcome.error;

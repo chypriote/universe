@@ -457,6 +457,8 @@ export interface Catalog {
 	listPictureCandidates(token: string, kitId: number): Promise<PictureCandidates>;
 	/** Soccer Teams on TheSportsDB for typed text. Empty text finds nothing. */
 	searchTeams(token: string, query: string): Promise<SourceTeam[]>;
+	/** Whether TheSportsDB has this Team, by the Team match of the Main Picture lookup. */
+	isKnownTeam(token: string, input: TeamInput): Promise<boolean>;
 	/** Replaces the TheSportsDB Team of a Team. */
 	setTeamSource(token: string, input: { teamId: number; sourceTeamId: string }): Promise<void>;
 	/** Copies a candidate image (same checks as an upload) into R2 as the Main Picture. */

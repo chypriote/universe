@@ -3,9 +3,8 @@
 	import ErrorMessage from '@universe/showcase/components/ErrorMessage.svelte';
 	import { mainPictureUpload, postAction, teamProblem } from '#lib/forms';
 	import { labelOptions, versionLabels } from '#lib/labels';
-	import { newTeamName, unknownTeamMessage } from '#lib/team-name';
+	import { createKitSave } from '#lib/kit-save';
 	import type {
-		AddWishlistItemInput,
 		Country,
 		KitKey,
 		KitType,
@@ -46,39 +45,21 @@
 	let alreadyOwned = $state(false);
 	let busy = $state(false);
 	let addingAnyway = $state(false);
-	/** The new Team name already checked on TheSportsDB: a second Save adds it anyway. */
-	let warned = '';
+	const saveKit = createKitSave({ upload: mainPictureUpload, post: postAction });
 
 	const versionOptions = [{ value: 'any' as const, label: 'Any' }, ...labelOptions(versionLabels)];
 
 	async function save(addAnyway: boolean) {
 		teamError = teamProblem(team);
 		if (!team || teamError) return;
-		const newName = newTeamName(team);
-		if (newName && newName !== warned) {
-			warned = newName;
-			const message = await unknownTeamMessage(newName);
-			if (message) {
-				error = message;
-				return;
-			}
-		}
-		const input: AddWishlistItemInput = {
-			team,
-			season,
-			kitType,
-			comment: comment.trim() || undefined,
-			mainPictureUrl: mainPictureUrl.trim() || undefined,
-			version: version === 'any' ? null : version,
-			addAnyway
-		};
 		busy = true;
 		addingAnyway = addAnyway;
-		const upload = await mainPictureUpload(mainPicture);
-		const outcome =
-			typeof upload === 'string'
-				? ({ ok: false, error: upload } as const)
-				: await postAction('?/addWishlistItem', input, upload);
+		const outcome = await saveKit(
+			'?/addWishlistItem',
+			{ team, season, kitType, comment, mainPicture, mainPictureUrl },
+			{ version: version === 'any' ? null : version, addAnyway }
+		);
+		if (!outcome) return;
 		busy = false;
 		if (!outcome.ok) error = outcome.error;
 		else if (outcome.alreadyOwned) alreadyOwned = true;

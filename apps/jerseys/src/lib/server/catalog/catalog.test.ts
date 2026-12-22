@@ -115,6 +115,7 @@ describe('Owner login', () => {
 				catalog.uploadMainPictureFromUrl(bad, { kitId: 1, url: 'https://images.example/a.png' }),
 			() => catalog.listPictureCandidates(bad, 1),
 			() => catalog.searchTeams(bad, 'Lyon'),
+			() => catalog.isKnownTeam(bad, { name: 'Lyon', kind: 'club', countryId: 1 }),
 			() => catalog.setTeamSource(bad, { teamId: 1, sourceTeamId: '133713' }),
 			() =>
 				catalog.pickMainPicture(bad, { kitId: 1, candidateId: 'https://r2.thesportsdb.com/a.png' }),
@@ -943,6 +944,14 @@ describe('Picture candidates', () => {
 		expect(sportsDbCalls('searchteams.php')).toHaveLength(2);
 	});
 
+	it('tells whether TheSportsDB has the Team, by the Team match', async () => {
+		await lyon();
+		const countryId = (await catalog.listCountries(token))[0].id;
+		const known = (name: string) => catalog.isKnownTeam(token, { name, kind: 'club', countryId });
+		expect(await known('Lyon')).toBe(true);
+		expect(await known('Nobody FC')).toBe(false);
+	});
+
 	it('replaces the TheSportsDB Team of a Team, and the candidates follow it', async () => {
 		const kit = await lyon();
 		const { teamId } = await catalog.listPictureCandidates(token, kit);
@@ -1667,6 +1676,38 @@ describe('Add and edit a Jersey', () => {
 		const changed = await catalog.addJersey(token, { ...input, comment: 'Pride' });
 		expect(changed.kit.comment).toBe('Pride');
 		const cleared = await catalog.addJersey(token, { ...input, comment: ' ' });
+		expect(cleared.kit.comment).toBeUndefined();
+	});
+
+	it('clears the Comment on a blank edit only when the Jersey stays on its Kit', async () => {
+		const team = { name: 'Lyon', kind: 'club', countryId: france } as const;
+		const special = await catalog.addJersey(token, {
+			...jersey,
+			team,
+			season: '2023-24',
+			kitType: 'special',
+			comment: 'Pride'
+		});
+		const teamId = special.kit.team.id;
+		const moving = await catalog.addJersey(token, {
+			...jersey,
+			team: { teamId },
+			season: '2023-24',
+			kitType: 'home'
+		});
+		const input = {
+			...jersey,
+			id: moving.id,
+			team: { teamId },
+			season: '2023-24',
+			kitType: 'special'
+		} as const;
+
+		const moved = await catalog.editJersey(token, input);
+		expect(moved.kit.comment).toBe('Pride');
+		const changed = await catalog.editJersey(token, { ...input, comment: 'Anniversary' });
+		expect(changed.kit.comment).toBe('Anniversary');
+		const cleared = await catalog.editJersey(token, input);
 		expect(cleared.kit.comment).toBeUndefined();
 	});
 

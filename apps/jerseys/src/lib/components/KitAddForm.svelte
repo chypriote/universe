@@ -3,7 +3,7 @@
 	import ErrorMessage from '@universe/showcase/components/ErrorMessage.svelte';
 	import { untrack } from 'svelte';
 	import { mainPictureUpload, postAction, teamProblem } from '#lib/forms';
-	import { newTeamName, unknownTeamMessage } from '#lib/team-name';
+	import { createKitSave } from '#lib/kit-save';
 	import type {
 		Country,
 		KitKey,
@@ -42,41 +42,23 @@
 	let error = $state<string | null>(null);
 	let teamError = $state<string | null>(null);
 	let busy = $state(false);
-	/** The new Team name already checked on TheSportsDB: a second Save adds it anyway. */
-	let warned = '';
+	const saveKit = createKitSave({ upload: mainPictureUpload, post: postAction });
 
 	async function save(event: SubmitEvent) {
 		event.preventDefault();
 		teamError = teamProblem(team);
 		if (!team || teamError) return;
 		error = null;
-		const newName = newTeamName(team);
-		if (newName && newName !== warned) {
-			warned = newName;
-			const message = await unknownTeamMessage(newName);
-			if (message) {
-				error = message;
-				return;
-			}
-		}
 		busy = true;
-		const upload = await mainPictureUpload(mainPicture);
-		if (typeof upload === 'string') {
-			busy = false;
-			error = upload;
-			return;
-		}
-		const outcome = await postAction(
-			'?/addKit',
-			{
-				team,
-				season,
-				kitType,
-				comment: comment.trim() || undefined,
-				mainPictureUrl: mainPictureUrl.trim() || undefined
-			},
-			upload
-		);
+		const outcome = await saveKit('?/addKit', {
+			team,
+			season,
+			kitType,
+			comment,
+			mainPicture,
+			mainPictureUrl
+		});
+		if (!outcome) return;
 		busy = false;
 		if (outcome.ok) onSuccess();
 		else error = outcome.error;
