@@ -162,7 +162,7 @@
 		<textarea
 			bind:value={form.notes}
 			rows="3"
-			class="rounded-md border border-input bg-background p-3 font-normal"></textarea>
+			class="rounded-md border-2 border-field-border bg-background p-3 font-normal"></textarea>
 	</label>
 
 	{#if error}<ErrorMessage message={label(labels, error)} />{/if}
