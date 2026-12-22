@@ -27,9 +27,11 @@ Tokens are in `app/app.css` (`:root`). Use the tokens, not raw values. No dark m
 | `--route`                     | The route on the map                                                     |
 | `--gain`, `--miss`            | The Gains and Misses labels                                              |
 | `--warn`, `--warn-rule`       | Tags and notices: Degraded, Closed, last chance                          |
-| `--option-1` to `--option-6`  | The letter and line of each Option, in order                             |
+| `--option-1` to `--option-6`  | Copies of the first six Option colours; no component reads them yet     |
 
 Leaflet and the PDF canvas cannot read CSS variables. They keep copies of these values in `app/components/leaflet.ts` (`MAP_COLORS`) and `app/lib/pdf.ts`. Change the three places together. The colour of a Place dot on the map is the colour of its Area, from the Region files.
+
+**Option colours:** `MAP_COLORS.options` holds eight colours. Option `n` (counted from 0) takes colour `n` modulo 8, so a ninth Option repeats the first colour. Its letter comes from its place in the list: A, B, C and so on.
 
 ## 3. Typography
 
@@ -47,17 +49,17 @@ All in `app/app.css` and `app/components`.
 - `.seg`: a row of joined buttons for one choice or a few on/off choices. The pressed one is ink.
 - `.card`: surface, 1px rule, 6px corners. Photo cards put the photo first.
 - `.tag`, `.notice`: a short warning word; a warning line.
-- `.steps`: the three Configuration steps.
+- `.steps`: the Configuration steps: four, or three when the Region has one Gate (the Arrival and exit step is then left out).
 - `.map`: a Leaflet map with a sepia filter on the tiles. `.badge` is a round mark on the map or in a title: an Option letter, or the nights at a stop.
-- `Decision`: map band on top with every Option as a lettered, coloured line; then one photo card per Option with Gains and Misses. An Option never shows its Score change.
-- `ItineraryView`: large map, the card of the selected Day on the map, the Fixes in a column at the right, the Day strip with photos at the bottom.
-- PDF (`app/lib/pdf.ts`): pine title band, the map, then a table with a row per Day: number, photo, date, Places (both names), Transfer, Sleep. No Score and no photo credits: it is made to print.
+- `Decision`: map band on top with every Option as a lettered, coloured line; then one photo card per Option with Gains and Misses. An Option never shows its Score change. A Stay Decision has at most 4 Options; a Way Decision has no limit, so it can show more.
+- `ItineraryView` (`Itinerary.tsx`): large map, the card of the selected Day on the map, the Fixes in a column at the right, the Day strip with photos at the bottom.
+- PDF (`app/lib/pdf.ts`): pine title band, the map, then a table with a row per Day: number, photo, date, Places (both names), Transfer, Sleep. Without a start date the date column is left out and Places takes its room. No Score and no photo credits: it is made to print.
 
 ## 5. Layout
 
 - Page: 1240px maximum, 24px side padding; 800px for the Configuration questions.
 - Gaps of 8, 12 and 16px. Touch targets are 44px high; small buttons 36px.
-- Under 900px the Itinerary columns stack and the Day card goes under the map.
+- Under 900px the Itinerary is one column, and its map is 380px high.
 
 ## 6. Depth and motion
 
