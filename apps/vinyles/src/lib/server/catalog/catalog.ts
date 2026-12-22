@@ -27,6 +27,15 @@ import {
 } from '../db/schema';
 import { isRealDate } from '../../date';
 import { buildAlbums, sameName } from './albums';
+import {
+	removeLinkedPrice,
+	removeTypedPrice,
+	saveReadPrice,
+	saveTypedPrice,
+	searchPrice,
+	toPriceQuote,
+	type ReadPrice
+} from './price-quotes';
 import { checkCoverImage } from './cover-check';
 import {
 	AUTOMATIC_STORES,
@@ -346,12 +355,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 		const quotesByItem = new Map<number, PriceQuote[]>();
 		for (const q of quoteRows) {
 			const list = quotesByItem.get(q.itemId) ?? [];
-			list.push({
-				store: q.store,
-				priceCents: q.priceCents,
-				...(q.url ? { url: q.url } : {}),
-				...(q.foundAt ? { foundAt: q.foundAt } : {})
-			});
+			list.push(toPriceQuote(q));
 			quotesByItem.set(q.itemId, list);
 		}
 		return rows.map((row) => ({
@@ -387,7 +391,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 	}
 
 	/** A price found at a Store, or null: nothing matches, or the Store cannot be read. */
-	type Found = { priceCents: number; url: string } | null;
+	type Found = ReadPrice | null;
 
 	/** The price at one Store, from its search suggestions. */
 	async function priceAt(store: AutomaticStore, artist: string, album: string): Promise<Found> {
@@ -417,7 +421,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 							.join(' | ')}`
 			}`
 		);
-		return match ? { priceCents: match.priceCents, url: match.url ?? searchUrl } : null;
+		return match ? searchPrice(match, searchUrl) : null;
 	}
 
 	/** The price on a Product Link page. */
@@ -540,17 +544,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 		const writes: unknown[] = [];
 		for (const { storeId, price } of found) {
 			if (price === null) continue;
-			writes.push(
-				db
-					.insert(priceQuotes)
-					.values({ wishlistItemId, storeId, ...price, foundAt })
-					.onConflictDoUpdate({
-						target: [priceQuotes.wishlistItemId, priceQuotes.storeId],
-						set: { ...price, foundAt },
-						// A quote without a url is the Owner's own: a Refresh keeps it.
-						setWhere: isNotNull(priceQuotes.url)
-					})
-			);
+			writes.push(saveReadPrice(db, wishlistItemId, storeId, price, foundAt));
 		}
 		await run([
 			...writes,
@@ -1090,35 +1084,24 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			if (!(await loadWishlist(wishlistItemId))[0]) throw new Error('Wishlist Item not found');
 			if (!(await findStore(storeId))) throw new Error('Store not found');
 			if (priceCents === null) {
-				await db
-					.delete(priceQuotes)
-					.where(
-						and(
-							eq(priceQuotes.wishlistItemId, wishlistItemId),
-							eq(priceQuotes.storeId, storeId),
-							isNull(priceQuotes.url)
-						)
-					);
+				await removeTypedPrice(db, wishlistItemId, storeId);
 			} else {
 				if (!isCents(priceCents)) throw new Error('A price must be in euro cents');
-				await db
-					.insert(priceQuotes)
-					.values({ wishlistItemId, storeId, priceCents })
-					.onConflictDoUpdate({
-						target: [priceQuotes.wishlistItemId, priceQuotes.storeId],
-						set: { priceCents, url: null, foundAt: null }
-					});
+				await saveTypedPrice(db, wishlistItemId, storeId, priceCents);
 			}
 			return (await loadWishlist(wishlistItemId))[0];
 		},
 
 		async removeProductLink(token, { wishlistItemId, storeId }) {
 			await owner(token);
-			await db
-				.delete(productLinks)
-				.where(
-					and(eq(productLinks.wishlistItemId, wishlistItemId), eq(productLinks.storeId, storeId))
-				);
+			await db.batch([
+				removeLinkedPrice(db, wishlistItemId, storeId),
+				db
+					.delete(productLinks)
+					.where(
+						and(eq(productLinks.wishlistItemId, wishlistItemId), eq(productLinks.storeId, storeId))
+					)
+			]);
 			const item = (await loadWishlist(wishlistItemId))[0];
 			if (!item) throw new Error('Wishlist Item not found');
 			return item;

@@ -368,12 +368,12 @@
 										Found {formatDate(row.quote.foundAt)}
 									</span>
 								{/if}
-								{#if data.isOwner && row.quote && !row.quote.url}
+								{#if data.isOwner && row.quote?.typed}
 									<span class="text-xs text-muted-foreground">Typed by you (italic)</span>
 								{/if}
 							</span>
 							{#if row.quote}
-								<span class="font-extrabold whitespace-nowrap {row.quote.url ? '' : 'italic'}">
+								<span class="font-extrabold whitespace-nowrap {row.quote.typed ? 'italic' : ''}">
 									{formatCents(row.quote.priceCents)}
 								</span>
 							{:else}

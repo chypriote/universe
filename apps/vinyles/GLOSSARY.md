@@ -70,7 +70,7 @@ _Avoid_: Priority, rating
 The price, in euros, that one Store asks for a Wishlist Item.
 
 **Product Link**:
-The address of a Store page for one Wishlist Item. The Refresh reads that page and does not search the Store.
+The address of a Store page for one Wishlist Item. The Refresh reads that page and does not search the Store. A removed Product Link takes the read price of its Store with it.
 
 **Refresh**:
 A read of the prices of a Wishlist Item at the automatic Stores and its Product Links. It replaces the Price Quotes that it finds and keeps the others, and the prices that Nico typed. Nico starts it, or a schedule does.

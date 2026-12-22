@@ -35,7 +35,7 @@
 	/** The price field of a Store: the Owner's own price, not one the Refresh read. */
 	function price(storeId: number): string {
 		if (storeId in typed) return typed[storeId];
-		const quote = quotes.find((q) => q.store.id === storeId && !q.url);
+		const quote = quotes.find((q) => q.store.id === storeId && q.typed);
 		return quote ? centsToEuros(quote.priceCents) : '';
 	}
 
