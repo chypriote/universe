@@ -64,7 +64,7 @@
 				<button class="primary" type="submit">Open</button>
 			</div>
 			<p class="help">The folder itself, not its subfolders. Loupe reads the Photos in it.</p>
-			{#if error}<p class="error">{error}</p>{/if}
+			{#if error}<p class="error" role="alert">ERROR {error}</p>{/if}
 		</form>
 	</section>
 

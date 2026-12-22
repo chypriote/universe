@@ -130,7 +130,9 @@
 			{#if screen?.copyMessage || screen?.copyError}
 				<span class="readout copy-note">
 					{screen.copyMessage}
-					{#if screen.copyError}<span class="error">{screen.copyError}</span>{/if}
+					{#if screen.copyError}<span class="error" role="alert">
+							ERROR {screen.copyError}
+						</span>{/if}
 				</span>
 			{/if}
 			<span class="counts readout">
@@ -148,10 +150,10 @@
 
 	<main class="body">
 		{#if screen?.sorterError}
-			<p class="error pad">Sorter: {screen.sorterError}</p>
+			<p class="error pad" role="alert">ERROR Sorter: {screen.sorterError}</p>
 		{/if}
 		{#if screen?.error}
-			<p class="error pad">{screen.error}</p>
+			<p class="error pad" role="alert">ERROR {screen.error}</p>
 		{/if}
 		{#if !screen || !batch}
 			{#if !screen?.error}<p class="readout pad">Reading the folder…</p>{/if}
