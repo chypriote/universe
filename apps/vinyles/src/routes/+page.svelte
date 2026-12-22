@@ -9,6 +9,7 @@
 	import { formatCents, formatDate } from '@universe/universe/format';
 	import MultiSelectFilter from '@universe/showcase/components/MultiSelectFilter.svelte';
 	import Button from '@universe/showcase/components/Button.svelte';
+	import ErrorMessage from '@universe/showcase/components/ErrorMessage.svelte';
 	import CoverPicker from '#lib/components/CoverPicker.svelte';
 	import Chip from '@universe/showcase/components/Chip.svelte';
 	import Cover from '#lib/components/Cover.svelte';
@@ -51,6 +52,8 @@
 	let sort = $state('acquired');
 	let direction = $derived(usualDirection[sort]);
 	let filtered = $state<Row[] | null>(null);
+	let loading = $state(false);
+	let filterError = $state<string | null>(null);
 
 	const artistNames = $derived(
 		[...new Set(data.records.map((r) => r.album.artist))].sort((a, b) =>
@@ -64,6 +67,8 @@
 		void data.records; // refetch the filtered list after a change
 		if (!isFiltering && sort === 'acquired' && direction === 'desc') {
 			filtered = null;
+			loading = false;
+			filterError = null;
 			return;
 		}
 		const query = new SvelteURLSearchParams({ sort, direction });
@@ -71,11 +76,18 @@
 		for (const name of selectedArtists) query.append('artist', name);
 		const controller = new AbortController();
 		const timer = setTimeout(async () => {
+			loading = true;
+			filterError = null;
 			try {
 				const response = await fetch(`/api/records?${query}`, { signal: controller.signal });
-				if (response.ok) filtered = ((await response.json()) as { records: Row[] }).records;
+				if (!response.ok) throw new Error(`Filter failed: ${response.status}`);
+				filtered = ((await response.json()) as { records: Row[] }).records;
 			} catch {
-				// Aborted by a newer filter, or offline: keep what is shown.
+				// Aborted by a newer filter: the newer request sets the state.
+				if (controller.signal.aborted) return;
+				filterError = 'Could not filter the list. Try again.';
+			} finally {
+				if (!controller.signal.aborted) loading = false;
 			}
 		}, 150);
 		return () => {
@@ -174,6 +186,8 @@
 </StickyBar>
 
 <main id="main">
+	{#if filterError}<ErrorMessage message={filterError} />{/if}
+	{#if loading}<p class="text-sm font-medium text-muted-foreground" role="status">Loading…</p>{/if}
 	{#if data.records.length === 0}
 		<EmptyState message="No records yet" />
 	{:else if records.length === 0}
