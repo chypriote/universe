@@ -149,7 +149,9 @@
 		<UiButton variant="neutral" href="/">Back home</UiButton>
 	</div>
 	<section class="flex min-w-0 flex-col gap-3">
-		<h2 class="text-sm font-bold">Stores in Product links</h2>
+		<h2 class="display-type text-heading-popup font-extrabold tracking-heading">
+			Stores in Product links
+		</h2>
 		<p class="text-sm text-muted-foreground">Checked Stores show in the Product links select.</p>
 		<ul class="flex flex-wrap gap-x-6 gap-y-2">
 			{#each data.stores as store (store.id)}
@@ -170,7 +172,9 @@
 	</section>
 	<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
 		<section class="flex min-w-0 flex-col gap-3">
-			<h2 class="text-sm font-bold">Failing covers</h2>
+			<h2 class="display-type text-heading-popup font-extrabold tracking-heading">
+				Failing covers
+			</h2>
 			<p class="text-sm font-medium" aria-live="polite">
 				{data.failing.length} failing · {data.progress.pending} to check
 			</p>
@@ -225,7 +229,7 @@
 			{/if}
 		</section>
 		<section class="flex min-w-0 flex-col gap-3">
-			<h2 class="text-sm font-bold">Suggestions</h2>
+			<h2 class="display-type text-heading-popup font-extrabold tracking-heading">Suggestions</h2>
 			<p class="text-sm font-medium" aria-live="polite">
 				{data.suggestions.length} of {data.maxSuggestions} pending
 			</p>
@@ -312,7 +316,7 @@
 			</ul>
 		</section>
 		<section class="flex min-w-0 flex-col gap-3">
-			<h2 class="text-sm font-bold">Discarded</h2>
+			<h2 class="display-type text-heading-popup font-extrabold tracking-heading">Discarded</h2>
 			<p class="text-sm font-medium">{data.discarded.length} discarded</p>
 			<!-- The page does not grow with the list: it scrolls inside the column. -->
 			<ul
