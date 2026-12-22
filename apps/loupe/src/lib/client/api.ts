@@ -64,3 +64,6 @@ export interface CopyResult {
 
 export const copyKeepersRun = (dir: string) =>
 	post<{ result: CopyResult; view: BatchView }>('/api/copy', { dir });
+
+export const checkFolder = (path: string) =>
+	call<{ ok: true }>(`/api/folder?path=${encodeURIComponent(path)}`);
