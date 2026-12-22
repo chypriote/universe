@@ -57,6 +57,7 @@ import {
 } from './thesportsdb';
 import {
 	kitWithTeam,
+	deleteSmallCopies,
 	lookUpMainPicture,
 	putMainPicture,
 	sourceTeamOf,
@@ -888,6 +889,22 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			await saveUpload(input.kitId, image.body, image.contentType);
 		},
 
+		async cleanMainPicture(token, input) {
+			await requireOwner(token);
+			checkImage(input.body, input.contentType);
+			const [kit] = await db
+				.select({ key: kits.mainPictureKey, version: kits.mainPictureVersion })
+				.from(kits)
+				.where(eq(kits.id, input.kitId));
+			if (!kit) throw new Error('Unknown kit');
+			if (!kit.key || kit.version !== input.version)
+				throw new Error('The Main Picture has changed');
+			return putMainPicture(lookup, input.kitId, {
+				body: input.body,
+				contentType: input.contentType
+			});
+		},
+
 		async listPictureCandidates(token, kitId) {
 			await requireOwner(token);
 			const found = await kitWithTeam(lookup, kitId);
@@ -1078,6 +1095,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			const keys = gone.map((p) => p.key);
 			if (kit.mainPictureKey) keys.push(kit.mainPictureKey);
 			if (keys.length) await env.COVERS.delete(keys);
+			await deleteSmallCopies(env.COVERS, kit.id);
 		},
 
 		async deletePicture(token, pictureId) {

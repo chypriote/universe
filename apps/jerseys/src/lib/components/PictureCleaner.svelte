@@ -1,11 +1,6 @@
 <script lang="ts">
 	import { invalidateAll } from '$app/navigation';
-	import {
-		checkedPictures,
-		checkKey,
-		cleanMainPicture,
-		rememberChecked
-	} from '#lib/clean-pictures';
+	import { cleanMainPictures } from '#lib/clean-pictures';
 
 	/** Owner only: removes the background of the Main Pictures that came in through the server. */
 	let {
@@ -17,24 +12,11 @@
 
 	async function clean(list: typeof kits) {
 		if (running) return;
-		const checked = checkedPictures();
-		const todo = list.filter((k) => k.mainPictureKey && !checked.has(checkKey(k)));
-		if (todo.length === 0) return;
 		running = true;
-		let changed = false;
+		let changed: number;
 		try {
-			for (const kit of todo) {
-				try {
-					const done = await cleanMainPicture(kit);
-					// A save is a new version: the new picture is clean.
-					checked.add(`${kit.id}:${kit.mainPictureVersion + (done ? 1 : 0)}`);
-					changed ||= done;
-				} catch {
-					// Tried again on the next visit.
-				}
-			}
+			({ changed } = await cleanMainPictures(list));
 		} finally {
-			rememberChecked(checked);
 			running = false;
 		}
 		if (changed) await invalidateAll();
