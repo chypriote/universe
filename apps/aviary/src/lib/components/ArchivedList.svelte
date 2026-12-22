@@ -44,9 +44,9 @@
 				<span class="min-w-40 flex-1 truncate">{bird.name}</span>
 				<form method="POST" action="?/restore" use:enhance>
 					<input type="hidden" name="id" value={bird.id} />
-					<Button type="submit" size="sm">{label(labels, 'Restore')}</Button>
+					<Button type="submit">{label(labels, 'Restore')}</Button>
 				</form>
-				<Button intent="danger" size="sm" onclick={() => (deleting = bird)}>
+				<Button intent="danger" onclick={() => (deleting = bird)}>
 					{label(labels, 'DeleteForever')}
 				</Button>
 			</li>
