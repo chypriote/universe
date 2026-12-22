@@ -1,22 +1,23 @@
 import { catalogFromPlatform } from '#lib/server/catalog';
-import { forViewer } from '#lib/server/viewer';
 import { ownerActions } from '#lib/server/owner-actions';
+import { ownerToken } from '@universe/owner/cookie';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ parent }) => {
+export const load: PageServerLoad = async ({ cookies }) => {
 	const catalog = catalogFromPlatform();
-	const { isOwner } = await parent();
+	const token = ownerToken(cookies);
+	const isOwner = token !== '' && (await catalog.verifyToken(token));
 	// The JerseyForm lists: Owner only.
 	const [jerseys, coverage, form] = await Promise.all([
-		catalog.listCollection().then((all) => forViewer(all, isOwner)),
+		catalog.listCollection(token),
 		catalog.listCoverage(),
 		isOwner
 			? Promise.all([
-					catalog.listTeams(),
-					catalog.listCountries(),
-					catalog.listStores(),
-					catalog.listPicturedKits(),
-					catalog.listKits()
+					catalog.listTeams(token),
+					catalog.listCountries(token),
+					catalog.listStores(token),
+					catalog.listPicturedKits(token),
+					catalog.listKits(token)
 				])
 			: null
 	]);
