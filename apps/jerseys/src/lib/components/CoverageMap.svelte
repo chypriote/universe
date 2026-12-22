@@ -95,9 +95,13 @@
 	}
 
 	// Opens centred on Europe when the map is wider than the card; runs each time the map is shown.
+	// Until then the map stays hidden, so the server render (scrolled to the west) never shows.
+	let positioned = $state(false);
 	$effect(() => {
-		if (open && scroller)
+		if (open && scroller) {
 			scroller.scrollLeft = scroller.scrollWidth * EUROPE - scroller.clientWidth / 2;
+			positioned = true;
+		}
 	});
 </script>
 
@@ -129,6 +133,7 @@
 			role="region"
 			aria-label="Coverage map, scrolls sideways"
 			class="max-h-[min(40vh,20rem)] overflow-x-auto overscroll-x-contain"
+			class:invisible={!positioned}
 		>
 			<div class="min-w-(--map-width-min)" bind:clientWidth={drawnWidth}>
 				<!-- A pointer shortcut: the Country filter does the same by keyboard. -->
