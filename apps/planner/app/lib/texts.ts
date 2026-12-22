@@ -54,10 +54,12 @@ export function textFor(
 			body: written || (trips.length > 0 ? `Day trips to ${list(trips)}.` : '')
 		};
 	}
-	const via = option.route.filter((id) => id !== option.from && id !== option.to).map(name);
+	const via = [
+		...new Set(option.route.filter((id) => id !== option.from && id !== option.to).map(name))
+	];
 	return {
-		title: `${name(option.from)} to ${name(option.to)}`,
-		body: written || (via.length > 0 ? `Via ${list([...new Set(via)])}.` : 'Direct.')
+		title: `${name(option.from)} to ${name(option.to)}${via.length > 0 ? ` via ${list(via)}` : ''}`,
+		body: written || (via.length > 0 ? `Via ${list(via)}.` : 'Direct.')
 	};
 }
 

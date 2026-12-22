@@ -5,6 +5,7 @@ import {
 	itineraryOf,
 	newTrip,
 	parseRegion,
+	type OptionView,
 	rate,
 	ratingOf,
 	remove,
@@ -20,6 +21,7 @@ import {
 	dayDate,
 	dayLabel,
 	daysByArea,
+	nameOf,
 	pick,
 	textFor
 } from '../app/lib/texts';
@@ -39,6 +41,25 @@ describe('texts', () => {
 	it('falls back to English when a local text is empty', () => {
 		expect(pick({ en: 'Hello', local: '' }, 'local')).toBe('Hello');
 		expect(pick({ en: 'Hello', local: 'Ni hao' }, 'local')).toBe('Ni hao');
+	});
+
+	it('tells two Ways to the same destination apart by their Via Places', () => {
+		const [a, b, c] = region.places.map((place) => place.id);
+		const way = (route: string[]) =>
+			({
+				kind: 'way',
+				key: route.join('>'),
+				from: a,
+				to: c,
+				route,
+				textKey: 'none'
+			}) as unknown as OptionView;
+		const direct = textFor({ ...region, texts: {} }, way([a, c]), 'en').title;
+		const viaB = textFor({ ...region, texts: {} }, way([a, b, c]), 'en').title;
+		expect(direct).not.toBe(viaB);
+		expect(viaB).toBe(
+			`${nameOf(region, a, 'en')} to ${nameOf(region, c, 'en')} via ${nameOf(region, b, 'en')}`
+		);
 	});
 
 	it('writes a default title for every Option', () => {
