@@ -1,9 +1,9 @@
 <script lang="ts">
 	import ErrorMessage from '@universe/showcase/components/ErrorMessage.svelte';
 	import { resolve } from '$app/paths';
+	import { untrack } from 'svelte';
 	import type { PageProps } from './$types';
 	import type { WishlistItem } from '#lib/server/catalog/types';
-	import { continents } from '#lib/countries';
 	import { kitTypeText, versionLabels } from '#lib/labels';
 	import { mainPictureUrl } from '#lib/pictures';
 	import { kitPictures } from '#lib/kit-pictures.svelte';
@@ -25,6 +25,7 @@
 	import SortDirection from '@universe/showcase/components/SortDirection.svelte';
 	import StickyBar from '@universe/showcase/components/StickyBar.svelte';
 	import { lists } from '#lib/lists';
+	import { listView } from '#lib/list-view';
 	import { page } from '$app/state';
 	import { syncQueryState } from '@universe/showcase/url-state';
 	import Tile from '#lib/components/Tile.svelte';
@@ -33,72 +34,32 @@
 
 	let { data }: PageProps = $props();
 
-	const sorts = [
-		{ value: 'team', label: 'Sort: team' },
-		{ value: 'season', label: 'Sort: season' }
-	];
-
-	// The usual direction of each sort: the latest Season first.
-	const usualDirection: Record<string, string> = { team: 'asc', season: 'desc' };
+	const list = listView<WishlistItem>({
+		sorts: [
+			{ value: 'team', label: 'Sort: team', usual: 'asc' },
+			{
+				value: 'season',
+				label: 'Sort: season',
+				usual: 'desc',
+				compare: (a, b) => parseInt(a.kit.season) - parseInt(b.kit.season)
+			}
+		],
+		defaultSort: 'season',
+		// A Wishlist Item has no Print: search covers the Team name.
+		searched: (i) => i.kit.team.name
+	});
 
 	// Search, Countries and sort are in the URL, so Back and a reload keep them. They run here, over the loaded list.
-	const params = page.url.searchParams;
-	let search = $state(params.get('search') ?? '');
-	let selectedCountries = $state<string[]>(params.getAll('country'));
-	let sort = $state(params.get('sort') ?? 'season');
-	let direction = $state(params.get('direction') ?? usualDirection[params.get('sort') ?? 'season']);
+	let view = $state(untrack(() => list.read(page.url.searchParams, data.items)));
+	syncQueryState(() => list.urlValues(view));
 
-	syncQueryState(() => ({
-		search: search.trim(),
-		country: selectedCountries,
-		sort: sort === 'season' ? '' : sort,
-		direction: direction === usualDirection[sort] ? '' : direction
-	}));
-
-	const compareText = (a: string, b: string) =>
-		a.localeCompare(b, undefined, { sensitivity: 'base' });
-	const sortKeys: Record<string, (a: WishlistItem, b: WishlistItem) => number> = {
-		team: (a, b) => compareText(a.kit.team.name, b.kit.team.name),
-		season: (a, b) => parseInt(a.kit.season) - parseInt(b.kit.season)
-	};
-
-	// Only Countries with a Wishlist Item, under their Continent.
-	const countryGroups = $derived.by(() => {
-		const present = new Map(data.items.map((i) => [i.kit.team.country.id, i.kit.team.country]));
-		return continents
-			.map((continent) => ({
-				label: continent.label,
-				options: [...present.values()]
-					.filter((c) => c.continent === continent.value)
-					.sort((a, b) => compareText(a.name, b.name))
-					.map((c) => ({ value: String(c.id), label: c.name }))
-			}))
-			.filter((group) => group.options.length > 0);
-	});
-
-	// A Wishlist Item has no Print: search covers the Team name.
-	const query = $derived(search.trim().toLocaleLowerCase());
-	const isFiltering = $derived(query !== '' || selectedCountries.length > 0);
-	const items = $derived.by(() => {
-		const order = direction === 'asc' ? 1 : -1;
-		return data.items
-			.filter(
-				(i) =>
-					(!query || i.kit.team.name.toLocaleLowerCase().includes(query)) &&
-					(selectedCountries.length === 0 ||
-						selectedCountries.includes(String(i.kit.team.country.id)))
-			)
-			.sort(
-				(a, b) =>
-					sortKeys[sort](a, b) * order ||
-					compareText(a.kit.team.name, b.kit.team.name) ||
-					b.id - a.id
-			);
-	});
+	const countryGroups = $derived(list.countryGroups(data.items));
+	const isFiltering = $derived(view.search.trim() !== '' || view.countries.length > 0);
+	const items = $derived(list.apply(data.items, view));
 
 	function clearFilters() {
-		search = '';
-		selectedCountries = [];
+		view.search = '';
+		view.countries = [];
 	}
 
 	const caption = (i: WishlistItem) => `${i.kit.season} · ${kitTypeText(i.kit)}`;
@@ -136,8 +97,8 @@
 <StickyBar
 	current="wishlist"
 	links={lists}
-	searchActive={query !== ''}
-	filtersActive={selectedCountries.length > 0}
+	searchActive={view.search.trim() !== ''}
+	filtersActive={view.countries.length > 0}
 >
 	{#snippet title()}Jerseys{/snippet}
 	{#snippet chips()}
@@ -163,22 +124,22 @@
 		{/if}
 	{/snippet}
 	{#snippet searchBox()}
-		<SearchField bind:value={search} label="Search team" placeholder="Search team" />
+		<SearchField bind:value={view.search} label="Search team" placeholder="Search team" />
 	{/snippet}
 	{#snippet controls()}
-		<MultiSelectFilter bind:value={selectedCountries} label="Countries" groups={countryGroups} />
+		<MultiSelectFilter bind:value={view.countries} label="Countries" groups={countryGroups} />
 		<Select
 			bind:value={
-				() => sort,
+				() => view.sort,
 				(next) => {
-					sort = next;
-					direction = usualDirection[next];
+					view.sort = next;
+					view.direction = list.usualDirection(next);
 				}
 			}
 			label="Sort by"
-			options={sorts}
+			options={list.sorts}
 		/>
-		<SortDirection bind:value={direction} />
+		<SortDirection bind:value={view.direction} />
 	{/snippet}
 </StickyBar>
 

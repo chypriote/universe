@@ -2,10 +2,9 @@
 	import ShirtIcon from '@lucide/svelte/icons/shirt';
 	import WalletIcon from '@lucide/svelte/icons/wallet';
 	import { resolve } from '$app/paths';
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import type { PageProps } from './$types';
 	import type { CollectionJersey } from '#lib/server/catalog/types';
-	import { continents } from '#lib/countries';
 	import { formatCents, formatDate } from '@universe/universe/format';
 	import { fitLabels, kitTypeText, versionLabels } from '#lib/labels';
 	import { mainPictureUrl } from '#lib/pictures';
@@ -30,6 +29,7 @@
 	import SortDirection from '@universe/showcase/components/SortDirection.svelte';
 	import StickyBar from '@universe/showcase/components/StickyBar.svelte';
 	import { lists } from '#lib/lists';
+	import { listView } from '#lib/list-view';
 	import { page } from '$app/state';
 	import { syncQueryState } from '@universe/showcase/url-state';
 	import Tile from '#lib/components/Tile.svelte';
@@ -38,41 +38,33 @@
 
 	let { data }: PageProps = $props();
 
-	const sorts = [
-		{ value: 'acquired', label: 'Sort: acquired' },
-		{ value: 'team', label: 'Sort: team' },
-		{ value: 'season', label: 'Sort: season' }
-	];
-
-	// The usual direction of each sort: the latest first for season and acquired.
-	const usualDirection: Record<string, string> = { acquired: 'desc', team: 'asc', season: 'desc' };
-
-	// Search, Countries and sort are in the URL, so Back and a reload keep them. They run here, over the loaded list.
-	const params = page.url.searchParams;
-	let search = $state(params.get('search') ?? '');
-	let selectedCountries = $state<string[]>(params.getAll('country'));
-	let sort = $state(params.get('sort') ?? 'acquired');
-	let direction = $state(
-		params.get('direction') ?? usualDirection[params.get('sort') ?? 'acquired']
-	);
-
-	syncQueryState(() => ({
-		search: search.trim(),
-		country: selectedCountries,
-		sort: sort === 'acquired' ? '' : sort,
-		direction: direction === usualDirection[sort] ? '' : direction
-	}));
-
-	const compareText = (a: string, b: string) =>
-		a.localeCompare(b, undefined, { sensitivity: 'base' });
 	const acquiredOn = (j: CollectionJersey) =>
 		j.acquisition.kind === 'purchase' ? j.acquisition.bought : j.acquisition.date;
-	const sortKeys: Record<string, (a: CollectionJersey, b: CollectionJersey) => number> = {
-		acquired: (a, b) =>
-			acquiredOn(a) < acquiredOn(b) ? -1 : acquiredOn(a) > acquiredOn(b) ? 1 : 0,
-		team: (a, b) => compareText(a.kit.team.name, b.kit.team.name),
-		season: (a, b) => parseInt(a.kit.season) - parseInt(b.kit.season)
-	};
+
+	const list = listView<CollectionJersey>({
+		sorts: [
+			{
+				value: 'acquired',
+				label: 'Sort: acquired',
+				usual: 'desc',
+				compare: (a, b) =>
+					acquiredOn(a) < acquiredOn(b) ? -1 : acquiredOn(a) > acquiredOn(b) ? 1 : 0
+			},
+			{ value: 'team', label: 'Sort: team', usual: 'asc' },
+			{
+				value: 'season',
+				label: 'Sort: season',
+				usual: 'desc',
+				compare: (a, b) => parseInt(a.kit.season) - parseInt(b.kit.season)
+			}
+		],
+		defaultSort: 'acquired',
+		searched: (j) => `${j.kit.team.name} ${j.print ?? ''}`
+	});
+
+	// Search, Countries and sort are in the URL, so Back and a reload keep them. They run here, over the loaded list.
+	let view = $state(untrack(() => list.read(page.url.searchParams, data.jerseys)));
+	syncQueryState(() => list.urlValues(view));
 
 	const totalSpentCents = $derived(
 		data.jerseys.reduce(
@@ -81,50 +73,21 @@
 		)
 	);
 
-	// Only Countries with a Jersey, under their Continent.
-	const countryGroups = $derived.by(() => {
-		const present = new Map(data.jerseys.map((j) => [j.kit.team.country.id, j.kit.team.country]));
-		return continents
-			.map((continent) => ({
-				label: continent.label,
-				options: [...present.values()]
-					.filter((c) => c.continent === continent.value)
-					.sort((a, b) => compareText(a.name, b.name))
-					.map((c) => ({ value: String(c.id), label: c.name }))
-			}))
-			.filter((group) => group.options.length > 0);
-	});
-
-	const query = $derived(search.trim().toLocaleLowerCase());
-	const isFiltering = $derived(query !== '' || selectedCountries.length > 0);
-	const jerseys = $derived.by(() => {
-		const order = direction === 'asc' ? 1 : -1;
-		return data.jerseys
-			.filter(
-				(j) =>
-					(!query || `${j.kit.team.name} ${j.print ?? ''}`.toLocaleLowerCase().includes(query)) &&
-					(selectedCountries.length === 0 ||
-						selectedCountries.includes(String(j.kit.team.country.id)))
-			)
-			.sort(
-				(a, b) =>
-					sortKeys[sort](a, b) * order ||
-					compareText(a.kit.team.name, b.kit.team.name) ||
-					b.id - a.id
-			);
-	});
+	const countryGroups = $derived(list.countryGroups(data.jerseys));
+	const isFiltering = $derived(view.search.trim() !== '' || view.countries.length > 0);
+	const jerseys = $derived(list.apply(data.jerseys, view));
 
 	function clearFilters() {
-		search = '';
-		selectedCountries = [];
+		view.search = '';
+		view.countries = [];
 	}
 
 	let results = $state<HTMLElement>();
 
 	// A click on the map: only that Country, then down to the first Tile shown.
 	async function filterByCountry(countryId: number) {
-		search = '';
-		selectedCountries = [String(countryId)];
+		view.search = '';
+		view.countries = [String(countryId)];
 		await tick();
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		results
@@ -156,8 +119,8 @@
 <StickyBar
 	current="collection"
 	links={lists}
-	searchActive={query !== ''}
-	filtersActive={selectedCountries.length > 0}
+	searchActive={view.search.trim() !== ''}
+	filtersActive={view.countries.length > 0}
 >
 	{#snippet title()}Jerseys{/snippet}
 	{#snippet chips()}
@@ -183,25 +146,25 @@
 	{/snippet}
 	{#snippet searchBox()}
 		<SearchField
-			bind:value={search}
+			bind:value={view.search}
 			label="Search team or print"
 			placeholder="Search team or print"
 		/>
 	{/snippet}
 	{#snippet controls()}
-		<MultiSelectFilter bind:value={selectedCountries} label="Countries" groups={countryGroups} />
+		<MultiSelectFilter bind:value={view.countries} label="Countries" groups={countryGroups} />
 		<Select
 			bind:value={
-				() => sort,
+				() => view.sort,
 				(next) => {
-					sort = next;
-					direction = usualDirection[next];
+					view.sort = next;
+					view.direction = list.usualDirection(next);
 				}
 			}
 			label="Sort by"
-			options={sorts}
+			options={list.sorts}
 		/>
-		<SortDirection bind:value={direction} />
+		<SortDirection bind:value={view.direction} />
 	{/snippet}
 </StickyBar>
 
