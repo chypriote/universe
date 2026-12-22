@@ -97,6 +97,55 @@ describe('ItineraryView', () => {
 	});
 });
 
+describe('ItineraryView short trip', () => {
+	const finished = () => {
+		const { trip } = parseTrip(region, serialize(complete(region, newTrip(region.id))));
+		const days = view(region, trip).itinerary.halfDays / 2;
+		return { trip, days };
+	};
+	const render = (trip: ReturnType<typeof finished>['trip'], onConfigure = () => {}) =>
+		renderToStaticMarkup(
+			createElement(ItineraryView, {
+				region,
+				trip,
+				view: view(region, trip),
+				lang: 'en',
+				run: () => {},
+				onConfigure
+			})
+		);
+
+	it('says how many Days are left to the shortest Trip length', () => {
+		const { trip, days } = finished();
+		const short = {
+			...trip,
+			configuration: { ...trip.configuration, tripLength: { min: days + 11, max: days + 15 } }
+		};
+		const html = render(short);
+		expect(html).toContain('11 Days are left');
+		expect(html).toContain('Change the Trip length');
+	});
+
+	it('says nothing when the trip is within the Trip length', () => {
+		const { trip, days } = finished();
+		const fits = {
+			...trip,
+			configuration: { ...trip.configuration, tripLength: { min: days, max: days + 2 } }
+		};
+		expect(render(fits)).not.toContain('Days are left');
+	});
+
+	it('uses the full width when there is no Fix and no Removed Place', () => {
+		const { trip, days } = finished();
+		const short = {
+			...trip,
+			configuration: { ...trip.configuration, tripLength: { min: days + 11, max: days + 15 } }
+		};
+		const html = render(short);
+		expect(html.includes('itinerary-full')).toBe(fixes(region, short).length === 0);
+	});
+});
+
 describe('warningText', () => {
 	it('says where a skipped Must-see comes from', () => {
 		const trip = { ...newTrip(region.id), removed: ['salt-lake'] };

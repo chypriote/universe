@@ -240,7 +240,14 @@ function Planner({ region }: { region: Region }) {
 						/>
 					)}
 					{current.complete && (
-						<ItineraryView region={region} trip={trip} view={current} lang={lang} run={run} />
+						<ItineraryView
+							region={region}
+							trip={trip}
+							view={current}
+							lang={lang}
+							run={run}
+							onConfigure={() => setStep('trip')}
+						/>
 					)}
 					{current.complete && (
 						<Places region={region} trip={trip} itinerary={itinerary} lang={lang} run={run} />
