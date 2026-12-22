@@ -248,7 +248,7 @@
 				onDone={doneEditing}
 			>
 				{#snippet start()}
-					<Button intent="danger" loading={archiving} onclick={() => (confirmingArchive = true)}>
+					<Button intent="neutral" loading={archiving} onclick={() => (confirmingArchive = true)}>
 						{label(labels, 'ArchiveBird')}
 					</Button>
 					{#if archiveError}<ErrorMessage message={label(labels, archiveError)} />{/if}
