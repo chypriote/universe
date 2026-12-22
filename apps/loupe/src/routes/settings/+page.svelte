@@ -83,7 +83,7 @@
 		<div class="actions">
 			<button class="primary" type="submit">Save</button>
 			{#if message}<span class="readout">{message}</span>{/if}
-			{#if error}<span class="error">{error}</span>{/if}
+			{#if error}<span class="error" role="alert">ERROR {error}</span>{/if}
 		</div>
 	</form>
 
@@ -91,7 +91,9 @@
 		<h2 class="label">// Phone</h2>
 		{#if pairing}
 			{#if !pairing.tailscale}
-				<p class="error">Tailscale is not running on this PC. The phone cannot reach Loupe.</p>
+				<p class="error" role="alert">
+					ERROR Tailscale is not running on this PC. The phone cannot reach Loupe.
+				</p>
 			{/if}
 			{#if pairing.paired && pairing.qr}
 				<!-- The QR code is an SVG the server made from our own pairing link. -->
