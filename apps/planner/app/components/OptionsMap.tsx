@@ -83,7 +83,7 @@ export function OptionsMap(props: {
 		<div
 			ref={element}
 			className="map map-band"
-			role="img"
+			role="region"
 			aria-label={`Map of the Options from ${nameOf(region, hub, lang)}`}
 		/>
 	);

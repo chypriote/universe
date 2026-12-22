@@ -109,5 +109,5 @@ export function RouteMap(props: {
 		return () => void rings.remove();
 	}, [drawn, focus, region, map, leaflet]);
 
-	return <div ref={element} className="map" role="img" aria-label="Map of the route" />;
+	return <div ref={element} className="map" role="region" aria-label="Map of the route" />;
 }
