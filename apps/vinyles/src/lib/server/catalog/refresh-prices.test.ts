@@ -237,7 +237,7 @@ describe('Product Link', () => {
 	const link = (storeId: number, itemId: number, url: string) =>
 		catalog.setProductLink(token, { wishlistItemId: itemId, storeId, url });
 	const storeId = async (name: string) =>
-		(await catalog.listStores()).find((s) => s.name === name)!.id;
+		(await catalog.listStores(token)).find((s) => s.name === name)!.id;
 
 	it('is read instead of searching the Store, and the quote links to it', async () => {
 		const item = await addItem();
@@ -500,7 +500,7 @@ describe('Shopify Stores', () => {
 
 describe('Manual price', () => {
 	const storeId = async (name: string) =>
-		(await catalog.listStores()).find((s) => s.name === name)!.id;
+		(await catalog.listStores(token)).find((s) => s.name === name)!.id;
 
 	const setup = async () => {
 		const item = await addItem();

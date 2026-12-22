@@ -244,6 +244,7 @@ describe('Owner login', () => {
 			() => catalog.addRecord(bad, { artist: 'A', album: 'B', acquisition: acq }),
 			() => catalog.editRecord(bad, { id: 1, artist: 'A', album: 'B', acquisition: acq }),
 			() => catalog.deleteRecord(bad, 1),
+			() => catalog.listStores(bad),
 			() => catalog.addStore(bad, { name: 'Shop' }),
 			() => catalog.addWishlistItem(bad, { artist: 'A', album: 'B', desire: 2 }),
 			() => catalog.editWishlistItem(bad, { id: 1, artist: 'A', album: 'B' }),
@@ -265,7 +266,7 @@ describe('Owner login', () => {
 const OFFICIAL = 'Official Store';
 
 async function storeId(name: string) {
-	const store = (await catalog.listStores()).find((s) => s.name === name);
+	const store = (await catalog.listStores(token)).find((s) => s.name === name);
 	if (!store) throw new Error(`no store ${name}`);
 	return store.id;
 }
@@ -292,13 +293,15 @@ async function addRecord(
 
 describe('Stores', () => {
 	it('lists the seeded Official Store', async () => {
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual([OFFICIAL]);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([OFFICIAL]);
 	});
 
 	it('shows every Store in the Product Links select until the Owner hides it', async () => {
 		const fnac = await catalog.addStore(token, { name: 'Fnac' });
 		const flags = async () =>
-			Object.fromEntries((await catalog.listStores()).map((s) => [s.name, s.productLinksEnabled]));
+			Object.fromEntries(
+				(await catalog.listStores(token)).map((s) => [s.name, s.productLinksEnabled])
+			);
 		expect(await flags()).toEqual({ Fnac: true, [OFFICIAL]: true });
 		await catalog.setStoreProductLinksEnabled(token, fnac.id, false);
 		expect(await flags()).toEqual({ Fnac: false, [OFFICIAL]: true });
@@ -315,7 +318,11 @@ describe('Stores', () => {
 		const again = await catalog.addStore(token, { name: 'fnac' });
 		expect(again).toEqual(fnac);
 		await catalog.addStore(token, { name: 'Cultura' });
-		expect((await catalog.listStores()).map((s) => s.name)).toEqual(['Cultura', 'Fnac', OFFICIAL]);
+		expect((await catalog.listStores(token)).map((s) => s.name)).toEqual([
+			'Cultura',
+			'Fnac',
+			OFFICIAL
+		]);
 	});
 
 	it('refuses an empty Store name', async () => {
@@ -339,7 +346,7 @@ describe('Records', () => {
 			store: { id: await storeId(OFFICIAL), name: OFFICIAL },
 			priceCents: 1672
 		});
-		const { records } = await catalog.listRecords();
+		const { records } = await catalog.listRecords(token);
 		expect(records).toEqual([record]);
 	});
 
@@ -355,7 +362,7 @@ describe('Records', () => {
 		await expect(
 			addRecord({ artist: 'A', album: 'B', acquisition: { ...ok, priceCents: 12.5 } })
 		).rejects.toThrow();
-		expect((await catalog.listRecords()).records).toEqual([]);
+		expect((await catalog.listRecords(token)).records).toEqual([]);
 	});
 
 	it('adds a Gift with no Store or price, and an optional giver', async () => {
@@ -403,7 +410,7 @@ describe('Records', () => {
 		expect(edited.album.title).toBe('Moon Safari');
 		expect(edited.variant).toBeNull();
 		expect(edited.acquisition).toEqual({ kind: 'gift', date: '2024-02-02', giver: 'Paul' });
-		expect((await catalog.listRecords()).records).toEqual([edited]);
+		expect((await catalog.listRecords(token)).records).toEqual([edited]);
 	});
 
 	it('refuses to edit a Record that does not exist', async () => {
@@ -416,7 +423,7 @@ describe('Records', () => {
 		const a = await addRecord({ artist: 'A', album: 'One' });
 		const b = await addRecord({ artist: 'A', album: 'Two' });
 		await catalog.deleteRecord(token, a.id);
-		expect((await catalog.listRecords()).records.map((r) => r.id)).toEqual([b.id]);
+		expect((await catalog.listRecords(token)).records.map((r) => r.id)).toEqual([b.id]);
 	});
 });
 
@@ -425,23 +432,47 @@ describe('Collection list', () => {
 		await addRecord({ artist: 'A', album: 'One', acquisition: await purchase(1672) });
 		await addRecord({ artist: 'A', album: 'Two', acquisition: await purchase(2500) });
 		await addRecord({ artist: 'A', album: 'Three', acquisition: gift() });
-		const { totals } = await catalog.listRecords();
+		const { totals } = await catalog.listRecords(token);
 		expect(totals).toEqual({ recordCount: 3, totalSpentCents: 4172 });
 	});
 
 	it('keeps totals for the whole Collection when a filter hides Records', async () => {
 		await addRecord({ artist: 'A', album: 'One', acquisition: await purchase(1000) });
 		await addRecord({ artist: 'B', album: 'Two', acquisition: await purchase(500) });
-		const result = await catalog.listRecords({ artists: ['A'] });
+		const result = await catalog.listRecords(token, { artists: ['A'] });
 		expect(result.records).toHaveLength(1);
 		expect(result.totals).toEqual({ recordCount: 2, totalSpentCents: 1500 });
+	});
+
+	it('gives the Owner token every Acquisition and the total spent', async () => {
+		await addRecord({ artist: 'A', album: 'One', acquisition: await purchase(2500) });
+		const { records, totals } = await catalog.listRecords(token);
+		expect(records[0].acquisition).toMatchObject({ kind: 'purchase', priceCents: 2500 });
+		expect(totals).toEqual({ recordCount: 1, totalSpentCents: 2500 });
+	});
+
+	it.each([
+		['no token', ''],
+		['a bad token', 'not-a-token']
+	])('gives %s the acquisition date only, and no total spent', async (_, bad) => {
+		await addRecord({ artist: 'A', album: 'One', acquisition: await purchase(2500, '2024-01-01') });
+		await addRecord({ artist: 'A', album: 'Two', acquisition: gift('2024-02-02', 'Mum') });
+		const result = await catalog.listRecords(bad);
+		expect(result.records.map((r) => r.acquisition)).toEqual([
+			{ kind: 'hidden', date: '2024-02-02' },
+			{ kind: 'hidden', date: '2024-01-01' }
+		]);
+		expect(result.totals).toEqual({ recordCount: 2 });
+		const text = JSON.stringify(result);
+		for (const secret of ['2500', 'Mum', 'purchase', 'gift', OFFICIAL])
+			expect(text).not.toContain(secret);
 	});
 
 	it('filters Records by several Artists at once', async () => {
 		await addRecord({ artist: 'A', album: 'One', acquisition: await purchase(1) });
 		await addRecord({ artist: 'B', album: 'Two', acquisition: await purchase(1) });
 		await addRecord({ artist: 'C', album: 'Three', acquisition: await purchase(1) });
-		const { records } = await catalog.listRecords({ artists: ['A', 'C'], sort: 'album' });
+		const { records } = await catalog.listRecords(token, { artists: ['A', 'C'], sort: 'album' });
 		expect(records.map((r) => r.album.title)).toEqual(['One', 'Three']);
 	});
 
@@ -474,8 +505,8 @@ describe('Collection list', () => {
 			});
 		});
 
-		const titles = async (input?: Parameters<Catalog['listRecords']>[0]) =>
-			(await catalog.listRecords(input)).records.map((r) => r.album.title);
+		const titles = async (input?: Parameters<Catalog['listRecords']>[1]) =>
+			(await catalog.listRecords(token, input)).records.map((r) => r.album.title);
 
 		it('sorts by acquisition date, latest first, by default', async () => {
 			expect(await titles()).toEqual(['Discovery', 'Moon Safari', 'Talkie Walkie', 'No Year']);
@@ -845,7 +876,7 @@ describe('Wishlist', () => {
 			date: '2024-06-01'
 		});
 		expect((await catalog.listWishlist()).items).toEqual([]);
-		expect((await catalog.listRecords()).records).toEqual([record]);
+		expect((await catalog.listRecords(token)).records).toEqual([record]);
 	});
 
 	it('edits the Artist, Album and variant of a Wishlist Item and keeps its desire', async () => {
@@ -954,7 +985,7 @@ describe('Wishlist', () => {
 			});
 			if (edited.status !== 'edited') throw new Error();
 			expect(edited.item.album.id).not.toBe(item.album.id);
-			expect((await catalog.listRecords()).records[0].album.title).toBe('Moon Safari');
+			expect((await catalog.listRecords(token)).records[0].album.title).toBe('Moon Safari');
 		});
 
 		it('keeps them when only the variant changes', async () => {
@@ -1023,7 +1054,7 @@ describe('Wishlist', () => {
 		await expect(
 			catalog.gotIt(token, { wishlistItemId: 999, acquisition: gift() })
 		).rejects.toThrow();
-		expect((await catalog.listRecords()).records).toEqual([]);
+		expect((await catalog.listRecords(token)).records).toEqual([]);
 	});
 
 	it('Discard removes the Wishlist Item at once and creates no Record', async () => {
@@ -1036,7 +1067,7 @@ describe('Wishlist', () => {
 		if (added.status !== 'added') throw new Error();
 		await catalog.discard(token, added.item.id);
 		expect((await catalog.listWishlist()).items).toEqual([]);
-		expect((await catalog.listRecords()).records).toEqual([]);
+		expect((await catalog.listRecords(token)).records).toEqual([]);
 	});
 
 	async function addItem(artist: string, album: string) {
@@ -1156,7 +1187,7 @@ describe('Import', () => {
 		expect(result).toEqual({ recordsImported: 2, wishlistItemsImported: 2 });
 		expect(calls).toEqual([]);
 
-		const { records, totals } = await catalog.listRecords({ sort: 'album' });
+		const { records, totals } = await catalog.listRecords(token, { sort: 'album' });
 		expect(totals).toEqual({ recordCount: 2, totalSpentCents: 1672 });
 		expect(records[0]).toMatchObject({
 			variant: 'Blue',
@@ -1165,7 +1196,7 @@ describe('Import', () => {
 		expect(records[0].acquisition).toMatchObject({ store: { name: 'Fnac' } });
 		expect(records[1].acquisition).toEqual({ kind: 'gift', date: '2023-05-01', giver: null });
 		expect((await catalog.listArtists()).map((a) => a.name)).toEqual(['Air', 'Daft Punk']);
-		expect((await catalog.listStores()).map((s) => s.name)).toContain('Fnac');
+		expect((await catalog.listStores(token)).map((s) => s.name)).toContain('Fnac');
 	});
 
 	it('keeps Desire as given and leaves out Price Quotes of zero or less, or that are not a price', async () => {
@@ -1177,7 +1208,7 @@ describe('Import', () => {
 			['Fnac', 3000]
 		]);
 		expect(items.find((i) => i.album.title === 'Premier Symptome')!.desire).toBe(2);
-		const stores = (await catalog.listStores()).map((s) => s.name);
+		const stores = (await catalog.listStores(token)).map((s) => s.name);
 		expect(stores).not.toContain('Cultura');
 		expect(stores).not.toContain('Amazon');
 	});
@@ -1191,7 +1222,7 @@ describe('Import', () => {
 				{ artist: 'Air', album: 'Moon Safari', variant: 'Clear', desire: 2, priceQuotes: [] }
 			]
 		});
-		const record = (await catalog.listRecords()).records[0];
+		const record = (await catalog.listRecords(token)).records[0];
 		const item = (await catalog.listWishlist()).items[0];
 		expect(item.album.id).toBe(record.album.id);
 	});
@@ -1221,7 +1252,7 @@ describe('Import', () => {
 
 		it('sets year and Cover on matches, a year without Cover when there is none', async () => {
 			await catalog.lookupNext(token, { size: 10 });
-			const records = (await catalog.listRecords()).records;
+			const records = (await catalog.listRecords(token)).records;
 			const moon = records.find((r) => r.album.title === 'Moon Safari')!.album;
 			expect(moon.releaseYear).toBe(1998);
 			expect(await (await env.COVERS.get(moon.coverKey!))?.text()).toBe('moon-cover');
@@ -1275,7 +1306,7 @@ describe('Impossible dates', () => {
 				addRecord({ artist: 'A', album: 'B', acquisition: gift(date) })
 			).rejects.toThrow();
 		}
-		expect((await catalog.listRecords()).records).toEqual([]);
+		expect((await catalog.listRecords(token)).records).toEqual([]);
 		expect(
 			(await addRecord({ artist: 'A', album: 'B', acquisition: gift('2024-02-29') })).acquisition
 				.date
@@ -1291,7 +1322,7 @@ describe('Impossible dates', () => {
 				})
 			).rejects.toThrow();
 		}
-		expect((await catalog.listRecords()).records).toEqual([]);
+		expect((await catalog.listRecords(token)).records).toEqual([]);
 	});
 });
 
@@ -1305,7 +1336,7 @@ describe('Import twice', () => {
 		await expect(catalog.importRows(token, { collection, wishlist: [] })).rejects.toThrow(
 			'already'
 		);
-		expect((await catalog.listRecords()).records).toHaveLength(1);
+		expect((await catalog.listRecords(token)).records).toHaveLength(1);
 	});
 
 	it('refuses when the Wishlist already holds an Item', async () => {
@@ -1313,7 +1344,7 @@ describe('Import twice', () => {
 		await expect(catalog.importRows(token, { collection, wishlist: [] })).rejects.toThrow(
 			'already'
 		);
-		expect((await catalog.listRecords()).records).toEqual([]);
+		expect((await catalog.listRecords(token)).records).toEqual([]);
 	});
 
 	it('refuses a second import', async () => {
@@ -1321,7 +1352,7 @@ describe('Import twice', () => {
 		await expect(catalog.importRows(token, { collection, wishlist: [] })).rejects.toThrow(
 			'already'
 		);
-		expect((await catalog.listRecords()).records).toHaveLength(1);
+		expect((await catalog.listRecords(token)).records).toHaveLength(1);
 	});
 });
 
@@ -1356,7 +1387,7 @@ describe('Album lookup when one Album fails', () => {
 		});
 		expect(await catalog.lookupNext(token, { size: 5 })).toEqual({ total: 2, done: 1 });
 		expect(moonAttempts).toBe(1);
-		const discovery = (await catalog.listRecords()).records.find(
+		const discovery = (await catalog.listRecords(token)).records.find(
 			(r) => r.album.title === 'Discovery'
 		)!.album;
 		expect(discovery.releaseYear).toBe(2001);
@@ -1451,7 +1482,7 @@ describe('Changing the Cover of an Album', () => {
 				return real(input, init);
 			});
 			await addRecord({ artist: 'Air', album: 'Moon Safari' });
-			const moon = (await catalog.listRecords()).records[0].album;
+			const moon = (await catalog.listRecords(token)).records[0].album;
 			expect(moon.coverChosen).toBe(true);
 			expect(await (await env.COVERS.get(moon.coverKey!))?.text()).toBe('chosen');
 		});
@@ -1548,7 +1579,7 @@ describe('Changing the Cover of an Album', () => {
 				body: png(10),
 				contentType: 'image/png'
 			});
-			const after = (await catalog.listRecords()).records[0].album;
+			const after = (await catalog.listRecords(token)).records[0].album;
 			const object = await env.COVERS.get(after.coverKey!);
 			expect((await object?.arrayBuffer())?.byteLength).toBe(10);
 			expect(object?.httpMetadata?.contentType).toBe('image/png');
@@ -1580,7 +1611,7 @@ describe('Changing the Cover of an Album', () => {
 				catalog.uploadCoverFromUrl(t, { albumId: record.album.id, url });
 
 			await use('https://images.example/cover.webp');
-			const after = (await catalog.listRecords()).records[0].album;
+			const after = (await catalog.listRecords(token)).records[0].album;
 			const object = await env.COVERS.get(after.coverKey!);
 			expect(await object?.text()).toBe('url-bytes');
 			expect(object?.httpMetadata?.contentType).toBe('image/webp');
@@ -1607,7 +1638,7 @@ describe('Changing the Cover of an Album', () => {
 				candidateId: 'https://i.discogs.com/full.jpg',
 				source: 'discogs'
 			});
-			const after = (await catalog.listRecords()).records[0].album;
+			const after = (await catalog.listRecords(token)).records[0].album;
 			expect(await (await env.COVERS.get(after.coverKey!))?.text()).toBe('discogs-bytes');
 			expect(after.coverChosen).toBe(true);
 			await expect(
@@ -1649,7 +1680,7 @@ describe('Changing the Cover of an Album', () => {
 				source: second.source
 			});
 
-			const after = (await catalog.listRecords()).records[0].album;
+			const after = (await catalog.listRecords(token)).records[0].album;
 			expect(await (await env.COVERS.get(after.coverKey!))?.text()).toBe('bytes-b');
 			expect(after.coverKey).toBe(before.coverKey);
 			expect(after.coverChosen).toBe(true);
@@ -1670,7 +1701,7 @@ describe('Changing the Cover of an Album', () => {
 				candidateId: first.id,
 				source: first.source
 			});
-			const after = (await catalog.listRecords()).records[0].album;
+			const after = (await catalog.listRecords(token)).records[0].album;
 			expect(after.coverVersion).not.toBe(record.album.coverVersion);
 		});
 
@@ -1685,7 +1716,7 @@ describe('Changing the Cover of an Album', () => {
 			const item = (await catalog.listWishlist()).items[0];
 			expect(item.album.id).toBe(record.album.id);
 			expect(item.album.coverVersion).toBe(
-				(await catalog.listRecords()).records[0].album.coverVersion
+				(await catalog.listRecords(token)).records[0].album.coverVersion
 			);
 			expect(item.album.coverChosen).toBe(true);
 		});
@@ -1709,7 +1740,7 @@ describe('Changing the Cover of an Album', () => {
 				candidateId: candidate.id,
 				source: candidate.source
 			});
-			const album = (await catalog.listRecords()).records[0].album;
+			const album = (await catalog.listRecords(token)).records[0].album;
 			expect(await (await env.COVERS.get(album.coverKey!))?.text()).toBe('low-cover');
 			expect(album).toMatchObject({ coverChosen: true, releaseYear: null });
 		});
@@ -1744,7 +1775,7 @@ describe('Changing the Cover of an Album', () => {
 			})
 		).rejects.toThrow(UnauthorizedError);
 		expect(calls).toHaveLength(0);
-		expect((await catalog.listRecords()).records[0].album.coverChosen).toBe(false);
+		expect((await catalog.listRecords(token)).records[0].album.coverChosen).toBe(false);
 	});
 });
 

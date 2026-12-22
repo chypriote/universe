@@ -134,6 +134,11 @@ export interface ListFilters {
 	artists?: string[];
 }
 
+/** A Record as `listRecords` gives it: the Acquisition is hidden from a Viewer. */
+export type ListedRecord = Omit<RecordView, 'acquisition'> & {
+	acquisition: Acquisition | HiddenAcquisition;
+};
+
 export interface ListRecordsInput extends ListFilters {
 	sort?: RecordSortKey;
 	/** Missing = the usual direction of the key: latest or most first for year, acquired and desire. */
@@ -149,12 +154,12 @@ export interface ListWishlistInput extends ListFilters {
 
 export interface CollectionTotals {
 	recordCount: number;
-	/** Sum of Purchase prices, in cents. */
-	totalSpentCents: number;
+	/** Sum of Purchase prices, in cents. Missing for a Viewer. */
+	totalSpentCents?: number;
 }
 
 export interface ListRecordsResult {
-	records: RecordView[];
+	records: ListedRecord[];
 	totals: CollectionTotals;
 }
 
@@ -348,12 +353,16 @@ export interface FailingCover {
 /**
  * Every rule and every D1 and R2 access lives behind this interface.
  * Write operations take the Owner token and fail with `UnauthorizedError` if it is invalid.
+ * This module also decides what a read gives a Viewer, so no route filters one:
+ * - Records: the Acquisition date only, and no total spent.
+ * - Wishlist: everything, Price Quotes and Stores included.
+ * - Stores and the Discarded list: Owner only.
  */
 export interface Catalog {
 	// Reads (Viewer and Owner)
-	listRecords(input?: ListRecordsInput): Promise<ListRecordsResult>;
+	/** Without a valid Owner token, the answer is the Viewer one. */
+	listRecords(token: string, input?: ListRecordsInput): Promise<ListRecordsResult>;
 	listWishlist(input?: ListWishlistInput): Promise<ListWishlistResult>;
-	listStores(): Promise<StoreOption[]>;
 	listArtists(): Promise<Artist[]>;
 	/** The Cover image of an Album, or null when it has none. */
 	getCover(albumId: number): Promise<CoverImage | null>;
@@ -427,6 +436,7 @@ export interface Catalog {
 	deleteRecord(token: string, id: number): Promise<void>;
 
 	// Stores (Owner)
+	listStores(token: string): Promise<StoreOption[]>;
 	addStore(token: string, input: AddStoreInput): Promise<Store>;
 	/** Shows or hides a Store in the Product Links select. Links already saved stay. */
 	setStoreProductLinksEnabled(token: string, storeId: number, enabled: boolean): Promise<void>;

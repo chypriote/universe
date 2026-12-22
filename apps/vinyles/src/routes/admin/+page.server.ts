@@ -13,7 +13,7 @@ export const load: PageServerLoad = async ({ platform, cookies }) => {
 		catalog.listFailingCovers(token),
 		catalog.listSuggestions(token),
 		catalog.listDiscarded(token),
-		catalog.listStores()
+		catalog.listStores(token)
 	]);
 	return { progress, failing, suggestions, discarded, stores, maxSuggestions: MAX_SUGGESTIONS };
 };

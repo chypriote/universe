@@ -738,7 +738,7 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 	}
 
 	return {
-		async listRecords(input = {}) {
+		async listRecords(token, input = {}) {
 			const all = await loadRecords();
 			const sort: RecordSortKey = input.sort ?? 'acquired';
 			const keys = {
@@ -756,7 +756,16 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			let totalSpentCents = 0;
 			for (const r of all)
 				if (r.acquisition.kind === 'purchase') totalSpentCents += r.acquisition.priceCents;
-			return { records: shown, totals: { recordCount: all.length, totalSpentCents } };
+			if (await verifyToken(env, token)) {
+				return { records: shown, totals: { recordCount: all.length, totalSpentCents } };
+			}
+			return {
+				records: shown.map((r) => ({
+					...r,
+					acquisition: { kind: 'hidden' as const, date: r.acquisition.date }
+				})),
+				totals: { recordCount: all.length }
+			};
 		},
 
 		async listWishlist(input = {}) {
@@ -784,7 +793,8 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			return { items, count: all.length };
 		},
 
-		async listStores() {
+		async listStores(token) {
+			await owner(token);
 			const all = await db.select().from(stores);
 			return all.sort((a, b) => compare(a.name, b.name));
 		},
