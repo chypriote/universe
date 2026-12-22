@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newTrip, parseRegion, view } from '@universe/planner-engine';
 import toy from '../../../packages/planner-engine/test/toy/region.json';
-import { pdfModel, project } from '../app/lib/pdf';
+import { columnsFor, pdfModel, project } from '../app/lib/pdf';
 import { complete } from './walk';
 
 const region = parseRegion(toy);
@@ -83,6 +83,21 @@ describe('pdfModel', () => {
 			);
 			expect(model.days[at].sleep.name).toBe(named(day.sleeps).en);
 		});
+	});
+});
+
+describe('columnsFor', () => {
+	it('keeps the Date column when the trip has dates', () => {
+		expect(columnsFor(true)).toHaveProperty('date');
+	});
+
+	it('leaves the Date column out without dates, and Places keeps its right edge', () => {
+		const columns = columnsFor(false);
+		expect(columns).not.toHaveProperty('date');
+		const dated = columnsFor(true);
+		if (!('date' in dated)) throw new Error('the dated table has no Date column');
+		expect(columns.places.x).toBe(dated.date.x);
+		expect(columns.places.x + columns.places.w).toBe(dated.places.x + dated.places.w);
 	});
 });
 

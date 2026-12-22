@@ -121,6 +121,16 @@ const COLUMNS = {
 	sleep: { x: 966, w: 154, label: 'Sleep' }
 };
 
+/** The table columns. Without a start date the Date column goes, and Places takes its room. */
+export function columnsFor(dated: boolean) {
+	if (dated) return COLUMNS;
+	const { date, ...rest } = COLUMNS;
+	return {
+		...rest,
+		places: { ...COLUMNS.places, x: date.x, w: COLUMNS.places.x + COLUMNS.places.w - date.x }
+	};
+}
+
 /** Fit points in a box, with the east-west scale shrunk by latitude. */
 export function project(points: LatLng[], box: { x: number; y: number; w: number; h: number }) {
 	const lats = points.map((p) => p[0]);
@@ -169,6 +179,8 @@ export function drawPages(
 	const left = PAGE.margin;
 	const width = PAGE.width - 2 * PAGE.margin;
 	const bottom = PAGE.height - PAGE.margin - 30;
+	const dated = model.days.some((day) => day.date !== '');
+	const columns = columnsFor(dated);
 	let ctx!: CanvasRenderingContext2D;
 	let y = 0;
 	const font = (size: number, family = BODY, weight = '400') =>
@@ -210,7 +222,7 @@ export function drawPages(
 		font(13, BODY, '700');
 		ctx.fillStyle = MUTED;
 		ctx.letterSpacing = '1px';
-		for (const column of Object.values(COLUMNS))
+		for (const column of Object.values(columns))
 			ctx.fillText(column.label.toUpperCase(), column.x, y);
 		ctx.letterSpacing = '0px';
 		y += 24;
@@ -324,7 +336,7 @@ export function drawPages(
 
 	for (const day of model.days) {
 		const cells = {
-			date: lay([text(day.date)], COLUMNS.date.w),
+			...(dated ? { date: lay([text(day.date)], COLUMNS.date.w) } : {}),
 			places: lay(
 				[
 					...day.places.flatMap((place) => [
@@ -333,7 +345,7 @@ export function drawPages(
 					]),
 					...day.flags.map((flag) => text(flag, 15, '600', WARN))
 				],
-				COLUMNS.places.w
+				columns.places.w
 			),
 			transfers: lay(
 				day.transfers.map((transfer) => text(transfer, 17, '400', MUTED)),
@@ -365,8 +377,8 @@ export function drawPages(
 			ctx.drawImage(photo, COLUMNS.photo.x, top, THUMB.w, THUMB.h);
 			ctx.restore();
 		}
-		put(cells.date, COLUMNS.date.x, top);
-		put(cells.places, COLUMNS.places.x, top);
+		if (cells.date) put(cells.date, COLUMNS.date.x, top);
+		put(cells.places, columns.places.x, top);
 		put(cells.transfers, COLUMNS.transfers.x, top);
 		put(cells.sleep, COLUMNS.sleep.x, top);
 		y += height;
