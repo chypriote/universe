@@ -34,6 +34,19 @@
 		details.open = false;
 		summary?.focus();
 	}
+
+	// Capture phase, so the closing click does nothing else (no tile opens, no link follows).
+	function closeOnOutsideClick(e: MouseEvent) {
+		if (!details?.open || details.contains(e.target as Node)) return;
+		e.preventDefault();
+		e.stopPropagation();
+		details.open = false;
+	}
+
+	$effect(() => {
+		document.addEventListener('click', closeOnOutsideClick, true);
+		return () => document.removeEventListener('click', closeOnOutsideClick, true);
+	});
 </script>
 
 <!-- Catches Esc from the pill and from every checkbox in the list. -->
