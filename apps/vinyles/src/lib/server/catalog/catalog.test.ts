@@ -573,6 +573,47 @@ describe('Album lookup when an Album is added', () => {
 		expect(object?.httpMetadata?.contentType).toBe('image/jpeg');
 	});
 
+	it('stores the small copy of a Cover version, read back by that version only', async () => {
+		fakeAlbums.push({
+			artist: 'Air',
+			title: 'Moon Safari',
+			year: 1998,
+			mbid: 'mb-air',
+			cover: 'c'
+		});
+		const { album } = await addRecord({ artist: 'Air', album: 'Moon Safari' });
+		const small = new TextEncoder().encode('small').buffer;
+		expect(await catalog.getCoverThumb(album.id, album.coverVersion)).toBeNull();
+		await catalog.putCoverThumb(token, album.id, album.coverVersion, small, 'image/webp');
+		const copy = await catalog.getCoverThumb(album.id, album.coverVersion);
+		expect(await new Response(copy?.body).text()).toBe('small');
+		expect(copy?.contentType).toBe('image/webp');
+		expect(await catalog.getCoverThumb(album.id, album.coverVersion + 1)).toBeNull();
+		expect(await catalog.getCoverThumb(album.id, -1)).toBeNull();
+	});
+
+	it('refuses a small copy from anyone but the Owner, of another type, or empty', async () => {
+		fakeAlbums.push({
+			artist: 'Air',
+			title: 'Moon Safari',
+			year: 1998,
+			mbid: 'mb-air',
+			cover: 'c'
+		});
+		const { album } = await addRecord({ artist: 'Air', album: 'Moon Safari' });
+		const bytes = new TextEncoder().encode('small').buffer;
+		await expect(
+			catalog.putCoverThumb('not-a-token', album.id, 0, bytes, 'image/webp')
+		).rejects.toThrow();
+		await expect(catalog.putCoverThumb(token, album.id, 0, bytes, 'image/gif')).rejects.toThrow(
+			'Use a JPEG, PNG or WebP thumbnail'
+		);
+		await expect(
+			catalog.putCoverThumb(token, album.id, 0, new ArrayBuffer(0), 'image/webp')
+		).rejects.toThrow('under 500 KB');
+		expect(await catalog.getCoverThumb(album.id, 0)).toBeNull();
+	});
+
 	it('serves the Cover of an Album, and null when it has none', async () => {
 		fakeAlbums.push({
 			artist: 'Air',

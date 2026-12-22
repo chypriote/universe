@@ -1,3 +1,4 @@
+import { thumbKey, thumbProblem } from '@universe/showcase/thumbnail';
 import {
 	and,
 	asc,
@@ -825,6 +826,23 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 				.set({ name, kind, countryId: country.id })
 				.where(eq(teams.id, team.id));
 			return (await readTeams()).find((t) => t.id === team.id)!;
+		},
+
+		async getMainPictureThumb(kitId, version) {
+			if (!Number.isInteger(version) || version < 0) return null;
+			const object = await env.COVERS.get(thumbKey('main-pictures', kitId, version));
+			if (!object) return null;
+			return { body: object.body, contentType: object.httpMetadata?.contentType ?? 'image/webp' };
+		},
+
+		async putMainPictureThumb(token, kitId, version, body, contentType) {
+			await requireOwner(token);
+			if (!Number.isInteger(version) || version < 0) throw new Error('Unknown picture version');
+			const problem = thumbProblem(body.byteLength, contentType);
+			if (problem) throw new Error(problem);
+			await env.COVERS.put(thumbKey('main-pictures', kitId, version), body, {
+				httpMetadata: { contentType }
+			});
 		},
 
 		async getMainPicture(kitId) {

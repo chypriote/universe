@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import TileCaption from '@universe/showcase/components/TileCaption.svelte';
+	import { storeThumb, thumbUrl } from '@universe/showcase/thumbnail';
 	import { initials, tileClass } from '#lib/tile';
 	import DesireDots from './DesireDots.svelte';
 
@@ -20,14 +22,34 @@
 		onSelect?: (el: HTMLElement) => void;
 	} = $props();
 
+	// The tile asks for the small copy first, then the Cover. Only the Owner stores a missing copy.
+	let copyFailed = $state(false);
 	let failed = $state(false);
 	let img = $state<HTMLImageElement | null>(null);
+	const copyUrl = $derived(coverUrl ? thumbUrl(coverUrl) : null);
+	const src = $derived(copyFailed ? coverUrl : copyUrl);
 	const showImage = $derived(!!coverUrl && !failed);
+
+	$effect(() => {
+		void coverUrl;
+		copyFailed = false;
+		failed = false;
+	});
+
+	// A failed request: the copy falls back to the Cover, and a failed Cover shows the initials.
+	function fallback() {
+		if (copyFailed) failed = true;
+		else copyFailed = true;
+	}
 
 	// An image can fail before hydration, so the error event is already gone.
 	$effect(() => {
-		if (img && img.complete && img.naturalWidth === 0) failed = true;
+		if (img && img.complete && img.naturalWidth === 0) fallback();
 	});
+
+	function onloaded() {
+		if (copyFailed && page.data.isOwner && copyUrl && img) storeThumb(copyUrl, img, 'cover');
+	}
 </script>
 
 <button
@@ -44,11 +66,12 @@
 		{#if showImage}
 			<img
 				bind:this={img}
-				src={coverUrl}
+				{src}
 				alt=""
 				loading="lazy"
 				class="size-full object-cover"
-				onerror={() => (failed = true)}
+				onerror={fallback}
+				onload={onloaded}
 			/>
 		{:else}
 			<span

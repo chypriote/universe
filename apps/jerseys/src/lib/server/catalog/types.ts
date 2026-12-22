@@ -393,6 +393,16 @@ export interface Catalog {
 	listPicturedKits(): Promise<KitKey[]>;
 	/** The Main Picture image of a Kit, or null when it has none. */
 	getMainPicture(kitId: number): Promise<MainPictureImage | null>;
+	/** The small copy of a Main Picture version (`version` is the version the tile asks for). */
+	getMainPictureThumb(kitId: number, version: number): Promise<MainPictureImage | null>;
+	/** Owner: stores the small copy of a Main Picture version. */
+	putMainPictureThumb(
+		token: string,
+		kitId: number,
+		version: number,
+		body: ArrayBuffer,
+		contentType: string
+	): Promise<void>;
 
 	// Countries (Owner). A Country and its League are written together.
 	// A name another Country has (any case) is refused.

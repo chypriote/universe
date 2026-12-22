@@ -1,3 +1,4 @@
+import { thumbKey, thumbProblem } from '@universe/showcase/thumbnail';
 import {
 	and,
 	count,
@@ -801,6 +802,23 @@ export function buildCatalog(env: CatalogEnv, options: CatalogOptions = {}): Cat
 			const object = await env.COVERS.get(album.coverKey);
 			if (!object) return null;
 			return { body: object.body, contentType: object.httpMetadata?.contentType ?? 'image/jpeg' };
+		},
+
+		async getCoverThumb(albumId, version) {
+			if (!Number.isInteger(version) || version < 0) return null;
+			const object = await env.COVERS.get(thumbKey('covers', albumId, version));
+			if (!object) return null;
+			return { body: object.body, contentType: object.httpMetadata?.contentType ?? 'image/webp' };
+		},
+
+		async putCoverThumb(token, albumId, version, body, contentType) {
+			await owner(token);
+			if (!Number.isInteger(version) || version < 0) throw new Error('Unknown cover version');
+			const problem = thumbProblem(body.byteLength, contentType);
+			if (problem) throw new Error(problem);
+			await env.COVERS.put(thumbKey('covers', albumId, version), body, {
+				httpMetadata: { contentType }
+			});
 		},
 
 		async listCoverCandidates(token, albumId) {
