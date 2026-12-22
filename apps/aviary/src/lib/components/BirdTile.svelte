@@ -63,7 +63,9 @@
 			{#if flags.length > 0}
 				<span class="absolute start-1 top-1 flex gap-0.5 drop-shadow-(--flag-shadow)">
 					{#each flags as flag (flag.code)}
-						<flag.icon class="size-4 {flag.color}" aria-hidden="true" />
+						<span class="flex size-6 items-center justify-center rounded-full bg-background">
+							<flag.icon class="size-4 {flag.color}" aria-hidden="true" />
+						</span>
 						<span class="sr-only">{label(labels, flag.code)}</span>
 					{/each}
 				</span>
