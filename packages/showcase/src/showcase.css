@@ -195,6 +195,10 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
+	/* StickyBar sets --sticky-bar-height, so a tile focused with Tab scrolls clear of the bar. */
+	html {
+		scroll-padding-top: var(--sticky-bar-height, 0px);
+	}
 	body {
 		@apply bg-background font-sans text-foreground;
 		font-size: 14px;
