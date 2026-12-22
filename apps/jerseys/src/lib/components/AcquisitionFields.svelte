@@ -28,7 +28,7 @@
 </div>
 {#if acquisition.kind === 'purchase'}
 	<StoreSelect bind:value={acquisition.storeId} {stores} {onAddStore} />
-	<Field label="Price (€)" type="number" required bind:value={acquisition.price} />
+	<Field label="Price (€)" type="price" required bind:value={acquisition.price} />
 	<Field label="Bought" type="date" required bind:value={acquisition.date} />
 	<Field label="Sent" type="date" bind:value={acquisition.sent} />
 	<Field label="Received" type="date" bind:value={acquisition.received} />

@@ -15,6 +15,7 @@ describe('money', () => {
 		expect(eurosToCents('1.234')).toBeNull();
 	});
 	it('converts cents to an input value', () => {
-		expect(centsToEuros(1250)).toBe('12.50');
+		expect(centsToEuros(1250)).toBe('12,50');
+		expect(eurosToCents(centsToEuros(1250))).toBe(1250);
 	});
 });
