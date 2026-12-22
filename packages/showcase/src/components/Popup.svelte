@@ -67,7 +67,7 @@
 				class={cn(
 					'grid gap-4',
 					stackMedia
-						? 'grid-cols-1 sm:grid-cols-[minmax(0,var(--popup-media))_minmax(0,1fr)]'
+						? 'grid-cols-1 pt-12 sm:grid-cols-[minmax(0,var(--popup-media))_minmax(0,1fr)] sm:pt-0'
 						: 'grid-cols-[minmax(0,var(--popup-media))_minmax(0,1fr)]',
 					large && 'sm:gap-6'
 				)}
@@ -75,7 +75,7 @@
 			>
 				<div class="flex min-w-0 flex-col gap-2">{@render media?.()}</div>
 				<div class="flex min-w-0 flex-col gap-0.5">
-					<Dialog.Title class="[overflow-wrap:anywhere]">{title}</Dialog.Title>
+					<Dialog.Title class="pe-14 [overflow-wrap:anywhere]">{title}</Dialog.Title>
 					{#if subtitle}
 						<Dialog.Description class="mb-2">{subtitle}</Dialog.Description>
 					{/if}
@@ -87,7 +87,7 @@
 			</div>
 			{@render below?.()}
 		{:else}
-			<Dialog.Title>{title}</Dialog.Title>
+			<Dialog.Title class="pe-14">{title}</Dialog.Title>
 			{@render details?.()}
 		{/if}
 		{#if actions && !(detail && large)}
