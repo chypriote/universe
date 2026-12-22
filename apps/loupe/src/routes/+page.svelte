@@ -171,7 +171,8 @@
 		padding: 10px 0;
 		border-bottom: 1px solid var(--rule);
 	}
-	.rows a {
+	.rows a,
+	.readout a {
 		color: var(--text);
 		text-decoration: none;
 	}
