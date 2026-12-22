@@ -53,6 +53,7 @@ INSERT OR REPLACE INTO labels (code_name, word) VALUES
 	('SeenAll', 'SeenAll'),
 	('SeenOnly', 'SeenOnly'),
 	('SeenNot', 'SeenNot'),
+	('SeenLockedBySighting', 'SeenLockedBySighting'),
 	('RoostedAll', 'RoostedAll'),
 	('RoostedOnly', 'RoostedOnly'),
 	('FlownAll', 'FlownAll'),

@@ -152,6 +152,11 @@
 					/>
 					<Icon class="size-4 {color}" aria-hidden="true" />
 					{label(labels, code)}
+					{#if locked}
+						<span class="text-xs text-muted-foreground">
+							{label(labels, 'SeenLockedBySighting')}
+						</span>
+					{/if}
 				</label>
 			{/each}
 		</fieldset>
