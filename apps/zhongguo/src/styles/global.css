@@ -413,7 +413,7 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-gold-ink);
+  color: hsl(38 62% 32%);
   background: var(--color-surface);
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--color-border);
