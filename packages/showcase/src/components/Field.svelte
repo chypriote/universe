@@ -61,7 +61,7 @@
 		{#if isDate}
 			<button
 				type="button"
-				class="absolute end-1 top-1/2 inline-flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-foreground outline-ring hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid"
+				class="absolute end-1 top-1/2 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-foreground outline-ring hover:bg-muted focus-visible:outline-3 focus-visible:outline-solid"
 				onclick={openPicker}
 			>
 				<CalendarIcon class="size-5" />
