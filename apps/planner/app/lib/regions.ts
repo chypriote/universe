@@ -1,5 +1,6 @@
 import type { Region, Text } from '@universe/planner-engine';
 import { mergeRegion, type Edits } from './merge';
+import { coverOf } from './places';
 
 type Source = { regions: Record<string, Region>; texts: Record<string, Record<string, Text>> };
 
@@ -38,4 +39,13 @@ export async function loadRegion(
 	const region = from.regions[id];
 	if (!region) return null;
 	return mergeRegion(region, from.texts[id] ?? {}, await readEdits(files, id));
+}
+
+/** What the home page shows for one Region: its names and the first photo of its Places. */
+export function homeCard(region: Region) {
+	const photo = coverOf(
+		region,
+		region.places.map((place) => place.id)
+	);
+	return { id: region.id, name: region.name.en, local: region.name.local, photo };
 }

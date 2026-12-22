@@ -1158,3 +1158,24 @@ select {
 	margin-right: 4px;
 	border-radius: 2px;
 }
+
+/* Home: one card per Region */
+
+.region img,
+.region .no-photo {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.region-name {
+	display: block;
+	padding: 10px 12px;
+	font-weight: 600;
+}
+
+.region-local {
+	display: block;
+	font-weight: 400;
+}
