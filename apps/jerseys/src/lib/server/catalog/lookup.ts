@@ -13,24 +13,36 @@ export interface LookupContext {
 	sportsDb: SportsDbConfig;
 }
 
-/** Writes the image as the Main Picture of the Kit and changes its URL. */
+/** Deletes the small copies of every Main Picture version of the Kit. */
+export async function deleteSmallCopies(pictureBucket: R2Bucket, kitId: number) {
+	const { objects } = await pictureBucket.list({ prefix: `thumbs/main-pictures/${kitId}/` });
+	if (objects.length) await pictureBucket.delete(objects.map((o) => o.key));
+}
+
+/**
+ * Writes the image as the Main Picture of the Kit, changes its URL and answers its new version.
+ * Without `chosen`, who chose the picture stays as it was.
+ */
 export async function putMainPicture(
 	{ db, pictureBucket }: LookupContext,
 	kitId: number,
-	image: { body: ArrayBuffer; contentType: string; chosen: boolean }
+	image: { body: ArrayBuffer; contentType: string; chosen?: boolean }
 ) {
 	const mainPictureKey = `main-pictures/${kitId}`;
 	await pictureBucket.put(mainPictureKey, image.body, {
 		httpMetadata: { contentType: image.contentType }
 	});
-	await db
+	const [{ version }] = await db
 		.update(kits)
 		.set({
 			mainPictureKey,
 			mainPictureChosen: image.chosen,
 			mainPictureVersion: sql`${kits.mainPictureVersion} + 1`
 		})
-		.where(eq(kits.id, kitId));
+		.where(eq(kits.id, kitId))
+		.returning({ version: kits.mainPictureVersion });
+	await deleteSmallCopies(pictureBucket, kitId);
+	return version;
 }
 
 /** A Kit with its Team, Country and League, or a readable error. */

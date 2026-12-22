@@ -62,6 +62,11 @@ export interface MainPictureImage {
 	contentType: string;
 }
 
+export interface CleanMainPictureInput extends UploadMainPictureInput {
+	/** The Main Picture version the cleaned image was made from. */
+	version: number;
+}
+
 export interface UploadMainPictureInput {
 	kitId: number;
 	body: ArrayBuffer;
@@ -443,6 +448,11 @@ export interface Catalog {
 	uploadMainPicture(token: string, input: UploadMainPictureInput): Promise<void>;
 	/** Fetches an image from an http(s) address (same checks as an upload) and uses it as the Main Picture. */
 	uploadMainPictureFromUrl(token: string, input: { kitId: number; url: string }): Promise<void>;
+	/**
+	 * Saves the cleaned image of the Main Picture and answers its new version. Who chose the picture
+	 * stays as it was. Refused when `version` is not the version of the current Main Picture.
+	 */
+	cleanMainPicture(token: string, input: CleanMainPictureInput): Promise<number>;
 	/** TheSportsDB pictures of the Kit's Team. Finds and stores the TheSportsDB Team when it has none. */
 	listPictureCandidates(token: string, kitId: number): Promise<PictureCandidates>;
 	/** Soccer Teams on TheSportsDB for typed text. Empty text finds nothing. */

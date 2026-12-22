@@ -527,6 +527,101 @@ describe('Kit Main Pictures', () => {
 		expect((await mainPictureOf(kit))?.main_picture_chosen).toBe(1);
 	});
 
+	describe('clean-up', () => {
+		const clean = (kitId: number, version: number) =>
+			catalog.cleanMainPicture(token, {
+				kitId,
+				version,
+				body: image(5),
+				contentType: 'image/webp'
+			});
+
+		it('keeps a looked-up picture not chosen and answers the new version', async () => {
+			const kit = await insertKit({
+				team: 'Japan',
+				kind: 'national',
+				start: 2024,
+				kitType: 'home',
+				mainPictureKey: 'main-pictures/seed'
+			});
+			expect(await clean(kit, 0)).toBe(1);
+			expect(await mainPictureOf(kit)).toEqual({
+				main_picture_key: `main-pictures/${kit}`,
+				main_picture_version: 1,
+				main_picture_chosen: 0
+			});
+			expect((await catalog.getMainPicture(kit))?.contentType).toBe('image/webp');
+		});
+
+		it('keeps an Owner picture chosen', async () => {
+			const kit = await insertKit({
+				team: 'Japan',
+				kind: 'national',
+				start: 2024,
+				kitType: 'home'
+			});
+			await catalog.uploadMainPicture(token, {
+				kitId: kit,
+				body: image(10),
+				contentType: 'image/png'
+			});
+			await clean(kit, 1);
+			expect(await mainPictureOf(kit)).toMatchObject({
+				main_picture_version: 2,
+				main_picture_chosen: 1
+			});
+		});
+
+		it('refuses a clean-up of an old version and changes nothing', async () => {
+			const kit = await insertKit({
+				team: 'Japan',
+				kind: 'national',
+				start: 2024,
+				kitType: 'home'
+			});
+			const upload = () =>
+				catalog.uploadMainPicture(token, {
+					kitId: kit,
+					body: image(10),
+					contentType: 'image/png'
+				});
+			await upload();
+			await upload();
+			await expect(clean(kit, 1)).rejects.toThrow('The Main Picture has changed');
+			expect(await mainPictureOf(kit)).toMatchObject({ main_picture_version: 2 });
+			expect((await catalog.getMainPicture(kit))?.contentType).toBe('image/png');
+		});
+
+		it('refuses a Kit without a Main Picture, an unknown Kit and a bad token', async () => {
+			const kit = await insertKit({
+				team: 'Japan',
+				kind: 'national',
+				start: 2024,
+				kitType: 'home'
+			});
+			await expect(clean(kit, 0)).rejects.toThrow('The Main Picture has changed');
+			await expect(clean(99999, 0)).rejects.toThrow('Unknown kit');
+			await expect(
+				catalog.cleanMainPicture('not-a-token', {
+					kitId: kit,
+					version: 0,
+					body: image(5),
+					contentType: 'image/webp'
+				})
+			).rejects.toThrow();
+		});
+	});
+
+	it('deletes the old small copies on a new Main Picture', async () => {
+		const kit = await insertKit({ team: 'Japan', kind: 'national', start: 2024, kitType: 'home' });
+		const upload = () =>
+			catalog.uploadMainPicture(token, { kitId: kit, body: image(10), contentType: 'image/png' });
+		await upload();
+		await catalog.putMainPictureThumb(token, kit, 1, image(3), 'image/webp');
+		await upload();
+		expect(await catalog.getMainPictureThumb(kit, 1)).toBeNull();
+	});
+
 	describe('from an address', () => {
 		let pulls: number;
 
@@ -3374,6 +3469,7 @@ describe('Delete', () => {
 			body: image,
 			contentType: 'image/png'
 		});
+		await catalog.putMainPictureThumb(token, kitId, 1, image, 'image/webp');
 		await catalog.deleteKit(token, kitId);
 		expect((await catalog.listKits(token)).map((k) => k.id)).toEqual([other]);
 		expect(await catalog.listPictures(kitId)).toEqual([]);
