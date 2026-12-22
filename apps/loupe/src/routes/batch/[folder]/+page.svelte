@@ -102,180 +102,187 @@
 
 <svelte:window {onkeydown} />
 
-<header class="top">
-	<a class="brand" href={resolve('/')}>[ LOUPE ]</a>
-	{#if batch}
-		<span class="name">{batch.name}</span>
-		<span class="readout">GRP {batch.groups.length}</span>
-		<button class="primary copy-button" onclick={sorting?.copyKeepers} disabled={screen?.copying}>
-			Copy keepers
-		</button>
-		{#if screen?.sorter?.running}
-			{@const sorter = screen.sorter}
-			<span class="readout sorter">
-				SORTER <span class="meter" aria-hidden="true">
-					{#each steps as step (step)}<i
-							class:on={step <= Math.round((sorter.done / Math.max(1, sorter.total)) * 10)}
-						></i>{/each}
-				</span>
-				<span class="amber">GRP {String(sorter.done).padStart(2, '0')} / {sorter.total}</span>
-			</span>
-		{:else if !inGroup}
-			<button class="sorter-button" onclick={sorting?.runSorter}>Run Sorter</button>
-		{/if}
-		<span class="counts readout">
-			{#if inGroup}
-				<span class="amber">GROUP {String(current?.group?.group).padStart(2, '0')}</span>
-				<span>PICK {picks.length} / {members.length}</span>
-			{:else}
-				<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
-				<span>X {String(batch.counts.rejected).padStart(3, '0')}</span>
-				<span>U {String(batch.counts.undecided).padStart(3, '0')} / {batch.counts.total}</span>
-			{/if}
-		</span>
-	{/if}
-</header>
-
-{#if screen?.sorterError}
-	<p class="error pad">Sorter: {screen.sorterError}</p>
-{/if}
-{#if screen?.copyMessage || screen?.copyError}
-	<p class="readout pad">{screen.copyMessage}</p>
-	{#if screen.copyError}<p class="error pad">{screen.copyError}</p>{/if}
-{/if}
-{#if screen?.error}
-	<p class="error pad">{screen.error}</p>
-{/if}
-{#if !screen || !batch}
-	{#if !screen?.error}<p class="readout pad">Reading the folder…</p>{/if}
-{:else if batch.photos.length === 0}
-	<p class="readout pad">No Photos in this folder.</p>
-{:else if inGroup && current}
-	<section class="view">
-		<div class="stage">
-			<div class="photo">
-				<div class="frame">
-					<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
-					<span class="corner tl"></span><span class="corner tr"></span>
-					<span class="corner bl"></span><span class="corner br"></span>
-				</div>
-				<p class="readout readline">
-					<span class="text">{current.names.join(' + ')}</span>
-					<span>{time(current.captureTime)}</span>
-					<span class="amber">{members.indexOf(current) + 1} / {members.length}</span>
-				</p>
-			</div>
-			<aside class="panel" aria-label="Sorter suggestions">
-				<div class="readout">// SORTER SUGGESTIONS</div>
-				{#if screen.suggested.length > 0}
-					{#each screen.suggested as photo (photo.id)}
-						<section class="criterion">
-							<div class="readout"><span>{photo.frame}</span><span class="amber">AI</span></div>
-							<p>{photo.suggestion?.reason}</p>
-						</section>
-					{/each}
-					<button class="take" onclick={sorting?.takeSuggestions}>Take suggestions [A]</button>
-				{:else}
-					<p class="readout">No suggestions for this Group.</p>
-				{/if}
-			</aside>
-		</div>
-		<ol class="strip group">
-			{#each members as photo, index (photo.id)}
-				<li>
-					<button
-						class="thumb"
-						class:selected={photo.id === current.id}
-						class:picked={picks.includes(photo.id)}
-						onclick={() => sorting?.select(photo.id)}
-						aria-label={photo.names.join(', ')}
-					>
-						<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
-						{#if picks.includes(photo.id)}<span class="tag pick">PICK</span>{/if}
-					</button>
-					<span class="readout">[{index + 1}] {photo.frame}</span>
-				</li>
-			{/each}
-		</ol>
-	</section>
-	<footer class="keys readout">
-		<span>[←→] move</span>
-		<span>[Space] or [1-9] pick</span>
-		<span>[A] take suggestions</span>
-		<span>[Enter] finish group</span>
-		<span>[Esc] leave, no change</span>
-	</footer>
-{:else if current}
-	<section class="view">
-		<div class="stage">
-			<div class="photo">
-				<div class="frame">
-					<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
-					<span class="corner tl"></span><span class="corner tr"></span>
-					<span class="corner bl"></span><span class="corner br"></span>
-				</div>
-				<p class="readout readline">
-					<span class="text">{current.names.join(' + ')}</span>
-					<span>{time(current.captureTime)}{current.captureFromExif ? '' : ' (file time)'}</span>
-					{#if current.group}
-						<span class="amber">
-							GRP {String(current.group.group).padStart(2, '0')} · {current.group.place}/{current
-								.group.size}
-						</span>
-					{/if}
-					{#if current.suggestion}
-						<span class="amber">▸ SORTER: {current.suggestion.reason}</span>
-					{/if}
-					<span class="amber">
-						{screen.ordered.indexOf(current) + 1} / {batch.photos.length}{screen.order === 'score'
-							? ' · BY SCORE'
-							: ''}
+<div class="page">
+	<header class="top">
+		<a class="brand" href={resolve('/')}>[ LOUPE ]</a>
+		{#if batch}
+			<span class="name">{batch.name}</span>
+			<span class="readout">GRP {batch.groups.length}</span>
+			<button class="primary copy-button" onclick={sorting?.copyKeepers} disabled={screen?.copying}>
+				Copy keepers
+			</button>
+			{#if screen?.sorter?.running}
+				{@const sorter = screen.sorter}
+				<span class="readout sorter">
+					SORTER <span class="meter" aria-hidden="true">
+						{#each steps as step (step)}<i
+								class:on={step <= Math.round((sorter.done / Math.max(1, sorter.total)) * 10)}
+							></i>{/each}
 					</span>
-				</p>
+					<span class="amber">GRP {String(sorter.done).padStart(2, '0')} / {sorter.total}</span>
+				</span>
+			{:else if !inGroup}
+				<button class="sorter-button" onclick={sorting?.runSorter}>Run Sorter</button>
+			{/if}
+			<span class="counts readout">
+				{#if inGroup}
+					<span class="amber">GROUP {String(current?.group?.group).padStart(2, '0')}</span>
+					<span>PICK {picks.length} / {members.length}</span>
+				{:else}
+					<span>K <span class="amber">{String(batch.counts.kept).padStart(3, '0')}</span></span>
+					<span>X {String(batch.counts.rejected).padStart(3, '0')}</span>
+					<span>U {String(batch.counts.undecided).padStart(3, '0')} / {batch.counts.total}</span>
+				{/if}
+			</span>
+		{/if}
+	</header>
+
+	{#if screen?.sorterError}
+		<p class="error pad">Sorter: {screen.sorterError}</p>
+	{/if}
+	{#if screen?.copyMessage || screen?.copyError}
+		<p class="readout pad">{screen.copyMessage}</p>
+		{#if screen.copyError}<p class="error pad">{screen.copyError}</p>{/if}
+	{/if}
+	{#if screen?.error}
+		<p class="error pad">{screen.error}</p>
+	{/if}
+	{#if !screen || !batch}
+		{#if !screen?.error}<p class="readout pad">Reading the folder…</p>{/if}
+	{:else if batch.photos.length === 0}
+		<p class="readout pad">No Photos in this folder.</p>
+	{:else if inGroup && current}
+		<section class="view">
+			<div class="stage">
+				<div class="photo">
+					<div class="frame">
+						<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
+						<span class="corner tl"></span><span class="corner tr"></span>
+						<span class="corner bl"></span><span class="corner br"></span>
+					</div>
+					<p class="readout readline">
+						<span class="text">{current.names.join(' + ')}</span>
+						<span>{time(current.captureTime)}</span>
+						<span class="amber">{members.indexOf(current) + 1} / {members.length}</span>
+					</p>
+				</div>
+				<aside class="panel" aria-label="Sorter suggestions">
+					<div class="readout">// SORTER SUGGESTIONS</div>
+					{#if screen.suggested.length > 0}
+						{#each screen.suggested as photo (photo.id)}
+							<section class="criterion">
+								<div class="readout"><span>{photo.frame}</span><span class="amber">AI</span></div>
+								<p>{photo.suggestion?.reason}</p>
+							</section>
+						{/each}
+						<button class="take" onclick={sorting?.takeSuggestions}>Take suggestions [A]</button>
+					{:else}
+						<p class="readout">No suggestions for this Group.</p>
+					{/if}
+				</aside>
 			</div>
-			<CritiquePanel
-				critique={current.critique}
-				running={critiquing?.id === current.id
-					? Math.floor((now - critiquing.started) / 1000)
-					: null}
-				error={screen.critiqueError?.id === current.id ? screen.critiqueError.message : ''}
-			/>
-		</div>
-		<ol class="strip">
-			{#each screen.ordered as photo (photo.id)}
-				<li class:rejected={photo.decision === 'rejected'} class:grouped={photo.group !== null}>
-					<button
-						class="thumb"
-						class:selected={photo.id === current.id}
-						onclick={() => sorting?.select(photo.id)}
-						aria-label={photo.names.join(', ')}
-					>
-						<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
-						{#if photo.decision === 'kept'}<span class="tag keep">KEEP</span>{/if}
-						{#if photo.decision === 'rejected'}<span class="tag rej">REJ</span>{/if}
-						{#if photo.suggestion}<span class="tag ai">AI</span>{/if}
-					</button>
-					<span class="readout">{photo.frame}</span>
-				</li>
-			{/each}
-		</ol>
-	</section>
-	<footer class="keys readout">
-		<span>[K] keep</span>
-		<span>[X] reject</span>
-		<span>[U] undecided</span>
-		<span>[J] join next</span>
-		<span>[S] split</span>
-		<span>[Enter] group</span>
-		<span>[C] critique</span>
-		<span>[O] order</span>
-		<span>[Z] undo</span>
-		<span>[←→] move</span>
-		<span>[Esc] back</span>
-	</footer>
-{/if}
+			<ol class="strip group">
+				{#each members as photo, index (photo.id)}
+					<li>
+						<button
+							class="thumb"
+							class:selected={photo.id === current.id}
+							class:picked={picks.includes(photo.id)}
+							onclick={() => sorting?.select(photo.id)}
+							aria-label={photo.names.join(', ')}
+						>
+							<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
+							{#if picks.includes(photo.id)}<span class="tag pick">PICK</span>{/if}
+						</button>
+						<span class="readout">[{index + 1}] {photo.frame}</span>
+					</li>
+				{/each}
+			</ol>
+		</section>
+		<footer class="keys readout">
+			<span>[←→] move</span>
+			<span>[Space] or [1-9] pick</span>
+			<span>[A] take suggestions</span>
+			<span>[Enter] finish group</span>
+			<span>[Esc] leave, no change</span>
+		</footer>
+	{:else if current}
+		<section class="view">
+			<div class="stage">
+				<div class="photo">
+					<div class="frame">
+						<img src={imageUrl(batch.dir, current.id, 'preview')} alt={current.names.join(', ')} />
+						<span class="corner tl"></span><span class="corner tr"></span>
+						<span class="corner bl"></span><span class="corner br"></span>
+					</div>
+					<p class="readout readline">
+						<span class="text">{current.names.join(' + ')}</span>
+						<span>{time(current.captureTime)}{current.captureFromExif ? '' : ' (file time)'}</span>
+						{#if current.group}
+							<span class="amber">
+								GRP {String(current.group.group).padStart(2, '0')} · {current.group.place}/{current
+									.group.size}
+							</span>
+						{/if}
+						{#if current.suggestion}
+							<span class="amber">▸ SORTER: {current.suggestion.reason}</span>
+						{/if}
+						<span class="amber">
+							{screen.ordered.indexOf(current) + 1} / {batch.photos.length}{screen.order === 'score'
+								? ' · BY SCORE'
+								: ''}
+						</span>
+					</p>
+				</div>
+				<CritiquePanel
+					critique={current.critique}
+					running={critiquing?.id === current.id
+						? Math.floor((now - critiquing.started) / 1000)
+						: null}
+					error={screen.critiqueError?.id === current.id ? screen.critiqueError.message : ''}
+				/>
+			</div>
+			<ol class="strip">
+				{#each screen.ordered as photo (photo.id)}
+					<li class:rejected={photo.decision === 'rejected'} class:grouped={photo.group !== null}>
+						<button
+							class="thumb"
+							class:selected={photo.id === current.id}
+							onclick={() => sorting?.select(photo.id)}
+							aria-label={photo.names.join(', ')}
+						>
+							<img src={imageUrl(batch.dir, photo.id, 'thumb')} alt="" loading="lazy" />
+							{#if photo.decision === 'kept'}<span class="tag keep">KEEP</span>{/if}
+							{#if photo.decision === 'rejected'}<span class="tag rej">REJ</span>{/if}
+							{#if photo.suggestion}<span class="tag ai">AI</span>{/if}
+						</button>
+						<span class="readout">{photo.frame}</span>
+					</li>
+				{/each}
+			</ol>
+		</section>
+		<footer class="keys readout">
+			<span>[K] keep</span>
+			<span>[X] reject</span>
+			<span>[U] undecided</span>
+			<span>[J] join next</span>
+			<span>[S] split</span>
+			<span>[Enter] group</span>
+			<span>[C] critique</span>
+			<span>[O] order</span>
+			<span>[Z] undo</span>
+			<span>[←→] move</span>
+			<span>[Esc] back</span>
+		</footer>
+	{/if}
+</div>
 
 <style>
+	.page {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+	}
 	.top {
 		height: 48px;
 		display: flex;
@@ -302,7 +309,7 @@
 		display: grid;
 		gap: 12px;
 		padding: 12px 16px;
-		height: calc(100vh - 48px - 40px - 130px);
+		flex: 1 1 auto;
 		min-height: 360px;
 		grid-template-rows: 1fr auto;
 	}
@@ -508,7 +515,12 @@
 		border-top: 1px solid var(--rule);
 	}
 	@media (max-width: 900px) {
+		.page {
+			height: auto;
+			min-height: 100vh;
+		}
 		.view {
+			flex: none;
 			height: auto;
 		}
 		.stage {
