@@ -23,6 +23,8 @@ export function OptionsMap(props: {
 				return [place.lat, place.lng];
 			};
 			const label = { permanent: true, direction: 'right', className: 'map-label' } as const;
+			// Names of the other Places show on hover only, so they do not cover the Option letters.
+			const hover = { permanent: false, direction: 'right', className: 'map-label' } as const;
 			const bounds = L.latLngBounds([point(hub)]);
 
 			for (const leg of routeOf(region, itinerary, trip).legs)
@@ -45,7 +47,10 @@ export function OptionsMap(props: {
 						fillOpacity: 1,
 						weight: 2.5
 					})
-						.bindTooltip(name(id), { ...label, offset: [8, 0] })
+						.bindTooltip(
+							name(id),
+							end ? { ...label, offset: [8, 0] } : { ...hover, offset: [8, 0] }
+						)
 						.addTo(map);
 					bounds.extend(point(id));
 				}
