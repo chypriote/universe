@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { readdir, stat } from 'node:fs/promises';
+import { readdir, readFile, rm, stat } from 'node:fs/promises';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { exiftool } from 'exiftool-vendored';
 import { copyKeepers } from '../src/lib/server/copy-keepers';
@@ -91,6 +91,38 @@ describe('Copy keepers', () => {
 		const after = await stat(join(batch, 'IMG_0001.jpg'));
 		expect(after.size).toBe(original.size);
 		expect(after.mtimeMs).toBe(original.mtimeMs);
+	});
+
+	it('adds the sidecar of a RAW Photo whose Critique came after the first copy', async () => {
+		await setDecision(batch, 'DSC_0003', 'kept');
+		await copyKeepers(batch);
+		expect(await names()).toEqual(['DSC_0003.JPG', 'DSC_0003.NEF']);
+
+		await critiquePhoto(batch, 'DSC_0003');
+		await copyKeepers(batch);
+		expect(await names()).toEqual(['DSC_0003.JPG', 'DSC_0003.NEF', 'DSC_0003.xmp']);
+		expect(await readFile(join(selection, 'DSC_0003.xmp'), 'utf8')).toContain('xmp:Rating="4"');
+
+		const again = await copyKeepers(batch);
+		expect(again).toMatchObject({ copied: 0, updated: 0, skipped: 3, warnings: [] });
+	});
+
+	it('names a late sidecar like the RAW copy, and leaves a file of another Photo alone', async () => {
+		await writeFile(join(selection, 'DSC_0003.NEF'), 'another batch, another photo');
+		await setDecision(batch, 'DSC_0003', 'kept');
+		await copyKeepers(batch);
+		await writeFile(join(selection, 'DSC_0003-1201.xmp'), 'of another photo');
+
+		await critiquePhoto(batch, 'DSC_0003');
+		const refused = await copyKeepers(batch);
+		expect(refused.warnings.join(' ')).toContain('DSC_0003-1201.xmp');
+		expect(await readFile(join(selection, 'DSC_0003-1201.xmp'), 'utf8')).toBe('of another photo');
+
+		await rm(join(selection, 'DSC_0003-1201.xmp'));
+		await copyKeepers(batch);
+		expect(await readFile(join(selection, 'DSC_0003-1201.xmp'), 'utf8')).toContain(
+			'xmp:Rating="4"'
+		);
 	});
 
 	it('gives a clashing name the capture date, and skips a Photo when that is taken too', async () => {

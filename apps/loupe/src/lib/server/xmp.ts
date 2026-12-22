@@ -1,5 +1,7 @@
 import { readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { starsFor } from '../stars';
+import type { BatchState } from './state';
 
 /**
  * The XMP sidecar of a NEF Photo (`photo.xmp` next to the NEF; ADR 0002). Loupe writes two
@@ -13,6 +15,20 @@ export interface SidecarFields {
 	title?: string;
 	/** true to remove the two fields Loupe writes (an Undecided Photo with no Critique) */
 	clear?: boolean;
+}
+
+/**
+ * What a photo editor is told about a Photo (ADR 0002), in a sidecar and in a copy. Rejected:
+ * rating -1. Otherwise, with a Critique: the Stars and its title. Otherwise nothing.
+ */
+export function editorFields(
+	state: Pick<BatchState, 'decisions' | 'critiques'>,
+	id: string
+): SidecarFields {
+	const critique = state.critiques[id];
+	if (state.decisions[id] === 'rejected') return { rating: -1, title: critique?.title };
+	if (critique) return { rating: starsFor(critique.score), title: critique.title };
+	return { clear: true };
 }
 
 /** The byte order mark the XMP packet header carries. */

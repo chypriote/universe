@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Critique } from '#lib/server/state';
+	import { starsFor } from '#lib/stars';
 
 	interface Props {
 		critique: Critique | null;
@@ -11,7 +12,7 @@
 	let { critique, running, error }: Props = $props();
 
 	const stars = (score: number) => {
-		const filled = Math.ceil(score / 2);
+		const filled = starsFor(score);
 		return '★'.repeat(filled) + '☆'.repeat(5 - filled);
 	};
 
