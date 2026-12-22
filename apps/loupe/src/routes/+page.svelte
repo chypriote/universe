@@ -37,6 +37,8 @@
 	}
 </script>
 
+<svelte:head><title>Loupe</title></svelte:head>
+
 <svelte:window {onkeydown} />
 
 <header class="top">

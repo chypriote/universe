@@ -87,6 +87,8 @@
 	}
 </script>
 
+<svelte:head><title>Send · Loupe</title></svelte:head>
+
 <main>
 	<h1 class="brand">[ LOUPE ] · SEND</h1>
 
