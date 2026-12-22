@@ -671,6 +671,10 @@ select {
 	gap: 12px;
 }
 
+.itinerary-full {
+	grid-template-columns: minmax(0, 1fr);
+}
+
 .itinerary .map {
 	height: 560px;
 }

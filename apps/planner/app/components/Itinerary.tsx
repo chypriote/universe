@@ -44,8 +44,9 @@ export function ItineraryView(props: {
 	view: View;
 	lang: Lang;
 	run: (change: (trip: Trip) => Trip) => void;
+	onConfigure?: () => void;
 }) {
-	const { region, trip, view, lang, run } = props;
+	const { region, trip, view, lang, run, onConfigure } = props;
 	const { itinerary } = view;
 	const [selected, setSelected] = useState(1);
 	const [preview, setPreview] = useState<Fix | null>(null);
@@ -67,6 +68,10 @@ export function ItineraryView(props: {
 				.filter(Boolean)
 		: [];
 	const transfers = day ? day.transfers : [];
+	const length = trip.configuration.tripLength;
+	const days = daysOf(itinerary.halfDays);
+	const short = length && view.complete && days < length.min ? Math.ceil(length.min - days) : 0;
+	const hasFixes = available.length > 0 || trip.removed.length > 0;
 
 	return (
 		<>
@@ -84,6 +89,20 @@ export function ItineraryView(props: {
 					{warningText(region, trip, warning, lang)}
 				</p>
 			))}
+			{short > 0 && (
+				<p className="notice">
+					This trip has {plural(days, 'Day')}. The Trip length is {length?.min} to {length?.max}{' '}
+					Days, so {plural(short, 'Day')} are left.
+					{onConfigure && (
+						<>
+							{' '}
+							<button type="button" className="link" onClick={onConfigure}>
+								Change the Trip length
+							</button>
+						</>
+					)}
+				</p>
+			)}
 			{view.bestPeriod && (
 				<p>
 					Best period to start: {view.bestPeriod.from} to {view.bestPeriod.to}.
@@ -91,7 +110,7 @@ export function ItineraryView(props: {
 						` Closed on the best dates: ${view.bestPeriod.closed.map(name).join(', ')}.`}
 				</p>
 			)}
-			<div className="itinerary">
+			<div className={hasFixes ? 'itinerary' : 'itinerary itinerary-full'}>
 				<div className="map-wrap">
 					<RouteMap
 						region={region}
@@ -148,65 +167,67 @@ export function ItineraryView(props: {
 						</article>
 					)}
 				</div>
-				<aside className="fixes">
-					{available.length > 0 && <h2>Fixes</h2>}
-					{available.map((fix, at) => (
-						<div key={`${fix.kind}${fix.place ?? ''}${at}`} className="card fix">
-							<b>{fixLabel(region, fix, lang)}</b>
-							<span className="muted">
-								{fix.days >= 0 ? '+' : '−'}
-								{plural(Math.abs(fix.days), 'Day')}.
-								{fix.gained.length > 0 && ` Gains ${fix.gained.map(name).join(', ')}.`}
-								{fix.lost.length > 0 && ` Loses ${fix.lost.map(name).join(', ')}.`}
-								{fix.changed > 0 && ` ${plural(fix.changed, 'Decision')} changed.`}
-							</span>
-							{fix.skipsMustSee.length > 0 && (
-								<p role="alert" className="notice">
-									Skips a must see: {fix.skipsMustSee.map(name).join(', ')}
-								</p>
-							)}
-							<div className="row">
-								<button
-									type="button"
-									className="btn btn-small"
-									aria-pressed={preview === fix}
-									onClick={() => setPreview(preview === fix ? null : fix)}
-								>
-									Show on map
-								</button>
-								<button
-									type="button"
-									className="btn btn-small btn-primary"
-									onClick={() => {
-										setPreview(null);
-										run((t) => applyFix(region, t, fix));
-									}}
-								>
-									Use
-								</button>
+				{hasFixes && (
+					<aside className="fixes">
+						{available.length > 0 && <h2>Fixes</h2>}
+						{available.map((fix, at) => (
+							<div key={`${fix.kind}${fix.place ?? ''}${at}`} className="card fix">
+								<b>{fixLabel(region, fix, lang)}</b>
+								<span className="muted">
+									{fix.days >= 0 ? '+' : '−'}
+									{plural(Math.abs(fix.days), 'Day')}.
+									{fix.gained.length > 0 && ` Gains ${fix.gained.map(name).join(', ')}.`}
+									{fix.lost.length > 0 && ` Loses ${fix.lost.map(name).join(', ')}.`}
+									{fix.changed > 0 && ` ${plural(fix.changed, 'Decision')} changed.`}
+								</span>
+								{fix.skipsMustSee.length > 0 && (
+									<p role="alert" className="notice">
+										Skips a must see: {fix.skipsMustSee.map(name).join(', ')}
+									</p>
+								)}
+								<div className="row">
+									<button
+										type="button"
+										className="btn btn-small"
+										aria-pressed={preview === fix}
+										onClick={() => setPreview(preview === fix ? null : fix)}
+									>
+										Show on map
+									</button>
+									<button
+										type="button"
+										className="btn btn-small btn-primary"
+										onClick={() => {
+											setPreview(null);
+											run((t) => applyFix(region, t, fix));
+										}}
+									>
+										Use
+									</button>
+								</div>
 							</div>
-						</div>
-					))}
-					{trip.removed.length > 0 && (
-						<>
-							<span className="label">Removed Places</span>
-							<ul className="plain-list">
-								{trip.removed.map((id) => (
-									<li key={id} className="row">
-										<span className="grow">{name(id)}</span>
-										<button
-											type="button"
-											className="btn btn-small"
-											onClick={() => run((t) => putBack(region, t, id))}
-										>
-											Put back
-										</button>
-									</li>
-								))}
-							</ul>
-						</>
-					)}
-				</aside>
+						))}
+						{trip.removed.length > 0 && (
+							<>
+								<span className="label">Removed Places</span>
+								<ul className="plain-list">
+									{trip.removed.map((id) => (
+										<li key={id} className="row">
+											<span className="grow">{name(id)}</span>
+											<button
+												type="button"
+												className="btn btn-small"
+												onClick={() => run((t) => putBack(region, t, id))}
+											>
+												Put back
+											</button>
+										</li>
+									))}
+								</ul>
+							</>
+						)}
+					</aside>
+				)}
 			</div>
 			<p className="muted">
 				Solid line: car. Dashed: train. Dotted: plane. Numbers: nights. Hollow dots: rated Places
