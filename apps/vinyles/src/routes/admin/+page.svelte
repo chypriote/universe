@@ -291,7 +291,7 @@
 								<span class="sr-only">Discard</span>
 							</UiButton>
 						</div>
-						<span class="col-span-2 text-sm text-muted-foreground">
+						<span class="col-start-2 text-sm text-muted-foreground">
 							{suggestion.artist}{suggestion.releaseYear ? ` · ${suggestion.releaseYear}` : ''}
 						</span>
 						<span class="col-span-2 text-sm">{suggestion.reason}</span>
