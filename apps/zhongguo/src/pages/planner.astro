@@ -3,6 +3,7 @@ import TempleHeader from '@/components/TempleHeader.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/Container.astro';
 import { flightPrices } from '@/lib/flight-prices';
+import { vietnamTable } from '../../scripts/vietnam-trip.js';
 import { formatDayMonth, formatEuros, formatMonth, monthName } from '@universe/universe/format';
 import { publicReads } from '@/lib/journal';
 
@@ -23,6 +24,8 @@ const {
   new Map(airports.map((airport) => [airport.code, airport.name])),
   today,
 );
+
+const vietnam = vietnamTable(searches);
 
 // Up to 3 pictures per plan: its Highlight Photos, else the first pictures of its Activities.
 const pictures = new Map<string, string[]>();
@@ -101,6 +104,57 @@ const jsonLd = {
   </TempleHeader>
   <div class="py-16 lg:py-24">
     <Container>
+      {vietnam.length > 0 && (
+        <section class="mb-16" aria-labelledby="vietnam-title">
+          <h2 id="vietnam-title" class="font-script text-4xl leading-[1.05] pb-3 lg:text-5xl">
+            Vietnam, autumn 2027
+          </h2>
+          <p class="text-sm text-muted-foreground mb-4">
+            One week in Thành Sen, two in the south, home from Saigon. Price per person from Paris,
+            by the city we land in. Saigon and Hanoi include the flights to or from Vinh; Hanoi
+            leaves out the road to Thành Sen. Vinh is one ticket, which other sites can sell for
+            much less.
+          </p>
+          <table class="w-full border-t border-foreground text-left">
+            <thead>
+              <tr class="eyebrow text-muted-foreground">
+                <th scope="col" class="py-2 font-normal">
+                  Leave – return
+                </th>
+                {['Saigon', 'Hanoi', 'Vinh'].map((city) => (
+                  <th scope="col" class="py-2 pl-3 font-normal text-right">
+                    {city}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border/70 border-y border-border">
+              {vietnam.map((week) => (
+                <tr>
+                  <th scope="row" class="py-2 font-normal">
+                    <span class="font-serif text-sm sm:text-base whitespace-nowrap">
+                      {day(week.out)} – {day(week.back)}
+                    </span>
+                  </th>
+                  {week.prices.map((price) => (
+                    <td
+                      class:list={[
+                        'py-2 pl-3 text-right font-serif text-lg tabular-nums whitespace-nowrap',
+                        price === week.cheapest && 'text-secondary',
+                      ]}
+                    >
+                      {price === null ? '–' : euros(price)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="text-xs text-muted-foreground mt-2">
+            Google Flights prices of {day(vietnam[0].searchedOn)}.
+          </p>
+        </section>
+      )}
       {lanes.length === 0 ? (
         <p class="text-muted-foreground">No plans with Days yet.</p>
       ) : (

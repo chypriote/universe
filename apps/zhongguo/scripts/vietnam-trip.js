@@ -71,3 +71,23 @@ export function landingTotals({ sgn, han, vii, north, south }) {
     prices.some((p) => p === null) ? null : prices.reduce((a, b) => a + b, 0);
   return { SGN: sum(sgn, north, south), HAN: sum(han, south), VII: sum(vii) };
 }
+
+/** The `airport` of a stored total in `flight_searches`; no Airport has such a code, so no plan reads it. */
+export const totalCode = (/** @type {string} */ landing) => `VIETNAM-${landing}`;
+
+/**
+ * The stored totals by week, for the Plan page; weeks with no stored price are left out.
+ * @param {{ airport: string, outbound_date: string, price: number | null, searched_on: string }[]} searches
+ */
+export function vietnamTable(searches) {
+  return vietnamWeeks().flatMap(({ out, back }) => {
+    const found = ['SGN', 'HAN', 'VII'].map((landing) =>
+      searches.find((s) => s.airport === totalCode(landing) && s.outbound_date === out),
+    );
+    const prices = found.map((search) => search?.price ?? null);
+    const searchedOn = found.find((search) => search)?.searched_on;
+    if (!searchedOn) return [];
+    const cheapest = Math.min(...prices.filter((price) => price !== null));
+    return [{ out, back, prices, cheapest, searchedOn }];
+  });
+}
