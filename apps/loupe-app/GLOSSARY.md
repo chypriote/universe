@@ -1,6 +1,6 @@
-# Porter
+# Loupe app
 
-An Android app that helps the Owner sort the photos on the phone and move them to the NAS, for the Owner alone. The AI part runs in Loupe (`apps/loupe`).
+An Android app that helps the Owner sort the photos on the phone and move them to the NAS, for the Owner alone. The AI part runs in Loupe web (`apps/loupe-web`). "Loupe" below means Loupe web.
 
 ## Language
 
