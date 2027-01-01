@@ -1,6 +1,5 @@
 package loupe.core
 
-import java.io.IOException
 import java.io.InputStream
 import java.time.LocalDate
 
@@ -29,9 +28,7 @@ fun moveDay(
             val path = copyToNas(nas, folder, photo.name, photo.modifiedMillis) { open(photo) }
             now = now.copy(moved = now.moved + (photo.id to Moved(path, photo.size, photo.modifiedMillis)))
             onState(now)
-        } catch (error: IOException) {
-            errors += "${photo.name}: ${error.message}"
-        } catch (error: IllegalArgumentException) {
+        } catch (error: Exception) {
             errors += "${photo.name}: ${error.message}"
         }
     }

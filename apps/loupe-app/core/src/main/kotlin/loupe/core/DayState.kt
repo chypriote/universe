@@ -18,6 +18,8 @@ data class DayState(
     /** the Owner sorts this Day without Loupe */
     val byHand: Boolean = false,
     val choices: Map<Long, Choice> = emptyMap(),
+    /** Loupe's Folder guess per Photo, kept so the folders step works with the PC off */
+    val guesses: Map<Long, String> = emptyMap(),
     /** the Folder rule name the Owner confirmed per Photo */
     val folders: Map<Long, String> = emptyMap(),
     /** Edited, where the Owner corrected the proposal */

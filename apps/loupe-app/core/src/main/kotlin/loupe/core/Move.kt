@@ -52,7 +52,7 @@ fun copyToNas(nas: Nas, folder: String, name: String, modifiedMillis: Long, open
         try {
             open().use { nas.create(path, it, modifiedMillis) }
             if (digest(nas.read(path)) != source) throw IOException("$name: the copy on the NAS differs.")
-        } catch (error: IOException) {
+        } catch (error: Exception) {
             // Only what this call wrote: the path did not exist before it.
             runCatching { nas.remove(path) }
             throw error
