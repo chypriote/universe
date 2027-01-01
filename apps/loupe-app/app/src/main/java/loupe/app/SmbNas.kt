@@ -5,10 +5,10 @@ import com.hierynomus.msdtyp.FileTime
 import com.hierynomus.msfscc.fileinformation.FileBasicInformation
 import com.hierynomus.mssmb2.SMB2CreateDisposition
 import com.hierynomus.mssmb2.SMB2ShareAccess
+import com.hierynomus.security.bc.BCSecurityProvider
 import com.hierynomus.smbj.SMBClient
 import com.hierynomus.smbj.SmbConfig
 import com.hierynomus.smbj.auth.AuthenticationContext
-import com.hierynomus.smbj.security.bc.BCSecurityProvider
 import com.hierynomus.smbj.share.DiskShare
 import java.io.FilterInputStream
 import java.io.InputStream
