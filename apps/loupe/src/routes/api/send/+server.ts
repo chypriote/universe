@@ -15,7 +15,13 @@ export const POST: RequestHandler = async ({ request }) => {
 	const file = form.get('file');
 	if (!(file instanceof File)) error(400, 'No photo in the request.');
 	try {
-		const outcome = await saveSend(dayRoot, file.name, Buffer.from(await file.arrayBuffer()));
+		const modified = Number(form.get('modified'));
+		const outcome = await saveSend(
+			dayRoot,
+			file.name,
+			Buffer.from(await file.arrayBuffer()),
+			modified ? new Date(modified) : undefined
+		);
 		return json(outcome);
 	} catch (reason) {
 		if (reason instanceof SendError) error(400, reason.message);

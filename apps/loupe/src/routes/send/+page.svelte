@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * The Send page on the phone. Choose photos; each is sent unchanged to the PC's Day folder.
+	 * The Send page on the phone. Choose photos; each is sent unchanged to a Day folder on the PC.
 	 * Only photos are sent. The pairing token is kept on this phone, from the QR code.
 	 */
 	const KEY = 'loupe.token';
@@ -15,7 +15,7 @@
 			text: string;
 		}[]
 	>([]);
-	let day = $state('');
+	let days = $state<string[]>([]);
 	let sending = $state(false);
 
 	$effect(() => {
@@ -46,7 +46,7 @@
 			status: 'waiting',
 			text: ''
 		}));
-		day = '';
+		days = [];
 	}
 
 	async function send() {
@@ -56,6 +56,7 @@
 			results[index].status = 'sending';
 			const body = new FormData();
 			body.append('file', files[index]);
+			body.append('modified', String(files[index].lastModified));
 			try {
 				const response = await fetch('/api/send', {
 					method: 'POST',
@@ -70,7 +71,7 @@
 						text: data.message ?? 'Refused.'
 					};
 				} else {
-					day = data.day ?? day;
+					if (data.day && !days.includes(data.day)) days.push(data.day);
 					results[index] = {
 						...results[index],
 						status: data.status === 'skipped' ? 'skipped' : 'saved',
@@ -157,8 +158,8 @@
 				</ul>
 				<dl class="counts">
 					<div>
-						<dt>Day folder</dt>
-						<dd>{day || '—'}</dd>
+						<dt>Day folders</dt>
+						<dd>{days.join(', ') || '—'}</dd>
 					</div>
 					<div>
 						<dt>Saved</dt>
