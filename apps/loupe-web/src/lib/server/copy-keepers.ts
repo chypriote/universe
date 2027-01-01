@@ -1,5 +1,5 @@
 import { stat, copyFile, unlink } from 'node:fs/promises';
-import { basename, join, extname } from 'node:path';
+import { basename, dirname, join, extname, resolve } from 'node:path';
 import { exiftool } from 'exiftool-vendored';
 import { readSettings } from './settings';
 import { listPhotoFiles, scanBatch, type PhotoFiles } from './photos';
@@ -123,6 +123,9 @@ export async function copyKeepers(dir: string): Promise<CopyResult> {
 	const settings = await readSettings();
 	if (!settings.selectionFolder) {
 		throw new Error('Set the Selection folder on the Settings page first.');
+	}
+	if (settings.smallRoot && dirname(resolve(dir)) === resolve(settings.smallRoot)) {
+		throw new Error('This Batch holds Small copies. Copy keepers is not available for it.');
 	}
 	const selection = settings.selectionFolder;
 	const state = await readState(dir);

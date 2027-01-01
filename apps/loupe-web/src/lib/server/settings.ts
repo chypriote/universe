@@ -11,6 +11,8 @@ export interface RecentBatch {
 export interface Settings {
 	version: 1;
 	dayRoot?: string;
+	/** root of the Day folders that hold the Small copies of the Loupe app */
+	smallRoot?: string;
 	selectionFolder?: string;
 	/** the token the paired phone sends with every Send; a new one unpairs the old phone */
 	pairedToken?: string;
@@ -29,6 +31,7 @@ export async function readSettings(root = appDataDir()): Promise<Settings> {
 		return {
 			version: 1,
 			dayRoot: parsed.dayRoot,
+			smallRoot: parsed.smallRoot,
 			selectionFolder: parsed.selectionFolder,
 			pairedToken: parsed.pairedToken,
 			recentBatches: parsed.recentBatches ?? []

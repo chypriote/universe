@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 
 	let dayRoot = $state('');
+	let smallRoot = $state('');
 	let selectionFolder = $state('');
 	let message = $state('');
 	let error = $state('');
@@ -26,8 +27,9 @@
 	$effect(() => {
 		fetch('/api/settings')
 			.then((response) => response.json())
-			.then((data: { dayRoot: string; selectionFolder: string }) => {
+			.then((data: { dayRoot: string; smallRoot: string; selectionFolder: string }) => {
 				dayRoot = data.dayRoot;
+				smallRoot = data.smallRoot;
 				selectionFolder = data.selectionFolder;
 			});
 	});
@@ -39,7 +41,7 @@
 		const response = await fetch('/api/settings', {
 			method: 'PUT',
 			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ dayRoot, selectionFolder })
+			body: JSON.stringify({ dayRoot, smallRoot, selectionFolder })
 		});
 		if (!response.ok) {
 			error = ((await response.json()) as { message: string }).message;
@@ -72,6 +74,13 @@
 		<input id="day-root" bind:value={dayRoot} placeholder="D:\Phone" />
 		<p class="help">
 			Phone Sends land in a Day folder (YYYY-MM-DD) under this folder. Leave empty to turn it off.
+		</p>
+
+		<label class="readout" for="small-root">Small copy root</label>
+		<input id="small-root" bind:value={smallRoot} placeholder="D:\Small" />
+		<p class="help">
+			The Loupe app sends Small copies to a Day folder under this folder. Copy keepers is not
+			available for them.
 		</p>
 
 		<label class="readout" for="selection">Selection folder</label>
