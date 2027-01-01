@@ -43,7 +43,7 @@ class MoveTest {
         assertEquals(setOf("plain/2026/a.jpg", "edited/2026/b.jpg"), nas.files.keys)
         assertEquals(5_000, nas.times["plain/2026/a.jpg"])
         assertTrue(result.errors.isEmpty())
-        assertEquals(listOf(first, second), result.state.deletable(listOf(first, second)))
+        assertEquals(listOf(first), result.state.deletable(listOf(first, second)))
     }
 
     @Test
@@ -76,8 +76,8 @@ class MoveTest {
         val moved = moveDay(FakeNas(), day, listOf(first, second, third), state, rules, open).state
         val kept = moved.copy(choices = mapOf(1L to Choice.KEPT))
 
-        assertEquals(listOf(second), kept.deletable(listOf(first, second, third)))
-        assertTrue(kept.deletable(listOf(second.copy(size = 4))).isEmpty())
+        assertEquals(listOf(third), kept.deletable(listOf(first, second, third)))
+        assertTrue(kept.deletable(listOf(third.copy(size = 4))).isEmpty())
     }
 
     @Test
