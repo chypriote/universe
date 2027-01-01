@@ -40,6 +40,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     var screen by mutableStateOf<Screen>(Screen.Days)
     var days by mutableStateOf<Map<LocalDate, List<Photo>>>(emptyMap())
         private set
+    /** true while the photos of the phone are read */
+    var loading by mutableStateOf(true)
+        private set
     var states by mutableStateOf<Map<LocalDate, DayState>>(emptyMap())
         private set
     var status by mutableStateOf<Map<LocalDate, DayStatus>>(emptyMap())
@@ -65,6 +68,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         val found = withContext(Dispatchers.IO) { days(gallery.photos().map { it.listedIn(folders) }) }
         states = withContext(Dispatchers.IO) { found.keys.associateWith(store::day) }
         days = found
+        loading = false
     }
 
     fun save(new: Settings) {

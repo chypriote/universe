@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -43,7 +44,8 @@ private fun DeleteButton(model: AppModel, photos: List<Photo>) {
 @Composable
 fun DaysScreen(model: AppModel) {
     val (waiting, open) = model.days.keys.partition { model.state(it).deletable(model.photos(it)).isNotEmpty() }
-    Page("Loupe", "${model.days.size} days on the phone") {
+    val subtitle = if (model.loading) "Reading your photos." else "${model.days.size} days on the phone"
+    Page("Loupe", subtitle, working = model.loading) {
         Action("Settings", plain = true) { model.screen = Screen.Settings }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(open) { day -> DayRow(model, day, "${model.photos(day).size} photos") }
@@ -69,10 +71,20 @@ private fun DayRow(model: AppModel, day: LocalDate, note: String) {
 }
 
 @Composable
-private fun Step(number: Int, name: String, done: Boolean, note: String, content: @Composable () -> Unit = {}) {
+private fun Step(
+    number: Int,
+    name: String,
+    done: Boolean,
+    note: String,
+    waiting: Boolean = false,
+    content: @Composable () -> Unit = {},
+) {
     Panel {
         Text("${if (done) "✓" else "$number ·"} $name", fontWeight = FontWeight.SemiBold)
-        Note(note)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (waiting) Spinner()
+            Note(note)
+        }
         content()
     }
 }
@@ -93,7 +105,10 @@ fun DayScreen(model: AppModel, day: LocalDate) {
         }
     }
 
-    Page(title(day), model.busy ?: "${photos.size} photos") {
+    // Sent, and the first answer of Loupe is not here yet.
+    val asking = state.sent && status == null && model.message == null
+
+    Page(title(day), model.busy ?: "${photos.size} photos", working = !idle) {
         model.message?.let { Note(it) }
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (!state.byHand) {
@@ -109,6 +124,7 @@ fun DayScreen(model: AppModel, day: LocalDate) {
                         sorter.done -> "Suggestions are ready."
                         else -> "Sent. Loupe is looking."
                     },
+                    waiting = asking || sorter?.running == true,
                 ) {
                     Action("Send $toSort photos", enabled = idle && toSort > 0, plain = state.sent) { model.send(day) }
                     if (sorter != null && !sorter.done && !sorter.running) {
@@ -123,7 +139,12 @@ fun DayScreen(model: AppModel, day: LocalDate) {
                     2,
                     "Similar shots",
                     state.setsDone,
-                    if (status == null) "After the send." else "${status.sets.size} sets. Pick the best of each.",
+                    when {
+                        status == null -> "After the send."
+                        !setsReady && !state.setsDone -> "${status.sets.size} sets. Wait for Loupe."
+                        else -> "${status.sets.size} sets. Pick the best of each."
+                    },
+                    waiting = sorter?.running == true && !state.setsDone,
                 ) {
                     if (setsReady && !state.setsDone) {
                         Action("Continue", enabled = idle) { model.screen = Screen.Sets(day) }
@@ -140,6 +161,7 @@ fun DayScreen(model: AppModel, day: LocalDate) {
                         shortList.picks == null -> if (shortList.running) "Loupe is choosing." else "Not ready."
                         else -> "${shortList.picks!!.size} suggestions to keep or drop."
                     },
+                    waiting = state.setsDone && shortList?.running == true && shortList.picks == null,
                 ) {
                     if (state.setsDone && shortList != null) {
                         if (shortList.picks != null) {
