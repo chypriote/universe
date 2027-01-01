@@ -85,12 +85,15 @@ export async function shortListDone(dir: string, choices: Record<string, Decisio
 /** Everything the app asks for when it is open. */
 export async function dayStatus(dir: string) {
 	await existingDay(dir);
+	// Asked before the files are read: a step that ends in between must not answer "done" with old files.
+	const sorter = { ...sorterProgress(dir) };
+	const shortList = { ...shortListProgress(dir) };
 	const [view, state, result] = await Promise.all([
 		batchView(dir),
 		readState(dir),
 		readResult(dir)
 	]);
-	const { running, error } = sorterProgress(dir);
+	const { running, error } = sorter;
 	return {
 		sorter: {
 			running,
@@ -103,7 +106,7 @@ export async function dayStatus(dir: string) {
 				photos: group.photos,
 				suggestions: state.suggestions[group.key] ?? []
 			})),
-		shortList: { ...shortListProgress(dir), picks: result.shortList },
+		shortList: { ...shortList, picks: result.shortList },
 		guesses: result.guesses
 	};
 }

@@ -91,16 +91,27 @@ async function decode(source: { path: string; kind: Kind }): Promise<Buffer> {
 	throw new Error(`No embedded JPEG in ${source.path}`);
 }
 
+const turns = new Map<string, Promise<unknown>>();
+
+/** Runs the reads and writes of one file one after the other, so Loupe never reads while it renames. */
+export function inTurn<T>(path: string, work: () => Promise<T>): Promise<T> {
+	const next = (turns.get(path) ?? Promise.resolve()).catch(() => undefined).then(work);
+	turns.set(path, next);
+	return next;
+}
+
 export async function writeFileAtomic(path: string, data: string): Promise<void> {
 	const tmp = `${path}.${process.pid}.tmp`;
 	await writeFile(tmp, data);
 	// Windows refuses the rename while a reader has the target open.
-	for (let attempt = 1; ; attempt++) {
-		try {
-			return await rename(tmp, path);
-		} catch (error) {
-			if ((error as NodeJS.ErrnoException).code !== 'EPERM' || attempt === 20) throw error;
-			await new Promise((done) => setTimeout(done, 50));
+	await inTurn(path, async () => {
+		for (let attempt = 1; ; attempt++) {
+			try {
+				return await rename(tmp, path);
+			} catch (error) {
+				if ((error as NodeJS.ErrnoException).code !== 'EPERM' || attempt === 20) throw error;
+				await new Promise((done) => setTimeout(done, 50));
+			}
 		}
-	}
+	});
 }
