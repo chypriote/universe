@@ -33,6 +33,7 @@ class Gallery(private val context: Context) {
             Media.DATE_MODIFIED,
             Media.SIZE,
             Media.OWNER_PACKAGE_NAME,
+            Media.RELATIVE_PATH,
         )
         val found = mutableListOf<Photo>()
         resolver.query(Media.EXTERNAL_CONTENT_URI, columns, null, null, null)?.use { rows ->
@@ -44,6 +45,7 @@ class Gallery(private val context: Context) {
                     modifiedMillis = rows.getLong(3) * 1000,
                     size = rows.getLong(4),
                     owner = rows.getString(5),
+                    folder = rows.getString(6).orEmpty(),
                 )
             }
         }

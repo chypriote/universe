@@ -59,4 +59,17 @@ class LoupeTest {
         answers["2026-12-01"] = 401 to """{"message":"This phone is not paired."}"""
         assertEquals("This phone is not paired.", assertFailsWith<IOException> { loupe.status(day) }.message)
     }
+
+    @Test
+    fun `takes sorted Photos out of a Day sent before`() {
+        val sorter = SorterState(running = false, done = true)
+        val picks = listOf(Suggestion("1", "Sharp"), Suggestion("2", "Calm"))
+        val sets = listOf(SimilarSet(listOf("1", "2"), picks), SimilarSet(listOf("3")))
+        val status = DayStatus(sorter, sets, ShortList(running = false, picks = picks))
+
+        val left = status.without(setOf("1", "3"))
+
+        assertEquals(listOf(SimilarSet(listOf("2"), picks.drop(1))), left.sets)
+        assertEquals(picks.drop(1), left.shortList.picks)
+    }
 }

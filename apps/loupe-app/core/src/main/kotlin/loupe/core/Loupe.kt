@@ -33,7 +33,15 @@ data class DayStatus(
     val sets: List<SimilarSet>,
     val shortList: ShortList,
     val guesses: Map<String, String> = emptyMap(),
-)
+) {
+    /** Takes Photos out of the sets and the Short list: a Day sent before can still hold them. */
+    fun without(ids: Set<String>) = copy(
+        sets = sets.map { set ->
+            SimilarSet(set.photos - ids, set.suggestions.filterNot { it.id in ids })
+        }.filter { it.photos.isNotEmpty() },
+        shortList = shortList.copy(picks = shortList.picks?.filterNot { it.id in ids }),
+    )
+}
 
 @Serializable
 data class Criterion(val score: Int, val text: String)

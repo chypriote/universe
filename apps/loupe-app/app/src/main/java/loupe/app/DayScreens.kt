@@ -84,6 +84,7 @@ fun DayScreen(model: AppModel, day: LocalDate) {
     val state = model.state(day)
     val status = model.status[day]
     val idle = model.busy == null
+    val toSort = model.toSort(day).size
 
     LaunchedEffect(day, state.sent) {
         while (true) {
@@ -109,7 +110,7 @@ fun DayScreen(model: AppModel, day: LocalDate) {
                         else -> "Sent. Loupe is looking."
                     },
                 ) {
-                    Action("Send ${photos.size} photos", enabled = idle, plain = state.sent) { model.send(day) }
+                    Action("Send $toSort photos", enabled = idle && toSort > 0, plain = state.sent) { model.send(day) }
                     if (sorter != null && !sorter.done && !sorter.running) {
                         Action("Ask again", enabled = idle) { model.sortAgain(day) }
                     }
