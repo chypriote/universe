@@ -26,3 +26,12 @@ export async function readCaptureTime(file: string): Promise<CaptureTime> {
 	const info = await stat(file);
 	return { date: info.mtime, fromExif: false };
 }
+
+/** The camera's own calendar date of the shot, `YYYY-MM-DD`; null when the file has no EXIF time. */
+export async function readCaptureDay(file: string): Promise<string | null> {
+	const tags = await exiftool.read(file, ['-DateTimeOriginal']).catch(() => null);
+	const original = tags?.DateTimeOriginal;
+	if (!(original instanceof ExifDateTime)) return null;
+	const two = (n: number) => String(n).padStart(2, '0');
+	return `${original.year}-${two(original.month)}-${two(original.day)}`;
+}

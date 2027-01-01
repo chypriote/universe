@@ -37,7 +37,7 @@ Loupe listens on the PC's Tailscale address as well as on localhost. Install Tai
 
 1. On the PC, open Settings (G). Set the Day folder root.
 2. Under Phone, click Pair a phone, then scan the QR code with the phone camera. Pair once.
-3. On the phone, open the Send page, choose photos, and send. Each photo lands unchanged in the Day folder for today (`YYYY-MM-DD`) under the Day folder root.
+3. On the phone, open the Send page, choose photos, and send. Each photo lands unchanged in the Day folder of its capture date (`YYYY-MM-DD`) under the Day folder root.
 
 A new token (Settings, New token) unpairs the old phone. Videos are refused.
 

@@ -20,11 +20,11 @@ A file of a Photo in the Batch folder. Loupe never moves, edits or deletes it.
 ### Phone
 
 **Send**:
-The Owner sends photos from the phone gallery to Loupe, from anywhere the phone can reach the PC. The files arrive unchanged in the Day folder of that day. A file already there with the same name and size is skipped.
+The Owner sends photos from the phone gallery to Loupe, from anywhere the phone can reach the PC. The files arrive unchanged in the Day folder of their capture date. A file already there with the same name and size is skipped.
 _Avoid_: Upload, import, sync
 
 **Day folder**:
-A folder named by the date of a Send (for example `2026-12-11`), in the root folder the Owner sets once. All Sends of one day go into it, so it is one Batch.
+A folder named by a capture date (for example `2026-12-11`), in the root folder the Owner sets once. All sent photos taken on that date go into it, so it is one Batch. A photo with no capture date goes by the date of its file on the phone.
 
 **Paired phone**:
 The phone that holds Loupe's secret token. The Owner pairs it once; every Send uses the token. A new token unpairs the old phone.
@@ -78,7 +78,7 @@ _Avoid_: Rating
 - A Batch has many Photos; a Photo has one or two Originals.
 - A Photo has one Decision and at most one Critique.
 - A Group has two or more Photos, up to two Suggestions and, once finished, one or more Picks.
-- A Send adds Photos to one Day folder; Photos it adds start Undecided.
+- A Send adds Photos to one or more Day folders; Photos it adds start Undecided.
 - A Kept Photo has at most one copy in the Selection folder, made by Copy keepers.
 
 ## Flagged ambiguities

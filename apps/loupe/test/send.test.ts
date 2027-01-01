@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
 	dayFolderName,
@@ -9,7 +9,7 @@ import {
 	SendError
 } from '../src/lib/server/send';
 import { writeSettings } from '../src/lib/server/settings';
-import { removeFolder, tempFolder } from './helpers';
+import { makeJpeg, removeFolder, tempFolder } from './helpers';
 
 let root: string;
 let dayRoot: string;
@@ -38,15 +38,23 @@ describe('pairing', () => {
 });
 
 describe('Send', () => {
-	it('names the Day folder by the date of the Send', () => {
+	it('names a Day folder by the local date', () => {
 		expect(dayFolderName(NOON)).toBe('2026-12-12');
 	});
 
-	it('saves the photo unchanged in today’s Day folder', async () => {
+	it('saves a photo with no EXIF time unchanged in the Day folder of its file date', async () => {
 		const bytes = Buffer.from([1, 2, 3, 4, 5]);
 		const outcome = await saveSend(dayRoot, 'IMG_1234.HEIC', bytes, NOON);
 		expect(outcome).toEqual({ status: 'saved', name: 'IMG_1234.HEIC', day: '2026-12-12' });
 		expect(await readFile(join(dayRoot, '2026-12-12', 'IMG_1234.HEIC'))).toEqual(bytes);
+	});
+
+	it('puts a photo in the Day folder of its capture date, just after midnight too', async () => {
+		const source = join(root, 'shot.jpg');
+		await makeJpeg(source, '2026:12:10 00:30:00');
+		const outcome = await saveSend(dayRoot, 'shot.jpg', await readFile(source), NOON);
+		expect(outcome).toEqual({ status: 'saved', name: 'shot.jpg', day: '2026-12-10' });
+		expect(await readdir(dayRoot)).toEqual(['2026-12-10']);
 	});
 
 	it('skips a file with the same name and size, and suffixes another size', async () => {
