@@ -8,7 +8,7 @@ const HOME = 'CDG, ORY';
 
 /** @typedef {{ from: string, to: string, date: string }} Leg */
 
-/** The Friday departures, each with the flights to search: one leg = one way, two = one ticket. */
+/** The Friday departures, each with the flights to search: one leg = one way, more = one ticket. */
 export function vietnamWeeks() {
   const weeks = [];
   for (let out = FIRST_FRIDAY; out <= LAST_FRIDAY; out = addDays(out, 7)) {
@@ -20,7 +20,11 @@ export function vietnamWeeks() {
       flights: {
         sgn: ticket('SGN'),
         han: ticket('HAN'),
-        vii: ticket('VII'),
+        vii: [
+          { from: HOME, to: 'VII', date: out },
+          { from: 'VII', to: 'SGN', date: addDays(out, 8) },
+          home,
+        ],
         north: [{ from: 'SGN', to: 'VII', date: addDays(out, 1) }],
         south: [{ from: 'VII', to: 'SGN', date: addDays(out, 8) }],
       },
@@ -40,7 +44,7 @@ export function searchParams(legs) {
       outbound_date: first.date,
     };
   }
-  if (second.from === first.to && second.to === first.from) {
+  if (legs.length === 2 && second.from === first.to && second.to === first.from) {
     return {
       type: '1',
       departure_id: first.from,
@@ -65,5 +69,5 @@ export function searchParams(legs) {
 export function landingTotals({ sgn, han, vii, north, south }) {
   const sum = (/** @type {(number | null)[]} */ ...prices) =>
     prices.some((p) => p === null) ? null : prices.reduce((a, b) => a + b, 0);
-  return { SGN: sum(sgn, north, south), HAN: sum(han, south), VII: sum(vii, south) };
+  return { SGN: sum(sgn, north, south), HAN: sum(han, south), VII: sum(vii) };
 }

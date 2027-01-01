@@ -12,13 +12,19 @@ describe('vietnam trip', () => {
   it('searches a round trip, a multi-city ticket and a one way', () => {
     const { flights } = vietnamWeeks()[0];
     expect(searchParams(flights.sgn)).toMatchObject({ type: '1', return_date: '2027-09-24' });
-    expect(searchParams(flights.vii).type).toBe('3');
+    expect(searchParams(flights.han).type).toBe('3');
+    const vii = JSON.parse(searchParams(flights.vii).multi_city_json ?? '[]');
+    expect(vii.map((leg: { arrival_id: string }) => leg.arrival_id)).toEqual([
+      'VII',
+      'SGN',
+      'CDG, ORY',
+    ]);
     expect(searchParams(flights.south)).toMatchObject({ type: '2', outbound_date: '2027-09-11' });
   });
 
   it('adds the domestic flights each landing airport needs', () => {
     const price = { sgn: 700, han: 750, vii: 800, north: 60, south: 50 };
-    expect(landingTotals(price)).toEqual({ SGN: 810, HAN: 800, VII: 850 });
+    expect(landingTotals(price)).toEqual({ SGN: 810, HAN: 800, VII: 800 });
     expect(landingTotals({ ...price, south: null }).HAN).toBeNull();
   });
 });

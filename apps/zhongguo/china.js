@@ -126,8 +126,9 @@ async function runVietnam() {
       const json = await rateLimitedGetJson({
         ...common,
         ...searchParams(legs),
-        stops: '2',
-        max_duration: MAX_DURATION,
+        // Paris to Vinh can take two stops.
+        stops: name === 'vii' ? '3' : '2',
+        max_duration: name === 'vii' ? MAX_DURATION_TWO_STOPS : MAX_DURATION,
       });
       price[name] = cheapestFlight(json)?.price ?? null;
     }
