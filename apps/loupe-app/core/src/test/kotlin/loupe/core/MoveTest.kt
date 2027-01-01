@@ -43,7 +43,7 @@ class MoveTest {
         assertEquals(setOf("plain/2026/a.jpg", "edited/2026/b.jpg"), nas.files.keys)
         assertEquals(5_000, nas.times["plain/2026/a.jpg"])
         assertTrue(result.errors.isEmpty())
-        assertEquals(listOf(first, second), result.state.deletable(listOf(first, second)))
+        assertEquals(listOf(first), result.state.deletable(listOf(first, second)))
     }
 
     @Test
@@ -73,11 +73,14 @@ class MoveTest {
     @Test
     fun `Delete leaves Kept photos, photos with no folder and photos changed after the move`() {
         val third = Photo(3, "c.jpg", null, 7_000, 3)
-        val moved = moveDay(FakeNas(), day, listOf(first, second, third), state, rules, open).state
+        val plain = Photo(4, "e.jpg", null, 9_000, 3)
+        val all = listOf(first, second, third, plain)
+        val folders = state.folders + (4L to "Meals")
+        val moved = moveDay(FakeNas(), day, all, state.copy(folders = folders), rules, open).state
         val kept = moved.copy(choices = mapOf(1L to Choice.KEPT))
 
-        assertEquals(listOf(second), kept.deletable(listOf(first, second, third)))
-        assertTrue(kept.deletable(listOf(second.copy(size = 4))).isEmpty())
+        assertEquals(listOf(plain), kept.deletable(all))
+        assertTrue(kept.deletable(listOf(plain.copy(size = 4))).isEmpty())
     }
 
     @Test

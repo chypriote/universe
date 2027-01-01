@@ -32,4 +32,13 @@ class DaysTest {
         assertFalse(sorted("DCIM/Camera/"))
         assertFalse(sorted("DCIM/my_trip/"))
     }
+
+    @Test
+    fun `an editor export and a Photo in a listed folder are sorted`() {
+        val photo = Photo(1, "a.jpg", null, 0, 1, folder = "Pictures/Meals/")
+
+        assertTrue(photo.copy(owner = EDITOR_PACKAGE).isSorted)
+        assertTrue(photo.listedIn("trips, meals").isSorted)
+        assertFalse(photo.listedIn("trips,").isSorted)
+    }
 }
