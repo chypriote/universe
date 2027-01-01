@@ -6,7 +6,7 @@ The Android app that sorts the photos of the phone and moves them to the NAS. Re
 
 You need JDK 17 or newer and the Android SDK (platform 36). Set `ANDROID_HOME`, or write `sdk.dir` in `local.properties`. GitHub CI does not build this app. Run these from `apps/loupe-app`:
 
-- Tests: `./gradlew :core:test`
+- Tests: `./gradlew :core:test :app:testDebugUnitTest`
 - APK: `./gradlew :app:assembleDebug`. The file is `app/build/outputs/apk/debug/app-debug.apk`.
 
 An APK installs over the old one only when the same computer built both.

@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     kotlin("android")
     kotlin("plugin.compose")
+    kotlin("plugin.serialization")
 }
 
 android {
@@ -12,8 +13,8 @@ android {
         applicationId = "fr.chypriote.loupe"
         minSdk = 34
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     compileOptions {
@@ -36,4 +37,5 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.exifinterface:exifinterface:1.4.1")
     implementation("com.hierynomus:smbj:0.15.0")
+    testImplementation(kotlin("test"))
 }
