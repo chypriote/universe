@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -64,7 +67,7 @@ fun LoupeTheme(content: @Composable () -> Unit) {
 
 /** A screen: its title, one line under it and its content. */
 @Composable
-fun Page(title: String, subtitle: String, content: @Composable ColumnScope.() -> Unit) {
+fun Page(title: String, subtitle: String, working: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -73,12 +76,16 @@ fun Page(title: String, subtitle: String, content: @Composable ColumnScope.() ->
             Text(title, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Note(subtitle)
         }
+        if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
         content()
     }
 }
 
 @Composable
 fun Note(text: String) = Text(text, color = Muted, fontSize = 13.sp)
+
+@Composable
+fun Spinner(modifier: Modifier = Modifier) = CircularProgressIndicator(modifier.size(16.dp), strokeWidth = 2.dp)
 
 @Composable
 fun Panel(content: @Composable ColumnScope.() -> Unit) {
@@ -119,12 +126,14 @@ fun Tile(
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
-    val picture by produceState<Bitmap?>(null, id) {
-        value = withContext(Dispatchers.IO) { runCatching { model.gallery.thumbnail(id, 600) }.getOrNull() }
+    // null while the picture loads; a failed load stays empty.
+    val picture by produceState<Result<Bitmap>?>(null, id) {
+        value = withContext(Dispatchers.IO) { runCatching { model.gallery.thumbnail(id, 600) } }
     }
     val outline = if (chosen) Modifier.border(3.dp, Accent) else Modifier
     Box(modifier.background(Card).combinedClickable(onLongClick = onLongClick, onClick = onClick)) {
-        picture?.let {
+        if (picture == null) Spinner(Modifier.align(Alignment.Center))
+        picture?.getOrNull()?.let {
             Image(it.asImageBitmap(), "Photo", Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         }
         Box(Modifier.fillMaxSize().then(outline))
