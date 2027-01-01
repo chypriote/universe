@@ -26,6 +26,18 @@ data class Settings(
     val nasUser: String = "",
     val nasPassword: String = "",
     val rules: List<FolderRule> = emptyList(),
+    val starterRulesAnswered: Boolean = false,
+) {
+    /** A phone that has rules never gets the offer. */
+    val offersStarterRules get() = rules.isEmpty() && !starterRulesAnswered
+}
+
+/** Generic folders: the Owner's real ones are never in the repo. */
+val STARTER_RULES = listOf(
+    FolderRule("Food", "Dishes and drinks", "{year}/food/other", "{year}/food"),
+    FolderRule("Cats", "Cats", "{year}/cats", "{year}/cats/edited"),
+    FolderRule("Concerts", "Concerts and stages", "music/{year}-{month}-{day} {name}", ""),
+    FolderRule("Other", "Any other photo", "{year}/{month} {name}", "{year}/{month} {name}/edited"),
 )
 
 private const val KEY = "loupe"

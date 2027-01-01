@@ -11,6 +11,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,5 +76,15 @@ private fun App(model: AppModel = viewModel()) {
         is Screen.Sets -> SetsScreen(model, screen.day)
         is Screen.ShortList -> ShortListScreen(model, screen.day)
         is Screen.Folders -> FoldersScreen(model, screen.day)
+    }
+
+    if (model.settings.offersStarterRules) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Add starter folder rules?") },
+            text = { Text("${STARTER_RULES.joinToString { it.name }}. You can change them in Settings.") },
+            confirmButton = { TextButton({ model.answerStarterRules(true) }) { Text("Add") } },
+            dismissButton = { TextButton({ model.answerStarterRules(false) }) { Text("No") } },
+        )
     }
 }

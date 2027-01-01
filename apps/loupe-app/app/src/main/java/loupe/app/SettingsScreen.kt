@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,8 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import loupe.core.FolderRule
@@ -33,6 +36,34 @@ private fun Field(label: String, value: String, secret: Boolean = false, onChang
         visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
         singleLine = true,
     )
+}
+
+/** A folder path, with one button per placeholder that puts it at the cursor. */
+@Composable
+private fun PathField(label: String, value: String, onChange: (String) -> Unit) {
+    var typed by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    val shown = if (typed.text == value) typed else TextFieldValue(value, TextRange(value.length))
+
+    fun set(new: TextFieldValue) {
+        typed = new
+        onChange(new.text)
+    }
+
+    Column {
+        OutlinedTextField(shown, ::set, Modifier.fillMaxWidth(), label = { Text(label) }, singleLine = true)
+        Row(Modifier.fillMaxWidth()) {
+            listOf("{year}", "{month}", "{day}", "{name}").forEach { placeholder ->
+                TextButton(
+                    onClick = {
+                        val start = shown.selection.min
+                        val text = shown.text.replaceRange(start, shown.selection.max, placeholder)
+                        set(TextFieldValue(text, TextRange(start + placeholder.length)))
+                    },
+                    Modifier.weight(1f),
+                ) { Text(placeholder, maxLines = 1) }
+            }
+        }
+    }
 }
 
 /** Loupe, the NAS and the Folder rules. All of it stays on the phone. */
@@ -56,7 +87,6 @@ fun SettingsScreen(model: AppModel) {
             Field("NAS share", settings.nasShare) { settings = settings.copy(nasShare = it.trim()) }
             Field("NAS user", settings.nasUser) { settings = settings.copy(nasUser = it) }
             Field("NAS password", settings.nasPassword, secret = true) { settings = settings.copy(nasPassword = it) }
-            Note("A folder path can hold {year}, {month}, {day} and {name}.")
             settings.rules.forEachIndexed { index, item ->
                 Panel {
                     Row(
@@ -69,8 +99,8 @@ fun SettingsScreen(model: AppModel) {
                     if (open == index) {
                         Field("Name", item.name) { text -> rule(index) { it.copy(name = text) } }
                         Field("Short description for the AI", item.description) { text -> rule(index) { it.copy(description = text) } }
-                        Field("NAS folder", item.path) { text -> rule(index) { it.copy(path = text) } }
-                        Field("NAS folder for Edited photos", item.editedPath) { text -> rule(index) { it.copy(editedPath = text) } }
+                        PathField("NAS folder", item.path) { text -> rule(index) { it.copy(path = text) } }
+                        PathField("NAS folder for Edited photos", item.editedPath) { text -> rule(index) { it.copy(editedPath = text) } }
                         Action("Remove rule", plain = true) {
                             settings = settings.copy(rules = settings.rules.filterIndexed { i, _ -> i != index })
                             open = null
