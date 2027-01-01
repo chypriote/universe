@@ -22,6 +22,8 @@ data class DayState(
     val guesses: Map<Long, String> = emptyMap(),
     /** the Folder rule name the Owner confirmed per Photo */
     val folders: Map<Long, String> = emptyMap(),
+    /** the Folder rules the Owner confirmed: their guesses no longer count */
+    val confirmed: Set<String> = emptySet(),
     /** Edited, where the Owner corrected the proposal */
     val edited: Map<Long, Boolean> = emptyMap(),
     /** the name typed at the move, per Folder rule */

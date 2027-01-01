@@ -144,7 +144,10 @@ fun FoldersScreen(model: AppModel, day: LocalDate) {
     val rule = rules.getOrNull(index) ?: return
     val photos = model.photos(day)
     val state = model.state(day)
-    val mine = photos.filter { (state.folders[it.id] ?: state.guesses[it.id]) == rule.name }
+    val guessed = rule.name !in state.confirmed
+    val mine = photos.filter {
+        state.folders[it.id] == rule.name || (guessed && it.id !in state.folders && state.guesses[it.id] == rule.name)
+    }
     val others = photos.filter { it.id !in state.folders && it !in mine }
     var chosen by remember(index) { mutableStateOf(mine.map { it.id }.toSet()) }
     var name by remember(index) { mutableStateOf(state.names[rule.name].orEmpty()) }
@@ -180,11 +183,9 @@ fun FoldersScreen(model: AppModel, day: LocalDate) {
         Action("Correct, next", enabled = !asksName || name.isNotBlank()) {
             model.update(day) { now ->
                 val without = now.folders.filterValues { it != rule.name }
-                // A removed guess must not come back.
-                val removed = mine.map { it.id }.toSet() - chosen
                 now.copy(
                     folders = without + chosen.associateWith { rule.name },
-                    guesses = now.guesses - removed,
+                    confirmed = now.confirmed + rule.name,
                     names = now.names + (rule.name to name),
                 )
             }

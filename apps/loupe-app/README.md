@@ -14,7 +14,7 @@ An APK installs over the old one only when the same computer built both.
 ## Set up the phone
 
 1. Install the APK and allow access to all photos.
-2. In Settings, enter the Loupe address and token (Loupe web, Settings, Phone), the NAS login and the folder rules.
+2. In Settings, enter the Loupe address and token (on the phone, the Loupe Send page shows it), the NAS login and the folder rules.
 3. On the PC, set the Small copy root in Loupe web.
 
 ## Parts

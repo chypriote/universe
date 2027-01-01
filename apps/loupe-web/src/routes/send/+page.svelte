@@ -101,6 +101,10 @@
 	{#if !token}
 		<p class="notice">This phone is not paired. Scan the QR code on the PC (Settings).</p>
 	{:else}
+		<details class="token">
+			<summary>Token for the Loupe app</summary>
+			<code>{token}</code>
+		</details>
 		<section>
 			<label class="choose" for="photos">Choose photos</label>
 			<input
@@ -188,6 +192,11 @@
 </main>
 
 <style>
+	.token {
+		margin-bottom: 16px;
+		overflow-wrap: anywhere;
+		user-select: text;
+	}
 	:global(body) {
 		background: var(--black);
 		color: var(--text);
