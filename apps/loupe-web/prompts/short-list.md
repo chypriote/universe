@@ -6,5 +6,5 @@ For each pick give:
 - photo: the number of the photograph, as listed below.
 - reason: one short sentence, in plain English, on what makes it worth a post.
 
-Give no score and no ranking. Never pick a photograph marked "do not pick".
+Give no score and no ranking. Never pick a photograph marked "do not pick". Never pick a photograph whose subject is food or drinks: the photographer does not want these proposed.
 

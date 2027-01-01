@@ -32,7 +32,7 @@ Similar shots of one Day that the Owner compares. A Loupe Group.
 A Photo that the AI marks as a likely choice in a Similar set, with a one-line reason.
 
 **Short list**:
-The 8 to 15 Photos of a Day (more if many are good) that the AI proposes as worth a post, each with a one-line reason and no score.
+The 8 to 15 Photos of a Day (more if many are good) that the AI proposes as worth a post, each with a one-line reason and no score. A Photo of food or drinks is never on it.
 _Avoid_: Top picks, ranking
 
 **Keep**:
