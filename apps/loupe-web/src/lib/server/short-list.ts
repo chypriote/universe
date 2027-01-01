@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import shortListPrompt from '../../../prompts/short-list.md?raw';
 import { batchView } from './batch';
 import { runClaude } from './claude';
-import { photoImage, writeFileAtomic } from './images';
+import { inTurn, photoImage, writeFileAtomic } from './images';
 import { appDataDir, cacheDir, FolderMap } from './paths';
 import { listPhotoFiles } from './photos';
 
@@ -42,8 +42,9 @@ export async function writeRules(rules: FolderRule[], root = appDataDir()): Prom
 }
 
 export async function readResult(dir: string): Promise<DayResult> {
+	const path = join(dir, RESULT_FILE);
 	try {
-		return JSON.parse(await readFile(join(dir, RESULT_FILE), 'utf8')) as DayResult;
+		return JSON.parse(await inTurn(path, () => readFile(path, 'utf8'))) as DayResult;
 	} catch (error) {
 		if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { shortList: null, guesses: {} };
 		throw error;

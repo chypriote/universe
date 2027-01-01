@@ -56,7 +56,7 @@ export async function saveSmallCopy(dir: string, name: string, bytes: Buffer): P
 export async function sendDone(dir: string, rules: FolderRule[], root?: string): Promise<void> {
 	await existingDay(dir);
 	await writeRules(rules, root);
-	startSorter(dir);
+	startSorter(dir, true);
 }
 
 /** "Sets done": in every Similar set the kept Photos are Kept and the others Rejected. */
@@ -85,23 +85,28 @@ export async function shortListDone(dir: string, choices: Record<string, Decisio
 /** Everything the app asks for when it is open. */
 export async function dayStatus(dir: string) {
 	await existingDay(dir);
+	// Asked before the files are read: a step that ends in between must not answer "done" with old files.
+	const sorter = { ...sorterProgress(dir) };
+	const shortList = { ...shortListProgress(dir) };
 	const [view, state, result] = await Promise.all([
 		batchView(dir),
 		readState(dir),
 		readResult(dir)
 	]);
-	const { running, error } = sorterProgress(dir);
+	const { running, error } = sorter;
 	return {
 		sorter: {
 			running,
 			error,
 			done: view.groups.every((group) => group.key in state.suggestions)
 		},
-		sets: view.groups.map((group) => ({
-			photos: group.photos,
-			suggestions: state.suggestions[group.key] ?? []
-		})),
-		shortList: { ...shortListProgress(dir), picks: result.shortList },
+		sets: view.groups
+			.filter((group) => !state.food?.includes(group.key))
+			.map((group) => ({
+				photos: group.photos,
+				suggestions: state.suggestions[group.key] ?? []
+			})),
+		shortList: { ...shortList, picks: result.shortList },
 		guesses: result.guesses
 	};
 }

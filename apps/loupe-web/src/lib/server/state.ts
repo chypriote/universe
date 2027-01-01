@@ -44,6 +44,8 @@ export interface BatchState {
 	critiques: Record<string, Critique>;
 	/** the Sorter's Suggestions per Group, keyed by the Group's Photo ids; [] means "asked, none" */
 	suggestions: Record<string, Suggestion[]>;
+	/** the keys of the Groups of food or drinks, as the Sorter found them for the Loupe app */
+	food?: string[];
 	/** the copies of this Batch in the Selection folder, per Photo id */
 	copies: Record<string, CopyRecord>;
 }
@@ -70,6 +72,7 @@ export async function readState(dir: string): Promise<BatchState> {
 		links: parsed.links ?? {},
 		critiques: parsed.critiques ?? {},
 		suggestions: parsed.suggestions ?? {},
+		food: parsed.food,
 		copies: parsed.copies ?? {}
 	};
 }
