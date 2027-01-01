@@ -16,9 +16,21 @@ data class Photo(
     val owner: String? = null,
     /** the folder on the phone, with `/` between its parts */
     val folder: String = "",
+    /** in a folder the Owner listed as already edited */
+    val listed: Boolean = false,
 ) {
-    /** True in a folder of edited photos: the Photo is already sorted. */
-    val isSorted get() = folder.split('/').any { it.equals("AdobeLightroom", true) || it.startsWith("_") }
+    private val folders get() = folder.split('/')
+
+    /** True for an export of the photo editor, and in a folder of edited photos: already sorted. */
+    val isSorted
+        get() = listed || owner == EDITOR_PACKAGE ||
+            folders.any { it.equals("AdobeLightroom", true) || it.startsWith("_") }
+
+    /** Marks the Photo when one of its folders has one of these names. Commas split the names. */
+    fun listedIn(names: String): Photo {
+        val wanted = names.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+        return copy(listed = folders.any { folder -> wanted.any { it.equals(folder, true) } })
+    }
 }
 
 /** The photo editor whose exports are proposed as Edited (issue #794). */

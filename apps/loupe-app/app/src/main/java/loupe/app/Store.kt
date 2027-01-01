@@ -27,6 +27,8 @@ data class Settings(
     val nasPassword: String = "",
     val rules: List<FolderRule> = emptyList(),
     val starterRulesAnswered: Boolean = false,
+    /** names of the phone folders of edited photos, with commas between them */
+    val editedFolders: String = "",
 ) {
     /** A phone that has rules never gets the offer. */
     val offersStarterRules get() = rules.isEmpty() && !starterRulesAnswered

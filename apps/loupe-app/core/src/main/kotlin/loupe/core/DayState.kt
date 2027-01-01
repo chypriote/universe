@@ -30,7 +30,7 @@ data class DayState(
     val names: Map<String, String> = emptyMap(),
     val moved: Map<Long, Moved> = emptyMap(),
 ) {
-    fun isEdited(photo: Photo) = edited[photo.id] ?: (photo.isSorted || photo.owner == EDITOR_PACKAGE)
+    fun isEdited(photo: Photo) = edited[photo.id] ?: photo.isSorted
 
     /** True when the checked copy still matches the file on the phone. */
     fun isMoved(photo: Photo) =

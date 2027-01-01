@@ -61,7 +61,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     fun state(day: LocalDate) = states[day] ?: DayState()
 
     fun load() = viewModelScope.launch {
-        val found = withContext(Dispatchers.IO) { days(gallery.photos()) }
+        val folders = settings.editedFolders
+        val found = withContext(Dispatchers.IO) { days(gallery.photos().map { it.listedIn(folders) }) }
         states = withContext(Dispatchers.IO) { found.keys.associateWith(store::day) }
         days = found
     }
@@ -71,6 +72,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
         val answered = new.starterRulesAnswered || settings.rules.isNotEmpty() || new.rules.isNotEmpty()
         settings = new.copy(starterRulesAnswered = answered)
         store.save(settings)
+        load()
     }
 
     fun answerStarterRules(add: Boolean) =
