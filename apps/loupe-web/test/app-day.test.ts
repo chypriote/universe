@@ -41,6 +41,7 @@ beforeEach(async () => {
 	process.env.LOUPE_DATA_DIR = data;
 	process.env.FAKE_LOG = join(run, 'calls.log');
 	process.env.FAKE_MODE = 'ok';
+	process.env.FAKE_FOOD = '';
 	process.env.FAKE_PICKS = JSON.stringify([{ photo: 1, reason: 'Best light' }]);
 	process.env.FAKE_FOLDERS = JSON.stringify([
 		{ photo: 1, folder: 'Meals' },
@@ -121,6 +122,14 @@ describe('the Loupe app API', () => {
 		await shortListDone(dir, { '13': 'kept' });
 		expect((await readState(dir)).decisions['13']).toBe('kept');
 		await expect(copyKeepers(dir)).rejects.toThrow('Small copies');
+	});
+
+	it('does not show a Similar set of food', async () => {
+		await send();
+		process.env.FAKE_FOOD = '1';
+		await sendDone(dir, []);
+		const status = await until((s) => s.sorter.done && !s.sorter.running);
+		expect(status.sets).toEqual([]);
 	});
 
 	it('reports a failed short list step', async () => {

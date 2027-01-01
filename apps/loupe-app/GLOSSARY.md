@@ -26,7 +26,7 @@ A reduced copy of a Photo that the app sends to Loupe for sorting. It is never s
 _Avoid_: Preview, thumbnail
 
 **Similar set**:
-Similar shots of one Day that the Owner compares. A Loupe Group.
+Similar shots of one Day that the Owner compares. A Loupe Group. A set of food or drinks is not shown.
 
 **Suggestion**:
 A Photo that the AI marks as a likely choice in a Similar set, with a one-line reason.

@@ -56,7 +56,7 @@ export async function saveSmallCopy(dir: string, name: string, bytes: Buffer): P
 export async function sendDone(dir: string, rules: FolderRule[], root?: string): Promise<void> {
 	await existingDay(dir);
 	await writeRules(rules, root);
-	startSorter(dir);
+	startSorter(dir, true);
 }
 
 /** "Sets done": in every Similar set the kept Photos are Kept and the others Rejected. */
@@ -97,10 +97,12 @@ export async function dayStatus(dir: string) {
 			error,
 			done: view.groups.every((group) => group.key in state.suggestions)
 		},
-		sets: view.groups.map((group) => ({
-			photos: group.photos,
-			suggestions: state.suggestions[group.key] ?? []
-		})),
+		sets: view.groups
+			.filter((group) => !state.food?.includes(group.key))
+			.map((group) => ({
+				photos: group.photos,
+				suggestions: state.suggestions[group.key] ?? []
+			})),
 		shortList: { ...shortListProgress(dir), picks: result.shortList },
 		guesses: result.guesses
 	};

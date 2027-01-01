@@ -27,7 +27,10 @@ process.stdin.on('end', () => {
 					folders: JSON.parse(process.env.FAKE_FOLDERS ?? '[]')
 				}
 			: schema.includes('"picks"')
-			? { picks: JSON.parse(process.env.FAKE_PICKS ?? '[]') }
+			? {
+					picks: JSON.parse(process.env.FAKE_PICKS ?? '[]'),
+					food: process.env.FAKE_FOOD === '1'
+				}
 			: {
 					title: 'Still water',
 					score: Number(process.env.FAKE_SCORE ?? 8),
