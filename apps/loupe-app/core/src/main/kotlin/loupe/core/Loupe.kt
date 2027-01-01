@@ -96,6 +96,8 @@ class Loupe(address: String, private val token: String) {
             // A Critique takes minutes.
             connection.readTimeout = 300_000
             connection.setRequestProperty("x-loupe-token", token)
+            // Without it, Loupe answers an error with an HTML page and the message is lost.
+            connection.setRequestProperty("accept", "application/json")
             if (body != null) {
                 connection.doOutput = true
                 connection.setRequestProperty("content-type", type)
