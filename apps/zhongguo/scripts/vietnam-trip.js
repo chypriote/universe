@@ -4,33 +4,40 @@ import { addDays } from './fare-windows.js';
 
 const FIRST_FRIDAY = '2027-09-03';
 const LAST_FRIDAY = '2027-11-05';
+/** Thursday, Friday and Saturday, as days from the Friday. */
+const LEAVE_ON = [-1, 0, 1];
 const HOME = 'CDG, ORY';
 
 /** @typedef {{ from: string, to: string, date: string }} Leg */
 
-/** The Friday departures, each with the flights to search: one leg = one way, more = one ticket. */
-export function vietnamWeeks() {
-  const weeks = [];
-  for (let out = FIRST_FRIDAY; out <= LAST_FRIDAY; out = addDays(out, 7)) {
-    const home = { from: 'SGN', to: HOME, date: addDays(out, 21) };
-    const ticket = (/** @type {string} */ to) => [{ from: HOME, to, date: out }, home];
-    weeks.push({
-      out,
-      back: home.date,
-      flights: {
-        sgn: ticket('SGN'),
-        han: ticket('HAN'),
-        vii: [
-          { from: HOME, to: 'VII', date: out },
-          { from: 'VII', to: 'SGN', date: addDays(out, 8) },
-          home,
-        ],
-        north: [{ from: 'SGN', to: 'VII', date: addDays(out, 1) }],
-        south: [{ from: 'VII', to: 'SGN', date: addDays(out, 8) }],
-      },
-    });
+/** The Thursday to Saturday departures, each with the flights to search: one leg = one way, more = one ticket. */
+export function vietnamDepartures() {
+  const departures = [];
+  for (let friday = FIRST_FRIDAY; friday <= LAST_FRIDAY; friday = addDays(friday, 7)) {
+    for (const offset of LEAVE_ON) departures.push(departure(addDays(friday, offset)));
   }
-  return weeks;
+  return departures;
+}
+
+/** @param {string} out */
+function departure(out) {
+  const home = { from: 'SGN', to: HOME, date: addDays(out, 21) };
+  const ticket = (/** @type {string} */ to) => [{ from: HOME, to, date: out }, home];
+  return {
+    out,
+    back: home.date,
+    flights: {
+      sgn: ticket('SGN'),
+      han: ticket('HAN'),
+      vii: [
+        { from: HOME, to: 'VII', date: out },
+        { from: 'VII', to: 'SGN', date: addDays(out, 8) },
+        home,
+      ],
+      north: [{ from: 'SGN', to: 'VII', date: addDays(out, 1) }],
+      south: [{ from: 'VII', to: 'SGN', date: addDays(out, 8) }],
+    },
+  };
 }
 
 /** The SerpApi (Google Flights) parameters of one ticket. @param {Leg[]} legs */
@@ -76,11 +83,11 @@ export function landingTotals({ sgn, han, vii, north, south }) {
 export const totalCode = (/** @type {string} */ landing) => `VIETNAM-${landing}`;
 
 /**
- * The stored totals by week, for the Plan page; weeks with no stored price are left out.
+ * The stored totals by departure, for the Plan page; departures with no stored price are left out.
  * @param {{ airport: string, outbound_date: string, price: number | null, searched_on: string }[]} searches
  */
 export function vietnamTable(searches) {
-  return vietnamWeeks().flatMap(({ out, back }) => {
+  return vietnamDepartures().flatMap(({ out, back }) => {
     const found = ['SGN', 'HAN', 'VII'].map((landing) =>
       searches.find((s) => s.airport === totalCode(landing) && s.outbound_date === out),
     );
