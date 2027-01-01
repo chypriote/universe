@@ -41,6 +41,13 @@ Loupe listens on the PC's Tailscale address as well as on localhost. Install Tai
 
 A new token (Settings, New token) unpairs the old phone. Videos are refused.
 
+## Loupe app (Android)
+
+The Loupe app (`apps/loupe-app`) sends Small copies to Loupe and asks for the Similar sets, the Short list, the Folder guesses and Critiques (`/api/app`, with the Paired phone token).
+
+1. In Settings, set the Small copy root: a folder apart from the Day folder root.
+2. Under Phone, pair a phone. Put the PC's Tailscale address and the token in the app settings. The Send page of a paired phone shows the token ("Token for the Loupe app").
+
 ## Settings and files
 
 - Settings and the preview cache are in the app data folder: `%APPDATA%\Loupe` on Windows. Set `LOUPE_DATA_DIR` to change it.

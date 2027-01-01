@@ -4,7 +4,7 @@ import { join } from 'node:path';
 /**
  * A stand-in for `claude`. It logs its arguments, the prompt and its start and end times, waits
  * FAKE_DELAY ms, then answers: with a Critique or with Sorter picks, depending on the schema it is
- * given. FAKE_MODE `limit` answers like a plan limit; FAKE_SCORE sets the Critique's global Score.
+ * given. FAKE_FOLDERS sets the Folder guesses of a short list call. FAKE_MODE `limit` answers like a plan limit; FAKE_SCORE sets the Critique's global Score.
  */
 const SCRIPT = `import { appendFileSync } from 'node:fs';
 const log = process.env.FAKE_LOG;
@@ -21,7 +21,12 @@ process.stdin.on('end', () => {
 			console.log(JSON.stringify({ type: 'result', is_error: true, result: 'Usage limit reached.' }));
 			process.exit(1);
 		}
-		const structured = schema.includes('"picks"')
+		const structured = schema.includes('"folders"')
+			? {
+					picks: JSON.parse(process.env.FAKE_PICKS ?? '[]'),
+					folders: JSON.parse(process.env.FAKE_FOLDERS ?? '[]')
+				}
+			: schema.includes('"picks"')
 			? { picks: JSON.parse(process.env.FAKE_PICKS ?? '[]') }
 			: {
 					title: 'Still water',
