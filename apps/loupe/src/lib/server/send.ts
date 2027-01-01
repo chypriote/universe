@@ -46,7 +46,8 @@ function withSuffix(name: string, n: number): string {
 
 /**
  * Saves one phone photo unchanged in the Day folder of its capture date under `dayRoot`. Without an
- * EXIF time, the date of the file on the phone (`modified`) counts. A file with the same name and
+ * EXIF time, the date of the file on the phone (`modified`) counts. A `chosenDay` from the Owner
+ * replaces both. A file with the same name and
  * size is skipped. Another size under the same name is saved with a suffix (`-2`, `-3`…).
  * Videos and other files are refused.
  */
@@ -54,11 +55,15 @@ export async function saveSend(
 	dayRoot: string,
 	name: string,
 	bytes: Buffer,
-	modified = new Date()
+	modified = new Date(),
+	chosenDay?: string
 ): Promise<SendOutcome> {
 	const extension = extname(name).toLowerCase();
 	if (VIDEO_EXTENSIONS.has(extension)) throw new SendError(`${name}: videos are not sent.`);
 	if (!PHOTO_EXTENSIONS.has(extension)) throw new SendError(`${name}: not a photo.`);
+	if (chosenDay && !/^\d{4}-\d{2}-\d{2}$/.test(chosenDay)) {
+		throw new SendError(`${chosenDay}: not a date.`);
+	}
 	const safe = name.replace(/[\\/:*?"<>|]/g, '_');
 
 	// exiftool reads a file, so the photo lands beside the Day folders first.
@@ -66,7 +71,7 @@ export async function saveSend(
 	const tmp = join(dayRoot, `.${randomBytes(8).toString('hex')}.tmp`);
 	try {
 		await writeFile(tmp, bytes);
-		const day = (await readCaptureDay(tmp)) ?? dayFolderName(modified);
+		const day = chosenDay || ((await readCaptureDay(tmp)) ?? dayFolderName(modified));
 		const folder = join(dayRoot, day);
 		await mkdir(folder, { recursive: true });
 

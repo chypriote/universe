@@ -55,7 +55,7 @@ The area around the Photo has no colour, so it does not change how the Photo loo
 - Gaps of 8, 12, 16 and 24px.
 - Keys added by the mockups: C asks for a Critique, O switches the order between capture time and Score, G opens Settings, Esc goes back (to the Batch list from a Batch, to the Batch from the Group view with no change).
 - Open a Batch and Settings: one column, max width 880px, centred, sections start with a `//` label over a rule.
-- Under 900px the Critique panel goes under the Photo. The Send page on the phone is one column with 44px targets: Choose photos, the chosen photos in 4 columns (✓ when sent), a progress meter with one step per photo, then the Day folders and counts (Saved, Already on the PC).
+- Under 900px the Critique panel goes under the Photo. The Send page on the phone is one column with 44px targets: Choose photos, an optional date, the chosen photos in 4 columns (✓ when sent), a progress meter with one step per photo, then the Day folders and counts (Saved, Already on the PC).
 
 ## 6. Depth and motion
 

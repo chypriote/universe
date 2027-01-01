@@ -20,7 +20,8 @@ export const POST: RequestHandler = async ({ request }) => {
 			dayRoot,
 			file.name,
 			Buffer.from(await file.arrayBuffer()),
-			modified ? new Date(modified) : undefined
+			modified ? new Date(modified) : undefined,
+			String(form.get('day') ?? '')
 		);
 		return json(outcome);
 	} catch (reason) {

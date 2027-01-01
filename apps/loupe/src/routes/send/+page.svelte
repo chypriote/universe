@@ -17,6 +17,7 @@
 	>([]);
 	let days = $state<string[]>([]);
 	let sending = $state(false);
+	let chosenDay = $state('');
 
 	$effect(() => {
 		const fromLink = /#t=([^&]+)/.exec(window.location.hash)?.[1];
@@ -57,6 +58,7 @@
 			const body = new FormData();
 			body.append('file', files[index]);
 			body.append('modified', String(files[index].lastModified));
+			body.append('day', chosenDay);
 			try {
 				const response = await fetch('/api/send', {
 					method: 'POST',
@@ -109,6 +111,10 @@
 				onchange={choose}
 				disabled={sending}
 			/>
+			<label class="date">
+				Date (empty: capture date)
+				<input type="date" bind:value={chosenDay} disabled={sending} />
+			</label>
 			<button class="send" onclick={send} disabled={files.length === 0 || sending || allSent}>
 				{sending ? 'Sending…' : allSent ? 'Done' : `Send ${files.length || ''}`.trim()}
 			</button>
@@ -230,6 +236,22 @@
 	section:has(#photos:disabled) .choose {
 		opacity: 0.4;
 		cursor: default;
+	}
+	.date {
+		display: grid;
+		gap: 4px;
+		font-size: 11px;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.date input {
+		min-height: 44px;
+		border: 1px solid var(--rule-strong);
+		background: transparent;
+		color: var(--text);
+		font: inherit;
+		font-size: 16px;
+		color-scheme: dark;
 	}
 	button {
 		min-height: 44px;
