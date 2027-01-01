@@ -94,5 +94,13 @@ async function decode(source: { path: string; kind: Kind }): Promise<Buffer> {
 export async function writeFileAtomic(path: string, data: string): Promise<void> {
 	const tmp = `${path}.${process.pid}.tmp`;
 	await writeFile(tmp, data);
-	await rename(tmp, path);
+	// Windows refuses the rename while a reader has the target open.
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await rename(tmp, path);
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code !== 'EPERM' || attempt === 20) throw error;
+			await new Promise((done) => setTimeout(done, 50));
+		}
+	}
 }
