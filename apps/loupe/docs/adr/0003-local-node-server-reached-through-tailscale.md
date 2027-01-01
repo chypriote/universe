@@ -2,7 +2,7 @@
 
 Date: 2026-12-11. Decided by Nico.
 
-Loupe is a SvelteKit app with the Node adapter. It runs only on the Owner's Windows PC, where the photos are. The Owner starts it by hand with a desktop shortcut (a window opens; closing it stops Loupe). It has no Cloudflare Worker and no deploy: it is the one exception to the rule that each app deploys as its own Worker.
+Loupe is a SvelteKit app with the Node adapter. It runs only on the Owner's Windows PC, where the photos are. The Owner starts it by hand with a desktop shortcut (a window opens; closing it stops Loupe). On an always-on PC with no screen, it starts with no window when Windows signs in (2027-01-01). It has no Cloudflare Worker and no deploy: it is the one exception to the rule that each app deploys as its own Worker.
 
 - **Network**: Loupe listens on `localhost` and on the PC's Tailscale address only, never on the home Wi-Fi or the internet. The Owner reaches it from the Mac and the phone, from anywhere, through Tailscale (free personal plan). The Send page also uses the Paired phone token, as a second lock. Plain HTTP, no login.
 - **PC awake**: Loupe is reachable from outside only while it runs and the PC does not sleep.
@@ -15,7 +15,7 @@ Loupe is a SvelteKit app with the Node adapter. It runs only on the Owner's Wind
 
 - **A page on a Worker with Chrome folder access**: a page cannot start `claude`, and folder access works only in Chrome and Edge on the PC that holds the folder.
 - **A desktop app (Electron, Tauri)**: heavier, and it still runs only on the PC.
-- **A Windows service or start at logon**: a service runs under a system account with no Claude login; the Owner prefers a manual start.
+- **A Windows service**: it runs under a system account with no Claude login. Start at sign-in runs as the Owner.
 - **A real .exe**: it must bundle Node with two native parts (exiftool, the image library), which is fragile to build; a shortcut does the same.
 - **An open router port**: puts a server that runs `claude` and writes to the Owner's folders on the internet, and needs HTTPS, a domain or dynamic DNS, and a login.
 - **One Sorter call for the whole Batch**: 150 previews at 1600 px do not fit in Haiku's context; at 800 px, focus differences between near-identical shots no longer show.

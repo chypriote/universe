@@ -1,5 +1,6 @@
 // Starts the built server on localhost and on the PC's Tailscale address, and nowhere else.
-// The launcher (scripts/launch.mjs) starts it and opens the window.
+// The launcher (scripts/launch.mjs) starts it and opens the window. start-loupe-server.vbs
+// starts it alone.
 import { createServer } from 'node:http';
 import { tailscaleAddress } from './tailscale.mjs';
 
@@ -16,15 +17,21 @@ const plain = (req, res) => {
 };
 
 const port = Number(process.env.LOUPE_PORT ?? 4318);
-const addresses = ['127.0.0.1'];
-const tailscale = tailscaleAddress();
-if (tailscale) addresses.push(tailscale);
-
-for (const address of addresses) {
+function listen(address) {
 	createServer(plain).listen(port, address, () => {
 		console.log(`Loupe on http://${address === '127.0.0.1' ? 'localhost' : address}:${port}`);
 	});
 }
-if (!tailscale) {
-	console.log('Tailscale address not found: Loupe listens on localhost only.');
+
+// At Windows sign-in, Tailscale can come up after Loupe: wait for its address.
+function listenOnTailscale() {
+	const address = tailscaleAddress();
+	if (address) listen(address);
+	else setTimeout(listenOnTailscale, 10_000);
 }
+
+listen('127.0.0.1');
+if (!tailscaleAddress()) {
+	console.log('Tailscale address not found yet: Loupe listens on localhost only for now.');
+}
+listenOnTailscale();

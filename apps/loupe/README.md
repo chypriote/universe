@@ -21,6 +21,16 @@ Loupe needs Microsoft Edge or Google Chrome. To use another browser, set `LOUPE_
 
 The shortcut starts Loupe with no console window. Close Loupe's window to stop it. If Loupe does not start, run `apps\loupe\start-loupe.cmd`: it keeps a console open and shows the error.
 
+## PC with no screen
+
+Loupe can start with no window when Windows signs in. Use it from another device through Tailscale.
+
+1. Build the app (step 2 of "Run it").
+2. Press Win+R, enter `shell:startup`, and put a shortcut to `apps\loupe\start-loupe-server.vbs` in that folder.
+3. Make Windows sign in by itself after a restart. Loupe starts only after sign-in, because Claude Code uses your login.
+
+To stop it, end the `node` process in Task Manager. After `npm run build`, stop it and start it again.
+
 ## Phone (Send)
 
 Loupe listens on the PC's Tailscale address as well as on localhost. Install Tailscale on the PC and on the phone, signed in to the same account.
