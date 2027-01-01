@@ -1,10 +1,12 @@
 // Searches the Fare windows of the plans on SerpApi (Google Flights) and stores each price in D1.
 // Which windows: scripts/fare-windows.js. Never-searched windows first, then the oldest price first,
 // until the SerpApi account has no searches left.
+// `npm run china -- vietnam` searches the Vietnam trip instead (scripts/vietnam-trip.js) and prints it.
 import { getAccount, getJson } from 'serpapi';
 import { insertFlightSearch, lastSearches } from './scripts/db.js';
 import { fareWindows, searchOrder, windowKey } from './scripts/fare-windows.js';
 import { loadPlans } from './scripts/plans.js';
+import { landingTotals, searchParams, vietnamWeeks } from './scripts/vietnam-trip.js';
 import { d1Query } from './scripts/d1.js';
 
 process.loadEnvFile();
@@ -14,7 +16,6 @@ const requestObject = {
   api_key: process.env.API_KEY,
   currency: 'EUR',
   departure_id: 'CDG, ORY',
-  type: '1',
   sort_by: '2',
   deep_search: true,
 };
@@ -83,6 +84,7 @@ async function run() {
     try {
       json = await rateLimitedGetJson({
         ...requestObject,
+        type: '1',
         arrival_id: window.airport,
         stops: TWO_STOP_AIRPORTS.has(window.airport) ? '3' : '2',
         max_duration: TWO_STOP_AIRPORTS.has(window.airport) ? MAX_DURATION_TWO_STOPS : MAX_DURATION,
@@ -115,4 +117,28 @@ async function run() {
   console.log(`searched ${searched} Fare windows`);
 }
 
-await run();
+async function runVietnam() {
+  const euros = (price) => (price === null ? 'no price' : `${price}€`);
+  for (const week of vietnamWeeks()) {
+    const price = {};
+    for (const [name, legs] of Object.entries(week.flights)) {
+      const { departure_id, ...common } = requestObject;
+      const json = await rateLimitedGetJson({
+        ...common,
+        ...searchParams(legs),
+        stops: '2',
+        max_duration: MAX_DURATION,
+      });
+      price[name] = cheapestFlight(json)?.price ?? null;
+    }
+    const totals = Object.entries(landingTotals(price))
+      .map(([airport, total]) => `land ${airport} ${euros(total)}`)
+      .join(', ');
+    console.log(`${week.out} to ${week.back}: ${totals}`);
+    console.log(
+      `  tickets: SGN ${euros(price.sgn)}, HAN ${euros(price.han)}, VII ${euros(price.vii)}; SGN-VII ${euros(price.north)}, VII-SGN ${euros(price.south)}`,
+    );
+  }
+}
+
+await (process.argv[2] === 'vietnam' ? runVietnam() : run());

@@ -1,0 +1,24 @@
+import { describe, expect, it } from 'vitest';
+import { landingTotals, searchParams, vietnamWeeks } from '../../scripts/vietnam-trip.js';
+
+describe('vietnam trip', () => {
+  it('leaves each Friday from September to early November for 3 weeks', () => {
+    const weeks = vietnamWeeks();
+    expect(weeks).toHaveLength(10);
+    expect([weeks[0].out, weeks[0].back]).toEqual(['2027-09-03', '2027-09-24']);
+    expect([weeks[9].out, weeks[9].back]).toEqual(['2027-11-05', '2027-11-26']);
+  });
+
+  it('searches a round trip, a multi-city ticket and a one way', () => {
+    const { flights } = vietnamWeeks()[0];
+    expect(searchParams(flights.sgn)).toMatchObject({ type: '1', return_date: '2027-09-24' });
+    expect(searchParams(flights.vii).type).toBe('3');
+    expect(searchParams(flights.south)).toMatchObject({ type: '2', outbound_date: '2027-09-11' });
+  });
+
+  it('adds the domestic flights each landing airport needs', () => {
+    const price = { sgn: 700, han: 750, vii: 800, north: 60, south: 50 };
+    expect(landingTotals(price)).toEqual({ SGN: 810, HAN: 800, VII: 850 });
+    expect(landingTotals({ ...price, south: null }).HAN).toBeNull();
+  });
+});
