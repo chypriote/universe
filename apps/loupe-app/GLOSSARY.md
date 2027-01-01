@@ -14,10 +14,10 @@ _Avoid_: Batch (Loupe's word for the folder it opens), album
 One picture file on the phone. Videos are not Photos. An edited export is a Photo of its own.
 
 **Edited**:
-A Photo that a photo editor saved. The app proposes it for each Sorted photo (below); the Owner can correct it. The app cannot know that a Photo was posted.
+A Photo that a photo editor saved. The app proposes it for a Photo that Lightroom saved, and for a Photo in a folder named `AdobeLightroom`, with a name that starts with `_`, or listed in the settings; the Owner can correct it. The app cannot know that a Photo was posted.
 
 **Sorted photo**:
-A Photo that the photo editor saved, or a Photo in a folder of the phone named `AdobeLightroom`, with a name that starts with `_`, or listed in the settings. It is already sorted: they are not sent to Loupe, they move as Edited Photos, and a Delete leaves them on the phone.
+A Photo outside the camera folder (`DCIM/Camera`), or one that looks Edited. It is already sorted: it is not sent to Loupe, and a Delete leaves it on the phone.
 
 ### Sorting
 

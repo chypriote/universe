@@ -87,7 +87,7 @@ fun SettingsScreen(model: AppModel) {
             Field("NAS share", settings.nasShare) { settings = settings.copy(nasShare = it.trim()) }
             Field("NAS user", settings.nasUser) { settings = settings.copy(nasUser = it) }
             Field("NAS password", settings.nasPassword, secret = true) { settings = settings.copy(nasPassword = it) }
-            Field("Phone folders already edited (commas)", settings.editedFolders) { settings = settings.copy(editedFolders = it) }
+            Field("Phone folders with edited photos (commas)", settings.editedFolders) { settings = settings.copy(editedFolders = it) }
             settings.rules.forEachIndexed { index, item ->
                 Panel {
                     Row(
