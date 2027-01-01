@@ -64,9 +64,14 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun save(new: Settings) {
-        settings = new
-        store.save(new)
+        // Rules that were there once count as an answer, also after the Owner removes them all.
+        val answered = new.starterRulesAnswered || settings.rules.isNotEmpty() || new.rules.isNotEmpty()
+        settings = new.copy(starterRulesAnswered = answered)
+        store.save(settings)
     }
+
+    fun answerStarterRules(add: Boolean) =
+        save(settings.copy(rules = if (add) STARTER_RULES else settings.rules, starterRulesAnswered = true))
 
     fun update(day: LocalDate, change: (DayState) -> DayState) {
         val new = change(state(day))
