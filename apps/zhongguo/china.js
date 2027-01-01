@@ -123,14 +123,23 @@ async function runVietnam() {
     const price = {};
     for (const [name, legs] of Object.entries(week.flights)) {
       const { departure_id, ...common } = requestObject;
-      const json = await rateLimitedGetJson({
-        ...common,
-        ...searchParams(legs),
-        // Paris to Vinh can take two stops.
-        stops: name === 'vii' ? '3' : '2',
-        max_duration: name === 'vii' ? MAX_DURATION_TWO_STOPS : MAX_DURATION,
-      });
-      price[name] = cheapestFlight(json)?.price ?? null;
+      try {
+        const json = await rateLimitedGetJson({
+          ...common,
+          ...searchParams(legs),
+          // Paris to Vinh can take two stops.
+          stops: name === 'vii' ? '3' : '2',
+          max_duration: name === 'vii' ? MAX_DURATION_TWO_STOPS : MAX_DURATION,
+          // A multi-city deep search can take more than the default 60 seconds.
+          timeout: 180_000,
+        });
+        price[name] = cheapestFlight(json)?.price ?? null;
+      } catch (error) {
+        console.log(
+          `${week.out} ${name}: search failed (${typeof error === 'string' ? error : error.message})`,
+        );
+        price[name] = null;
+      }
     }
     const totals = Object.entries(landingTotals(price))
       .map(([airport, total]) => `land ${airport} ${euros(total)}`)
