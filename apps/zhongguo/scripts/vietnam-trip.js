@@ -1,0 +1,69 @@
+// The searches of the Vietnam trip of autumn 2027 (`npm run china -- vietnam`): 1 week in Thành Sen (airport: Vinh,
+// VII), then 2 weeks in the south, flying home from Saigon. It compares where to land: Saigon, Hanoi or Vinh.
+import { addDays } from './fare-windows.js';
+
+const FIRST_FRIDAY = '2027-09-03';
+const LAST_FRIDAY = '2027-11-05';
+const HOME = 'CDG, ORY';
+
+/** @typedef {{ from: string, to: string, date: string }} Leg */
+
+/** The Friday departures, each with the flights to search: one leg = one way, two = one ticket. */
+export function vietnamWeeks() {
+  const weeks = [];
+  for (let out = FIRST_FRIDAY; out <= LAST_FRIDAY; out = addDays(out, 7)) {
+    const home = { from: 'SGN', to: HOME, date: addDays(out, 21) };
+    const ticket = (/** @type {string} */ to) => [{ from: HOME, to, date: out }, home];
+    weeks.push({
+      out,
+      back: home.date,
+      flights: {
+        sgn: ticket('SGN'),
+        han: ticket('HAN'),
+        vii: ticket('VII'),
+        north: [{ from: 'SGN', to: 'VII', date: addDays(out, 1) }],
+        south: [{ from: 'VII', to: 'SGN', date: addDays(out, 8) }],
+      },
+    });
+  }
+  return weeks;
+}
+
+/** The SerpApi (Google Flights) parameters of one ticket. @param {Leg[]} legs */
+export function searchParams(legs) {
+  const [first, second] = legs;
+  if (!second) {
+    return {
+      type: '2',
+      departure_id: first.from,
+      arrival_id: first.to,
+      outbound_date: first.date,
+    };
+  }
+  if (second.from === first.to && second.to === first.from) {
+    return {
+      type: '1',
+      departure_id: first.from,
+      arrival_id: first.to,
+      outbound_date: first.date,
+      return_date: second.date,
+    };
+  }
+  return {
+    type: '3',
+    multi_city_json: JSON.stringify(
+      legs.map((leg) => ({ departure_id: leg.from, arrival_id: leg.to, date: leg.date })),
+    ),
+  };
+}
+
+/**
+ * The total per person of each landing airport, or null when one of its flights has no price.
+ * Landing in Hanoi leaves the overland trip to Thành Sen out of the total.
+ * @param {Record<'sgn' | 'han' | 'vii' | 'north' | 'south', number | null>} price
+ */
+export function landingTotals({ sgn, han, vii, north, south }) {
+  const sum = (/** @type {(number | null)[]} */ ...prices) =>
+    prices.some((p) => p === null) ? null : prices.reduce((a, b) => a + b, 0);
+  return { SGN: sum(sgn, north, south), HAN: sum(han, south), VII: sum(vii, south) };
+}
