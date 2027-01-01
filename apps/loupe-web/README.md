@@ -7,8 +7,8 @@ Sort and rate the Photos of one folder on the Owner's Windows PC. Read `DESIGN.m
 Loupe runs on the PC. It is not deployed.
 
 1. From the repo root, install once: `npm install`.
-2. Build the app: `npm run build -w apps/loupe`.
-3. Start it: `npm run launch -w apps/loupe`, or double-click the desktop shortcut (below).
+2. Build the app: `npm run build -w apps/loupe-web`.
+3. Start it: `npm run launch -w apps/loupe-web`, or double-click the desktop shortcut (below).
 
 Loupe opens in its own window. Closing the window stops the server. A second start while Loupe runs only opens a window.
 
@@ -16,17 +16,17 @@ Loupe needs Microsoft Edge or Google Chrome. To use another browser, set `LOUPE_
 
 ## Desktop shortcut (Windows)
 
-1. Right-click `apps\loupe\start-loupe.vbs`, then choose Send to > Desktop (create shortcut).
+1. Right-click `apps\loupe-web\start-loupe.vbs`, then choose Send to > Desktop (create shortcut).
 2. Rename the shortcut to `Loupe`.
 
-The shortcut starts Loupe with no console window. Close Loupe's window to stop it. If Loupe does not start, run `apps\loupe\start-loupe.cmd`: it keeps a console open and shows the error.
+The shortcut starts Loupe with no console window. Close Loupe's window to stop it. If Loupe does not start, run `apps\loupe-web\start-loupe.cmd`: it keeps a console open and shows the error.
 
 ## PC with no screen
 
 Loupe can start with no window when Windows signs in. Use it from another device through Tailscale.
 
 1. Build the app (step 2 of "Run it").
-2. Press Win+R, enter `shell:startup`, and put a shortcut to `apps\loupe\start-loupe-server.vbs` in that folder.
+2. Press Win+R, enter `shell:startup`, and put a shortcut to `apps\loupe-web\start-loupe-server.vbs` in that folder.
 3. Make Windows sign in by itself after a restart. Loupe starts only after sign-in, because Claude Code uses your login.
 
 To stop it, end the `node` process in Task Manager. After `npm run build`, stop it and start it again.
@@ -49,5 +49,5 @@ A new token (Settings, New token) unpairs the old phone. Videos are refused.
 
 ## Tests and CI
 
-- `npm run ci -w apps/loupe` runs format check, lint, type check, the tests and the build.
+- `npm run ci -w apps/loupe-web` runs format check, lint, type check, the tests and the build.
 - The tests use temporary folders and a fake `claude`. No browser tests in v1.
