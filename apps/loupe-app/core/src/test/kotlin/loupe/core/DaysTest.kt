@@ -24,21 +24,23 @@ class DaysTest {
     }
 
     @Test
-    fun `a Photo in an editor folder or an underscore folder is sorted`() {
-        fun sorted(folder: String) = Photo(1, "a.jpg", null, 0, 1, folder = folder).isSorted
+    fun `only a camera Photo that is not edited is left to sort`() {
+        fun photo(folder: String) = Photo(1, "a.jpg", null, 0, 1, folder = folder)
 
-        assertTrue(sorted("Pictures/AdobeLightroom/"))
-        assertTrue(sorted("DCIM/_trip/"))
-        assertFalse(sorted("DCIM/Camera/"))
-        assertFalse(sorted("DCIM/my_trip/"))
+        assertFalse(photo("DCIM/Camera/").isSorted)
+        assertTrue(photo("DCIM/Screenshots/").isSorted)
+        assertTrue(photo("Pictures/AdobeLightroom/").isSorted)
+        assertTrue(photo("DCIM/Camera/").copy(owner = EDITOR_PACKAGE).isSorted)
     }
 
     @Test
-    fun `an editor export and a Photo in a listed folder are sorted`() {
+    fun `a Photo looks Edited from its editor or its folder, not from being outside the camera folder`() {
         val photo = Photo(1, "a.jpg", null, 0, 1, folder = "Pictures/Meals/")
 
-        assertTrue(photo.copy(owner = EDITOR_PACKAGE).isSorted)
-        assertTrue(photo.listedIn("trips, meals").isSorted)
-        assertFalse(photo.listedIn("trips,").isSorted)
+        assertFalse(photo.looksEdited)
+        assertFalse(photo.listedIn("trips,").looksEdited)
+        assertTrue(photo.listedIn("trips, meals").looksEdited)
+        assertTrue(photo.copy(folder = "DCIM/_trip/").looksEdited)
+        assertTrue(photo.copy(owner = EDITOR_PACKAGE).looksEdited)
     }
 }
