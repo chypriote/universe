@@ -55,6 +55,9 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     fun photos(day: LocalDate) = days[day].orEmpty()
 
+    /** The Photos of a Day that Loupe sorts. */
+    fun toSort(day: LocalDate) = photos(day).filterNot { it.isSorted }
+
     fun state(day: LocalDate) = states[day] ?: DayState()
 
     fun load() = viewModelScope.launch {
@@ -96,7 +99,7 @@ class AppModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun send(day: LocalDate) = run("Send") {
-        val photos = photos(day)
+        val photos = toSort(day)
         val loupe = loupe
         photos.forEachIndexed { index, photo ->
             busy = "Sending ${index + 1} of ${photos.size}"
@@ -109,7 +112,8 @@ class AppModel(application: Application) : AndroidViewModel(application) {
 
     private suspend fun fetch(day: LocalDate) {
         val new = withContext(Dispatchers.IO) { loupe.status(day) }
-        status = status + (day to new)
+        val sorted = photos(day).filter { it.isSorted }.map { it.id.toString() }.toSet()
+        status = status + (day to new.without(sorted))
         val guesses = new.guesses.mapKeys { it.key.toLong() }
         if (guesses.isNotEmpty()) update(day) { it.copy(guesses = guesses) }
     }

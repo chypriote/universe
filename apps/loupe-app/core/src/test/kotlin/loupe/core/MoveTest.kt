@@ -79,4 +79,14 @@ class MoveTest {
         assertEquals(listOf(second), kept.deletable(listOf(first, second, third)))
         assertTrue(kept.deletable(listOf(second.copy(size = 4))).isEmpty())
     }
+
+    @Test
+    fun `a sorted Photo moves as Edited and a Delete leaves it`() {
+        val sorted = Photo(4, "d.jpg", null, 8_000, 3, folder = "DCIM/_trip/")
+        val nas = FakeNas()
+        val moved = moveDay(nas, day, listOf(sorted), DayState(folders = mapOf(4L to "Meals")), rules, open).state
+
+        assertEquals(setOf("edited/2026/d.jpg"), nas.files.keys)
+        assertTrue(moved.deletable(listOf(sorted)).isEmpty())
+    }
 }

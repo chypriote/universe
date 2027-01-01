@@ -14,7 +14,10 @@ _Avoid_: Batch (Loupe's word for the folder it opens), album
 One picture file on the phone. Videos are not Photos. An edited export is a Photo of its own.
 
 **Edited**:
-A Photo that a photo editor saved. The app proposes it from the editor that saved the file; the Owner can correct it. The app cannot know that a Photo was posted.
+A Photo that a photo editor saved. The app proposes it from the folder (below) or from the editor that saved the file; the Owner can correct it. The app cannot know that a Photo was posted.
+
+**Sorted folder**:
+A folder of the phone named `AdobeLightroom`, or with a name that starts with `_`. Its Photos are already sorted: they are not sent to Loupe, they move as Edited Photos, and a Delete leaves them on the phone.
 
 ### Sorting
 
@@ -50,7 +53,7 @@ The folder the AI proposes for a Photo from the Folder rules. The Owner confirms
 Copy a Photo to its NAS folder and check the copy. The Photo stays on the phone until a Delete.
 
 **Delete**:
-The Owner's action that removes from the phone the moved Photos of a Day that are not Kept.
+The Owner's action that removes from the phone the moved Photos of a Day that are not Kept and not in a Sorted folder.
 
 ## Relationships
 

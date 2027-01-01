@@ -30,12 +30,13 @@ data class DayState(
     val names: Map<String, String> = emptyMap(),
     val moved: Map<Long, Moved> = emptyMap(),
 ) {
-    fun isEdited(photo: Photo) = edited[photo.id] ?: (photo.owner == EDITOR_PACKAGE)
+    fun isEdited(photo: Photo) = edited[photo.id] ?: (photo.isSorted || photo.owner == EDITOR_PACKAGE)
 
     /** True when the checked copy still matches the file on the phone. */
     fun isMoved(photo: Photo) =
         moved[photo.id]?.let { it.size == photo.size && it.modifiedMillis == photo.modifiedMillis } == true
 
-    /** The Photos a Delete removes: moved, checked and not Kept. */
-    fun deletable(photos: List<Photo>) = photos.filter { isMoved(it) && choices[it.id] != Choice.KEPT }
+    /** The Photos a Delete removes: moved, checked, not Kept and not already sorted. */
+    fun deletable(photos: List<Photo>) =
+        photos.filter { isMoved(it) && !it.isSorted && choices[it.id] != Choice.KEPT }
 }

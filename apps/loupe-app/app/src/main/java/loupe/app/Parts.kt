@@ -125,7 +125,7 @@ fun Tile(
     val outline = if (chosen) Modifier.border(3.dp, Accent) else Modifier
     Box(modifier.background(Card).combinedClickable(onLongClick = onLongClick, onClick = onClick)) {
         picture?.let {
-            Image(it.asImageBitmap(), "Photo", Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            Image(it.asImageBitmap(), "Photo", Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         }
         Box(Modifier.fillMaxSize().then(outline))
         top?.let { Label(it, Accent, OnAccent, Modifier.align(Alignment.TopStart)) }

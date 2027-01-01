@@ -14,7 +14,12 @@ data class Photo(
     val size: Long,
     /** the package of the app that saved the file */
     val owner: String? = null,
-)
+    /** the folder on the phone, with `/` between its parts */
+    val folder: String = "",
+) {
+    /** True in a folder of edited photos: the Photo is already sorted. */
+    val isSorted get() = folder.split('/').any { it.equals("AdobeLightroom", true) || it.startsWith("_") }
+}
 
 /** The photo editor whose exports are proposed as Edited (issue #794). */
 const val EDITOR_PACKAGE = "com.adobe.lrmobile"
