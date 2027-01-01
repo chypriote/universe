@@ -1,12 +1,13 @@
 // Searches the Fare windows of the plans on SerpApi (Google Flights) and stores each price in D1.
 // Which windows: scripts/fare-windows.js. Never-searched windows first, then the oldest price first,
 // until the SerpApi account has no searches left.
-// `npm run china -- vietnam` searches the Vietnam trip instead (scripts/vietnam-trip.js) and prints it.
+// `npm run china -- vietnam` searches the Vietnam trip instead (scripts/vietnam-trip.js), prints it and stores the
+// totals for the Plan page.
 import { getAccount, getJson } from 'serpapi';
 import { insertFlightSearch, lastSearches } from './scripts/db.js';
 import { fareWindows, searchOrder, windowKey } from './scripts/fare-windows.js';
 import { loadPlans } from './scripts/plans.js';
-import { landingTotals, searchParams, vietnamWeeks } from './scripts/vietnam-trip.js';
+import { landingTotals, searchParams, totalCode, vietnamWeeks } from './scripts/vietnam-trip.js';
 import { d1Query } from './scripts/d1.js';
 
 process.loadEnvFile();
@@ -141,7 +142,20 @@ async function runVietnam() {
         price[name] = null;
       }
     }
-    const totals = Object.entries(landingTotals(price))
+    const byLanding = Object.entries(landingTotals(price));
+    for (const [landing, total] of byLanding) {
+      await insertFlightSearch(
+        totalCode(landing),
+        'stop',
+        total,
+        week.out,
+        week.back,
+        price,
+        new Date().toISOString().slice(0, 10),
+        formatSqliteDatetime(),
+      );
+    }
+    const totals = byLanding
       .map(([airport, total]) => `land ${airport} ${euros(total)}`)
       .join(', ');
     console.log(`${week.out} to ${week.back}: ${totals}`);

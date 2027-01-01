@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { landingTotals, searchParams, vietnamWeeks } from '../../scripts/vietnam-trip.js';
+import {
+  landingTotals,
+  searchParams,
+  vietnamTable,
+  vietnamWeeks,
+} from '../../scripts/vietnam-trip.js';
 
 describe('vietnam trip', () => {
   it('leaves each Friday from September to early November for 3 weeks', () => {
@@ -26,5 +31,15 @@ describe('vietnam trip', () => {
     const price = { sgn: 700, han: 750, vii: 800, north: 60, south: 50 };
     expect(landingTotals(price)).toEqual({ SGN: 810, HAN: 800, VII: 800 });
     expect(landingTotals({ ...price, south: null }).HAN).toBeNull();
+  });
+
+  it('lists the stored totals by week for the Plan page', () => {
+    const row = { outbound_date: '2027-09-10', searched_on: '2027-01-01' };
+    const table = vietnamTable([
+      { ...row, airport: 'VIETNAM-SGN', price: 895 },
+      { ...row, airport: 'VIETNAM-HAN', price: 860 },
+    ]);
+    expect(table).toMatchObject([{ out: '2027-09-10', prices: [895, 860, null], cheapest: 860 }]);
+    expect(vietnamTable([])).toEqual([]);
   });
 });
