@@ -57,6 +57,14 @@ describe('Send', () => {
 		expect(await readdir(dayRoot)).toEqual(['2026-12-10']);
 	});
 
+	it('uses the date the Owner sets, and refuses one that is not a date', async () => {
+		const outcome = await saveSend(dayRoot, 'a.jpg', Buffer.from('1'), NOON, '2026-11-03');
+		expect(outcome).toEqual({ status: 'saved', name: 'a.jpg', day: '2026-11-03' });
+		await expect(saveSend(dayRoot, 'a.jpg', Buffer.from('1'), NOON, '../x')).rejects.toThrow(
+			'not a date'
+		);
+	});
+
 	it('skips a file with the same name and size, and suffixes another size', async () => {
 		await saveSend(dayRoot, 'a.jpg', Buffer.from('12345'), NOON);
 		expect((await saveSend(dayRoot, 'a.jpg', Buffer.from('12345'), NOON)).status).toBe('skipped');
