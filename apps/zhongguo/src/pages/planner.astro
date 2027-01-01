@@ -117,12 +117,12 @@ const jsonLd = {
           </p>
           <table class="w-full border-t border-foreground text-left">
             <thead>
-              <tr class="eyebrow text-muted-foreground">
+              <tr class="eyebrow text-muted-foreground max-sm:!tracking-normal">
                 <th scope="col" class="py-2 font-normal">
                   Leave – return
                 </th>
                 {['Saigon', 'Hanoi', 'Vinh'].map((city) => (
-                  <th scope="col" class="py-2 pl-3 font-normal text-right">
+                  <th scope="col" class="py-2 pl-2 sm:pl-3 font-normal text-right">
                     {city}
                   </th>
                 ))}
@@ -132,14 +132,14 @@ const jsonLd = {
               {vietnam.map((week) => (
                 <tr>
                   <th scope="row" class="py-2 font-normal">
-                    <span class="font-serif text-sm sm:text-base whitespace-nowrap">
-                      {day(week.out)} – {day(week.back)}
+                    <span class="font-serif text-xs sm:text-base whitespace-nowrap">
+                      {day(week.out, true)} – {day(week.back)}
                     </span>
                   </th>
                   {week.prices.map((price) => (
                     <td
                       class:list={[
-                        'py-2 pl-3 text-right font-serif text-lg tabular-nums whitespace-nowrap',
+                        'py-2 pl-2 sm:pl-3 text-right font-serif sm:text-lg tabular-nums whitespace-nowrap',
                         price === week.cheapest && 'text-secondary',
                       ]}
                     >

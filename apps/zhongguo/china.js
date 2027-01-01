@@ -7,7 +7,12 @@ import { getAccount, getJson } from 'serpapi';
 import { insertFlightSearch, lastSearches } from './scripts/db.js';
 import { fareWindows, searchOrder, windowKey } from './scripts/fare-windows.js';
 import { loadPlans } from './scripts/plans.js';
-import { landingTotals, searchParams, totalCode, vietnamWeeks } from './scripts/vietnam-trip.js';
+import {
+  landingTotals,
+  searchParams,
+  totalCode,
+  vietnamDepartures,
+} from './scripts/vietnam-trip.js';
 import { d1Query } from './scripts/d1.js';
 
 process.loadEnvFile();
@@ -120,9 +125,9 @@ async function run() {
 
 async function runVietnam() {
   const euros = (price) => (price === null ? 'no price' : `${price}€`);
-  for (const week of vietnamWeeks()) {
+  for (const departure of vietnamDepartures()) {
     const price = {};
-    for (const [name, legs] of Object.entries(week.flights)) {
+    for (const [name, legs] of Object.entries(departure.flights)) {
       const { departure_id, ...common } = requestObject;
       try {
         const json = await rateLimitedGetJson({
@@ -137,7 +142,7 @@ async function runVietnam() {
         price[name] = cheapestFlight(json)?.price ?? null;
       } catch (error) {
         console.log(
-          `${week.out} ${name}: search failed (${typeof error === 'string' ? error : error.message})`,
+          `${departure.out} ${name}: search failed (${typeof error === 'string' ? error : error.message})`,
         );
         price[name] = null;
       }
@@ -148,8 +153,8 @@ async function runVietnam() {
         totalCode(landing),
         'stop',
         total,
-        week.out,
-        week.back,
+        departure.out,
+        departure.back,
         price,
         new Date().toISOString().slice(0, 10),
         formatSqliteDatetime(),
@@ -158,7 +163,7 @@ async function runVietnam() {
     const totals = byLanding
       .map(([airport, total]) => `land ${airport} ${euros(total)}`)
       .join(', ');
-    console.log(`${week.out} to ${week.back}: ${totals}`);
+    console.log(`${departure.out} to ${departure.back}: ${totals}`);
     console.log(
       `  tickets: SGN ${euros(price.sgn)}, HAN ${euros(price.han)}, VII ${euros(price.vii)}; SGN-VII ${euros(price.north)}, VII-SGN ${euros(price.south)}`,
     );
